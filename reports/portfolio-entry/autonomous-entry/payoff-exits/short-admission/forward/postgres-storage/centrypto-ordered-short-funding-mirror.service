@@ -1,0 +1,14 @@
+[Unit]
+Description=Mirror the shared public funding settlements into ordered-short PostgreSQL
+After=centrypto-research-feeds.service
+
+[Service]
+WorkingDirectory=/srv/centrypto-checkpoint
+Environment=OPENBLAS_NUM_THREADS=1
+ExecStart=/srv/centrypto-checkpoint/data/research/python -u reports/portfolio-entry/autonomous-entry/payoff-exits/short-admission/forward/postgres-storage/archive_runtime.py mirror-funding
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=default.target

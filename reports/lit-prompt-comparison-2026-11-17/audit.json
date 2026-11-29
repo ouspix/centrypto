@@ -1,0 +1,37 @@
+{
+  "comparison": {
+    "model": "gpt-6.1-sol",
+    "effort": "medium",
+    "inputHashesMatch": true,
+    "independentToolChoices": true,
+    "currentDecision": "wait",
+    "simplifiedDecision": "pass"
+  },
+  "observations": [
+    "Both runs chose trade_plan and market_history, and each then requested three unavailable historical reads.",
+    "The shorter prompt explicitly separates the risk reserve from measured execution costs and considers smaller position sizing.",
+    "The shorter prompt weighs breakout volume against the preceding baseline and treats retreat as compatible with consolidation.",
+    "Both still describe further extension beyond the observed high as economically unresolved."
+  ],
+  "simplifiedResultIssues": [
+    {
+      "issue": "Illustrative quantity omits existing host sizing headroom.",
+      "quotedQuantity": 106,
+      "quotedRiskUsd": 6.196547999999989,
+      "rawRiskBudgetUsd": 6.225,
+      "hostRiskBudgetUsd": 6.100499999999999,
+      "maxWholeUnitsFromRiskAlone": 104,
+      "source": "lib/desk/tools.ts:320"
+    },
+    {
+      "issue": "Misreads entryExpired as conflicting with the assessment deadline. The historical proposal has no setup.entryExpiresAt, which also makes this flag true.",
+      "source": "lib/desk/tools.ts:296"
+    }
+  ],
+  "limitations": [
+    "One sample per prompt in one historical case.",
+    "Full original starting context was not retained.",
+    "Historical tool coverage is incomplete.",
+    "No actual order sizing, execution or performance was tested."
+  ]
+}

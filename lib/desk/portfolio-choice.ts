@@ -9,6 +9,7 @@ const alternative = { type: "object", additionalProperties: false,
 export const portfolioChoiceSchema = { type: "object", additionalProperties: false,
     required: ["holdingInstrumentId", "candidateInstrumentId", "horizonHours", "valuationBasis", "hold", "exitToCash", "rotate", "livePriceReconciliation", "choice", "reason", "changeCondition", "forwardCase", "priceEvidenceId", "priceClaims"],
     properties: {
+        materialChange: { type: "string", maxLength: 800, description: "Start with the material evidence, portfolio or clock change since the last assessment, or the literal unchanged to reuse it." },
         holdingInstrumentId: { type: "string", minLength: 1 }, candidateInstrumentId: { type: ["string", "null"] },
         horizonHours: { type: "number", exclusiveMinimum: 0, maximum: 48, description: "Positive forward comparison horizon for an actual nonzero holding. An expired deadline does not mean horizonHours=0; closed positions need no holding comparison." }, valuationBasis: text,
         hold: alternative, exitToCash: alternative, rotate: alternative, livePriceReconciliation: text,
@@ -27,7 +28,7 @@ export const portfolioChoiceSchema = { type: "object", additionalProperties: fal
             description: "Up to 16 decisive live-versus-level claims, including cited closes, stop and target. Avoid duplicate levels. The host verifies every claim against the referenced bid/ask; do not contradict these relations in prose." },
     } };
 type Alternative = { available: boolean; caseFor: string; caseAgainst: string; costs: string; uncertainty: string; evidenceIds: string[] };
-export type PortfolioChoice = { holdingInstrumentId: string; candidateInstrumentId: string | null; horizonHours: number;
+export type PortfolioChoice = { materialChange?: string; holdingInstrumentId: string; candidateInstrumentId: string | null; horizonHours: number;
     valuationBasis: string; hold: Alternative; exitToCash: Alternative; rotate: Alternative; livePriceReconciliation: string;
     choice: "hold" | "exit_to_cash" | "rotate" | "unresolved"; reason: string; changeCondition: string;
     forwardCase: { advantageOverCash: string; evidenceWeighting: string; remainingTimeCase: string; assumptionAtRisk: string };
@@ -82,7 +83,7 @@ export type PortfolioScenario = { label: string; basis: string; holdingExitPrice
 export type PortfolioScenarioInput = { holdingInstrumentId: string; candidateInstrumentId: string | null; candidateSide: "buy" | "sell" | null;
     candidateQuantity: number | null; horizonHours: number; assumptions: string; evidenceIds: string[]; scenarios: PortfolioScenario[] };
 export type PortfolioQuote = { bid: number; ask: number; time: number; bids: Array<{ px: string; sz: string }>; asks: Array<{ px: string; sz: string }> };
-function sweep(levels: PortfolioQuote["bids"], quantity: number) {
+export function sweep(levels: PortfolioQuote["bids"], quantity: number) {
     let remaining = quantity, value = 0;
     for (const level of levels) {
         if (!(+level.px > 0) || !(+level.sz >= 0)) return null;

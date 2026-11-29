@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import { comparisonSlate, reviewCandidateComparison } from "@/lib/desk/candidate-comparison";
+import Ajv from "ajv";
+import { candidateComparisonSchema, comparisonSlate, reviewCandidateComparison } from "@/lib/desk/candidate-comparison";
 const candidate = (id: string) => ({ instrumentId: id });
 it("diversifies across overlapping lanes before filling the slate without treating it as alpha", () => {
     const slate = comparisonSlate([
@@ -8,7 +9,7 @@ it("diversifies across overlapping lanes before filling the slate without treati
         { family: "breakout", candidates: [candidate("A"), candidate("C")] },
         { family: "reversal", candidates: [candidate("C"), candidate("D")] },
     ], [candidate("E")]);
-    expect(slate.candidates.map(c => c.instrumentId)).toEqual(["A", "C", "D"]);
+    expect(slate.candidates.map(c => c.instrumentId)).toEqual(["A", "C", "D", "E"]);
     expect(comparisonSlate([], [candidate("A"), candidate("A")]).candidates).toHaveLength(1);
     expect(comparisonSlate([], []).candidates).toEqual([]);
 });
@@ -18,6 +19,14 @@ const comparison = () => ({ candidates: ["A", "B", "C"].map(instrumentId => ({ i
     preferredInstrumentId: null, relativeReason: "The strongest candidate has unresolved economics", coverageReason: null as string | null });
 it("allows every investigated candidate to pass without imposing trading or positive expectancy", () => {
     expect(reviewCandidateComparison(comparison())).toMatchObject({ investigated: 3, coverage: "compared" });
+});
+it("accepts cross-asset explanations longer than a single candidate field and keeps them bounded", () => {
+    const validate = new Ajv().compile(candidateComparisonSchema);
+    const explanation = "Cross-asset evidence. ".repeat(60);
+    const review = { ...comparison(), relativeReason: explanation, coverageReason: explanation };
+    expect(validate(review)).toBe(true);
+    expect(validate({ ...review, relativeReason: explanation.repeat(2) })).toBe(false);
+    expect(validate({ ...review, candidates: [{ ...review.candidates[0], support: explanation }] })).toBe(false);
 });
 it("does not count screen-only or duplicated names as completed breadth and allows honest limited coverage", () => {
     const c = comparison();

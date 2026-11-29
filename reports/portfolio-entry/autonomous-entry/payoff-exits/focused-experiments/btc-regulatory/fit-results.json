@@ -1,0 +1,692 @@
+{
+  "scope": [
+    "2025-11-13T00:00:00+00:00",
+    "2026-03-01T00:00:00+00:00"
+  ],
+  "checkpoint_sha256": "fa4ccb5b1f7016f1373166e462921e62ae91c661c8dfe23bb40cbcfefee22e4b",
+  "candidates": 27646,
+  "eligible": 27565,
+  "exclusions": {
+    "future_path_missing": 75,
+    "split_boundary": 6
+  },
+  "evidence": {
+    "trend": {
+      "arrival": {
+        "priced_onsets": 157,
+        "matched_onsets": 157,
+        "matched_control_rows": 12200,
+        "onset_dates": 75,
+        "adjusted_pearson": 0.016769206855419543,
+        "block_95_low": 0.0007913036610173535,
+        "block_95_high": 0.0348310245985302,
+        "uptrend_change_pp": 5.0124515453750345,
+        "downtrend_change_pp": -2.7519888413286724,
+        "flat_prior_onsets": 120,
+        "flat_prior_uptrend_change_pp": 5.916561938358863,
+        "flat_prior_downtrend_change_pp": 0.2834019598799848,
+        "raw_onsets": 158
+      },
+      "processing_delay_15m": {
+        "priced_onsets": 159,
+        "matched_onsets": 159,
+        "matched_control_rows": 11977,
+        "onset_dates": 73,
+        "adjusted_pearson": 0.0016326577224215991,
+        "block_95_low": -0.016944761923091328,
+        "block_95_high": 0.02111525694409379,
+        "uptrend_change_pp": -1.5062749048914117,
+        "downtrend_change_pp": -2.141863185609231,
+        "flat_prior_onsets": 105,
+        "flat_prior_uptrend_change_pp": 0.30144480168272186,
+        "flat_prior_downtrend_change_pp": -2.7728424555050197,
+        "raw_onsets": 161
+      }
+    },
+    "distinct_onset_story_ids": 163,
+    "onset_rows_with_previously_seen_story": 0,
+    "representative_articles": [
+      {
+        "article_id": "9eb7f31e32ad6796412b24fe8a24d89958e7a8d323e23bc6fa5c9bd97ddffb58",
+        "title": "Taiwan To Launch Bitcoin Reserve And Study BTC Regulation",
+        "url": "https://bitcoinmagazine.com/news/taiwan-to-launch-strategic-bitcoin-reserve",
+        "publication_utc": "2025-11-12T16:35:52Z",
+        "available_utc": "2025-11-13T01:34:11+00:00"
+      },
+      {
+        "article_id": "4d3cea578472756c1ef6c94d37e9bb02fd8383ea1b678a542f78a8d3315c833e",
+        "title": "Macroeconomic Pressures and Regulatory Delays Drive Bitcoin Price Drop - Payment Week",
+        "url": "https://paymentweek.com/macroeconomic-pressures-and-regulatory-delays",
+        "publication_utc": "2025-11-25T12:08:47Z",
+        "available_utc": "2025-11-25T15:19:12+00:00"
+      },
+      {
+        "article_id": "db7c058c96e671a9c3dc1792110394600b94ed43052854c556aae40cbefad02b",
+        "title": "KindlyMD Turns to Kraken as Fourth Provider for Bitcoin-Backed $210M Loan at 8%",
+        "url": "https://biztoc.com/x/6b0a48689899cd82",
+        "publication_utc": "2025-12-10T11:54:45Z",
+        "available_utc": "2025-12-10T12:20:10+00:00"
+      },
+      {
+        "article_id": "89695ee7b82148dc7ee27ec9c1da8c5cadbbdc41ef24040d180acf5eb39954f7",
+        "title": "Bitcoin slumps 30 pc from record highs in 2025The Shillong Times",
+        "url": "https://theshillongtimes.com/2025/12/29/bitcoin-slumps-30-pc-from-record-highs-in-2025",
+        "publication_utc": "2025-12-29T09:32:00Z",
+        "available_utc": "2025-12-29T09:34:13+00:00"
+      },
+      {
+        "article_id": "aad6d046166ad03f672f28a90f1d0910657446ddff65bc713636ca724421b167",
+        "title": "Chinese tycoon tied to $11B \u2018pig butchering\u2019 bitcoin scam taken into custody",
+        "url": "https://nypost.com/2026/01/07/business/chinese-tycoon-tied-to-11b-pig-butchering-bitcoin-scam-taken-into-custody",
+        "publication_utc": "2026-01-07T20:25:59Z",
+        "available_utc": "2026-01-07T20:34:11+00:00"
+      },
+      {
+        "article_id": "cba0dd92620a36e01c8a40240d094d37757ac4ece21c001514e72d2a9db29beb",
+        "title": "Bitcoin hoarder Strategy buys $2.13bln in bitcoin in eight days",
+        "url": "https://zawya.com/en/special-coverage/the-future-of-cryptos/bitcoin-hoarder-strategy-buys-213bln-in-bitcoin-in-eight-days-r7fdxfw2",
+        "publication_utc": "2026-01-21T13:32:00Z",
+        "available_utc": "2026-01-21T13:34:12+00:00"
+      },
+      {
+        "article_id": "be67c286199a78a9989caf4c40742ad6db5a3feed209fcf064d7e231ab752ac8",
+        "title": "Bitcoin slides after Treasury Secretary states government cannot direct banks to buy crypto \u2013 NaturalNews.com",
+        "url": "https://naturalnews.com/2026-02-05-bitcoin-treasury-government-direct-banks-crypto.html",
+        "publication_utc": "2026-02-05T12:18:13Z",
+        "available_utc": "2026-02-05T20:49:13+00:00"
+      },
+      {
+        "article_id": "af0ce7bbdda06446d984e8eec0160b09209d86b9944caa4f18002ffafc71342c",
+        "title": "Bitcoin's (BTC/USD) Battle: The $70k wall and technical breakout hint at further downside. Is $50k a possibility?",
+        "url": "https://marketpulse.com/markets/bitcoins-btcusd-battle-the-70k-wall-and-technical-breakout-hint-at-further-downside-is-50k-a-possibility",
+        "publication_utc": "2026-02-18T04:16:00Z",
+        "available_utc": "2026-02-18T04:18:09+00:00"
+      }
+    ]
+  },
+  "comparisons": {
+    "base": {
+      "A": {
+        "opportunities": 27565,
+        "executed": 0,
+        "net_usd": 0.0,
+        "net_bps_per_opportunity": 0.0,
+        "net_bps_per_trade": null,
+        "wins": 0,
+        "win_rate": null,
+        "statuses": {
+          "edge": 27565
+        },
+        "drawdown_usd": 0.0,
+        "payoff_quantiles_bps": [],
+        "mae_quantiles_bps": []
+      },
+      "B": {
+        "opportunities": 27565,
+        "executed": 0,
+        "net_usd": 0.0,
+        "net_bps_per_opportunity": 0.0,
+        "net_bps_per_trade": null,
+        "wins": 0,
+        "win_rate": null,
+        "statuses": {
+          "edge": 27565
+        },
+        "drawdown_usd": 0.0,
+        "payoff_quantiles_bps": [],
+        "mae_quantiles_bps": []
+      },
+      "paired": {
+        "delta_usd": 0.0,
+        "delta_bps_per_opportunity": 0.0,
+        "interval_95_bps_per_opportunity": [
+          0.0,
+          0.0
+        ],
+        "monthly": {
+          "2025-11": {
+            "opportunities": 4301,
+            "baseline_fills": 0,
+            "addition_fills": 0,
+            "baseline_usd": 0.0,
+            "addition_usd": 0.0,
+            "delta_usd": 0.0
+          },
+          "2025-12": {
+            "opportunities": 8340,
+            "baseline_fills": 0,
+            "addition_fills": 0,
+            "baseline_usd": 0.0,
+            "addition_usd": 0.0,
+            "delta_usd": 0.0
+          },
+          "2026-01": {
+            "opportunities": 7847,
+            "baseline_fills": 0,
+            "addition_fills": 0,
+            "baseline_usd": 0.0,
+            "addition_usd": 0.0,
+            "delta_usd": 0.0
+          },
+          "2026-02": {
+            "opportunities": 7077,
+            "baseline_fills": 0,
+            "addition_fills": 0,
+            "baseline_usd": 0.0,
+            "addition_usd": 0.0,
+            "delta_usd": 0.0
+          }
+        },
+        "influential_dates": [
+          [
+            "2025-11-13",
+            0.0
+          ],
+          [
+            "2025-11-14",
+            0.0
+          ],
+          [
+            "2025-11-15",
+            0.0
+          ],
+          [
+            "2025-11-16",
+            0.0
+          ],
+          [
+            "2025-11-17",
+            0.0
+          ]
+        ],
+        "delta_without_most_influential_day": 0.0
+      },
+      "continuous_onsets": {
+        "A": {
+          "opportunities": 157,
+          "executed": 0,
+          "net_usd": 0.0,
+          "net_bps_per_opportunity": 0.0,
+          "net_bps_per_trade": null,
+          "wins": 0,
+          "win_rate": null,
+          "statuses": {
+            "edge": 157
+          },
+          "drawdown_usd": null,
+          "payoff_quantiles_bps": [],
+          "mae_quantiles_bps": []
+        },
+        "B": {
+          "opportunities": 157,
+          "executed": 0,
+          "net_usd": 0.0,
+          "net_bps_per_opportunity": 0.0,
+          "net_bps_per_trade": null,
+          "wins": 0,
+          "win_rate": null,
+          "statuses": {
+            "edge": 157
+          },
+          "drawdown_usd": null,
+          "payoff_quantiles_bps": [],
+          "mae_quantiles_bps": []
+        },
+        "paired": {
+          "delta_usd": 0.0,
+          "delta_bps_per_opportunity": 0.0,
+          "interval_95_bps_per_opportunity": [
+            0.0,
+            0.0
+          ],
+          "monthly": {
+            "2025-11": {
+              "opportunities": 23,
+              "baseline_fills": 0,
+              "addition_fills": 0,
+              "baseline_usd": 0.0,
+              "addition_usd": 0.0,
+              "delta_usd": 0.0
+            },
+            "2025-12": {
+              "opportunities": 43,
+              "baseline_fills": 0,
+              "addition_fills": 0,
+              "baseline_usd": 0.0,
+              "addition_usd": 0.0,
+              "delta_usd": 0.0
+            },
+            "2026-01": {
+              "opportunities": 48,
+              "baseline_fills": 0,
+              "addition_fills": 0,
+              "baseline_usd": 0.0,
+              "addition_usd": 0.0,
+              "delta_usd": 0.0
+            },
+            "2026-02": {
+              "opportunities": 43,
+              "baseline_fills": 0,
+              "addition_fills": 0,
+              "baseline_usd": 0.0,
+              "addition_usd": 0.0,
+              "delta_usd": 0.0
+            }
+          },
+          "influential_dates": [
+            [
+              "2025-11-13",
+              0.0
+            ],
+            [
+              "2025-11-14",
+              0.0
+            ],
+            [
+              "2025-11-17",
+              0.0
+            ],
+            [
+              "2025-11-18",
+              0.0
+            ],
+            [
+              "2025-11-19",
+              0.0
+            ]
+          ],
+          "delta_without_most_influential_day": 0.0
+        }
+      },
+      "event_only": {
+        "A": {
+          "opportunities": 157,
+          "executed": 0,
+          "net_usd": 0.0,
+          "net_bps_per_opportunity": 0.0,
+          "net_bps_per_trade": null,
+          "wins": 0,
+          "win_rate": null,
+          "statuses": {
+            "edge": 157
+          },
+          "drawdown_usd": 0.0,
+          "payoff_quantiles_bps": [],
+          "mae_quantiles_bps": []
+        },
+        "B": {
+          "opportunities": 157,
+          "executed": 0,
+          "net_usd": 0.0,
+          "net_bps_per_opportunity": 0.0,
+          "net_bps_per_trade": null,
+          "wins": 0,
+          "win_rate": null,
+          "statuses": {
+            "edge": 157
+          },
+          "drawdown_usd": 0.0,
+          "payoff_quantiles_bps": [],
+          "mae_quantiles_bps": []
+        },
+        "paired": {
+          "delta_usd": 0.0,
+          "delta_bps_per_opportunity": 0.0,
+          "interval_95_bps_per_opportunity": [
+            0.0,
+            0.0
+          ],
+          "monthly": {
+            "2025-11": {
+              "opportunities": 23,
+              "baseline_fills": 0,
+              "addition_fills": 0,
+              "baseline_usd": 0.0,
+              "addition_usd": 0.0,
+              "delta_usd": 0.0
+            },
+            "2025-12": {
+              "opportunities": 43,
+              "baseline_fills": 0,
+              "addition_fills": 0,
+              "baseline_usd": 0.0,
+              "addition_usd": 0.0,
+              "delta_usd": 0.0
+            },
+            "2026-01": {
+              "opportunities": 48,
+              "baseline_fills": 0,
+              "addition_fills": 0,
+              "baseline_usd": 0.0,
+              "addition_usd": 0.0,
+              "delta_usd": 0.0
+            },
+            "2026-02": {
+              "opportunities": 43,
+              "baseline_fills": 0,
+              "addition_fills": 0,
+              "baseline_usd": 0.0,
+              "addition_usd": 0.0,
+              "delta_usd": 0.0
+            }
+          },
+          "influential_dates": [
+            [
+              "2025-11-13",
+              0.0
+            ],
+            [
+              "2025-11-14",
+              0.0
+            ],
+            [
+              "2025-11-17",
+              0.0
+            ],
+            [
+              "2025-11-18",
+              0.0
+            ],
+            [
+              "2025-11-19",
+              0.0
+            ]
+          ],
+          "delta_without_most_influential_day": 0.0
+        }
+      }
+    },
+    "stress": {
+      "A": {
+        "opportunities": 27565,
+        "executed": 0,
+        "net_usd": 0.0,
+        "net_bps_per_opportunity": 0.0,
+        "net_bps_per_trade": null,
+        "wins": 0,
+        "win_rate": null,
+        "statuses": {
+          "edge": 27565
+        },
+        "drawdown_usd": 0.0,
+        "payoff_quantiles_bps": [],
+        "mae_quantiles_bps": []
+      },
+      "B": {
+        "opportunities": 27565,
+        "executed": 0,
+        "net_usd": 0.0,
+        "net_bps_per_opportunity": 0.0,
+        "net_bps_per_trade": null,
+        "wins": 0,
+        "win_rate": null,
+        "statuses": {
+          "edge": 27565
+        },
+        "drawdown_usd": 0.0,
+        "payoff_quantiles_bps": [],
+        "mae_quantiles_bps": []
+      },
+      "paired": {
+        "delta_usd": 0.0,
+        "delta_bps_per_opportunity": 0.0,
+        "interval_95_bps_per_opportunity": [
+          0.0,
+          0.0
+        ],
+        "monthly": {
+          "2025-11": {
+            "opportunities": 4301,
+            "baseline_fills": 0,
+            "addition_fills": 0,
+            "baseline_usd": 0.0,
+            "addition_usd": 0.0,
+            "delta_usd": 0.0
+          },
+          "2025-12": {
+            "opportunities": 8340,
+            "baseline_fills": 0,
+            "addition_fills": 0,
+            "baseline_usd": 0.0,
+            "addition_usd": 0.0,
+            "delta_usd": 0.0
+          },
+          "2026-01": {
+            "opportunities": 7847,
+            "baseline_fills": 0,
+            "addition_fills": 0,
+            "baseline_usd": 0.0,
+            "addition_usd": 0.0,
+            "delta_usd": 0.0
+          },
+          "2026-02": {
+            "opportunities": 7077,
+            "baseline_fills": 0,
+            "addition_fills": 0,
+            "baseline_usd": 0.0,
+            "addition_usd": 0.0,
+            "delta_usd": 0.0
+          }
+        },
+        "influential_dates": [
+          [
+            "2025-11-13",
+            0.0
+          ],
+          [
+            "2025-11-14",
+            0.0
+          ],
+          [
+            "2025-11-15",
+            0.0
+          ],
+          [
+            "2025-11-16",
+            0.0
+          ],
+          [
+            "2025-11-17",
+            0.0
+          ]
+        ],
+        "delta_without_most_influential_day": 0.0
+      },
+      "continuous_onsets": {
+        "A": {
+          "opportunities": 157,
+          "executed": 0,
+          "net_usd": 0.0,
+          "net_bps_per_opportunity": 0.0,
+          "net_bps_per_trade": null,
+          "wins": 0,
+          "win_rate": null,
+          "statuses": {
+            "edge": 157
+          },
+          "drawdown_usd": null,
+          "payoff_quantiles_bps": [],
+          "mae_quantiles_bps": []
+        },
+        "B": {
+          "opportunities": 157,
+          "executed": 0,
+          "net_usd": 0.0,
+          "net_bps_per_opportunity": 0.0,
+          "net_bps_per_trade": null,
+          "wins": 0,
+          "win_rate": null,
+          "statuses": {
+            "edge": 157
+          },
+          "drawdown_usd": null,
+          "payoff_quantiles_bps": [],
+          "mae_quantiles_bps": []
+        },
+        "paired": {
+          "delta_usd": 0.0,
+          "delta_bps_per_opportunity": 0.0,
+          "interval_95_bps_per_opportunity": [
+            0.0,
+            0.0
+          ],
+          "monthly": {
+            "2025-11": {
+              "opportunities": 23,
+              "baseline_fills": 0,
+              "addition_fills": 0,
+              "baseline_usd": 0.0,
+              "addition_usd": 0.0,
+              "delta_usd": 0.0
+            },
+            "2025-12": {
+              "opportunities": 43,
+              "baseline_fills": 0,
+              "addition_fills": 0,
+              "baseline_usd": 0.0,
+              "addition_usd": 0.0,
+              "delta_usd": 0.0
+            },
+            "2026-01": {
+              "opportunities": 48,
+              "baseline_fills": 0,
+              "addition_fills": 0,
+              "baseline_usd": 0.0,
+              "addition_usd": 0.0,
+              "delta_usd": 0.0
+            },
+            "2026-02": {
+              "opportunities": 43,
+              "baseline_fills": 0,
+              "addition_fills": 0,
+              "baseline_usd": 0.0,
+              "addition_usd": 0.0,
+              "delta_usd": 0.0
+            }
+          },
+          "influential_dates": [
+            [
+              "2025-11-13",
+              0.0
+            ],
+            [
+              "2025-11-14",
+              0.0
+            ],
+            [
+              "2025-11-17",
+              0.0
+            ],
+            [
+              "2025-11-18",
+              0.0
+            ],
+            [
+              "2025-11-19",
+              0.0
+            ]
+          ],
+          "delta_without_most_influential_day": 0.0
+        }
+      },
+      "event_only": {
+        "A": {
+          "opportunities": 157,
+          "executed": 0,
+          "net_usd": 0.0,
+          "net_bps_per_opportunity": 0.0,
+          "net_bps_per_trade": null,
+          "wins": 0,
+          "win_rate": null,
+          "statuses": {
+            "edge": 157
+          },
+          "drawdown_usd": 0.0,
+          "payoff_quantiles_bps": [],
+          "mae_quantiles_bps": []
+        },
+        "B": {
+          "opportunities": 157,
+          "executed": 0,
+          "net_usd": 0.0,
+          "net_bps_per_opportunity": 0.0,
+          "net_bps_per_trade": null,
+          "wins": 0,
+          "win_rate": null,
+          "statuses": {
+            "edge": 157
+          },
+          "drawdown_usd": 0.0,
+          "payoff_quantiles_bps": [],
+          "mae_quantiles_bps": []
+        },
+        "paired": {
+          "delta_usd": 0.0,
+          "delta_bps_per_opportunity": 0.0,
+          "interval_95_bps_per_opportunity": [
+            0.0,
+            0.0
+          ],
+          "monthly": {
+            "2025-11": {
+              "opportunities": 23,
+              "baseline_fills": 0,
+              "addition_fills": 0,
+              "baseline_usd": 0.0,
+              "addition_usd": 0.0,
+              "delta_usd": 0.0
+            },
+            "2025-12": {
+              "opportunities": 43,
+              "baseline_fills": 0,
+              "addition_fills": 0,
+              "baseline_usd": 0.0,
+              "addition_usd": 0.0,
+              "delta_usd": 0.0
+            },
+            "2026-01": {
+              "opportunities": 48,
+              "baseline_fills": 0,
+              "addition_fills": 0,
+              "baseline_usd": 0.0,
+              "addition_usd": 0.0,
+              "delta_usd": 0.0
+            },
+            "2026-02": {
+              "opportunities": 43,
+              "baseline_fills": 0,
+              "addition_fills": 0,
+              "baseline_usd": 0.0,
+              "addition_usd": 0.0,
+              "delta_usd": 0.0
+            }
+          },
+          "influential_dates": [
+            [
+              "2025-11-13",
+              0.0
+            ],
+            [
+              "2025-11-14",
+              0.0
+            ],
+            [
+              "2025-11-17",
+              0.0
+            ],
+            [
+              "2025-11-18",
+              0.0
+            ],
+            [
+              "2025-11-19",
+              0.0
+            ]
+          ],
+          "delta_without_most_influential_day": 0.0
+        }
+      }
+    }
+  },
+  "ledger_sha256": "d8cb47ab589aabbf99e19155b099c9c57e501b693159c4e3544af421c6c25953"
+}

@@ -1,3 +1,12 @@
+import { caseManagement } from "./case-review";
+import { readTimingPreviews, reconcileTiming, historicalTiming } from "./timing-evidence";
+import { compareEntryTiming, timingScenarioSchema, type TimingScenario } from "./entry-timing";
+import { passQuotes, observationKey } from "./pass-tracking";
+import { registerPassCases } from "./case-learning";
+import { appendPositionReview } from "./position-thesis";
+import { shiftHistory, type HistoryLoader } from "./case-memory";
+import { evidenceSection } from "./research-evidence";
+import { compactMarketObservation, readMarketOverview, deliverOverview } from "./market-overview";
 import { candidateComparisonSchema, reviewCandidateComparison, type CandidateComparison } from "./candidate-comparison";
 import { missedFillReview, boundedRecoveryOrder, recoverySuffix } from "./missed-fill";
 import { workLedgerTools } from "./work-ledger";
@@ -9,10 +18,9 @@ import type { RevisionDetails, DeskNewsWake } from "@/lib/news/desk-routing";
 import { technicalWatchSchema, validateTechnicalWatch } from "./technical-watches";
 import { FundingReadGate, fundingPurpose } from "./funding-gate";
 import { deskModelJson } from "./runtime";
-import { sizeSwingRisk } from "./risk-sizing";
+import { priceEntryDecision, swingSize } from "./entry-sizing";
 import { bandLiquidity } from "./liquidity";
-import { pendingOrderExposure } from "./pending-exposure";
-import { parseDeskMandate, bookRiskContext, DIRECTIONAL_HOST_LIMITS, LEGACY_SIZING_DEFAULTS } from "./mandate";
+import { parseDeskMandate, bookRiskContext } from "./mandate";
 import "server-only";
 import { requestWatch } from "./routine-work";
 import { journalTransaction, reserveBacktestRun } from "./journal";
@@ -57,6 +65,8 @@ import { quantitativeTools } from "./analytics";
 type Args = Record<string, unknown>;
 const string = { type: "string" },
     positive = { type: "number", exclusiveMinimum: 0 },
+    entryNotionalCap = { type:["number", "null"], exclusiveMinimum:0,
+        description:"Optional independently chosen USD cap on quantity times venue limitPrice for a live perpetual entry. Null means no additional cap." },
     side = { enum: ["buy", "sell"], type: "string" };
 function obj(properties: Args, required: string[] = Object.keys(properties)) {
     return { type: "object", properties, required, additionalProperties: false };
@@ -67,6 +77,16 @@ function word(value: unknown, limit = 500): string {
 }
 function fixedId(value: string) {
     return createHash("sha256").update(value).digest("hex").slice(0, 24);
+}
+async function retryBusyPreview<T>(signal: AbortSignal, preview: () => Promise<T>): Promise<T> {
+    for (let attempt = 0; ; attempt++) {
+        if (signal.aborted) throw new Error("Shift cancelled.");
+        try { return await preview(); }
+        catch (error) {
+            if (attempt >= 2 || !(error instanceof Error) || !error.message.includes("Desk execution busy")) throw error;
+            await new Promise(resolve => setTimeout(resolve, 500 * (attempt + 1)));
+        }
+    }
 }
 const orderSchema = { ...obj(
     {
@@ -128,6 +148,7 @@ export function deskTools(
     book: DeskBook,
     shift: DeskShift,
     marketContextId?: string,
+    history: HistoryLoader = shiftHistory(prisma, book.id, shift.id),
 ): DeskTool[] & { sharedObservations: () => Promise<Record<string, unknown>[]> } {
     const net = book.isTestnet;
     const get = (
@@ -193,6 +214,25 @@ export function deskTools(
         });
         return { ...q, priceEvidenceId, liquidity, observation: timeOf(observed) };
     };
+    const historyCandles = async (item: Awaited<ReturnType<typeof readInstrument>>, interval: string, sinceValue?: unknown) => {
+        const step = ({ "1m": 60000, "5m": 300000, "15m": 900000, "1h": 3600000 } as Record<string, number>)[interval];
+        if (!step) throw new Error("Choose 1m, 5m, 15m or 1h history.");
+        const since = sinceValue ? Date.parse(word(sinceValue)) : Date.now() - Math.max(3600000, 24 * step);
+        if (!Number.isFinite(since) || since > Date.now() || since < Date.now() - 4 * 86400000)
+            throw new Error("Select an observation in the last four days.");
+        const start = Math.floor(since / step) * step - step;
+        const candles = await reads.read("ohlcv:" + item.id + ":" + interval + ":" + start, 15_000, async () => {
+            const sampledAt = Date.now();
+            const rows = await hyperliquidInfoPost<Array<{ t: number; T: number; o: string; h: string; l: string; c: string; v: string }>>(
+                "hl:info:candleSnapshot", hyperliquidInfoUrl(net),
+                { type: "candleSnapshot", req: { coin: item.coin, interval, startTime: start, endTime: sampledAt } },
+                { ttlMs: 0, staleMs: 0, allowStale: false },
+            );
+            if (!Array.isArray(rows)) throw new Error("Candle history unavailable.");
+            return { rows, sampledAt };
+        });
+        return { since, candles };
+    };
     const observedFees = () =>
         reads.read("user-fees", 60_000, async () => {
             const resp = await fetch(hyperliquidInfoUrl(net), {
@@ -242,7 +282,60 @@ export function deskTools(
             },
         };
     };
+    const liveDirectional = book.kind === "directional" && shift.mode === "live";
+    const sizeDecision = async (item: Awaited<ReturnType<typeof readInstrument>>, args: Args, signal: AbortSignal) => {
+        const result = await retryBusyPreview(signal, async () => priceEntryDecision(book, item, args, await observedQuote(item)));
+        const receipt = "decision-size:" + fixedId(JSON.stringify([book.version, shift.id, result.sizing]));
+        const sizing = {...result.sizing, receipt};
+        await record(prisma, book.id, shift.id, receipt, "decision_size", "host", sizing);
+        return {...result, sizing};
+    };
     const result: DeskTool[] = [
+        get("read_case", "Read a trade or sampled pass by caseKey. Includes the frozen thesis, linked decision, specialist and model packet record IDs, management chronology and available process/outcome reviews.",
+            obj({ caseKey: { type:"string", maxLength:250 } }), async a => {
+                const key = word(a.caseKey, 250);
+                const seed = await prisma.deskRecord.findFirst({ where: { bookId:book.id, key, kind:"case_seed" } });
+                if (!seed) return { status:"unavailable" };
+                const value = JSON.parse(seed.dataJson);
+                const [entry, context, quality, outcome, lessons] = await Promise.all([
+                    value.decisionId ? prisma.deskRecord.findFirst({ where: {bookId:book.id,id:value.decisionId}, select:{id:true,key:true,createdAt:true} }) : null,
+                    seed.shiftId ? prisma.deskRecord.findMany({ where:{bookId:book.id,shiftId:seed.shiftId,createdAt:{lte:new Date(value.at)},kind:{in:["consult","note","model_packet","tool_result"]}},
+                        select:{id:true,kind:true,role:true,createdAt:true},orderBy:{id:"desc"},take:65 }) : [],
+                    prisma.deskRecord.findUnique({where:{bookId_key:{bookId:book.id,key:"case-quality:"+key}}}),
+                    prisma.deskRecord.findUnique({where:{bookId_key:{bookId:book.id,key:"outcome:"+key}}}),
+                    prisma.deskRecord.findMany({where:{bookId:book.id,kind:"case_lesson",key:{startsWith:"lesson:"+key+":"}},orderBy:{id:"desc"},take:4}),
+                ]);
+                const management = await caseManagement(prisma, book.id, value, outcome && JSON.parse(outcome.dataJson).outcome.closedAt);
+                return { seedId:seed.id, seed:value, decision:entry, context:context.slice(0,64).reverse(), earlierContextOmitted:context.length>64,
+                    management, processReview:quality && JSON.parse(quality.dataJson), outcome:outcome && JSON.parse(outcome.dataJson),
+                    lessons:lessons.map(r=>({sourceId:r.id, ...JSON.parse(r.dataJson)})) };
+            }),
+        get("revise_case_lesson", "Revise the applicability of a specific lesson after another documented case. Cite a supporting or contrary source. Previous versions remain available.",
+            obj({ sourceId: { type: "integer", minimum: 1 }, newEvidenceId: { type: "integer", minimum: 1 }, lesson: string, applicability: string, counterexample: string }),
+            async (a, c) => journalTransaction(prisma, book, shift, c.signal, async tx => {
+                const prior = await tx.deskRecord.findFirst({ where: { id: Number(a.sourceId), bookId: book.id, kind: "case_lesson" } });
+                const evidence = await tx.deskRecord.findFirst({ where: { id: Number(a.newEvidenceId), bookId: book.id,
+                    kind: { in: ["case_lesson", "case_seed", "case_outcome", "research_observation", "proposal_revision", "position_review"] } } });
+                if (!prior || !evidence || evidence.id === prior.id) throw new Error("Cite a distinct case or research source in this book.");
+                const old = JSON.parse(prior.dataJson);
+                const data = { ...old, revision: old.revision + 1, priorSourceId: prior.id, newEvidenceId: evidence.id,
+                    lesson: word(a.lesson, 800), applicability: word(a.applicability, 800), counterexample: word(a.counterexample, 800) };
+                const r = await record(tx, book.id, shift.id, "lesson:" + old.caseKey + ":" + data.revision, "case_lesson", c.role, data);
+                if (r.dataJson !== JSON.stringify(data)) throw new Error("Lesson already revised. Read its latest revision.");
+                return { sourceId: r.id, revision: data.revision };
+            }), "journal"),
+        get("candidate_history", "Dated research, contrary cases, specialist views and outcomes. Supply a mechanism, family, market conditions and horizon to refine relevance.",
+            obj({ instrumentId: string, mechanism: string, family: string, conditions: string, horizonHours: positive }, ["instrumentId"]),
+            a => history({ instrumentId: word(a.instrumentId, 120), mechanism: a.mechanism as string, family: a.family as string, conditions: a.conditions as string, horizonHours: a.horizonHours as number })),
+        get("read_case_source", "Read one dated historical source in this book. Use offset for the next page.",
+            obj({ sourceId: { type: "integer", minimum: 1 }, offset: { type: "integer", minimum: 0 } }, ["sourceId"]), async a => {
+                const source = await prisma.deskRecord.findFirst({ where: { id: Number(a.sourceId), bookId: book.id, kind: { in: ["proposal_revision", "note", "proposal_review", "candidate_comparison", "portfolio_comparison", "case_lesson", "case_seed", "case_quality", "case_outcome", "position_review", "research_observation", "research_disposition", "consult", "tool_result", "model_packet"] } } });
+                if (!source) return { status: "unavailable" };
+                const original = JSON.parse(source.dataJson);
+                const evidence = source.kind === "candidate_comparison" && source.shiftId
+                    ? await historicalTiming(prisma, book.id, source.shiftId, source.id, original) : original;
+                return { sourceId: source.id, at: source.createdAt, kind: source.kind, ...evidenceSection(JSON.parse(deskModelJson(evidence)), [], Number(a.offset ?? 0)) };
+            }),
         ...workLedgerTools(prisma,book,shift),
         get("news_strategy_context", "Assess the unactivated news-momentum-1 candidate against the latest material event revision, a current exact primary-source read, original arrival quote and closed 5m breakout. Host-sourced data only. Records an assessment, never grants entry permission; old events, relays and unbound source claims fail closed.",
             obj({ eventKey: string, instrumentId: string, evidenceId: string, side }), async (a, c) => {
@@ -295,37 +388,43 @@ export function deskTools(
             const history=await prisma.deskRecord.findMany({where:{bookId:book.id,kind:"proposal_revision",key:{startsWith:`proposal:${book.version}:live:${word(a.proposalKey,80)}:revision:`}},orderBy:{id:"desc"},take:4});
             return {status:"found",proposal,decisionHistory:history.map(r=>{const p=JSON.parse(r.dataJson);return {revision:p.revision,at:p.updatedAt,decisionPlan:p.decisionPlan??null};}),entryExpired:!proposal.setup?.entryExpiresAt||Date.parse(proposal.setup.entryExpiresAt)<=Date.now(),instruction:"Evaluate the saved sufficient evidence and invalidation before adding confirmation. Changed criteria need new material evidence. A stored plan is not order approval. Expired entries require a fresh assessment and plan."};
         }),
-        get("size_swing_trade","Supply the exact intended limitPrice when known; re-size if it changes. Derive size from stop distance and conservative cost allowance under fresh collateral, existing exposure, commitments, aggregate risk and lot precision. Includes every position, no diversification credit. Returns an illustrative preview size, never submits.",obj({instrumentId:string,side,stopPrice:positive,limitPrice:positive},["instrumentId","side","stopPrice"]),async a=>{
-            const i=await readInstrument(a.instrumentId);if(i.kind!=="perp")throw new Error("Native perpetual required");
-            const [q,account,owned,intents]=await Promise.all([observedQuote(i),accountExposure(book),prisma.deskInventory.findMany({where:{bookId:book.id,quantity:{not:0}}}),prisma.deskIntent.findMany({where:{bookId:book.id,state:{in:["submitting","unknown","working","settling","blocked"]}}})]);
-            const m=parseDeskMandate(book.mandateJson),c=account.collateral;
-            const equity=c.accountMode==="unifiedAccount"?c.spotUsdcAvailable:c.perpEquityUsd;
-            if(equity===null||!["unified_usdc_collateral_present","perp_equity_present_requires_order_preview"].includes(c.status))throw new Error("Usable collateral is unavailable; read account_exposure");
-            let gross=0,risk=0,instrumentUsd=0;
-            for(const p of account.positions){
-                const value=Math.abs(Number(p.value)),quantity=Number(p.quantity),held=owned.find(o=>o.instrumentId.endsWith(":perp:"+p.coin));
-                gross+=value;if(p.coin===i.coin)instrumentUsd+=value;
-                const mark=quantity?value/Math.abs(quantity):0;
-                risk+=held?.stopPrice&&!held.suspended?Math.max(0,(mark-held.stopPrice)*quantity)+value*(m.costAllowanceBps??LEGACY_SIZING_DEFAULTS.costAllowanceBps)/10000:value;
+        get("size_swing_trade","Size an entry with its justified stop, intended limit and optional quantity ceiling. Live perpetuals accept maxNotionalUsd and return both estimated fill notional and ticket notional at the limit.",obj({instrumentId:string,side,stopPrice:positive,limitPrice:positive,quantity:positive,...(liveDirectional && {maxNotionalUsd:entryNotionalCap})},["instrumentId","side","stopPrice"]),async (a,c)=>{
+            const item = await readInstrument(a.instrumentId);
+            if (item.kind !== "perp") throw new Error("Native perpetual required");
+            if (liveDirectional) {
+                const { risk, sizing } = await sizeDecision(item, a, c.signal);
+                const plannedLossUsd = risk.quantity && "plannedLossUsd" in risk ? risk.plannedLossUsd * sizing.quantity / risk.quantity : 0;
+                return { ...risk, quantity:sizing.quantity, notionalUsd:sizing.notionalUsd, plannedLossUsd, status:sizing.status, decisionSizing:sizing };
             }
-            const positionRiskUsd=risk,pending=intents.map(r=>pendingOrderExposure(r,m.costAllowanceBps??LEGACY_SIZING_DEFAULTS.costAllowanceBps));
-            const reserved=pending.reduce((n,r)=>n+r.notionalUsd,0),pendingRiskUsd=pending.reduce((n,r)=>n+r.riskUsd,0);risk+=pendingRiskUsd;
-            const count=new Set([...account.positions.filter((p:{quantity:string})=>Number(p.quantity)!==0).map((p:{coin:string})=>p.coin),...intents.filter(r=>r.reservedUsd>0).map(r=>r.coin),i.coin]).size;
-            if(count>(m.maxConcurrentPositions??LEGACY_SIZING_DEFAULTS.concurrentPositions))return {status:"concurrent_position_limit",quantity:0};
-            const buy=a.side==="buy",entry=a.limitPrice===undefined?(buy?q.ask:q.bid):Number(a.limitPrice);
-            const liquidity=q.liquidity,entryDepth=buy?liquidity.asks:liquidity.bids;
-            if(entryDepth.observedDepthUsd===null)throw new Error("Quote currency USD conversion unavailable");
-            if(entryDepth.status==="incomplete")return {status:"depth_data_incomplete",quantity:0,liquidity,note:"Returned depth does not establish the minimum. Obtain a fresh book/preview; do not label the instrument illiquid."};
-            const depthUsd=entryDepth.observedDepthUsd!;
-            const headroom = 1 - DIRECTIONAL_HOST_LIMITS.sizingHeadroomBps / 10000;
-            return {...sizeSwingRisk({entry,stop:Number(a.stopPrice),side:buy?"buy":"sell",equityUsd:equity,committedUsd:gross+reserved,openRiskUsd:risk,instrumentUsd,depthUsd,szDecimals:i.szDecimals,mandate:{...m,maxRiskPerTradeUsd:m.maxRiskPerTradeUsd*headroom,maxOrderUsd:m.maxOrderUsd*headroom,maxInstrumentUsd:m.maxInstrumentUsd*headroom}}),liquidity,riskPolicy:bookRiskContext(book),sizingHeadroomBps:DIRECTIONAL_HOST_LIMITS.sizingHeadroomBps,policyRiskPerTradeUsd:m.maxRiskPerTradeUsd,entry,stop:Number(a.stopPrice),collateral:c,riskBreakdown:{positionRiskUsd,pendingRiskUsd,pendingNotionalUsd:reserved,aggregateRiskLimitUsd:m.maxOpenRiskUsd??m.maxRiskPerTradeUsd*2},observedAt:new Date(q.time).toISOString()};
+            return swingSize(book, item, a, await observedQuote(item));
         }),
         get(
             "assess_trade_scenarios",
-            "Calculate conditional outcomes for a concrete trade, plus entry sensitivity at the current quote with fixed exits. Choose scenario count and horizon for the mechanism, not a mandatory favorable/base/adverse template. Give each scenario a basis: why that level and outcome belong at this horizon and what remains an assumption. Supply decimal fee rates, signed funding and additional costs. Null probabilities do not imply a pass; this calculator neither verifies assumptions nor previews/submits orders.",
-            scenarioAssessmentSchema,
-            async (a) => {
+            "Calculate conditional trade outcomes. For a live directional perp supply the thesis stopPrice and intended limitPrice. Quantity is an upper bound. The host sizes against the current book and prices the fillable lots. Set proportionalCashFlows=true only when every absolute funding and additional-cost estimate scales with quantity. Preserve fixed costs otherwise. Give each scenario a horizon-relevant basis.",
+            { ...scenarioAssessmentSchema, ...(liveDirectional && {allOf:[{if:{properties:{instrumentId:{pattern:":perp:"}}},then:{required:["stopPrice"]}}]}),
+                properties: { ...scenarioAssessmentSchema.properties, stopPrice:positive,
+                limitPrice:positive, ...(liveDirectional && {maxNotionalUsd:entryNotionalCap}), proportionalCashFlows:{type:"boolean"} } },
+            async (a,c) => {
                 const item = await readInstrument(a.instrumentId);
+                const input = a as unknown as ScenarioAssessment;
+                if (liveDirectional && item.kind === "perp") {
+                    const [{ sizing, quote }, fees] = await Promise.all([sizeDecision(item, a, c.signal), observedFees().catch(()=>null)]);
+                    if (!sizing.quantity || sizing.averageEntryPrice === null) return {status:sizing.status, decisionSizing:sizing, scenarios:[]};
+                    const ratio = sizing.quantity / input.quantity;
+                    if (ratio !== 1 && !a.proportionalCashFlows && input.scenarios.some(s => s.otherCostsQuote || s.fundingQuote))
+                        return {status:"resize_cash_flows", decisionSizing:sizing, scenarios:[],
+                            instruction:"Recalculate absolute funding and other costs for decisionSizing.quantity and retry. Use proportionalCashFlows only for fully size-proportional estimates."};
+                    const sized = {...input, quantity:sizing.quantity, scenarios:input.scenarios.map(s => ({
+                        ...s, fundingQuote:s.fundingQuote * ratio, otherCostsQuote:s.otherCostsQuote * ratio,
+                    }))};
+                    return { ...assessScenarios({...sized, entryPrice:sizing.averageEntryPrice}), decisionSizing:sizing,
+                        currentEntrySensitivity:repriceScenarios(sized, sizing.averageEntryPrice),
+                        marketChecks:{network:net ? "testnet" : "mainnet", quote:{bid:quote.bid,ask:quote.ask,observedAt:sizing.observedAt},
+                            observedTakerFeeRate:fees?.value.userCrossRate === undefined ? null : Number(fees.value.userCrossRate),
+                            feeObservation:fees ? timeOf(fees) : null},
+                        quoteCurrency:item.quote, contractMultiplier:item.multiplier,
+                        basis:"The primary P&L uses the walked entry for the fillable, risk-checked quantity. Sensitivity compares that price to the supplied reference at the same size." };
+                }
                 const [quote, fees] = await Promise.all([
                     observedQuote(item).catch(() => null), observedFees().catch(() => null),
                 ]);
@@ -359,48 +458,58 @@ export function deskTools(
         ),
         get(
             "order_book",
-            "Fresh book with host-calculated USD liquidity inside the mandate's midpoint slippage band, from all returned venue levels. Use liquidity.bids/asks totals and coverage; displayed six levels are only a preview. Shared for up to three seconds; fresh execution checks remain required.",
-            obj({ instrumentId: string }),
+            "Fresh book and USD liquidity inside the mandate slippage band. Use optional timingScenario to compare an entry on the observed side with an assumed entry after confirmation, at the same horizon, before deciding. Displayed levels are a preview.",
+            obj({ instrumentId: string, timingScenario: timingScenarioSchema }, ["instrumentId"]),
             async (a) => {
                 const item=await readInstrument(a.instrumentId),q=await observedQuote(item);
                 return {...q,bids:q.bids.slice(0,6),asks:q.asks.slice(0,6),
+                    ...(a.timingScenario ? { timingComparison: compareEntryTiming(a.timingScenario as TimingScenario, q, Date.now()) } : {}),
                     displayedLevels:{purpose:"visual_preview_only",bidsTruncated:q.bids.length>6,asksTruncated:q.asks.length>6}};
             },
         ),
         get(
+            "market_overview",
+            "Compare up to 12 instruments in one read. History includes three completed closes, the forming candle, bid/ask and entry depth per asset. Use quotes to refresh only prices and depth.",
+            obj({
+                instrumentIds: { type: "array", minItems: 1, maxItems: 12, uniqueItems: true, items: { type: "string", maxLength: 120 } },
+                view: { enum: ["history", "quotes"] },
+                interval: { enum: ["1m", "5m", "15m", "1h"], description: "History interval, default 1h." },
+            }, ["instrumentIds"]),
+            async (a, ctx) => {
+                const ids = a.instrumentIds as string[];
+                const interval = String(a.interval ?? "1h");
+                const quotesOnly = a.view === "quotes";
+                const batch = await readMarketOverview(ids, ctx.signal, async instrumentId => {
+                    const item = await readInstrument(instrumentId);
+                    const history = quotesOnly ? null : await historyCandles(item, interval);
+                    const quote = await observedQuote(item);
+                    const evidence = history && reconcilePriceEvidence(history.candles.value.rows, history.candles.value.sampledAt, quote);
+                    return compactMarketObservation(item.id, quote, evidence);
+                });
+                return { view: quotesOnly ? "quotes" : "history", interval: quotesOnly ? undefined : interval, ...batch };
+            },
+        ),
+        get(
             "market_history",
-            "OHLCV plus livePriceEvidence comparing timestamped executable bid/ask with the last completed and forming candles. Supply up to six decisionLevels to expose disagreements across a saved threshold. Completed evidence and live location must both be weighed; forming does not mean irrelevant. Choose a horizon-relevant interval. No entry veto or automatic signal.",
-            obj({ instrumentId: string, since: string, interval:{type:"string",enum:["1m","5m","15m","1h"]},
+            "OHLCV plus livePriceEvidence comparing timestamped executable bid/ask with the last completed and forming candles. Supply decisionLevels for threshold comparisons or timingScenario for the opportunity cost and information value of waiting. Completed evidence and live location must both be weighed; forming does not mean irrelevant. Choose a horizon-relevant interval. No entry veto or automatic signal.",
+            obj({ instrumentId: string, since: string, timingScenario: timingScenarioSchema, interval:{type:"string",enum:["1m","5m","15m","1h"]},
                 decisionLevels:{type:"array",maxItems:6,items:{type:"object",additionalProperties:false,required:["label","price"],properties:{label:{type:"string",minLength:1,maxLength:100},price:positive}}} }, ["instrumentId"]),
             async (a) => {
                 const item = await readInstrument(a.instrumentId);
-                const interval=String(a.interval??"1m");
-                const step=({"1m":60000,"5m":300000,"15m":900000,"1h":3600000} as Record<string,number>)[interval];
-                if(!step)throw new Error("Choose 1m, 5m, 15m or 1h history.");
-                const since = a.since ? Date.parse(word(a.since)) : Date.now() - Math.max(3600000,24*step);
-                if (!Number.isFinite(since) || since > Date.now() || since < Date.now() - 4 * 86400000)
-                    throw new Error("Select an observation in the last four days.");
-                const start = Math.floor(since / step) * step - step;
-                const candles = await reads.read("ohlcv:" + item.id + ":" + interval + ":" + start, 15_000, async () => {
-                    const sampledAt = Date.now();
-                    const rows = await hyperliquidInfoPost<Array<{ t:number; T:number; o:string; h:string; l:string; c:string; v:string }>>(
-                        "hl:info:candleSnapshot", hyperliquidInfoUrl(net),
-                        { type:"candleSnapshot", req:{ coin:item.coin, interval, startTime:start, endTime:sampledAt } },
-                        { ttlMs:0, staleMs:0, allowStale:false },
-                    );
-                    if (!Array.isArray(rows)) throw new Error("Candle history unavailable.");
-                    return { rows, sampledAt };
-                });
+                const interval = String(a.interval ?? "1m");
+                const [{ since, candles }, candidateHistory] = await Promise.all([historyCandles(item, interval, a.since), history({ instrumentId: item.id })]);
                 const rows = candles.value.rows;
                 const pre = rows.filter((c) => Number(c.T) < since).at(-1),
                     quote = await observedQuote(item);
                 const holding = await prisma.deskInventory.findUnique({ where: { bookId_instrumentId: { bookId: book.id, instrumentId: item.id } } });
                 return {
+                    candidateHistory,
                     interval,
                     requestedSince:new Date(since).toISOString(),
                     returnedBars:Math.min(rows.length,90),
                     omittedEarlierBars:Math.max(0,rows.length-90),
                     note:"A completed candle records past retention; the live bid/ask may already contradict it. Forming observations are provisional, not irrelevant. Weigh these clocks explicitly against the thesis horizon without moving saved tests merely because price changed.",
+                    ...(a.timingScenario ? { timingComparison: compareEntryTiming(a.timingScenario as TimingScenario, quote, Date.now()) } : {}),
                     livePriceEvidence: reconcilePriceEvidence(rows, candles.value.sampledAt, quote, a.decisionLevels as DecisionLevel[] | undefined),
                     holdingSensitivity: holding?.quantity && !holding.suspended && priceFacts.has(quote.priceEvidenceId) ? holdingPriceSensitivity(holding, quote) : null,
                     candlesObserved: timeOf(candles),
@@ -509,11 +618,30 @@ export function deskTools(
         ),
         get(
             "transaction_cost",
-            "Estimate one-way taker fees and walking available depth at the requested size; exclude unknown costs explicitly.",
-            obj({ instrumentId: string, side, quantity: positive }),
-            async (a) => {
-                const m = await readInstrument(a.instrumentId),
-                    q = await observedQuote(m);
+            "Estimate one-way taker fees and depth walking. For a live directional perp entry supply its thesis stopPrice and intended limitPrice. Quantity is a ceiling. For a closing leg set reduceOnly=true and supply the owned quantity to reduce.",
+            obj({ instrumentId: string, side, quantity: positive, stopPrice:positive, limitPrice:positive,
+                ...(liveDirectional && {maxNotionalUsd:entryNotionalCap}), reduceOnly:{type:"boolean"} },["instrumentId","side","quantity"]),
+            async (a,c) => {
+                const m = await readInstrument(a.instrumentId);
+                if (liveDirectional && m.kind === "perp" && a.reduceOnly !== true) {
+                    const [{sizing, quote}, fees] = await Promise.all([sizeDecision(m, a, c.signal), observedFees().catch(()=>null)]);
+                    const rate = fees?.value.userCrossRate;
+                    const requestedQuantity = Number(a.quantity);
+                    const result = {decisionSizing:sizing, status:sizing.status, requestedQuantity, quantity:sizing.quantity, filledEstimate:sizing.quantity,
+                        unpricedQuantity:Math.max(0, requestedQuantity-sizing.quantity), average:sizing.averageEntryPrice,
+                        spreadBps:(quote.ask-quote.bid)*20000/(quote.ask+quote.bid), takerFeeUsd:rate === undefined ? null : Number(rate)*sizing.notionalUsd,
+                        asOf:Date.parse(sizing.observedAt), feeObservation:fees ? timeOf(fees) : null};
+                    board.publish("cost:"+m.id+":"+a.side+":"+sizing.quantity, result.asOf+5000, {tool:"transaction_cost",...result,
+                        instrumentId:m.id,side:a.side,priced:sizing.quantity,takerFeeQuote:result.takerFeeUsd,
+                        asOf:sizing.observedAt,validUntil:new Date(result.asOf+5000).toISOString()});
+                    return result;
+                }
+                if (liveDirectional && m.kind === "perp" && a.reduceOnly === true) {
+                    const owned = await prisma.deskInventory.findUnique({where:{bookId_instrumentId:{bookId:book.id,instrumentId:m.id}}});
+                    if (!owned || owned.suspended || owned.quantity * (a.side === "buy" ? 1 : -1) >= 0 || Number(a.quantity) > Math.abs(owned.quantity))
+                        throw new Error("Reduction cost requires the closing side and a quantity within the owned holding.");
+                }
+                const q = await observedQuote(m);
                 const levels = a.side === "buy" ? q.asks : q.bids,
                     qty = Number(a.quantity);
                 let left = qty,
@@ -653,7 +781,7 @@ export function deskTools(
         ),
         get(
             "set_watch",
-            "Schedule a review, executable-price alert, or track a passed idea. Use kind=technical with side, instrumentId and technical={intervalSeconds:300|900|3600,condition:alignment|resumption,minTrendBps} to monitor a future closed-bar transition; it wakes one review and never orders. Do not encode technical reopening as material_news. thesis must be 1-1000 characters; deadline is a future ISO timestamp. A pass needs instrumentId and side. passBasis/previewReceipt/revisitWhen apply only to live lead passes. Save update_trade_proposal and await its receipt BEFORE linking proposalKey here, in the same mode. Closed passes without keepAfterClosure become outcome-only; a distinct reopening condition needs explicit keepAfterClosure=true. not_scheduled means nothing was registered; satisfy its prerequisite before retrying. Same conditions reuse an ID regardless of wording. read_desk_work lists current IDs and conditions; manage_watch amends/cancels/supersedes. Confirm watchId in the receipt.",
+            "Schedule a review, executable-price alert, or track a passed idea. Use kind=technical with side, instrumentId and technical={intervalSeconds:300|900|3600,condition:alignment|resumption,minTrendBps} to monitor a future closed-bar transition; it wakes one review and never orders. Do not encode technical reopening as material_news. thesis must be 1-1000 characters; deadline is a future ISO timestamp. A pass needs instrumentId and side. passBasis/previewReceipt/revisitWhen apply only to live lead passes. On its own entry_quote callback the live lead may re-arm the same linked alert after a price_blocked preview, using the original limit and expiry. record_candidate_comparison already saves a dated observation for each pass. Use set_watch for a distinct reopening condition or a standalone idea. Supply proposalKey only to monitor an already saved proposal. Closed passes without keepAfterClosure become outcome-only; a distinct reopening condition needs explicit keepAfterClosure=true. not_scheduled means nothing was registered; satisfy its prerequisite before retrying. Same conditions reuse an ID regardless of wording. read_desk_work lists current IDs and conditions; manage_watch amends/cancels/supersedes. Confirm watchId in the receipt.",
             obj(
                 {
                     kind: { enum: ["review", "above", "below", "pass", "technical"] },
@@ -664,6 +792,7 @@ export function deskTools(
                     thesis: {type:"string",minLength:1,maxLength:1000,description:"Concise decision and reopening condition, at most 1000 characters. Keep the full analysis in the journal."},
                     deadline: string,
                     threshold: positive,
+                    priceReference: { enum: ["entry_quote"], description: "For a buy limit use below on the ask; for a sell limit use above on the bid. Set deadline to the original entry expiry. Other price alerts use midpoint." },
                     passBasis: { enum: ["independent_reason", "after_preview"], description: "Required for live directional lead passes. Explain the decisive reason in thesis." },
                     previewReceipt: { type: "string", description: "Receipt returned by this shift's lead preview of the proposed order (success or error)." },
                     revisitWhen: { enum: ["bid_depth", "ask_depth", "both_depth", "material_news"], description: "Live lead pass only. Revisit on material news or when the specified side(s) reach mandate depth inside the slippage band." },
@@ -685,6 +814,9 @@ export function deskTools(
                     throw new Error("Specify the side of the passed idea.");
                 if (a.revisitWhen !== undefined && (kind !== "pass" || c.role !== "lead" || shift.mode !== "live" ||
                     !["bid_depth", "ask_depth", "both_depth", "material_news"].includes(String(a.revisitWhen)))) throw new Error("Revisit conditions require a live lead pass.");
+                if (a.priceReference !== undefined && !(a.priceReference === "entry_quote" &&
+                    ((kind === "below" && a.side === "buy") || (kind === "above" && a.side === "sell"))))
+                    throw new Error("Entry quote watches require below/buy or above/sell.");
                 const technical=kind==="technical"?validateTechnicalWatch(a.technical):undefined;
                 if(technical&&m?.kind!=="perp")throw new Error("Technical watches require native perpetuals.");
                 if(kind!=="technical"&&a.technical!==undefined)throw new Error("Use kind=technical for a closed-bar condition.");
@@ -711,6 +843,12 @@ export function deskTools(
                     if (a.previewReceipt !== undefined) throw new Error("Use after_preview to cite a preview receipt.");
                     assessment = { passBasis: a.passBasis };
                 }
+                if (kind === "pass" && c.role === "lead" && m && !a.revisitWhen && !a.keepAfterClosure && !a.eventKey && !a.proposalKey && a.passBasis !== "after_preview") {
+                    const saved = await prisma.deskWatch.findUnique({ where: { bookId_key: { bookId: book.id, key: observationKey(shift.id, m.id) } } });
+                    if (saved && saved.side === a.side) return { watchId: saved.id, status: "coalesced", purpose: "outcome_observation_only",
+                        followUpEligible: false, comparisonKey: "candidate-comparison:" + shift.id + ":lead", subjectCount: 1,
+                        deadline: saved.deadline.toISOString(), referencePrice: saved.referencePrice };
+                }
                 type Arrival = { bid: number; ask: number; at: string; observedAt: string };
                 const triggers = JSON.parse(shift.briefJson).triggers as {
                     payload?: { eventKey?: string; arrivalQuotes?: Record<string, Arrival> };
@@ -733,7 +871,7 @@ export function deskTools(
                         eventKey: a.eventKey ? word(a.eventKey) : null,
                         instrumentId: m?.id,
                         side: a.side ? String(a.side) : null,
-                        outcomeJson: technical ? JSON.stringify({technical}) : quote
+                        outcomeJson: a.priceReference ? JSON.stringify({priceReference: a.priceReference}) : technical ? JSON.stringify({technical}) : quote
                             ? JSON.stringify({
                                   ...assessment,
                                   ...(a.revisitWhen ? { revisitWhen: a.revisitWhen } : {}),
@@ -752,9 +890,11 @@ export function deskTools(
         ),
         get(
             "assess_portfolio_choices",
-            "Compare holding an OWNED native USDC perp, exiting to cash and an optional replacement on the SAME forward horizon. Uses current owned quantity, walked quotes and fee schedule; excludes sunk entry PnL/fees. Supply 2-4 conditional scenarios with executable future exits and explicit signed funding/additional costs; probabilities may all be null. Candidate quantity is hypothetical, not sized/approved. Respect original deadlines (earlier exit then cash). Returns no winner, orders or replacement permission.",
-            portfolioScenarioSchema,
-            async a => {
+            "Compare holding an owned native USDC perp, exiting to cash and a replacement on the same forward horizon. Uses owned lots, walked quotes and fees. For live replacements supply candidateStopPrice and intended candidateLimitPrice; candidateQuantity is a ceiling under current exposure. Set proportionalCandidateCashFlows only when costs and funding scale with quantity. Re-size after an exit reconciles. Preserve original deadlines.",
+            { ...portfolioScenarioSchema, properties: { ...portfolioScenarioSchema.properties,
+                candidateStopPrice:positive, candidateLimitPrice:positive, ...(liveDirectional && {candidateMaxNotionalUsd:entryNotionalCap}),
+                proportionalCandidateCashFlows:{type:"boolean"} } },
+            async (a,c) => {
                 const input = a as unknown as PortfolioScenarioInput;
                 if (input.candidateInstrumentId === input.holdingInstrumentId) throw new Error("Choose a distinct replacement or null candidate.");
                 const context = await portfolioContext(prisma, book);
@@ -763,15 +903,37 @@ export function deskTools(
                 const holding = await readInstrument(input.holdingInstrumentId);
                 const candidate = input.candidateInstrumentId ? await readInstrument(input.candidateInstrumentId) : null;
                 if ([holding, ...(candidate ? [candidate] : [])].some(i => i.kind !== "perp" || i.quote !== "USDC")) throw new Error("Comparison requires native USDC perpetuals.");
-                const [hq, cq, fees] = await Promise.all([observedQuote(holding), candidate ? observedQuote(candidate) : null, observedFees().catch(() => null)]);
+                const checked = liveDirectional && candidate ? await sizeDecision(candidate, {side:input.candidateSide,
+                    quantity:input.candidateQuantity, stopPrice:a.candidateStopPrice, limitPrice:a.candidateLimitPrice,
+                    maxNotionalUsd:a.candidateMaxNotionalUsd}, c.signal) : null;
+                const [hq, cq, fees] = await Promise.all([observedQuote(holding), checked ? checked.quote : candidate ? observedQuote(candidate) : null, observedFees().catch(() => null)]);
                 const current = await prisma.deskInventory.findUnique({ where: { bookId_instrumentId: { bookId: book.id, instrumentId: holding.id } } });
                 if (!current || current.suspended || current.quantity !== held.quantity || current.since.toISOString() !== held.openedAt) return { status: "position_changed", executionAuthorized: false, instruction: "Refresh the comparison; owned exposure changed during observation." };
                 const fee = fees ? Number(fees.value.userCrossRate) : NaN;
-                const result = { ...comparePortfolioScenarios(input, held.quantity, hq, cq, Number.isFinite(fee) ? fee : null),
+                let sizedInput = input;
+                if (checked) {
+                    const quantity = checked.sizing.quantity;
+                    if (!quantity) return {status:checked.sizing.status, decisionSizing:checked.sizing,
+                        instruction:"Compare holding against cash without a replacement. Re-size the new leg after any exit is reconciled."};
+                    const ratio = quantity / input.candidateQuantity!;
+                    if (ratio !== 1 && !a.proportionalCandidateCashFlows && input.scenarios.some(s=>s.candidateFundingUsd || s.candidateOtherCostsUsd))
+                        return {status:"resize_cash_flows", decisionSizing:checked.sizing, instruction:"Update candidate funding and costs at the available quantity; preserve holding assumptions."};
+                    sizedInput = {...input, candidateQuantity:quantity, scenarios:input.scenarios.map(s=>({...s,
+                        candidateFundingUsd:s.candidateFundingUsd === null ? null : s.candidateFundingUsd * ratio,
+                        candidateOtherCostsUsd:s.candidateOtherCostsUsd === null ? null : s.candidateOtherCostsUsd * ratio}))};
+                }
+                const result = { ...comparePortfolioScenarios(sizedInput, held.quantity, hq, cq, Number.isFinite(fee) ? fee : null),
+                    ...(checked && {decisionSizing:checked.sizing}),
                     evidenceIds: input.evidenceIds, assumptions: input.assumptions, portfolio: context,
                     holdingQuoteAt: new Date(hq.time).toISOString(), candidateQuoteAt: cq ? new Date(cq.time).toISOString() : null,
                     originalDeadlineWithinHorizon: held.remainingHours !== null && input.horizonHours > held.remainingHours,
                     deadlineInstruction: "If the original exit falls within this horizon, use a holding exit at that deadline and cash thereafter. This calculator cannot extend it or predict a stop fill." };
+                if (shift.mode === "live" && c.role === "lead" && held.originalExitDeadline && result.currentCosts?.exitVwap && Number.isFinite(fee)) {
+                    await journalTransaction(prisma, book, shift, c.signal, tx => record(tx,book.id,shift.id,
+                        `cash-benchmark:${held.instrumentId}:${held.openedAt}`,"cash_benchmark","host",{ instrumentId:held.instrumentId, openedAt:held.openedAt,
+                            deadline:held.originalExitDeadline, quantity:held.quantity, exitVwap:result.currentCosts!.exitVwap, feeRate:fee, quoteAt:result.holdingQuoteAt,
+                            experiment:"First priced live lead comparison for this lot. Walk the entire remaining lot to cash now and hold cash to the original deadline." }));
+                }
                 const fingerprint = portfolioFingerprint(context);
                 if (result.outcomes && fingerprint) board.publish("portfolio-calculation:" + input.holdingInstrumentId,
                     Math.min(Date.now() + Math.min(book.frequencySeconds * 1000, 300_000), held.originalExitDeadline ? Date.parse(held.originalExitDeadline) : Infinity), {
@@ -799,15 +961,19 @@ export function deskTools(
                     return {recorded:false,portfolioRecorded:false,status:"no_owned_holding",
                         instruction:"No nonzero owned holding exists. Do not repeat this comparison or submit another exit. Reconciliation issues are host work; assess new candidates against cash without portfolioChoice."};
                 const review = reviewPortfolioChoice(comparison, priceFacts.get(comparison.priceEvidenceId ?? ""));
-                await journalTransaction(prisma, book, shift, c.signal, tx => record(tx, book.id, shift.id,
+                const positionReview = await journalTransaction(prisma, book, shift, c.signal, async tx => {
+                    const revision = shift.mode === "live" && c.role === "lead" ? await appendPositionReview(tx, book.id, shift.id, context, comparison) : undefined;
+                    await record(tx, book.id, shift.id,
                     "portfolio-comparison:" + shift.id + ":" + c.role + ":" + comparison.holdingInstrumentId, "portfolio_comparison", c.role,
-                    { ...comparison, bookVersion: book.version, portfolio: context, mode: shift.mode, review, at: new Date().toISOString() }));
-                return { ...review, portfolioRecorded: true, holdingInstrumentId: comparison.holdingInstrumentId };
+                    { ...comparison, positionReview: revision, bookVersion: book.version, portfolio: context, mode: shift.mode, review, at: new Date().toISOString() });
+                    return revision;
+                });
+                return { ...review, positionReview, portfolioRecorded: true, holdingInstrumentId: comparison.holdingInstrumentId };
             }, "journal",
         ),
         get(
             "record_candidate_comparison",
-            "Save this shift's comparison of up to four candidates. If a candidate could change an existing allocation, include portfolioChoice comparing hold, cash and rotation or use record_portfolio_comparison. A passed unrelated candidate does not require rewriting unchanged holdings; cite their recent assessment. preferredInstrumentId=null means no new candidate, not liquidation. Cite evidence and explain limited coverage; no trade quota or order authority.",
+            "Save this shift's comparison covering all admitted candidates. Each lead pass must specify entrySide and may choose evaluationHours (default two). The host saves its watch and executable reference. For a decision hinging on further confirmation, include timingScenario even when choosing cash; use null for unknown levels. If a candidate could change an existing allocation, include portfolioChoice comparing hold, cash and rotation or use record_portfolio_comparison. A passed unrelated candidate does not require rewriting unchanged holdings; cite their recent assessment. preferredInstrumentId=null means no new candidate, not liquidation. Cite evidence and explain limited coverage; no trade quota or order authority.",
             candidateComparisonSchema,
             async (a, c) => {
                 let comparison = a as unknown as CandidateComparison;
@@ -816,31 +982,77 @@ export function deskTools(
                 if (closedHolding) { const { portfolioChoice: _, ...candidatesOnly } = comparison; comparison = candidatesOnly; }
                 const facts = priceFacts.get(comparison.portfolioChoice?.priceEvidenceId ?? "");
                 const review = reviewCandidateComparison(comparison, facts);
-                await journalTransaction(prisma, book, shift, c.signal, async tx => {
-                    await record(tx, book.id, shift.id, "candidate-comparison:" + shift.id + ":" + c.role,
-                        "candidate_comparison", c.role, { ...comparison, mode: shift.mode, review, at: new Date().toISOString() });
+                const passes = c.role === "lead" ? comparison.candidates.filter(row => row.disposition === "pass") : [];
+                const timingRows = comparison.candidates.filter(row => row.timingScenario);
+                for (const row of timingRows) row.entrySide ??= row.timingScenario!.side;
+                const timingPreviews = await readTimingPreviews(prisma, book.id, shift.id, timingRows);
+                const { quotes, gaps } = await passQuotes(net, [...passes, ...timingRows].map(row => row.instrumentId), priceFacts.values(), c.signal);
+                const receipt = await journalTransaction(prisma, book, shift, c.signal, async tx => {
+                    const decisionSizes = [];
+                    if (liveDirectional && c.role === "lead") {
+                        const receipts = await tx.deskRecord.findMany({where:{bookId:book.id, shiftId:shift.id, kind:"decision_size", role:"host"},
+                            select:{key:true,dataJson:true}});
+                        const sizes = new Map(receipts.map(r => [r.key, JSON.parse(r.dataJson)]));
+                        for (const candidate of comparison.candidates) {
+                            if (!candidate.instrumentId.includes(":perp:")) continue;
+                            if (!candidate.sizingReceipt) {
+                                const wasSized = [...sizes.values()].some(s => s.instrumentId === candidate.instrumentId);
+                                if (candidate.disposition === "enter" || (candidate.disposition === "pass" && (wasSized || (candidate.stage === "investigated" && !candidate.unsizedPassReason?.trim()))))
+                                    throw new Error(`For ${candidate.instrumentId}, cite a decisionSizing.receipt from size_swing_trade, transaction_cost or assess_trade_scenarios. A size-independent pass may give unsizedPassReason instead.`);
+                                continue;
+                            }
+                            const sizing = sizes.get(candidate.sizingReceipt);
+                            if (!sizing || sizing.instrumentId !== candidate.instrumentId || (candidate.entrySide && candidate.entrySide !== sizing.side) || (candidate.disposition === "enter" && !(sizing.quantity > 0)))
+                                throw new Error("A matching host sizing receipt from this shift is required. Entry needs a positive executable quantity.");
+                            decisionSizes.push(sizing);
+                        }
+                    }
+                    // Older callers can use the direction already admitted or priced in this shift.
+                    const admission = passes.some(pass => !pass.entrySide) ? await tx.deskRecord.findUnique({
+                        where: { bookId_key: { bookId: book.id, key: "review-admission:" + shift.id } }
+                    }) : null;
+                    const admitted: Array<{instrumentId: string; decision: string; side: string}> = admission ? JSON.parse(admission.dataJson).candidates ?? [] : [];
+                    for (const pass of passes) {
+                        if (!pass.entrySide) {
+                            const side = admitted.find(v => v.instrumentId === pass.instrumentId && v.decision === "review")?.side;
+                            pass.entrySide = decisionSizes.find(size => size.instrumentId === pass.instrumentId)?.side ??
+                                (side === "long" ? "buy" : side === "short" ? "sell" : undefined);
+                        }
+                        if (pass.entrySide !== "buy" && pass.entrySide !== "sell")
+                            throw new Error("Specify entrySide (buy or sell) for each passed direction so its outcome can be measured.");
+                    }
+                    const at = new Date();
+                    const candidates = comparison.candidates.map(row => {
+                        if (!row.timingScenario) return row;
+                        const timingComparison = compareEntryTiming(row.timingScenario, quotes.get(row.instrumentId), +at);
+                        return { ...row, timingComparison, timingReconciliation: reconcileTiming(row, timingComparison, timingPreviews) };
+                    });
+                    const saved = await record(tx, book.id, shift.id, "candidate-comparison:" + shift.id + ":" + c.role,
+                        "candidate_comparison", c.role, { ...comparison, candidates, ...(decisionSizes.length && {decisionSizes}), mode: shift.mode, review, at: at.toISOString() });
+
+                    if (comparison.portfolioChoice && context && shift.mode === "live" && c.role === "lead")
+                        await appendPositionReview(tx, book.id, shift.id, context, comparison.portfolioChoice);
                     if (comparison.portfolioChoice) await record(tx, book.id, shift.id, "portfolio-comparison:" + shift.id + ":" + c.role + ":" + comparison.portfolioChoice.holdingInstrumentId,
                         "portfolio_comparison", c.role, { ...comparison.portfolioChoice, bookVersion: book.version, review: reviewPortfolioChoice(comparison.portfolioChoice, facts), portfolio: context, mode: shift.mode, at: new Date().toISOString() });
+                    const stored = JSON.parse(saved.dataJson) as Omit<CandidateComparison, "candidates"> & { candidates: typeof candidates };
+                    const passWatches = c.role === "lead" ? await registerPassCases(tx, book.id, shift.id, stored, saved.id, quotes, saved.createdAt, shift.mode, shift.version, gaps) : [];
+                    const timingComparisons = stored.candidates.flatMap(row => "timingComparison" in row
+                        ? [{ instrumentId: row.instrumentId, side: row.entrySide, timingComparison: row.timingComparison, timingReconciliation: "timingReconciliation" in row ? row.timingReconciliation : undefined }] : []);
+                    return { passWatches, ...(timingComparisons.length && { timingComparisons }) };
                 });
-                return { recorded: true, portfolioRecorded: !!comparison.portfolioChoice, holdingInstrumentId: comparison.portfolioChoice?.holdingInstrumentId,
+                return { recorded: true, ...receipt, portfolioRecorded: !!comparison.portfolioChoice, holdingInstrumentId: comparison.portfolioChoice?.holdingInstrumentId,
                     ...(closedHolding ? {portfolioSkipped:"No nonzero owned holding. Candidate comparison saved; do not repeat a closed-position comparison."} : {}), ...review };
             },
             "journal",
         ),
         get(
             "preview_order",
-            "Check a concrete ticket against fresh venue data and the effective mandate. Accepts work_order fields; ticket is optional and ignored. Include strategyVersion, proposalKey, maxHoldHours and entryExpiresAt from the saved setup. An omitted strategyVersion alone can be recovered from that exact current active proposal; no horizon or expiry is inferred. Returns a previewReceipt, not a fill guarantee. Never signs, submits or reserves.",
+            "Check a concrete ticket against fresh venue data and the effective mandate. Accepts work_order fields; ticket is optional and ignored. Include strategyVersion, proposalKey, maxHoldHours and entryExpiresAt from the saved setup. An omitted strategyVersion alone can be recovered from that exact current active proposal; no horizon or expiry is inferred. Entry limitDepth gives available and fillable quantity at the exact wire limit. price_blocked means wait for the authorized price. partial means only the indicated quantity is visible. Returns a previewReceipt. Never signs, submits or reserves.",
             previewOrderSchema,
             async (a, c) => {
                 const order = await ticketOrder(a);
-                for (let attempt = 0; ; attempt++) {
-                    if (c.signal.aborted) throw new Error("Shift cancelled.");
-                    try { return { ...(await previewDeskOrder(book.id, order)), previewReceipt: c.callId }; }
-                    catch (e) {
-                        if (attempt >= 2 || !(e instanceof Error) || !e.message.includes("Desk execution busy")) throw e;
-                        await new Promise(resolve => setTimeout(resolve, 500 * (attempt + 1)));
-                    }
-                }
+                const preview = await retryBusyPreview(c.signal, () => previewDeskOrder(book.id, order));
+                return {...preview, previewReceipt:c.callId};
             },
         ),
         get(
@@ -872,7 +1084,11 @@ export function deskTools(
                 const prior = await prisma.deskIntent.findUnique({ where: { bookId_intentKey: { bookId: book.id, intentKey: key } } });
                 if (prior) return { ...prior, reused: true, executionRecovery: missedFillReview(prior) };
                 const order = boundedRecoveryOrder(intent, Number(a.quantity), Number(a.limitPrice));
-                await previewDeskOrder(book.id, order);
+                const preview = await previewDeskOrder(book.id, order);
+                if (preview.limitDepth?.status === "price_blocked") return {
+                    status: "price_blocked", submitted: false, originalIntentId: intent.id, entryExpiresAt: order.entryExpiresAt, preview,
+                    instruction: "Wait for the original price within its expiry. The bounded recovery has not been submitted.",
+                };
                 const result = await executeDeskOrder(book.id, key, order);
                 return { ...result, executionRecovery: missedFillReview(result) };
             },
@@ -1144,7 +1360,7 @@ export function deskTools(
                         name: tool.name, invocationId: c.invocationId, callId: c.callId,
                         ...journalResult(out, artifact),
                     });
-                    return out;
+                    return tool.name === "market_overview" ? deliverOverview(out) : out;
                 } catch (e) {
                     await record(prisma, book.id, shift.id, key + ":result", "tool_result", c.role, {
                         name: tool.name, invocationId: c.invocationId, callId: c.callId,

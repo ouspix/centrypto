@@ -7,6 +7,7 @@ import { quoteUsdRates } from "./instruments";
 import { parseDeskMandate } from "./mandate";
 import { collectMids, publicQuote } from "./market";
 import { newsExposure } from "./news-exposure";
+import { isNamedDepthCondition } from "./review-admission";
 
 type Observation = {
     watch: DeskWatch;
@@ -43,9 +44,16 @@ export async function observePasses(book: DeskBook, mids: Map<string, number>, m
     });
     const newest = new Map<string, DeskWatch>();
     for (const watch of watches) if (!newest.has(watch.instrumentId!)) newest.set(watch.instrumentId!, watch);
-    const candidates = [...newest.values()].map(watch => ({ watch, outcome: JSON.parse(watch.outcomeJson ?? "{}") }))
-        .filter(({ watch, outcome }) => !outcome.monitoringDisabled && !outcome.depthReopenedAt && !outcome.evidenceReopenedAt &&
-            !(Number(outcome.admissionRetryAt) > +now) &&
+    const rows = [...newest.values()].map(watch => ({ watch, outcome: JSON.parse(watch.outcomeJson ?? "{}") }));
+    const reopened = rows.filter(r => r.outcome.depthReopenedAt && isNamedDepthCondition(r.outcome.revisitWhen));
+    const pendingRecoveries = reopened.length ? await prisma.deskWake.findMany({
+        where: { bookId: book.id, version: book.version, shiftId: null, expiresAt: { gt: now },
+            key: { in: reopened.map(r => `depth-recovery:${r.watch.id}`) } }, select: { key: true },
+    }) : [];
+    const pendingKeys = new Set(pendingRecoveries.map(w => w.key));
+    const candidates = rows.filter(({ watch, outcome }) => !outcome.monitoringDisabled && !outcome.evidenceReopenedAt &&
+            (!outcome.depthReopenedAt || pendingKeys.has(`depth-recovery:${watch.id}`)) &&
+            (isNamedDepthCondition(outcome.revisitWhen) || !(Number(outcome.admissionRetryAt) > +now)) &&
             outcome.revisitWhen !== "material_news" && (outcome.depthBlockedAt || outcome.revisitWhen || moving.has(watch.instrumentId!)));
     if (lastChecked) {
         const ids = new Set(candidates.map(c => c.watch.id));
@@ -88,8 +96,9 @@ export async function observePasses(book: DeskBook, mids: Map<string, number>, m
             const selected=outcome.revisitWhen==="bid_depth"?[liquidity.bids]:outcome.revisitWhen==="ask_depth"?[liquidity.asks]:[liquidity.bids,liquidity.asks];
             const both=outcome.revisitWhen==="both_depth";
             const blocked=both?selected.some(s=>s.status==="insufficient"):selected.every(s=>s.status==="insufficient");
-            // A recovered entry side cannot reopen an idea whose exit side now fails.
-            const recovered=[liquidity.bids,liquidity.asks].every(s=>s.status==="sufficient");
+            // An explicit watch names the required side(s). Unspecified legacy recoveries
+            // keep their original two-sided confirmation before discretionary triage.
+            const recovered = selected.every(s => s.status === "sufficient");
             if(!blocked&&!recovered)return; // Incomplete coverage cannot suppress a move or confirm recovery.
             observations.push({ watch, outcome, bidUsd:liquidity.bids.observedDepthUsd!,askUsd:liquidity.asks.observedDepthUsd!, observedAt: q.time, blocked });
         } catch {
@@ -127,6 +136,22 @@ export async function routePasses(tx: Prisma.TransactionClient, book: DeskBook, 
         if (watch.deadline <= now || +now - observedAt > 10000 || observedAt - +now > 1000) continue;
         // A newer decision supersedes this pass even if its own horizon already elapsed.
         if (await superseded(tx, book, watch)) continue;
+        const named = isNamedDepthCondition(outcome.revisitWhen);
+        const recoveryKey = `depth-recovery:${watch.id}`;
+        if (named && outcome.depthReopenedAt) {
+            // The first crossing owns the wake. While another shift runs, attach the
+            // newest measured state to it, even if the condition has since reversed.
+            const pending = await tx.deskWake.findUnique({ where: { bookId_key: { bookId: book.id, key: recoveryKey } } });
+            if (!pending || pending.shiftId || (pending.expiresAt && pending.expiresAt <= now)) continue;
+            const prior = JSON.parse(pending.payload);
+            if (observedAt > (prior.latestObservation?.observedAt ?? prior.observedAt)) {
+                await tx.deskWake.updateMany({ where: { id: pending.id, shiftId: null, payload: pending.payload }, data: {
+                    payload: JSON.stringify({ ...prior, latestObservation: { observedAt, bidUsd, askUsd, conditionMet: !blocked } }),
+                } });
+            }
+            handled.set(watch.instrumentId!, { watchId: watch.id, condition: outcome.revisitWhen, disposition: "lead_notified" });
+            continue;
+        }
         if (!blocked && !outcome.depthBlockedAt && !outcome.revisitWhen) continue;
         const first = blocked && !outcome.depthBlockedAt && outcome.revisitWhen !== "material_news";
         const where = { id: watch.id, status: "open", outcomeJson: watch.outcomeJson };
@@ -140,11 +165,11 @@ export async function routePasses(tx: Prisma.TransactionClient, book: DeskBook, 
             watchId: watch.id, condition: outcome.revisitWhen ?? "either_depth",
             disposition: blocked ? "deferred" : "lead_notified",
         });
-        if (!blocked) await queueWake(tx, book, "depth-recovery:" + watch.id + ":" + observedAt, "watch", "live", {
+        if (!blocked) await queueWake(tx, book, named ? recoveryKey : `${recoveryKey}:${observedAt}`, "watch", "live", {
             role: "lead", watchId:watch.id, condition: "depth_recovery", instrumentId: watch.instrumentId, eventKey: watch.eventKey,
             thesis: watch.thesis, side: watch.side, revisitWhen: outcome.revisitWhen ?? "either_depth",
-            bidUsd, askUsd, observedAt, threshold: parseDeskMandate(book.mandateJson).minDepthUsd,
-        }, 6, now, new Date(Math.min(+watch.deadline, +now + 300000)));
+            bidUsd, askUsd, observedAt, deadline: watch.deadline.toISOString(), threshold: parseDeskMandate(book.mandateJson).minDepthUsd,
+        }, 6, now, named ? watch.deadline : new Date(Math.min(+watch.deadline, +now + 300000)));
     }
     return handled;
 }

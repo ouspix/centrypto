@@ -3,7 +3,7 @@ import type { DeskBook, PrismaClient } from "@prisma/client";
 import { portfolioContext } from "./portfolio-context";
 
 type Context = Awaited<ReturnType<typeof portfolioContext>>;
-type Store = Pick<PrismaClient, "deskRecord" | "deskShift" | "deskInventory" | "deskIntent" | "deskExecutionState">;
+type Store = Pick<PrismaClient, "deskRecord" | "deskShift" | "deskInventory" | "deskIntent" | "deskExecutionState" | "deskCashFlow">;
 export const coverageKey = (book: DeskBook) => ({ bookId: book.id, key: `portfolio-review-coverage:${book.version}` });
 export function portfolioFingerprint(context: Context) {
     if (!context.reconciledRecently || context.capacity.pendingCommitments || !context.holdings.length) return null;
@@ -12,21 +12,28 @@ export function portfolioFingerprint(context: Context) {
         originalExitDeadline: p.originalExitDeadline })).sort((a, b) => a.instrumentId.localeCompare(b.instrumentId)))).digest("hex");
 }
 
+export async function recordedPortfolioHoldings(db: Pick<Store, "deskRecord">, book: DeskBook, shiftId: string, fingerprint: string, afterFill?: Date) {
+    const rows = await db.deskRecord.findMany({ where: { bookId: book.id, shiftId, role: "lead", kind: "portfolio_comparison",
+        ...(afterFill && { createdAt: { gte: afterFill } }) },
+        select: { dataJson: true } });
+    return rows.map(r => JSON.parse(r.dataJson)).filter(c => c.bookVersion === book.version && c.forwardCase &&
+        c.mode === "live" && c.portfolio && (!afterFill || Date.parse(c.portfolio.executionObservedAt) >= +afterFill) &&
+        portfolioFingerprint(c.portfolio) === fingerprint).map(c => c.holdingInstrumentId as string);
+}
+
 /** Only complete, current-version live comparisons cover a scheduled portfolio check.
  * Triage, a partial journal, stale exposure, reservations or changed plans never qualify.
  */
 export async function savePortfolioCoverage(db: Store, book: DeskBook, shiftId: string, endedAt: Date) {
     const context = await portfolioContext(db, book, +endedAt, false), fingerprint = portfolioFingerprint(context);
     if (!fingerprint) return false;
-    const [shift, note, rows] = await Promise.all([
+    const [shift, note, recorded] = await Promise.all([
         db.deskShift.findUnique({ where: { id: shiftId } }),
         db.deskRecord.count({ where: { bookId: book.id, shiftId, role: "lead", kind: "note" } }),
-        db.deskRecord.findMany({ where: { bookId: book.id, shiftId, role: "lead", kind: "portfolio_comparison" } }),
+        recordedPortfolioHoldings(db, book, shiftId, fingerprint),
     ]);
     if (!shift || shift.mode !== "live" || shift.status !== "completed" || shift.version !== book.version || !note) return false;
-    const comparisons = rows.map(r => JSON.parse(r.dataJson)).filter(c => c.bookVersion === book.version && c.forwardCase &&
-        c.mode === "live" && c.portfolio && portfolioFingerprint(c.portfolio) === fingerprint);
-    if (!context.holdings.every(p => comparisons.some(c => c.holdingInstrumentId === p.instrumentId))) return false;
+    if (!context.holdings.every(p => recorded.includes(p.instrumentId))) return false;
     const dataJson = JSON.stringify({ shiftId, bookVersion: book.version, completedAt: endedAt.toISOString(), fingerprint,
         holdingInstrumentIds: context.holdings.map(p => p.instrumentId) });
     const key = coverageKey(book);

@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { parseBithumbNotices } from "../collector/extension/bithumb-notices.mjs";
-type Extract = (source: { id: string; adapter: string; url: string; seenIds?: string[]; evidenceHosts?: string[]; lookbackHours?: number; feedXml?: string }) => Promise<{ status: string; captures: Array<{ text: string; canonicalUrl: string; externalId: string; publishedAt: string | null }> }>;
+type Extract = (source: { id: string; adapter: string; url: string; seenIds?: string[]; evidenceHosts?: string[]; lookbackHours?: number; feedXml?: string; telegramHtml?: string }) => Promise<{ status: string; captures: Array<{ text: string; canonicalUrl: string; externalId: string; publishedAt: string | null }> }>;
 let extract: Extract;
 beforeEach(() => {
     document.body.innerHTML = "";
@@ -14,6 +14,22 @@ beforeEach(() => {
 });
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 describe("browser extraction fixtures", () => {
+    it("reads only dated posts from the selected public Telegram preview", async () => {
+        vi.useFakeTimers(); vi.setSystemTime(new Date("2026-11-01T08:00:00Z"));
+        const post = (id: string, date: string) => `
+            <div class="tgme_widget_message" data-post="${id}">
+              <div class="tgme_widget_message_text">An exchange published an announcement.</div>
+              <time datetime="${date}"></time>
+              <img src="https://example.com/pixel">
+            </div>`;
+        const result = await extract({
+            id: "telegram", adapter: "telegram", url: "https://t.me/s/TreeNewsFeed",
+            telegramHtml: post("TreeNewsFeed/1", "2026-11-01T07:59:00Z") + post("OtherChannel/2", "2026-11-01T07:59:00Z") + post("TreeNewsFeed/3", ""),
+        });
+        expect(result).toMatchObject({ status: "partial", dateExclusions: 1 });
+        expect(result.captures).toMatchObject([{ externalId: "TreeNewsFeed/1", canonicalUrl: "https://t.me/TreeNewsFeed/1", publishedAt: "2026-11-01T07:59:00.000Z" }]);
+        expect(document.querySelector("img")).toBeNull();
+    });
     it("parses fetched XML in an extension document without activating embedded HTML", async () => {
         vi.useFakeTimers(); vi.setSystemTime(new Date("2026-11-01T08:00:00Z"));
         vi.stubGlobal("location", new URL("chrome-extension://collector/rss-parser.html"));

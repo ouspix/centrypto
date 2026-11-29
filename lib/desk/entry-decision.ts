@@ -1,6 +1,8 @@
 import { allocationReviewSchema, type AllocationReview } from "./allocation-review";
 /** The trader chooses the entry test before observing its next result. */
 export type EntryDecision = {
+  historyReview?: { sourceId: number; applicability: string }[];
+  ordinaryAdversity?: string;
   mechanism: string;
   horizonHours: number;
   sufficientEvidence: string;
@@ -45,6 +47,8 @@ export const entryDecisionSchema = {
     "changeReason",
   ],
   properties: {
+    historyReview: { type: "array", maxItems: 4, items: { type: "object", additionalProperties: false, required: ["sourceId", "applicability"], properties: { sourceId: { type: "integer", minimum: 1 }, applicability: explanation } } },
+    ordinaryAdversity: { ...explanation, description: "Adverse behavior the entry thesis can survive over its original horizon." },
     allocation: allocationReviewSchema,
     assessment: {
       type: "object", additionalProperties: false,

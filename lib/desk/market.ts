@@ -7,6 +7,9 @@ import {
     getFrontendOpenOrders,
     getSpotClearinghouseState,
 } from "@/lib/hyperliquid-info";
+import { HyperliquidWS } from "@/lib/hyperliquid-ws";
+import { freshBookTime } from "./execution-risk";
+import type { DeskL2 } from "./execution-types";
 import type { DeskBook } from "@prisma/client";
 import { listInstruments, type DeskInstrument } from "./instruments";
 
@@ -17,13 +20,68 @@ export async function instrument(isTestnet: boolean, id: unknown): Promise<DeskI
     return found;
 }
 
+// A large set of paced REST reads cannot all be fresh at the same handoff.
+// Keep receiving full book snapshots until the group is fresh or the read times out.
+export async function freshPerpBooks(testnet: boolean, ids: string[], signal: AbortSignal, waitMs = 8000): Promise<Map<string, DeskL2>> {
+    const wanted = new Set(ids);
+    const directory = await listInstruments(testnet, "perp");
+    const byCoin = new Map(directory.filter(i => wanted.has(i.id) && i.quote === "USDC").map(i => [i.coin, i.id]));
+    const books = new Map<string, DeskL2>();
+    signal.throwIfAborted();
+    if (!byCoin.size) return books;
+    const ws = new HyperliquidWS(testnet);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let finish: () => void = () => {};
+    try {
+        const ready = new Promise<void>(resolve => {
+            finish = resolve;
+            timer = setTimeout(resolve, waitMs);
+            signal.addEventListener("abort", finish, { once: true });
+            ws.on("l2Book", (book: DeskL2 & { coin: string }) => {
+                const id = byCoin.get(book.coin);
+                if (!id || !freshBookTime(book.time) || (books.get(id)?.time ?? 0) > book.time) return;
+                books.set(id, book);
+                if (books.size === byCoin.size && [...books.values()].every(b => freshBookTime(b.time))) resolve();
+            });
+            for (const coin of byCoin.keys()) ws.subscribeToL2Book(coin);
+            ws.connect();
+        });
+        await ready;
+        signal.throwIfAborted();
+        return books;
+    } finally {
+        clearTimeout(timer);
+        signal.removeEventListener("abort", finish);
+        ws.removeAllListeners();
+        ws.destroy();
+    }
+}
+
+export type BookIssue = "book_unavailable" | "stale_book" | "empty_book" | "one_sided_book" | "invalid_book";
+export class BookQuoteError extends Error {
+    constructor(readonly reason: BookIssue, readonly bookTime: number | null) {
+        super("A fresh two-sided book is unavailable.");
+    }
+}
+
+function unusableBook(book: DeskL2 | null, age: number) {
+    const time = book && Number.isFinite(book.time) ? book.time : null;
+    if (!book || time === null) return new BookQuoteError("book_unavailable", time);
+    if (!(age >= -1000 && age <= 10000)) return new BookQuoteError("stale_book", time);
+    const [bids, asks] = book.levels ?? [];
+    if (!Array.isArray(bids) || !Array.isArray(asks)) return new BookQuoteError("invalid_book", time);
+    if (!bids.length && !asks.length) return new BookQuoteError("empty_book", time);
+    if (!bids.length || !asks.length) return new BookQuoteError("one_sided_book", time);
+    return new BookQuoteError("invalid_book", time);
+}
+
 export async function publicQuote(item: DeskInstrument, testnet: boolean, fullDepth = false) {
     const book = await getL2Book(item.coin, testnet);
     const bid = Number(book?.levels?.[0]?.[0]?.px),
         ask = Number(book?.levels?.[1]?.[0]?.px);
     const age = Date.now() - Number(book?.time);
     if (!(age >= -1000 && age <= 10000 && bid > 0 && ask >= bid))
-        throw new Error("A fresh two-sided book is unavailable.");
+        throw unusableBook(book, age);
     return {
         instrumentId: item.id,
         time: book.time as number,
@@ -89,7 +147,7 @@ export async function accountExposure(book: DeskBook) {
                 locked: b.hold,
             })),
         openOrders: orders.flatMap(function flatten(o: any): any[] {
-            return [{ coin: o.coin, side: o.side, price: o.limitPx, quantity: o.sz, orderId: o.oid,
+            return [{ coin: o.coin, side: o.side, price: o.limitPx, quantity: o.sz, orderId: o.oid, cloid: o.cloid,
                 reduceOnly: o.reduceOnly ?? null, isTrigger: o.isTrigger ?? null,
                 triggerPrice: o.triggerPx ?? null, orderType: o.orderType ?? null,
                 isPositionTpsl: o.isPositionTpsl ?? null }, ...(o.children ?? []).flatMap(flatten)];

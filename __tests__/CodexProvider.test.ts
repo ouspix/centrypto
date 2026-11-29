@@ -5,16 +5,16 @@ vi.mock("@/services/CodexQueueService", () => ({ CodexQueueService: vi.fn(() => 
 import { generateModelResponse, prepareModelRequest, resolveProvider } from "@/lib/llm/provider";
 describe("explicit inference provider routing", () => {
     it("selects Codex before legacy OpenRouter heuristics", () => {
-        expect(resolveProvider("codex:gpt-6.1-sol", true)).toBe("codex");
+        expect(resolveProvider("codex:gpt-6.2-sol", true)).toBe("codex");
         expect(resolveProvider("deepseek/deepseek-r1", true)).toBe("openrouter");
         expect(resolveProvider("gpt-saved-legacy-model", true)).toBe("openrouter");
         expect(resolveProvider("llama3", true)).toBe("ollama");
     });
-    it("preserves the exact requested Sol model and does not call another provider", async () => {
+    it.each(["codex:gpt-6.2-sol", "codex:gpt-6.1-sol"])("routes %s to the current Sol model", async (model) => {
         submit.mockResolvedValue({ text: '{"decisions":[]}', jobId: "job" });
-        const result = await generateModelResponse({ model: "codex:gpt-6.1-sol", purpose: "trader", ownerAddress: "0xabc", instructions: "Contract", input: "Context", schema: {} }, { openRouter: { chat: { completions: { create: vi.fn() } } } as any });
-        expect(result).toMatchObject({ provider: "codex", model: "gpt-6.1-sol", jobId: "job" });
-        expect(submit.mock.calls[0][2].model).toBe("gpt-6.1-sol");
+        const result = await generateModelResponse({ model, purpose: "trader", ownerAddress: "0xabc", instructions: "Contract", input: "Context", schema: {} }, { openRouter: { chat: { completions: { create: vi.fn() } } } as any });
+        expect(result).toMatchObject({ provider: "codex", model: "gpt-6.2-sol", jobId: "job" });
+        expect(submit.mock.calls[0][2].model).toBe("gpt-6.2-sol");
     });
     it("rejects unsupported Codex selections without a fallback", async () => {
         await expect(generateModelResponse({ model: "codex:other", purpose: "trader", ownerAddress: "0xabc", instructions: "", input: "", schema: {} })).rejects.toMatchObject({ code: "model_unavailable" });

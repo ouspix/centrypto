@@ -24,7 +24,7 @@ async function handle(request: NextRequest, context: RouteContext) {
             if (route === "briefing") return NextResponse.json(symbols ? await service.assetBriefing(address, symbols) : await service.briefing(address), { headers });
             if (route === "events") return NextResponse.json({ events: symbols ? await service.assetEvents(address, symbols) : await service.events(address) }, { headers });
             if (route === "evidence") return NextResponse.json({ evidence: await service.evidence(address, (request.nextUrl.searchParams.get("ids") || "").split(",")) }, { headers });
-            if (route === "collector") return NextResponse.json({ collectors: await newsDb.newsCollector.findMany({ where: { ownerAddress: address }, select: { id: true, name: true, enabled: true, lastSyncAt: true, healthJson: true } }), contextMode: process.env.NEWS_TRADER_CONTEXT_ENABLED || "shadow", codex: await new CodexQueueService().availability() }, { headers });
+            if (route === "collector") return NextResponse.json({ collectors: await newsDb.newsCollector.findMany({ where: { ownerAddress: address }, select: { id: true, instanceId: true, name: true, enabled: true, lastSyncAt: true, healthJson: true } }), contextMode: process.env.NEWS_TRADER_CONTEXT_ENABLED || "shadow", codex: await new CodexQueueService().availability() }, { headers });
         }
         if ((request.method === "POST" || request.method === "PUT") && route === "sources") {
             const raw = await request.text();
@@ -48,6 +48,7 @@ async function handle(request: NextRequest, context: RouteContext) {
             "Unsupported source adapter", "Source not found", "Source ID is required", "Source name is required", "Invalid URL",
             "This wallet is not paired with the collector browser",
             "Source must use an HTTPS URL without credentials or a custom port", "Source must use a public hostname", "Source hostname does not match adapter",
+            "Use the Tree News adapter with its official source URL", "Add Tree News as its own source",
             "Select a specific Discord server channel; DMs are excluded", "Select a Telegram channel, not a direct message",
             "Public Telegram sources must use /s/channel preview URLs", "X private messages are excluded", "Use the platform adapter for this source"
         ]).has(message);

@@ -1,0 +1,88 @@
+{
+  "label": "revised-medium",
+  "model": "gpt-6.1-sol",
+  "effort": "medium",
+  "inputSha256": "caaf8f9dfe96a836467bd2044153c625c84371a657ae723e700e5ac48c506680",
+  "promptSha256": "f16fcc563260cadbd3fc483c60f3131525b1306202c203c160ca6d3c39724fe8",
+  "toolDefinitionsSha256": "07415d858f97728b25fdfb9ada69853135238631357d10d94d6e16c54d4ffb9d",
+  "runtimeBundleSha256": "b18fbf5d441c13c665f57b10cc1b9be04a8fb8aafdb9801364917245f0bbd97e",
+  "comparison": "Revised production lead prompt, same frozen input, output schema, tool definitions, archive dispatch and runtime bundle as the prior experiments. Medium effort.",
+  "startedAt": "2026-11-17T07:40:02.581Z",
+  "elapsedMs": 30417,
+  "calls": [
+    {
+      "tool": "trade_plan",
+      "args": {
+        "proposalKey": "lit-compression-20261117-0412"
+      },
+      "source": "recorded"
+    },
+    {
+      "tool": "market_history",
+      "args": {
+        "instrumentId": "mainnet:perp:LIT",
+        "interval": "15m",
+        "since": "2026-11-16T22:00:00Z",
+        "decisionLevels": [
+          {
+            "label": "retention",
+            "price": 3.03
+          },
+          {
+            "label": "weakening",
+            "price": 2.9883
+          },
+          {
+            "label": "failure",
+            "price": 2.914
+          }
+        ]
+      },
+      "source": "recorded"
+    },
+    {
+      "tool": "funding_and_basis",
+      "args": {
+        "instrumentId": "mainnet:perp:LIT",
+        "purpose": "decision_research",
+        "question": "What funding cost applies to a possible three-hour long at 04:30 UTC?"
+      },
+      "source": "unavailable"
+    },
+    {
+      "tool": "transaction_cost",
+      "args": {
+        "instrumentId": "mainnet:perp:LIT",
+        "quantity": 100,
+        "side": "buy"
+      },
+      "source": "unavailable"
+    },
+    {
+      "tool": "market_context",
+      "args": {
+        "sections": [
+          "news",
+          "calendar"
+        ]
+      },
+      "source": "unavailable"
+    }
+  ],
+  "answer": {
+    "decision": "wait",
+    "testResult": "Saved retention test met: consecutive completed 15m closes at 3.0373 and 3.0327 exceeded fixed 3.03. This triggers allocation review, not entry permission. No executable setup exists; assessment deadline remains 06:15 UTC.",
+    "decisiveEvidence": "At 04:30:16 UTC, bid/ask 3.0306/3.0316 still retained 3.03, but barely. The retreat from 3.0504 leaves durable repricing versus another failed overshoot unresolved. Evidence: lit-compression-20261117-0412 revision 1; mainnet:perp:LIT@1794889816008:3.0306:3.0316.",
+    "strongestCounterargument": "Two closes establish the requested acceptance, and the ask is cheaper than the prior 3.0437 reference. That supports entry consideration. I retain cash because acceptance alone does not resolve remaining three-hour allocation value, and archived fee, funding and event coverage is unavailable.",
+    "payoff": "From ask 3.0316, revisiting observed 3.0504 offers 62bps gross; stagnation at current bid loses 3.3bps before fees/funding. Weakening at 2.9883 implies -143bps; thesis failure at 2.914 implies -388bps. Neither is a selected stop. Larger profit requires unmeasured extension. Ask/bid depth of $34,435/$18,807 meets minimums; fees, funding and future exit walking remain unknown. The 50bps sizing allowance is not an estimated cost.",
+    "decisionBoundary": "Do not add another price gate or move 3.03. Reconsider before 06:15 UTC only with restored dated cost/event evidence and a defensible three-hour continuation payoff versus cash, followed by a fresh setup, sizing and preview. Immediate archived queries cannot supply those gaps. Delay risks missing extension; sustained loss of 2.9883 weakens the thesis and loss of 2.914 defeats it. No automatic order."
+  },
+  "usage": {
+    "totalTokens": 76186,
+    "inputTokens": 75459,
+    "cachedInputTokens": 48128,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 727,
+    "reasoningOutputTokens": 14
+  }
+}

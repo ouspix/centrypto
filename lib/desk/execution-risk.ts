@@ -11,6 +11,18 @@ export function depthWithinBand(levels: Level[], buy: boolean, boundary: number,
         .reduce((sum, l) => sum + positive(l.sz, "book quantity") * positive(l.px, "book price") * currency, 0);
 }
 
+// IOC execution consumes only levels at or better than the rounded wire limit.
+function executableLimitDepth(levels: Level[], buy: boolean, limit: number, quantity: number, decimals: number) {
+    let available = 0;
+    for (const level of levels) {
+        const price = positive(level.px, "book price");
+        if (buy ? price <= limit : price >= limit) available += positive(level.sz, "book quantity");
+    }
+    const availableQuantity = Number(available.toFixed(decimals));
+    return { availableQuantity, fillableQuantity: Math.min(quantity, availableQuantity),
+        status: availableQuantity === 0 ? "price_blocked" : availableQuantity < quantity ? "partial" : "full" };
+}
+
 export const LIVE_ORDER_STATES = ["submitting", "unknown", "working", "settling", "blocked"];
 export function parseDeskOrder(value: DeskOrder): DeskOrder {
     if (
@@ -44,8 +56,12 @@ export function parseDeskOrder(value: DeskOrder): DeskOrder {
     };
 }
 
+export function freshBookTime(time: number, now = Date.now()) {
+    return Number.isFinite(time) && time >= now - 5000 && time <= now + 1000;
+}
+
 export function inspectBook(depth: DeskL2, now = Date.now()) {
-    if (!depth || !Number.isFinite(depth.time) || depth.time < now - 5000 || depth.time > now + 1000)
+    if (!depth || !freshBookTime(depth.time, now))
         throw new Error("Stale order book");
     const [bids, asks] = depth.levels;
     const bid = positive(bids[0]?.px, "best bid"),
@@ -189,6 +205,7 @@ export function assessDeskOrder(input: {
         }
     }
     return {
+        ...(quoting || reducing ? {} : { limitDepth: executableLimitDepth(depth.levels[buy ? 1 : 0], buy, limitPrice, quantity, i.szDecimals) }),
         quantity,
         limitPrice,
         stopPrice: stop,

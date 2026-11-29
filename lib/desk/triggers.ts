@@ -1,4 +1,4 @@
-import { watchView } from "./watch-state";
+import { watchOutcome, watchView } from "./watch-state";
 import "server-only";
 import { filterMarketAlerts } from "./alert-liquidity";
 import { observeTechnicalWatches } from "./technical-watches";
@@ -256,31 +256,47 @@ export async function processWatches(book: DeskBook) {
 
     });
     if (!watches.length) return;
-    const prices = watches.some((w) => w.instrumentId && w.threshold !== null)
+    const prices = watches.some((w) => w.instrumentId && w.threshold !== null && watchOutcome(w).priceReference !== "entry_quote")
         ? new Map((await collectMids(book.isTestnet)).map((m) => [m.instrumentId, m.mid]))
         : new Map<string, number>();
+    const entryQuotes = new Map<string, Awaited<ReturnType<typeof publicQuote>> | null>();
     for (const w of watches) {
+        const entryQuote = watchOutcome(w).priceReference === "entry_quote";
+        let quoted: number | undefined;
+        if (entryQuote && w.instrumentId && +w.deadline > Date.now()) {
+            if (!entryQuotes.has(w.instrumentId)) {
+                const q = await instrument(book.isTestnet, w.instrumentId).then(i => publicQuote(i, book.isTestnet)).catch(() => null);
+                entryQuotes.set(w.instrumentId, q);
+            }
+            const q = entryQuotes.get(w.instrumentId);
+            const blockedAt = watchOutcome(w).continuation?.depthTime;
+            if (q && (blockedAt === undefined || q.time > blockedAt)) quoted = w.side === "buy" ? q.ask : q.bid;
+        }
         const elapsed = w.deadline.getTime() <= Date.now();
         const mid = w.instrumentId ? prices.get(w.instrumentId) : undefined;
-        const crossed =
-            w.threshold !== null &&
-            mid !== undefined &&
-            (w.kind === "above" ? mid >= w.threshold : w.kind === "below" && mid <= w.threshold);
+        const observed = entryQuote ? quoted : mid;
+        const crossed = (!entryQuote || !elapsed) && w.threshold !== null && observed !== undefined &&
+            (w.kind === "above" ? observed >= w.threshold : w.kind === "below" && observed <= w.threshold);
         if (!elapsed && !crossed) continue;
         let outcome: Record<string, unknown> = w.outcomeJson ? JSON.parse(w.outcomeJson) : {};
-        if (w.kind === "pass" && w.instrumentId && w.referencePrice) {
+        if (w.kind === "pass" && w.instrumentId && w.side) {
             try {
                 if (Date.now() - w.deadline.getTime() > 60000) throw new Error("missed horizon");
                 const quote = await publicQuote(await instrument(book.isTestnet, w.instrumentId), book.isTestnet);
+                if (!Number.isFinite(quote.time) || !Number.isFinite(quote.ask) || !(quote.bid > 0 && quote.ask >= quote.bid) || quote.time > +w.deadline + 60000)
+                    throw new Error("invalid horizon quote");
+                if (quote.time < +w.deadline) continue; // The next tick can still observe this horizon.
                 const exit = w.side === "sell" ? quote.ask : quote.bid;
                 outcome = {
                     ...outcome,
                     referencePrice: w.referencePrice,
                     exitPrice: exit,
                     observedAt: quote.time,
-                    grossBps: (w.side === "sell" ? -1 : 1) * (exit / w.referencePrice - 1) * 10000,
+                    grossBps: w.referencePrice ? (w.side === "sell" ? -1 : 1) * (exit / w.referencePrice - 1) * 10000 : null,
+                    coverage: w.referencePrice ? "observed" : "missing_entry_quote",
                 };
             } catch {
+                if (Date.now() - +w.deadline <= 60000) continue;
                 outcome = { ...outcome, coverage: "no executable observation at horizon" };
             }
         }
@@ -305,17 +321,20 @@ export async function processWatches(book: DeskBook) {
                         role: await watchOwner(tx, w),
                         watchId:w.id,subjects:watchView(w).subjects,proposalKeys:watchView(w).proposalKeys,
                         overdueMs:Math.max(0,Date.now()-+w.deadline),
-                        instruction:"Review every retained subject. This is a review obligation, never stale entry permission; use fresh facts where needed.",
+                        instruction:entryQuote
+                            ? "Read the current trade plan, check invalidation and original expiry, then refresh sizing, costs and exact-ticket depth. If the valid entry is price-blocked again, re-arm its linked entry_quote alert through the original expiry."
+                            : "Review every retained subject. This is a review obligation, never stale entry permission; use fresh facts where needed.",
                         thesis: w.thesis,
                         instrumentId: w.instrumentId,
                         eventKey: w.eventKey,
                         mid,
+                        ...(entryQuote ? { entryQuote: quoted, side: w.side, entryExpiresAt: w.deadline } : {}),
                         condition: w.kind,
                         threshold: w.threshold,
                     },
                     6,
                     new Date(),
-                    w.kind==="review"?null:new Date(Date.now() + book.frequencySeconds * 1000),
+                    entryQuote ? w.deadline : w.kind==="review"?null:new Date(Date.now() + book.frequencySeconds * 1000),
                 );
             }
         });
@@ -349,7 +368,7 @@ export async function sampleMarket(book: DeskBook, now = new Date()) {
         .sort((a, b) => Math.abs(b.move) - Math.abs(a.move));
     const filtered = await filterMarketAlerts(book, moves, now);
     const passes = await observePasses(book, new Map(prices.map(p => [p.instrumentId, p.mid])), new Set(moves.map(m => m.instrumentId)), now);
-    await prisma.$transaction(async (tx) => {
+    const sampled = await prisma.$transaction(async (tx) => {
         if (!await tx.deskBook.count({ where: { id: book.id, version: book.version, enabled: true } }) ||
             await tx.deskRecord.findUnique({ where: { bookId_key: { bookId: book.id, key } } })) return;
         await tx.deskRecord.upsert({
@@ -370,11 +389,13 @@ export async function sampleMarket(book: DeskBook, now = new Date()) {
             dataJson: JSON.stringify(deferred.map(({ instrumentId, move }) => ({ instrumentId, move, ...handled.get(instrumentId) }))),
         } });
         if(filtered.suppressed.length) await tx.deskRecord.create({data:{bookId:book.id,key:key+":liquidity-filter",kind:"market_alert_filter",role:"market",dataJson:JSON.stringify({suppressed:filtered.suppressed,accepted:filtered.moves.map(m=>m.instrumentId)})}});
-        const actionable = filtered.moves.filter(m => !handled.has(m.instrumentId)).slice(0, 10);
+        const actionable = filtered.moves.filter(m => !handled.has(m.instrumentId));
         if (actionable.length)
             await queueWake(tx, book, key, "market_move", "live", { moves: actionable }, 5, now, new Date(+now + 300000));
-        await tx.deskRecord.deleteMany({
-            where: { bookId: book.id, kind: "market_sample", createdAt: { lt: new Date(+now - 86400000) } },
-        });
+        return true;
+    });
+    // Retention runs after the new observation and its wakes have committed.
+    if (sampled) await prisma.deskRecord.deleteMany({
+        where: { bookId: book.id, kind: "market_sample", createdAt: { lt: new Date(+now - 86400000) } },
     });
 }

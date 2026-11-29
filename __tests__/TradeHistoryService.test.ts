@@ -73,6 +73,11 @@ describe("TradeHistoryService", () => {
         expect(exit).toMatchObject({
             exitPrice: 0.43854, status: "closed", side: "long", realizedPnl: -2.002518,
             fees: 0.117818, feeToken: "USDC", leverage: null,
+            closedAt: new Date(closed), closedSize: 621.9,
+            entryFills: [
+                { time: opened, price: 0.44176, size: 565.4 },
+                { time: opened, price: 0.44177, size: 56.5 },
+            ],
         });
         expect(exit.entryPrice).toBeCloseTo(0.4417609085061907, 12);
         expect(entries.map(trade => trade.entryPrice)).toEqual([0.44177, 0.44176]);
@@ -91,6 +96,7 @@ describe("TradeHistoryService", () => {
         expect(exit).toMatchObject({
             entryPrice: null, exitPrice: 1800, status: "closed", side: "short", realizedPnl: 0,
         });
+        expect(exit.entryFills).toEqual([]);
     });
 
     it("reads recorded leverage by exchange or client order ID within the wallet and network", async () => {
@@ -139,6 +145,53 @@ describe("TradeHistoryService", () => {
             [100, "short", "closed"],
             [100, "short", "open"],
         ]);
+        expect(trades.map(trade => trade.entryFills)).toEqual([
+            [{ time: 3, price: 95, size: 1 }],
+            [{ time: 1, price: 100, size: 1 }],
+            [{ time: 1, price: 100, size: 1 }],
+            undefined,
+        ]);
+        expect(trades[1].closedSize).toBe(1);
+    });
+
+    it('allocates split fills oldest first across partial exits', async () => {
+        const { TradeHistoryService } = await import('@/services/TradeHistoryService');
+        mockGetClearinghouseState.mockResolvedValue(null);
+        mockGetUserFills.mockResolvedValue([
+            fill({ time: 4, side: 'A', dir: 'Close Long', startPosition: '2', sz: '2', px: '104' }),
+            fill({ time: 3, side: 'A', dir: 'Close Long', startPosition: '5', sz: '3', px: '103' }),
+            fill({ time: 2, dir: 'Open Long', startPosition: '2', sz: '3', px: '102' }),
+            fill({ time: 1, dir: 'Open Long', startPosition: '0', sz: '2', px: '100' }),
+        ]);
+
+        const [finalExit, partialExit] = await new TradeHistoryService().getTrades('0xabc', false, 10, 3);
+        expect(partialExit.entryFills).toEqual([{ time: 1, price: 100, size: 2 }, { time: 2, price: 102, size: 1 }]);
+        expect(finalExit.entryFills).toEqual([{ time: 2, price: 102, size: 2 }]);
+    });
+
+    it('keeps recorded entries when older inventory is missing', async () => {
+        const { TradeHistoryService } = await import('@/services/TradeHistoryService');
+        mockGetClearinghouseState.mockResolvedValue(null);
+        mockGetUserFills.mockResolvedValue([
+            fill({ time: 2, side: 'A', dir: 'Close Long', startPosition: '3', sz: '3', px: '103' }),
+            fill({ time: 1, dir: 'Open Long', startPosition: '2', sz: '1', px: '102' }),
+        ]);
+
+        const [exit] = await new TradeHistoryService().getTrades('0xabc');
+        expect(exit).toMatchObject({ entryPrice: null, closedSize: 3, entryFills: [{ time: 1, price: 102, size: 1 }] });
+    });
+
+    it('returns when an open position started even if its opening fill is outside the History tab range', async () => {
+        const { TradeHistoryService } = await import('@/services/TradeHistoryService');
+        mockGetClearinghouseState.mockResolvedValue(null);
+        mockGetUserFills.mockResolvedValue([
+            fill({ time: 3, side: 'A', dir: 'Close Long', startPosition: '2', sz: '1', px: '104' }),
+            fill({ time: 1, dir: 'Open Long', startPosition: '0', sz: '2', px: '100' }),
+        ]);
+
+        const history = await new TradeHistoryService().getHistory('0xabc', false, 10, 2);
+        expect(history.trades).toHaveLength(1);
+        expect(history.openPositionHoldings).toEqual({ ETH: { openedAt: 1, quantity: 1 } });
     });
 });
 

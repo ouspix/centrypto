@@ -1,5 +1,6 @@
 import { decimalPrice, venuePrice } from "./venue-price";
 import { pendingOrderExposure } from "./pending-exposure";
+import { marketShockCheck, shockExposure, shockPolicy, type ShockExposure } from "./shared-shock";
 import "server-only";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { createHash, randomUUID } from "crypto";
@@ -8,8 +9,8 @@ import { prisma } from "@/lib/db";
 import { linkLeverageOrderIds, recordOrderLeverage } from "@/lib/order-leverage";
 import { formatPrice, formatSize } from "@nktkas/hyperliquid/utils";
 import type { DeskInstrument } from "./instruments";
-import { parseDeskMandate } from "./mandate";
-import { assessDeskOrder, inspectBook, LIVE_ORDER_STATES, parseDeskOrder } from "./execution-risk";
+import { LEGACY_SIZING_DEFAULTS, parseDeskMandate } from "./mandate";
+import { assessDeskOrder, freshBookTime, inspectBook, LIVE_ORDER_STATES, parseDeskOrder } from "./execution-risk";
 import { keyed, syncLedger, foreignOrdersOnInstrument } from "./execution-ledger";
 import {
     fx,
@@ -25,6 +26,7 @@ import {
 import { hyperliquidDeskVenue } from "./venue";
 import { assertAllocationTicket } from "./allocation-review";
 import { DISCRETIONARY_VERSION } from "./decision-policy";
+import { sweep } from "./portfolio-choice";
 export type { DeskOrder, DeskPairPlan, DeskQuoteConfig } from "./execution-types";
 
 const authority = new AsyncLocalStorage<() => Promise<void>>();
@@ -162,7 +164,7 @@ export class DeskExecution {
         }
         return ack;
     }
-    private async prepare(l: Lock, o: DeskOrder, source: Source, omit?: string) {
+    private async prepare(l: Lock, o: DeskOrder, source: Source | "decision_preview", omit?: string) {
         const b = l.book,
             iList = await this.instruments(b),
             i = this.instrument(iList, o.instrumentId),
@@ -261,7 +263,7 @@ export class DeskExecution {
                 : value;
         }
         const depth = await this.venue.book(b, i);
-        if(policy.maxOpenRiskUsd!==undefined && source!=="protection" && source!=="quote" && !o.reduceOnly && !o.strategyVersion)throw new Error("Directional entries require a versioned strategy plan, proposal key, hold horizon and entry expiry");
+        if(policy.maxOpenRiskUsd!==undefined && source!=="decision_preview" && source!=="protection" && source!=="quote" && !o.reduceOnly && !o.strategyVersion)throw new Error("Directional entries require a versioned strategy plan, proposal key, hold horizon and entry expiry");
         const preview = assessDeskOrder({
             openRiskUsd,
             openInstrumentIds:[...portfolio.map(p=>p.instrumentId),...reserved.filter(r=>r.reservedUsd>0).map(r=>r.instrumentId)],
@@ -284,7 +286,43 @@ export class DeskExecution {
                 bookId, key: `proposal:${b.version}:live:${o.proposalKey}` } } });
             allocation = assertAllocationTicket(row?.kind === "trade_proposal" ? JSON.parse(row.dataJson) : null, o);
         }
-        return { i, preview, account, allocation };
+        const shock = b.kind === "directional" && i.kind === "perp" && !preview.reducing ? await shockPolicy(this.db, bookId) : null;
+        let sharedShock = null;
+        if (shock !== null) {
+            const positions: ShockExposure[] = [];
+            for (const [key, qty] of account.positions) {
+                if (!key.startsWith("perp:") || qty === 0) continue;
+                const coin = key.slice(5);
+                const mark = positive(account.marks.get((b.isTestnet ? "testnet:" : "mainnet:") + key), "perpetual mark for shared risk");
+                positions.push({coin, side:qty < 0 ? "sell" : "buy", notionalUsd:Math.abs(qty) * mark});
+            }
+            const exposures = shockExposure(positions, reserved, account.openOrders.map(v => ({
+                coin:v.coin, side:v.side, price:Number(v.limitPx), quantity:Number(v.sz), oid:String(v.oid), cloid:v.cloid, reduceOnly:v.reduceOnly })));
+            sharedShock = await marketShockCheck(this.db, b, i.coin, o.side, exposures, shock, policy.maxRiskPerTradeUsd, policy.costAllowanceBps ?? LEGACY_SIZING_DEFAULTS.costAllowanceBps, false);
+            if (!freshBookTime(depth.time)) throw new Error("Stale order book after shared risk check");
+            if (preview.notionalUsd > sharedShock.maxNewNotionalUsd + 1e-8) {
+                const { name, committedLossUsd } = sharedShock.limitingScenario;
+                throw new Error(`Shared market shock budget exceeded in ${name}: ${committedLossUsd.toFixed(2)} USD of ${sharedShock.budgetUsd} USD already committed, at most ${sharedShock.maxNewNotionalUsd.toFixed(2)} USD new notional.`);
+            }
+        }
+        return { i, preview: { ...preview, ...(sharedShock && {sharedShock}) }, account, allocation, depth };
+    }
+    // Evaluate account and venue constraints before the lead has chosen or submitted a proposal.
+    // This path cannot reserve an intent or sign an order.
+    previewEntrySize(bookId: string, order: Pick<DeskOrder, "instrumentId" | "side" | "quantity" | "limitPrice" | "stopPrice">) {
+        return this.locked(bookId, async lock => {
+            const { instrumentId, side, quantity:requested, limitPrice, stopPrice } = order;
+            const ticket = parseDeskOrder({ instrumentId, side, quantity:requested, limitPrice, stopPrice, thesis:"Pre-decision entry sizing" });
+            const { preview, depth } = await this.prepare(lock, ticket, "decision_preview");
+            await this.authorize(lock, false);
+            if (preview.reducing || !preview.limitDepth) throw new Error("Entry sizing requires new exposure. Use the owned quantity for a reduction.");
+            if (!freshBookTime(depth.time)) throw new Error("Stale decision quote. Refresh entry sizing.");
+            const quantity = preview.limitDepth.fillableQuantity;
+            const average = quantity > 0 ? sweep(depth.levels[order.side === "buy" ? 1 : 0], quantity) : null;
+            return { quantity, average, limitPrice:preview.limitPrice, stopPrice:preview.stopPrice!,
+                depthTime:depth.time, status:preview.limitDepth.status, quote:{time:depth.time,
+                    bid:Number(depth.levels[0][0].px), ask:Number(depth.levels[1][0].px), bids:depth.levels[0], asks:depth.levels[1]} };
+        });
     }
     preview(bookId: string, order: DeskOrder) {
         return this.locked(bookId, async (l) => (await this.prepare(l, parseDeskOrder(order), "directional")).preview);
@@ -313,6 +351,10 @@ export class DeskExecution {
             const rollout=await this.db.deskRecord.findUnique({where:{bookId_key:{bookId,key:`strategy-rollout:${o.strategyVersion}`}}});
             if(!rollout || JSON.parse(rollout.dataJson).state!=="active")throw new Error("Strategy remains research-only; operator activation required after prospective assessment");
         }
+        const priceBlock = (preview: typeof p) => preview.limitDepth?.status === "price_blocked"
+            ? `Price blocked: zero executable quantity at ${o.side} limit ${preview.limitPrice}; current ${o.side === "buy" ? "ask" : "bid"} ${preview.arrivalPrice}.`
+            : null;
+        const blocked = priceBlock(p);
         const cid = cloid(bookId, key),
             bracket = i.kind === "perp" && !p.reducing;
         const stopCloid = bracket && p.stopPrice ? cloid(bookId, key + "#stop") : null,
@@ -333,8 +375,9 @@ export class DeskExecution {
                 arrivalPrice: p.arrivalPrice,
                 quantity: p.quantity,
                 limitPrice: p.limitPrice,
-                reservedUsd: p.reservedUsd,
-                state: "submitting",
+                reservedUsd: blocked ? 0 : p.reservedUsd,
+                state: blocked ? "rejected" : "submitting",
+                reason: blocked,
                 groupKey,
                 stopCloid,
                 targetCloid,
@@ -343,10 +386,11 @@ export class DeskExecution {
         if (allocation) await tx.deskRecord.create({ data: {
             bookId, key: `entry-allocation:${intent.id}`, kind: "entry_allocation", role: "host",
             dataJson: JSON.stringify({ intentId: intent.id, instrumentId: i.id, side: o.side,
-                quantity: p.quantity, limitPrice: p.limitPrice, bookVersion: b.version, ...allocation }),
+                quantity: p.quantity, limitPrice: p.limitPrice, bookVersion: b.version, ...allocation, ...(p.sharedShock && { sharedShock: p.sharedShock }) }),
         } });
         return intent;
         });
+        if (blocked) return draft;
         const buy = o.side === "buy",
             orders: Record<string, unknown>[] = [
                 {
@@ -389,6 +433,8 @@ export class DeskExecution {
                 async () => {
                     if (Date.now() - riskCheckedAt > 1000) {
                         const latest = await this.prepare(l, o, source, draft.id);
+                        const blockedNow = priceBlock(latest.preview);
+                        if (blockedNow) throw new Error(blockedNow);
                         if (
                             latest.i.asset !== i.asset ||
                             latest.preview.quantity !== p.quantity ||
@@ -809,6 +855,7 @@ export class DeskExecution {
             await this.authorize(l, false);
             for (const leg of legs) {
                 const p = await this.prepare(l, leg, "pair");
+                if (p.preview.limitDepth?.status === "price_blocked") throw new Error("Pair leg has zero executable quantity at its limit");
                 if (p.preview.reducing || p.preview.notionalUsd > plan.maxUnhedgedUsd)
                     throw new Error("Pair exceeds unhedged exposure or collides with opposite inventory");
             }
@@ -1150,6 +1197,7 @@ const desk = new DeskExecution(prisma, hyperliquidDeskVenue);
 export const abandonDeskIntent = desk.abandon.bind(desk);
 export const reviseDeskProtection = desk.revise.bind(desk);
 export const previewDeskOrder = desk.preview.bind(desk);
+export const previewDeskEntrySize = desk.previewEntrySize.bind(desk);
 export const executeDeskOrder = desk.execute.bind(desk);
 export const cancelDeskOrder = desk.cancel.bind(desk);
 export const adoptDeskPosition = desk.adopt.bind(desk);

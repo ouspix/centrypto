@@ -41,9 +41,7 @@ export async function GET(request: NextRequest) {
             return NextResponse.json({ analytics: analyticsData });
         }
 
-        const trades = await tradeService.getTrades(session.address, isTestnet, limit, sinceMs);
-
-        return NextResponse.json({ trades });
+        return NextResponse.json(await tradeService.getHistory(session.address, isTestnet, limit, sinceMs));
     } catch (error) {
         if (error instanceof WalletSessionError) {
             return NextResponse.json({ error: error.message }, { status: error.status });

@@ -1,6 +1,6 @@
 import type { discoverMarket } from "./discovery";
 
-export const discoveryReviewIntervalMs = 300_000;
+export const discoveryReviewIntervalMs = (verifiedFlat: boolean) => verifiedFlat ? 900_000 : 300_000;
 export const discoveryInstrumentCooldownMs = 600_000;
 export const discoveryFreshnessMs = 120_000;
 export const discoveryRetentionMs = 86_400_000;
@@ -12,7 +12,7 @@ type Scan = ReturnType<typeof discoverMarket>;
 export type DiscoveryScan = Omit<Scan, "featureVersion" | "snapshotId"> & Partial<Pick<Scan, "featureVersion" | "snapshotId">>;
 export type Observation = Extract<DiscoveryScan["coverage"][number], { status: "observed" }>;
 export type DiscoveryBaseline = Pick<Observation, keyof typeof discoveryChanges | "observedAt"> & { setup?: Observation["setup"] };
-type Reason = "priority_entry" | "material_change";
+type Reason = "unreviewed" | "priority_entry" | "material_change";
 type Candidate = {
     observation: Observation; freshSamples?: number; priority: boolean; prioritySince: number | null;
     reason: Reason | null; consecutive: number; qualifiedAt: number | null;
@@ -77,7 +77,7 @@ export function advanceDiscovery(previous: DiscoveryState | null, scan: Discover
         if (reviewed?.observed && scan.featureVersion === 1 && reviewed.observed.setup === undefined)
             reviewed.observed = { ...reviewed.observed, setup: observation.setup };
         const changed = reviewed?.observed && materialDiscoveryChanges(reviewed.observed, observation).length > 0;
-        const reason = changed ? "material_change" : prioritySince !== null && (!reviewed || prioritySince > reviewed.reviewedAt)
+        const reason = !reviewed ? "unreviewed" : changed ? "material_change" : prioritySince !== null && prioritySince > reviewed.reviewedAt
             ? "priority_entry" : null;
         const sameReason = continuous && old.reason === reason;
         const newer = !old || observation.observedAt > old.observation.observedAt;
@@ -93,41 +93,24 @@ export function advanceDiscovery(previous: DiscoveryState | null, scan: Discover
     };
 }
 
-export function selectDiscoveryBatch(state: DiscoveryState, now: number) {
+export function selectDiscoveryBatch(state: DiscoveryState, now: number, verifiedFlat = false) {
     if (now - state.scannedAt > discoveryFreshnessMs ||
-        (state.lastDispatchedAt !== null && now - state.lastDispatchedAt < discoveryReviewIntervalMs)) return [];
+        (state.lastDispatchedAt !== null && now - state.lastDispatchedAt < discoveryReviewIntervalMs(verifiedFlat))) return [];
     const eligible = (candidate: Candidate) => {
         const id = candidate.observation.instrumentId;
         const last = Math.max(state.delivered[id] ?? -Infinity, state.reviews[id]?.reviewedAt ?? -Infinity);
         return (state.featureVersion !== 1 || (candidate.freshSamples ?? 0) >= 2) && fresh(candidate.observation, now) && now - last >= discoveryInstrumentCooldownMs;
     };
     const queued = Object.values(state.candidates).filter(c => c.qualifiedAt !== null && eligible(c));
-    queued.sort((a, b) => b.observation.score - a.observation.score || a.observation.instrumentId.localeCompare(b.observation.instrumentId));
-    const selected: Candidate[] = [];
-    if (state.featureVersion === 1) {
-        if (queued[0]) selected.push(queued[0]);
-        const oldest = queued.slice(1).sort((a, b) =>
-            Number(a.observation.setup?.view === selected[0]?.observation.setup?.view) -
-            Number(b.observation.setup?.view === selected[0]?.observation.setup?.view) || a.qualifiedAt! - b.qualifiedAt!)[0];
-        if (oldest) selected.push(oldest);
-        const remaining = Object.values(state.candidates).filter(c => eligible(c) && !selected.includes(c));
-        const last = (c: Candidate) => Math.max(state.delivered[c.observation.instrumentId] ?? 0, state.reviews[c.observation.instrumentId]?.reviewedAt ?? 0);
-        remaining.sort((a, b) => last(a) - last(b) || a.observation.instrumentId.localeCompare(b.observation.instrumentId));
-        if (remaining[0]) selected.push(remaining[0]);
-        for (const c of queued) if (selected.length < 3 && !selected.includes(c)) selected.push(c);
-    } else {
-        selected.push(...queued.slice(0, 2));
-        if (!selected.length) return [];
-        const oldest = queued.slice(2).sort((a, b) => a.qualifiedAt! - b.qualifiedAt!)[0];
-        if (oldest) selected.push(oldest);
-        else {
-            const rotating = state.rotationIds.map(id => state.candidates[id]).find(c => c && eligible(c) &&
-                !state.reviews[c.observation.instrumentId] && !state.delivered[c.observation.instrumentId] && !selected.includes(c));
-            if (rotating) selected.push(rotating);
-        }
-    }
-    return selected.map(c => ({
+    // Measure time eligible even for nominations restored from the previous worker.
+    const eligibleSince = (c: Candidate) => Math.max(c.qualifiedAt!,
+        (state.delivered[c.observation.instrumentId] ?? -Infinity) + discoveryInstrumentCooldownMs,
+        (state.reviews[c.observation.instrumentId]?.reviewedAt ?? -Infinity) + discoveryInstrumentCooldownMs);
+    queued.sort((a, b) => (verifiedFlat ? eligibleSince(a) - eligibleSince(b) : b.observation.score - a.observation.score) ||
+        a.observation.instrumentId.localeCompare(b.observation.instrumentId));
+    return queued.map(c => ({
         ...c.observation, reason: c.reason ?? "rotating_coverage", qualifiedAt: c.qualifiedAt,
+        eligibleSince: verifiedFlat ? eligibleSince(c) : c.qualifiedAt,
         changes: state.reviews[c.observation.instrumentId]?.observed
             ? materialDiscoveryChanges(state.reviews[c.observation.instrumentId].observed!, c.observation) : [],
     }));

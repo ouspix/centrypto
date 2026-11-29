@@ -6,7 +6,9 @@ import os from "os";
 import path from "path";
 import Ajv from "ajv";
 
-export const CODEX_MODELS = ["gpt-6-luna", "gpt-6.1-sol"] as const;
+export const CODEX_TRADER_MODEL = "gpt-6.2-sol";
+export const LEGACY_CODEX_TRADER_MODEL = "gpt-6.1-sol";
+export const CODEX_MODELS = ["gpt-6-luna", CODEX_TRADER_MODEL] as const;
 export type CodexModel = typeof CODEX_MODELS[number];
 export class CodexError extends Error {
     constructor(public readonly code: "unavailable" | "authentication" | "model_unavailable" | "quota" | "timeout" | "cancelled" | "invalid_output" | "unexpected_tool" | "failed") {

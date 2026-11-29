@@ -1,0 +1,10 @@
+[Unit]
+Description=Run the ordered short shadow valuation after the frozen test and feed tail
+
+[Timer]
+OnCalendar=2027-03-02 02:10:00 UTC
+Persistent=true
+Unit=centrypto-ordered-short-valuation.service
+
+[Install]
+WantedBy=timers.target

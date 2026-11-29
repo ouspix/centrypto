@@ -1,5 +1,5 @@
 import type { NewsFacts, NewsSignal } from "@/types/news";
-import { collectionPolicy, sourceProfile } from "@/lib/news/source-catalog";
+import { collectionPolicy, sourceProfile, TREE_NEWS_URL } from "@/lib/news/source-catalog";
 import { hashText } from "@/lib/news/validation";
 import { resolveDeskExposure, type DeskInstrument } from "@/lib/desk/instruments";
 
@@ -60,6 +60,7 @@ type Previous = { id: number; details: RevisionDetails };
 
 function canonicalPublisher(document: DeskEvidence) {
     try {
+        if (document.source.url === TREE_NEWS_URL) return false;
         const feed = new URL(document.source.url);
         const item = new URL(document.canonicalUrl);
         if (item.protocol !== "https:" || item.username || item.password || item.port) return false;

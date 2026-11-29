@@ -128,6 +128,8 @@ export class HyperliquidWS extends EventEmitter {
         }
         if (this.ws) {
             this.ws.removeAllListeners();
+            // Closing an in-progress handshake emits an asynchronous error in ws.
+            this.ws.on("error", () => {});
             try {
                 this.ws.close();
             } catch {

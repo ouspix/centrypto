@@ -1,0 +1,14 @@
+[Unit]
+Description=Centrypto ordered-short shadow mark, oracle and news capture
+After=network-online.target
+
+[Service]
+WorkingDirectory=/srv/centrypto-checkpoint
+Environment=OPENBLAS_NUM_THREADS=1
+ExecStart=/srv/centrypto-checkpoint/data/research/python -u reports/portfolio-entry/autonomous-entry/payoff-exits/short-admission/forward/shadow_capture.py
+Restart=on-failure
+RestartSec=20
+UMask=0077
+
+[Install]
+WantedBy=default.target

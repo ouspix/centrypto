@@ -7,6 +7,7 @@ import { contextMode } from "./market-snapshots";
 import { parseScreenQuery, rankScreen } from "./market-screen";
 import type { DiscoverySetup } from "./discovery";
 import { readDiscoveryScan } from "./discovery-scan";
+import { verifiedFlatBook } from "./review-schedule";
 import { syncDiscoveryReviews } from "./review-memory";
 import {
     advanceDiscovery, selectDiscoveryBatch, discoveryFreshnessMs, discoveryRetentionMs,
@@ -41,9 +42,11 @@ export async function monitorOpportunities(book: DeskBook, signal: AbortSignal) 
             { ...row, ...(setups.get(row.instrumentId) ?? { setup: null, score: 0 }) } : row),
     } : legacy;
     signal.throwIfAborted();
+    const verifiedFlat = await verifiedFlatBook(prisma, book);
+    signal.throwIfAborted();
     const now = Date.now();
     const key = stateKey(book);
-    await prisma.$transaction(async tx => {
+    const scanned = await prisma.$transaction(async tx => {
         if (!await tx.deskBook.count({ where: { id: book.id, version: book.version, enabled: true } })) return;
         await syncDiscoveryReviews(tx, book);
         const stored = await tx.deskRecord.findUnique({ where: { bookId_key: key } });
@@ -62,7 +65,7 @@ export async function monitorOpportunities(book: DeskBook, signal: AbortSignal) 
         }
         const current = next ?? prior!;
         const active = await tx.deskShift.findFirst({ where: { bookId: book.id, status: "running" }, select: { createdAt: true } });
-        const dispatchable = selectDiscoveryBatch(current, now);
+        const dispatchable = selectDiscoveryBatch(current, now, verifiedFlat);
         await record(tx, book.id, null, scanKey(book, now), opportunityScanKind, "host", {
             ...(mode === "shadow" ? { shadow: { status: result ? "observed" : "unavailable",
                 featureDurationMs: input?.snapshot.durationMs ?? null, coverage: result?.coverage ?? null,
@@ -71,9 +74,10 @@ export async function monitorOpportunities(book: DeskBook, signal: AbortSignal) 
             featureVersion: scan.featureVersion, snapshotId: scan.snapshotId,
             scannedAt: now, durationMs: now - started, unchanged: !next, coverage: current.coverage,
             newestObservationAt: Math.max(0, ...Object.values(current.candidates).map(c => c.observation.observedAt)) || null,
+            reviewIntervalMs: discoveryReviewIntervalMs(verifiedFlat), verifiedFlat, selectionPolicy: "all_eligible",
             activeReviewAt: active?.createdAt ?? null,
             deferral: !current.coverage.scanned ? "unavailable" : active ? "active_review" :
-                current.lastDispatchedAt !== null && now - current.lastDispatchedAt < discoveryReviewIntervalMs ? "review_interval" :
+                current.lastDispatchedAt !== null && now - current.lastDispatchedAt < discoveryReviewIntervalMs(verifiedFlat) ? "review_interval" :
                 dispatchable.length ? null : "no_eligible_candidates",
             nominations: Object.values(current.candidates).filter(c => c.qualifiedAt !== null)
                 .map(c => ({ instrumentId: c.observation.instrumentId, qualifiedAt: c.qualifiedAt, reason: c.reason })),
@@ -82,13 +86,14 @@ export async function monitorOpportunities(book: DeskBook, signal: AbortSignal) 
             ...(next ? { observations: scan.coverage.map(row => row.status === "observed" ? [row.instrumentId, row.observedAt,
                 row.return1hBps, row.return4hBps, row.relativeBtcBps, row.relativeEthBps, row.oiChange1hPct, row.fundingHourly, row.setup] : [row.instrumentId, null]) } : {}),
         });
-        await tx.deskRecord.deleteMany({ where: { bookId: book.id, kind: { in: [opportunityScanKind, "opportunity_review", "review_admission"] },
-            createdAt: { lt: new Date(now - discoveryRetentionMs) } } });
+        return true;
     }, { timeout: 8000 });
+    if (scanned) await prisma.deskRecord.deleteMany({ where: { bookId: book.id, kind: { in: [opportunityScanKind, "opportunity_review", "review_admission"] },
+        createdAt: { lt: new Date(now - discoveryRetentionMs) } } });
 }
 
 /** Claims spend the budget only when the same transaction assigns the wake to a shift. */
-export async function claimOpportunityWake(tx: Prisma.TransactionClient, book: DeskBook, now: Date) {
+export async function claimOpportunityWake(tx: Prisma.TransactionClient, book: DeskBook, now: Date, verifiedFlat: boolean) {
     const none = { wake: null, scanAt: null };
     if (book.kind !== "directional" || discoveryMode() !== "live") return none;
     await syncDiscoveryReviews(tx, book);
@@ -96,20 +101,21 @@ export async function claimOpportunityWake(tx: Prisma.TransactionClient, book: D
     if (!stored) return none;
     const state = JSON.parse(stored.dataJson) as DiscoveryState;
     const scanAt = +now - state.scannedAt <= discoveryFreshnessMs ? state.scannedAt : null;
-    const candidates = selectDiscoveryBatch(state, +now);
+    const candidates = selectDiscoveryBatch(state, +now, verifiedFlat);
     if (!candidates.length) return { wake: null, scanAt };
     const next = { ...state, lastDispatchedAt: +now, delivered: { ...state.delivered } };
     for (const candidate of candidates) next.delivered[candidate.instrumentId] = +now;
     const changed = await tx.deskRecord.updateMany({ where: { id: stored.id, dataJson: stored.dataJson }, data: { dataJson: JSON.stringify(next) } });
     if (!changed.count) return none;
     const wake = await queueWake(tx, book, `opportunity:${book.version}:${+now}`, opportunityScanKind, "live", {
+        reviewIntervalMs: discoveryReviewIntervalMs(verifiedFlat), verifiedFlat, selectionPolicy: "all_eligible",
         status: "research_candidates", asOf: new Date(state.scannedAt).toISOString(), evidenceKey: scanKey(book, state.scannedAt),
         ...state.coverage,
         snapshotId: state.snapshotId,
         comparisonBrief: { candidates: candidates.map(c => ({ instrumentId: c.instrumentId, symbol: c.symbol,
             setup: c.setup, nominatedFrom: c.reason, observedAt: new Date(c.observedAt).toISOString(), return1hBps: c.return1hBps,
             return4hBps: c.return4hBps, relativeBtcBps: c.relativeBtcBps, fundingHourly: c.fundingHourly,
-            oiChange1hPct: c.oiChange1hPct, changes: c.changes, queueDelayMs: c.qualifiedAt === null ? null : +now - c.qualifiedAt,
+            oiChange1hPct: c.oiChange1hPct, changes: c.changes, queueDelayMs: c.eligibleSince === null ? null : +now - c.eligibleSince,
         })) },
     }, 5, now, new Date(+now + discoveryFreshnessMs));
     return { wake, scanAt };

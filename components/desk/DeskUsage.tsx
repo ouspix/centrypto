@@ -7,6 +7,7 @@ const dateLocal = (iso: string) =>
     new Date(iso).toLocaleString(undefined, { timeZone: "Europe/Paris", timeZoneName: "short" });
 const kinds: Record<string, string> = {
     role: "Desk roles",
+    triage: "Candidate triage",
     consult: "Consultations",
     "public-search": "Public searches",
     "public-read": "Public source reads",
@@ -62,10 +63,10 @@ export function DeskUsage({ bookId }: { bookId: string }) {
         usage.end > usage.installedAt
     );
     return (
-        <section className="desk-panel-body desk-panel-stack" aria-label="Sol token usage">
+        <section className="desk-panel-body desk-panel-stack" aria-label="Desk token usage">
             <div>
-                <h3>Sol token usage</h3>
-                <p className="desk-muted">Local desk · gpt-6.1-sol</p>
+                <h3>Desk token usage</h3>
+                <p className="desk-muted">Local desk{usage && ` · Lead ${usage.model} · Candidate triage ${usage.triageModel}`}</p>
             </div>
             <div className="desk-usage-toolbar">
                 <div className="desk-usage-period" role="group" aria-label="Usage period">

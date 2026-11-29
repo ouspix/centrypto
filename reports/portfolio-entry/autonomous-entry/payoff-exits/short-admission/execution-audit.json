@@ -1,0 +1,712 @@
+{
+  "reconciliation": {
+    "teacher": {
+      "books": 100,
+      "reconciled_fills": 21202,
+      "ledger_sha256": "0ae6341db44c8b3db6e0ea9ff6f3276d4087c7d3f8cc0671e3e114482b842d19"
+    },
+    "development": {
+      "books": 100,
+      "reconciled_fills": 62268,
+      "ledger_sha256": "b54ff1168e58457ec7007a33f04d481e0f699b96a7782a9b13f8926231ece257"
+    },
+    "final": {
+      "books": 100,
+      "reconciled_fills": 66544,
+      "ledger_sha256": "b3ba6c843be3bbb8f98e3bea666f601589864c9350711e790cc0a4c55464aa71"
+    }
+  },
+  "capture": {
+    "status": "queried_read_only",
+    "btc_latest_candle": "2026-11-27T07:17:00+00:00",
+    "btc_latest_receipt": "2026-11-27T07:18:00.060000+00:00",
+    "sample_market_snapshot_fields": [
+      "basisBps",
+      "changes",
+      "frame",
+      "fundingHourly",
+      "fundingPercentile",
+      "fundingSamples",
+      "instrumentId",
+      "observedAt",
+      "oiChange1hPct",
+      "openInterestBase",
+      "openInterestUsd",
+      "price",
+      "priorChanges",
+      "returnClosedAt",
+      "spreadBps",
+      "symbol",
+      "tickReturns",
+      "volume24h"
+    ],
+    "captured_rows": 1681,
+    "matched_capture_sha256": "ce4948729554a36278db7fbda6a19e88a01a76821e3dc2fb24d6f513d27368f8",
+    "path": "/mnt/g/Backup/Centrypto-Backtest-History/history.sqlite3",
+    "evidence_sha256": "c39017818adab944ad0137156710f5058a92c380e46c85e20453cc9322613128"
+  },
+  "books": {
+    "teacher/gate/base": {
+      "trades": 371,
+      "net": -200.242236423912,
+      "by_issue": {
+        "any_uncertainty": {
+          "trades": 140,
+          "net": 69.9915109359761,
+          "winnings": 326.8075316315473,
+          "losses": -256.81602069557124
+        },
+        "any_raw_path_gap": {
+          "trades": 140,
+          "net": 69.9915109359761,
+          "winnings": 326.8075316315473,
+          "losses": -256.81602069557124
+        },
+        "unresolved_path": {
+          "trades": 140,
+          "net": 69.9915109359761,
+          "winnings": 326.8075316315473,
+          "losses": -256.81602069557124
+        },
+        "recovered_earlier_crossing": {
+          "trades": 0,
+          "net": 0,
+          "winnings": 0,
+          "losses": 0
+        },
+        "incomplete_funding": {
+          "trades": 0,
+          "net": 0,
+          "winnings": 0,
+          "losses": 0
+        },
+        "stale_cutoff_quote": {
+          "trades": 0,
+          "net": 0,
+          "winnings": 0,
+          "losses": 0
+        }
+      },
+      "observed_flat_minutes": 0,
+      "recovered_trade_minutes": 0,
+      "recovered_no_trade_minutes": 0,
+      "unresolved_path_minutes": 11958,
+      "missing_funding_hours": 0,
+      "missing_rate_hours": 0,
+      "funded_hours_without_proxy": 0,
+      "supported_funding_proxy_attribution_usd": 0.0,
+      "oldest_cutoff_quote_minutes": 0,
+      "conditional_fixed_fill_book_range_usd": [
+        -784.6302088659055,
+        429.4162579680674
+      ]
+    },
+    "teacher/gate/stress": {
+      "trades": 375,
+      "net": -19.538016195722815,
+      "by_issue": {
+        "any_uncertainty": {
+          "trades": 146,
+          "net": 87.60641843675691,
+          "winnings": 359.63608771816695,
+          "losses": -272.02966928141007
+        },
+        "any_raw_path_gap": {
+          "trades": 146,
+          "net": 87.60641843675691,
+          "winnings": 359.63608771816695,
+          "losses": -272.02966928141007
+        },
+        "unresolved_path": {
+          "trades": 146,
+          "net": 87.60641843675691,
+          "winnings": 359.63608771816695,
+          "losses": -272.02966928141007
+        },
+        "recovered_earlier_crossing": {
+          "trades": 0,
+          "net": 0,
+          "winnings": 0,
+          "losses": 0
+        },
+        "incomplete_funding": {
+          "trades": 0,
+          "net": 0,
+          "winnings": 0,
+          "losses": 0
+        },
+        "stale_cutoff_quote": {
+          "trades": 0,
+          "net": 0,
+          "winnings": 0,
+          "losses": 0
+        }
+      },
+      "observed_flat_minutes": 0,
+      "recovered_trade_minutes": 0,
+      "recovered_no_trade_minutes": 0,
+      "unresolved_path_minutes": 14312,
+      "missing_funding_hours": 0,
+      "missing_rate_hours": 0,
+      "funded_hours_without_proxy": 0,
+      "supported_funding_proxy_attribution_usd": 0.0,
+      "oldest_cutoff_quote_minutes": 0,
+      "conditional_fixed_fill_book_range_usd": [
+        -664.6916161842348,
+        644.1972361516968
+      ]
+    },
+    "teacher/constant/base": {
+      "trades": 371,
+      "net": -200.242236423912,
+      "by_issue": {
+        "any_uncertainty": {
+          "trades": 140,
+          "net": 69.9915109359761,
+          "winnings": 326.8075316315473,
+          "losses": -256.81602069557124
+        },
+        "any_raw_path_gap": {
+          "trades": 140,
+          "net": 69.9915109359761,
+          "winnings": 326.8075316315473,
+          "losses": -256.81602069557124
+        },
+        "unresolved_path": {
+          "trades": 140,
+          "net": 69.9915109359761,
+          "winnings": 326.8075316315473,
+          "losses": -256.81602069557124
+        },
+        "recovered_earlier_crossing": {
+          "trades": 0,
+          "net": 0,
+          "winnings": 0,
+          "losses": 0
+        },
+        "incomplete_funding": {
+          "trades": 0,
+          "net": 0,
+          "winnings": 0,
+          "losses": 0
+        },
+        "stale_cutoff_quote": {
+          "trades": 0,
+          "net": 0,
+          "winnings": 0,
+          "losses": 0
+        }
+      },
+      "observed_flat_minutes": 0,
+      "recovered_trade_minutes": 0,
+      "recovered_no_trade_minutes": 0,
+      "unresolved_path_minutes": 11958,
+      "missing_funding_hours": 0,
+      "missing_rate_hours": 0,
+      "funded_hours_without_proxy": 0,
+      "supported_funding_proxy_attribution_usd": 0.0,
+      "oldest_cutoff_quote_minutes": 0,
+      "conditional_fixed_fill_book_range_usd": [
+        -784.6302088659055,
+        429.4162579680674
+      ]
+    },
+    "teacher/constant/stress": {
+      "trades": 375,
+      "net": -19.538016195722815,
+      "by_issue": {
+        "any_uncertainty": {
+          "trades": 146,
+          "net": 87.60641843675691,
+          "winnings": 359.63608771816695,
+          "losses": -272.02966928141007
+        },
+        "any_raw_path_gap": {
+          "trades": 146,
+          "net": 87.60641843675691,
+          "winnings": 359.63608771816695,
+          "losses": -272.02966928141007
+        },
+        "unresolved_path": {
+          "trades": 146,
+          "net": 87.60641843675691,
+          "winnings": 359.63608771816695,
+          "losses": -272.02966928141007
+        },
+        "recovered_earlier_crossing": {
+          "trades": 0,
+          "net": 0,
+          "winnings": 0,
+          "losses": 0
+        },
+        "incomplete_funding": {
+          "trades": 0,
+          "net": 0,
+          "winnings": 0,
+          "losses": 0
+        },
+        "stale_cutoff_quote": {
+          "trades": 0,
+          "net": 0,
+          "winnings": 0,
+          "losses": 0
+        }
+      },
+      "observed_flat_minutes": 0,
+      "recovered_trade_minutes": 0,
+      "recovered_no_trade_minutes": 0,
+      "unresolved_path_minutes": 14312,
+      "missing_funding_hours": 0,
+      "missing_rate_hours": 0,
+      "funded_hours_without_proxy": 0,
+      "supported_funding_proxy_attribution_usd": 0.0,
+      "oldest_cutoff_quote_minutes": 0,
+      "conditional_fixed_fill_book_range_usd": [
+        -664.6916161842348,
+        644.1972361516968
+      ]
+    },
+    "development/gate/base": {
+      "trades": 1373,
+      "net": -207.27785729717246,
+      "by_issue": {
+        "any_uncertainty": {
+          "trades": 257,
+          "net": -9.533742500642576,
+          "winnings": 523.0552957333306,
+          "losses": -532.5890382339732
+        },
+        "any_raw_path_gap": {
+          "trades": 257,
+          "net": -9.533742500642576,
+          "winnings": 523.0552957333306,
+          "losses": -532.5890382339732
+        },
+        "unresolved_path": {
+          "trades": 257,
+          "net": -9.533742500642576,
+          "winnings": 523.0552957333306,
+          "losses": -532.5890382339732
+        },
+        "recovered_earlier_crossing": {
+          "trades": 0,
+          "net": 0,
+          "winnings": 0,
+          "losses": 0
+        },
+        "incomplete_funding": {
+          "trades": 0,
+          "net": 0,
+          "winnings": 0,
+          "losses": 0
+        },
+        "stale_cutoff_quote": {
+          "trades": 0,
+          "net": 0,
+          "winnings": 0,
+          "losses": 0
+        }
+      },
+      "observed_flat_minutes": 0,
+      "recovered_trade_minutes": 0,
+      "recovered_no_trade_minutes": 0,
+      "unresolved_path_minutes": 10702,
+      "missing_funding_hours": 0,
+      "missing_rate_hours": 0,
+      "funded_hours_without_proxy": 0,
+      "supported_funding_proxy_attribution_usd": 0.0,
+      "oldest_cutoff_quote_minutes": 0,
+      "conditional_fixed_fill_book_range_usd": [
+        -1116.5015430791968,
+        1065.7874600665175
+      ]
+    },
+    "development/gate/stress": {
+      "trades": 1252,
+      "net": -164.88688331857526,
+      "by_issue": {
+        "any_uncertainty": {
+          "trades": 270,
+          "net": 131.41863179546058,
+          "winnings": 668.9100233306988,
+          "losses": -537.4913915352382
+        },
+        "any_raw_path_gap": {
+          "trades": 270,
+          "net": 131.41863179546058,
+          "winnings": 668.9100233306988,
+          "losses": -537.4913915352382
+        },
+        "unresolved_path": {
+          "trades": 270,
+          "net": 131.41863179546058,
+          "winnings": 668.9100233306988,
+          "losses": -537.4913915352382
+        },
+        "recovered_earlier_crossing": {
+          "trades": 0,
+          "net": 0,
+          "winnings": 0,
+          "losses": 0
+        },
+        "incomplete_funding": {
+          "trades": 0,
+          "net": 0,
+          "winnings": 0,
+          "losses": 0
+        },
+        "stale_cutoff_quote": {
+          "trades": 0,
+          "net": 0,
+          "winnings": 0,
+          "losses": 0
+        }
+      },
+      "observed_flat_minutes": 0,
+      "recovered_trade_minutes": 0,
+      "recovered_no_trade_minutes": 0,
+      "unresolved_path_minutes": 11463,
+      "missing_funding_hours": 0,
+      "missing_rate_hours": 0,
+      "funded_hours_without_proxy": 0,
+      "supported_funding_proxy_attribution_usd": 0.0,
+      "oldest_cutoff_quote_minutes": 0,
+      "conditional_fixed_fill_book_range_usd": [
+        -1329.0577368926774,
+        1108.730239188706
+      ]
+    },
+    "development/constant/base": {
+      "trades": 1373,
+      "net": -207.27785729717246,
+      "by_issue": {
+        "any_uncertainty": {
+          "trades": 257,
+          "net": -9.533742500642576,
+          "winnings": 523.0552957333306,
+          "losses": -532.5890382339732
+        },
+        "any_raw_path_gap": {
+          "trades": 257,
+          "net": -9.533742500642576,
+          "winnings": 523.0552957333306,
+          "losses": -532.5890382339732
+        },
+        "unresolved_path": {
+          "trades": 257,
+          "net": -9.533742500642576,
+          "winnings": 523.0552957333306,
+          "losses": -532.5890382339732
+        },
+        "recovered_earlier_crossing": {
+          "trades": 0,
+          "net": 0,
+          "winnings": 0,
+          "losses": 0
+        },
+        "incomplete_funding": {
+          "trades": 0,
+          "net": 0,
+          "winnings": 0,
+          "losses": 0
+        },
+        "stale_cutoff_quote": {
+          "trades": 0,
+          "net": 0,
+          "winnings": 0,
+          "losses": 0
+        }
+      },
+      "observed_flat_minutes": 0,
+      "recovered_trade_minutes": 0,
+      "recovered_no_trade_minutes": 0,
+      "unresolved_path_minutes": 10702,
+      "missing_funding_hours": 0,
+      "missing_rate_hours": 0,
+      "funded_hours_without_proxy": 0,
+      "supported_funding_proxy_attribution_usd": 0.0,
+      "oldest_cutoff_quote_minutes": 0,
+      "conditional_fixed_fill_book_range_usd": [
+        -1116.5015430791968,
+        1065.7874600665175
+      ]
+    },
+    "development/constant/stress": {
+      "trades": 1252,
+      "net": -164.88688331857526,
+      "by_issue": {
+        "any_uncertainty": {
+          "trades": 270,
+          "net": 131.41863179546058,
+          "winnings": 668.9100233306988,
+          "losses": -537.4913915352382
+        },
+        "any_raw_path_gap": {
+          "trades": 270,
+          "net": 131.41863179546058,
+          "winnings": 668.9100233306988,
+          "losses": -537.4913915352382
+        },
+        "unresolved_path": {
+          "trades": 270,
+          "net": 131.41863179546058,
+          "winnings": 668.9100233306988,
+          "losses": -537.4913915352382
+        },
+        "recovered_earlier_crossing": {
+          "trades": 0,
+          "net": 0,
+          "winnings": 0,
+          "losses": 0
+        },
+        "incomplete_funding": {
+          "trades": 0,
+          "net": 0,
+          "winnings": 0,
+          "losses": 0
+        },
+        "stale_cutoff_quote": {
+          "trades": 0,
+          "net": 0,
+          "winnings": 0,
+          "losses": 0
+        }
+      },
+      "observed_flat_minutes": 0,
+      "recovered_trade_minutes": 0,
+      "recovered_no_trade_minutes": 0,
+      "unresolved_path_minutes": 11463,
+      "missing_funding_hours": 0,
+      "missing_rate_hours": 0,
+      "funded_hours_without_proxy": 0,
+      "supported_funding_proxy_attribution_usd": 0.0,
+      "oldest_cutoff_quote_minutes": 0,
+      "conditional_fixed_fill_book_range_usd": [
+        -1329.0577368926774,
+        1108.730239188706
+      ]
+    },
+    "final/gate/base": {
+      "trades": 725,
+      "net": 248.49535666019767,
+      "by_issue": {
+        "any_uncertainty": {
+          "trades": 74,
+          "net": -43.49283412183014,
+          "winnings": 182.8284036645986,
+          "losses": -226.32123778642872
+        },
+        "any_raw_path_gap": {
+          "trades": 77,
+          "net": -35.147563106517985,
+          "winnings": 192.5956542983335,
+          "losses": -227.7432174048515
+        },
+        "unresolved_path": {
+          "trades": 74,
+          "net": -43.49283412183014,
+          "winnings": 182.8284036645986,
+          "losses": -226.32123778642872
+        },
+        "recovered_earlier_crossing": {
+          "trades": 0,
+          "net": 0,
+          "winnings": 0,
+          "losses": 0
+        },
+        "incomplete_funding": {
+          "trades": 0,
+          "net": 0,
+          "winnings": 0,
+          "losses": 0
+        },
+        "stale_cutoff_quote": {
+          "trades": 0,
+          "net": 0,
+          "winnings": 0,
+          "losses": 0
+        }
+      },
+      "observed_flat_minutes": 0,
+      "recovered_trade_minutes": 0,
+      "recovered_no_trade_minutes": 18,
+      "unresolved_path_minutes": 750,
+      "missing_funding_hours": 0,
+      "missing_rate_hours": 0,
+      "funded_hours_without_proxy": 0,
+      "supported_funding_proxy_attribution_usd": 0.0,
+      "oldest_cutoff_quote_minutes": 0,
+      "conditional_fixed_fill_book_range_usd": [
+        -68.45236901849735,
+        786.7500629621776
+      ]
+    },
+    "final/gate/stress": {
+      "trades": 659,
+      "net": 133.2824351840521,
+      "by_issue": {
+        "any_uncertainty": {
+          "trades": 62,
+          "net": -3.333194276642098,
+          "winnings": 170.83029026386816,
+          "losses": -174.16348454051027
+        },
+        "any_raw_path_gap": {
+          "trades": 64,
+          "net": 2.8337680173632016,
+          "winnings": 178.42749927344045,
+          "losses": -175.59373125607723
+        },
+        "unresolved_path": {
+          "trades": 62,
+          "net": -3.333194276642098,
+          "winnings": 170.83029026386816,
+          "losses": -174.16348454051027
+        },
+        "recovered_earlier_crossing": {
+          "trades": 0,
+          "net": 0,
+          "winnings": 0,
+          "losses": 0
+        },
+        "incomplete_funding": {
+          "trades": 0,
+          "net": 0,
+          "winnings": 0,
+          "losses": 0
+        },
+        "stale_cutoff_quote": {
+          "trades": 0,
+          "net": 0,
+          "winnings": 0,
+          "losses": 0
+        }
+      },
+      "observed_flat_minutes": 0,
+      "recovered_trade_minutes": 0,
+      "recovered_no_trade_minutes": 2,
+      "unresolved_path_minutes": 634,
+      "missing_funding_hours": 0,
+      "missing_rate_hours": 0,
+      "funded_hours_without_proxy": 0,
+      "supported_funding_proxy_attribution_usd": 0.0,
+      "oldest_cutoff_quote_minutes": 0,
+      "conditional_fixed_fill_book_range_usd": [
+        -163.75580129117915,
+        545.2653794644986
+      ]
+    },
+    "final/constant/base": {
+      "trades": 1218,
+      "net": 1.3296340410090817,
+      "by_issue": {
+        "any_uncertainty": {
+          "trades": 211,
+          "net": 56.15803471661142,
+          "winnings": 433.7465126452707,
+          "losses": -377.58847792865924
+        },
+        "any_raw_path_gap": {
+          "trades": 231,
+          "net": 106.2152300458749,
+          "winnings": 501.6103739028727,
+          "losses": -395.39514385699783
+        },
+        "unresolved_path": {
+          "trades": 210,
+          "net": 56.89663886438009,
+          "winnings": 433.7465126452707,
+          "losses": -376.84987378089056
+        },
+        "recovered_earlier_crossing": {
+          "trades": 0,
+          "net": 0,
+          "winnings": 0,
+          "losses": 0
+        },
+        "incomplete_funding": {
+          "trades": 1,
+          "net": -0.7386041477686651,
+          "winnings": 0.0,
+          "losses": -0.7386041477686651
+        },
+        "stale_cutoff_quote": {
+          "trades": 0,
+          "net": 0,
+          "winnings": 0,
+          "losses": 0
+        }
+      },
+      "observed_flat_minutes": 0,
+      "recovered_trade_minutes": 0,
+      "recovered_no_trade_minutes": 1074,
+      "unresolved_path_minutes": 7279,
+      "missing_funding_hours": 8,
+      "missing_rate_hours": 0,
+      "funded_hours_without_proxy": 8,
+      "supported_funding_proxy_attribution_usd": 0.0,
+      "oldest_cutoff_quote_minutes": 0,
+      "conditional_fixed_fill_book_range_usd": [
+        -750.2238649239582,
+        900.9044875342365
+      ]
+    },
+    "final/constant/stress": {
+      "trades": 1192,
+      "net": -30.91155932517553,
+      "by_issue": {
+        "any_uncertainty": {
+          "trades": 188,
+          "net": 176.00937395719123,
+          "winnings": 484.90626094698666,
+          "losses": -308.89688698979546
+        },
+        "any_raw_path_gap": {
+          "trades": 212,
+          "net": 220.82351921026503,
+          "winnings": 558.6147826843186,
+          "losses": -337.7912634740536
+        },
+        "unresolved_path": {
+          "trades": 187,
+          "net": 175.43615005005768,
+          "winnings": 484.33303703985314,
+          "losses": -308.89688698979546
+        },
+        "recovered_earlier_crossing": {
+          "trades": 0,
+          "net": 0,
+          "winnings": 0,
+          "losses": 0
+        },
+        "incomplete_funding": {
+          "trades": 1,
+          "net": 0.5732239071335425,
+          "winnings": 0.5732239071335425,
+          "losses": 0.0
+        },
+        "stale_cutoff_quote": {
+          "trades": 0,
+          "net": 0,
+          "winnings": 0,
+          "losses": 0
+        }
+      },
+      "observed_flat_minutes": 0,
+      "recovered_trade_minutes": 0,
+      "recovered_no_trade_minutes": 1540,
+      "unresolved_path_minutes": 5610,
+      "missing_funding_hours": 11,
+      "missing_rate_hours": 0,
+      "funded_hours_without_proxy": 11,
+      "supported_funding_proxy_attribution_usd": 0.0,
+      "oldest_cutoff_quote_minutes": 0,
+      "conditional_fixed_fill_book_range_usd": [
+        -868.287283989442,
+        700.6117844896594
+      ]
+    }
+  },
+  "detailed_ledger_sha256": "4da5ad80218cc4a82eb12ddc94d1957e54c4ffe61826a89d53d03308bd2cf177",
+  "auditor_sha256": "208c86dad00d0b8138cd6eec304e651eef45cc995eb17a0ee9e4e8f89c9b26c6"
+}

@@ -1,0 +1,14 @@
+[Unit]
+Description=Isolated Centrypto ordered-short mark and oracle receipts
+After=network-online.target
+
+[Service]
+WorkingDirectory=/srv/centrypto-checkpoint
+Environment=OPENBLAS_NUM_THREADS=1
+ExecStart=/srv/centrypto-checkpoint/data/research/python -u reports/portfolio-entry/autonomous-entry/payoff-exits/short-admission/forward/isolated_capture.py marks
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=default.target

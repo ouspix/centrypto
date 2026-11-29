@@ -1,0 +1,19 @@
+[Unit]
+Description=Centrypto checkpoint web server
+Wants=network-online.target postgresql.service centrypto-vps-tunnel.service
+After=network-online.target postgresql.service centrypto-vps-tunnel.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=centrypto
+Group=centrypto
+WorkingDirectory=/srv/centrypto-checkpoint
+Environment=NODE_ENV=production
+ExecStart=/usr/local/bin/node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3000
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

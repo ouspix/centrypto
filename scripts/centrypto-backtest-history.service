@@ -1,0 +1,21 @@
+[Unit]
+Description=Centrypto offline backtest history recorder
+Wants=network-online.target centrypto-vps-tunnel.service postgresql.service
+After=network-online.target centrypto-vps-tunnel.service postgresql.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=centrypto
+Group=centrypto
+WorkingDirectory=/srv/centrypto-checkpoint
+Environment=CENTRYPTO_HISTORY_DB=/mnt/g/Backup/Centrypto-Backtest-History/history.sqlite3
+ExecStartPre=/usr/bin/mountpoint -q /mnt/g
+ExecStart=/usr/local/bin/node --env-file=.env.local scripts/backtest-history.cjs
+Restart=always
+RestartSec=20
+TimeoutStopSec=40
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

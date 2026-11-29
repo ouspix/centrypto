@@ -1,0 +1,11 @@
+{
+  "label": "simplified-xhigh",
+  "model": "gpt-6.1-sol",
+  "effort": "xhigh",
+  "inputSha256": "caaf8f9dfe96a836467bd2044153c625c84371a657ae723e700e5ac48c506680",
+  "promptSha256": "6dea0c8e77d452177e062e875b3c9874c2d5240e6b8505cbef1e93afccf04677",
+  "toolDefinitionsSha256": "07415d858f97728b25fdfb9ada69853135238631357d10d94d6e16c54d4ffb9d",
+  "runtimeBundleSha256": "b18fbf5d441c13c665f57b10cc1b9be04a8fb8aafdb9801364917245f0bbd97e",
+  "comparison": "Same frozen input, prompt, schema, tool definitions, archive dispatch and runtime bundle as simplified medium. Only effort changed.",
+  "startedAt": "2026-11-17T06:48:59.874Z"
+}

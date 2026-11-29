@@ -17,7 +17,7 @@ flowchart LR
       News --> Tunnel
       PG --> Tunnel
       Worker["Durable local Codex queue"] --> Luna["gpt-6-luna · medium"]
-      Worker --> Sol["gpt-6.1-sol · medium"]
+      Worker --> Sol["gpt-6.2-sol · medium"]
       Luna --> News
       App --> Worker
       App --> Existing["Existing OpenRouter / Ollama providers"]
@@ -44,6 +44,13 @@ Systemd units: `centrypto-market`, `centrypto-news-bridge`,
 live in root-only `/etc/centrypto-collectors/credentials.json`; never copy them
 into source control or browser code. The extension receives only its bridge
 token. Local `.env.local` uses the limited application database role.
+
+The collector user's `centrypto-news-watchdog` cron job checks the bridge's
+authenticated polling heartbeat every minute. After a five-minute grace period
+for a newly started browser or bridge, two stale reads trigger a Chrome-only
+restart. Bridge errors leave Chrome running. Inspect the watchdog with
+`journalctl -t centrypto-news-watchdog` or run
+`python3 ~/.local/lib/centrypto/news_watchdog.py --check` as the collector user.
 
 One signed-in browser profile supplies the installation's shared news account.
 `NEWS_COLLECTOR_OWNER_ADDRESS` on both sides is its stable storage ID. It was
@@ -145,11 +152,52 @@ incomplete. No Discord channel is selected automatically without a specific
 channel URL.
 
 Priority sources request a one-minute cadence; ordinary sources request five
-minutes, with two concurrent collection tabs. These are targets, not a claim of
+minutes. Extension 1.0.13 limits browser collection to two concurrent tabs.
+RSS feeds and public Telegram previews use independent pools of up to three and
+two credential-free fetches respectively. Public
+Telegram previews use the publisher's latest HTML page and preserve Telegram's
+post IDs and publication times. A preview that no longer overlaps the previous
+poll is marked partial. Telegram requests have a 25-second deadline. Timed-out
+previews are retried after the source's configured interval. Deploy the new
+bridge before reloading the extension so its task routes are available.
+These are targets, not a claim of
 complete platform-wide coverage. Every configured source reports health. Login,
 challenge, permission and inaccessible-source failures pause that source until it
 is resumed in the app. Parser failures retry. Normal browsing and unselected
 channels are never collection tasks.
+
+### DB News, Tree News and Arkham
+
+DB News X (`@tier10k`) uses the existing signed-in X collector on the one-minute
+schedule. Its delayed Telegram channel is a separate source.
+
+Tree News WebSocket runs in WSL as a separate user service and writes to the same
+news database through the existing tunnel. The source starts paused. Get the
+provider key from [Tree News Account](https://news.treeofalpha.com/account)
+after signing in with Discord. Add `TREE_NEWS_API_KEY` to the ignored `.env.local`,
+restart the worker, and resume **Tree News · WebSocket** in **News intelligence →
+Sources**. The worker records the provider timestamp and the original link when
+available. The source becomes healthy after it stores a valid headline. Stream
+availability depends on WSL and the tunnel being up. The VPS continues to collect
+the separate Tree News Telegram feed.
+
+```sh
+DOTENV_CONFIG_PATH=.env.local node --import tsx -r dotenv/config scripts/configure_news_sources.ts --apply --source-url 'https://news.treeofalpha.com/'
+install -Dm644 scripts/centrypto-tree-news.service ~/.config/systemd/user/centrypto-tree-news.service
+systemctl --user daemon-reload
+systemctl --user enable --now centrypto-tree-news.service
+systemctl --user restart centrypto-tree-news.service
+```
+
+For [Arkham alerts](https://codex.arkm.com/the-intelligence-platform/alerts),
+choose the alert filters in Arkham and set Telegram delivery to a dedicated
+private group that the collector's Telegram account can open. Register that
+group's exact Telegram Web A URL after the first real alert appears. This
+uses the authenticated Telegram collector and keeps the group private.
+
+```sh
+DOTENV_CONFIG_PATH=.env.local node --import tsx -r dotenv/config scripts/configure_news_sources.ts --apply --arkham-group 'https://web.telegram.org/a/#-100…'
+```
 
 ## Data and retention
 
@@ -203,7 +251,7 @@ prints validation codes without raw text. `scripts/evaluate_news.ts` sends a
 synthetic rumor/copy/contradiction/multilingual/injection fixture through the same
 local queue; it never inserts fixture evidence into the news database.
 
-Select **Codex · GPT-6.1 Sol** in the existing model picker when its worker is
+Select **Codex · GPT-6.2 Sol** in the existing model picker when its worker is
 available. Provider failures create no model-generated trade. Deterministic
 position management still runs through the existing workflow independently.
 No eligibility, sizing, `news_blocked` or backend risk formula changes are included.

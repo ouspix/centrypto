@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useMemo, useRef, useCallback } from "react"
 import { useAccount } from "wagmi"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -18,7 +18,8 @@ import { Loader2, RefreshCw, X, TrendingUp, Clock, History, TrendingDown, Dollar
 import { useTrading } from "@/context/TradingContext"
 import { placeOrderAction, cancelOrderAction } from "@/app/actions/trade"
 import { getCloseOrderParams } from "@/lib/trade-utils"
-import type { Trade } from "@/services/TradeHistoryService"
+import type { OpenPositionHolding, Trade } from "@/services/TradeHistoryService"
+import type { ChartFill } from "@/components/TechnicalChart"
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
 
 type Position = {
@@ -33,6 +34,18 @@ type Position = {
     }
 }
 
+export type PortfolioPositions = {
+    address: string
+    isTestnet: boolean
+    positions: Position[]
+}
+
+export type PortfolioHoldings = {
+    address: string
+    isTestnet: boolean
+    holdings: Record<string, OpenPositionHolding>
+}
+
 type OpenOrder = {
     oid: number
     coin: string
@@ -40,6 +53,24 @@ type OpenOrder = {
     sz: string
     side: "B" | "A" // Bid (Buy) or Ask (Sell)
     timestamp: number
+}
+
+function chartFill(trade: Trade): ChartFill {
+    const isClosing = trade.status === 'closed'
+    const exitTime = trade.closedAt ?? trade.openedAt
+    const size = isClosing ? trade.closedSize ?? trade.size : trade.size
+    const entries = isClosing
+        ? (trade.entryFills ?? []).map(fill => ({ ...fill, time: fill.time / 1000 }))
+        : trade.entryPrice === null ? []
+            : [{ price: trade.entryPrice, time: new Date(trade.openedAt).getTime() / 1000, size }]
+    return {
+        side: trade.side,
+        status: trade.status,
+        size,
+        entries,
+        exit: isClosing && trade.exitPrice !== undefined
+            ? { price: trade.exitPrice, time: new Date(exitTime).getTime() / 1000, size } : null,
+    }
 }
 
 type TradeAnalytics = {
@@ -173,10 +204,18 @@ function PnlChart({ trades }: { trades: Trade[] }) {
     );
 }
 
-export function PositionsTable() {
+export function PositionsTable({ positions, onPositionsChange, onHoldingsChange, onShowAsset }: {
+    positions: PortfolioPositions["positions"]
+    onPositionsChange: (snapshot: PortfolioPositions | null) => void
+    onHoldingsChange: (snapshot: PortfolioHoldings | null) => void
+    onShowAsset: (symbol: string, fill?: ChartFill) => void
+}) {
     const { address, isConnected } = useAccount()
-    const { isTestnet, assetMetadata, walletSessionAddress } = useTrading()
-    const [positions, setPositions] = useState<Position[]>([])
+    const { selectedPair, isTestnet, assetMetadata, walletSessionAddress } = useTrading()
+    const account = useMemo(() => ({ address, isConnected, isTestnet }), [address, isConnected, isTestnet])
+    const activeAccount = useRef<typeof account | null>(null)
+    const dataRequest = useRef<AbortController | null>(null)
+    const historyRequest = useRef<AbortController | null>(null)
     const [orders, setOrders] = useState<OpenOrder[]>([])
     const [trades, setTrades] = useState<Trade[]>([])
     const [analytics, setAnalytics] = useState<TradeAnalytics | null>(null)
@@ -194,8 +233,29 @@ export function PositionsTable() {
         setMounted(true)
     }, [])
 
-    const fetchData = async () => {
-        if (!address) return
+    useEffect(() => {
+        activeAccount.current = account
+        onPositionsChange(null)
+        onHoldingsChange(null)
+        setTrades([])
+        setOrders([])
+        setCurrentPrices({})
+        setLeverageMap({})
+        return () => {
+            activeAccount.current = null
+            dataRequest.current?.abort()
+            dataRequest.current = null
+            historyRequest.current?.abort()
+        }
+    }, [account, onPositionsChange, onHoldingsChange])
+
+    const fetchData = useCallback(async () => {
+        const { address, isConnected, isTestnet } = account
+        if (!address || !isConnected || activeAccount.current !== account) return
+        dataRequest.current?.abort()
+        const controller = new AbortController()
+        dataRequest.current = controller
+        const { signal } = controller
         setLoading(true)
         try {
             const apiUrl = isTestnet
@@ -206,11 +266,13 @@ export function PositionsTable() {
             const [positionsRes, ordersRes] = await Promise.all([
                 fetch(apiUrl, {
                     method: 'POST',
+                    signal,
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ type: "clearinghouseState", user: address })
                 }),
                 fetch(apiUrl, {
                     method: 'POST',
+                    signal,
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ type: "openOrders", user: address })
                 })
@@ -218,6 +280,7 @@ export function PositionsTable() {
 
             if (positionsRes.ok) {
                 const data = await positionsRes.json()
+                if (signal.aborted) return
                 // Extract leverage for all assets
                 const levMap: Record<string, number> = {}
                 data.assetPositions.forEach((ap: any) => {
@@ -239,16 +302,18 @@ export function PositionsTable() {
                         returnOnEquity: ap.position.returnOnEquity,
                         leverage: ap.position.leverage
                     }))
-                setPositions(openPositions)
+                onPositionsChange({ address, isTestnet, positions: openPositions })
 
                 // Fetch current prices
                 if (openPositions.length > 0) {
                     const priceRes = await fetch(apiUrl, {
                         method: 'POST',
+                        signal,
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ type: "allMids" })
                     })
                     const priceData = await priceRes.json()
+                    if (signal.aborted) return
                     const priceMap: Record<string, number> = {}
                     openPositions.forEach((p: Position) => {
                         priceMap[p.coin] = parseFloat(priceData[p.coin] || "0")
@@ -259,35 +324,45 @@ export function PositionsTable() {
 
             if (ordersRes.ok) {
                 const data = await ordersRes.json()
+                if (signal.aborted) return
                 setOrders(data)
             }
 
         } catch (error) {
-            console.error("Failed to fetch data", error)
+            if (!signal.aborted) console.error("Failed to fetch data", error)
         } finally {
-            setLoading(false)
+            if (!signal.aborted) {
+                dataRequest.current = null
+                setLoading(false)
+            }
         }
-    }
+    }, [account, onPositionsChange])
 
-    const fetchTrades = async (range: TradeRange = selectedRange) => {
-        if (!address || !hasWalletSession) return
+    const fetchTrades = useCallback(async (range: TradeRange = selectedRange) => {
+        const { address, isTestnet } = account
+        if (!address || !hasWalletSession || activeAccount.current !== account) return
 
+        historyRequest.current?.abort()
+        const controller = new AbortController()
+        historyRequest.current = controller
+        const { signal } = controller
         setHistoryLoading(true)
         try {
             const network = isTestnet ? 'testnet' : 'mainnet'
-            const response = await fetch(`/api/trades?userAddress=${address}&limit=1000&network=${network}&range=${range}`)
+            const response = await fetch(`/api/trades?userAddress=${address}&limit=1000&network=${network}&range=${range}`, { signal })
             const data = await response.json()
-            if (data.trades) {
+            if (!signal.aborted && data.trades) {
                 setTrades(data.trades)
+                onHoldingsChange({ address, isTestnet, holdings: data.openPositionHoldings ?? {} })
             }
         } catch (error) {
-            console.error("Failed to fetch trades:", error)
+            if (!signal.aborted) console.error("Failed to fetch trades:", error)
         } finally {
-            setHistoryLoading(false)
+            if (!signal.aborted) setHistoryLoading(false)
         }
-    }
+    }, [account, hasWalletSession, onHoldingsChange, selectedRange])
 
-    const fetchAnalytics = async (range: TradeRange = selectedRange) => {
+    const fetchAnalytics = useCallback(async (range: TradeRange = selectedRange) => {
         if (!address || !hasWalletSession) return
 
         try {
@@ -300,7 +375,7 @@ export function PositionsTable() {
         } catch (error) {
             console.error("Failed to fetch analytics:", error)
         }
-    }
+    }, [address, hasWalletSession, isTestnet, selectedRange])
 
     useEffect(() => {
         if (isConnected && address) {
@@ -311,7 +386,7 @@ export function PositionsTable() {
             fetchTrades(selectedRange)
             fetchAnalytics(selectedRange)
             const interval = setInterval(() => {
-                fetchData()
+                if (!dataRequest.current) fetchData()
                 // Only refresh trades/analytics every 30s to save resources
                 if (Date.now() % 30000 < 5000) {
                     fetchTrades(selectedRange)
@@ -319,16 +394,18 @@ export function PositionsTable() {
                 }
             }, 5000)
             return () => clearInterval(interval)
-        } else if (!isConnected || !address) {
-            setPositions([])
-            setOrders([])
-            setTrades([])
-            setAnalytics(null)
         } else {
+            historyRequest.current?.abort()
+            onHoldingsChange(null)
+            setHistoryLoading(false)
+            if (!isConnected || !address) {
+                setLoading(false)
+                setOrders([])
+            }
             setTrades([])
             setAnalytics(null)
         }
-    }, [address, isConnected, isTestnet, selectedRange, hasWalletSession])
+    }, [address, isConnected, selectedRange, hasWalletSession, fetchData, fetchTrades, fetchAnalytics, onHoldingsChange])
 
     const handleClosePosition = async (coin: string, size: string, entryPrice: number) => {
         if (!assetMetadata[coin]) {
@@ -399,6 +476,21 @@ export function PositionsTable() {
         if (value === null) return '-'
         return `${Number.isInteger(value) ? value.toFixed(0) : value.toFixed(2).replace(/\.?0+$/, '')}x`
     }
+
+    const renderAssetButton = (symbol: string, showAsset: () => void, isCurrent?: boolean) => (
+        <button
+            type="button"
+            className="rounded-sm text-cyan-200 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400"
+            aria-label={`Show ${symbol} on chart`}
+            aria-current={isCurrent ? 'true' : undefined}
+            onClick={event => {
+                event.stopPropagation()
+                showAsset()
+            }}
+        >
+            {symbol}
+        </button>
+    )
 
     if (!mounted) return null
 
@@ -492,7 +584,8 @@ export function PositionsTable() {
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody>
-                                        {positions.map((position, index) => {
+                                        {positions.map(position => {
+                                            const showAsset = () => onShowAsset(position.coin)
                                             const size = parseFloat(position.szi)
                                             const isLong = size > 0
                                             const entryPrice = parseFloat(position.entryPx)
@@ -507,9 +600,14 @@ export function PositionsTable() {
                                                 : (margin === 0 ? 0 : (pnl / margin) * 100)
 
                                             return (
-                                                <TableRow key={index} className="border-slate-800 hover:bg-slate-950/50">
+                                                <TableRow
+                                                    key={position.coin}
+                                                    className="cursor-pointer border-slate-800 hover:bg-slate-950/50 data-[state=selected]:bg-slate-800/60"
+                                                    data-state={selectedPair === position.coin ? 'selected' : undefined}
+                                                    onClick={showAsset}
+                                                >
                                                     <TableCell className="font-semibold text-slate-100 text-lg py-4">
-                                                        {position.coin}
+                                                        {renderAssetButton(position.coin, showAsset, selectedPair === position.coin)}
                                                     </TableCell>
                                                     <TableCell className="py-4">
                                                         <Badge
@@ -537,11 +635,12 @@ export function PositionsTable() {
                                                     <TableCell className={`text-right font-mono font-semibold text-base py-4 ${roePct >= 0 ? 'text-green-400' : 'text-red-400'}`}>
                                                         {roePct >= 0 ? '+' : ''}{roePct.toFixed(2)}%
                                                     </TableCell>
-                                                    <TableCell className="text-center py-4">
+                                                    <TableCell className="text-center py-4" onClick={event => event.stopPropagation()}>
                                                         <Button
                                                             variant="ghost"
                                                             size="sm"
                                                             className="h-8 px-3 text-sm hover:bg-red-500/20 hover:text-red-400 text-slate-400"
+                                                            aria-label={`Close ${position.coin} position`}
                                                             onClick={() => handleClosePosition(position.coin, position.szi, entryPrice)}
                                                             disabled={!!actionLoading}
                                                         >
@@ -578,11 +677,16 @@ export function PositionsTable() {
                                     </TableHeader>
                                     <TableBody>
                                         {orders.map((order) => {
+                                            const showAsset = () => onShowAsset(order.coin)
                                             const isCancelling = actionLoading === `cancel-${order.oid}`
                                             return (
-                                                <TableRow key={order.oid} className="border-slate-800 hover:bg-slate-950/50">
+                                                <TableRow
+                                                    key={order.oid}
+                                                    className="cursor-pointer border-slate-800 hover:bg-slate-950/50"
+                                                    onClick={showAsset}
+                                                >
                                                     <TableCell className="font-semibold text-slate-100 text-lg py-4">
-                                                        {order.coin}
+                                                        {renderAssetButton(order.coin, showAsset)}
                                                     </TableCell>
                                                     <TableCell className="py-4">
                                                         <Badge
@@ -607,11 +711,12 @@ export function PositionsTable() {
                                                             {new Date(order.timestamp).toLocaleTimeString()}
                                                         </div>
                                                     </TableCell>
-                                                    <TableCell className="text-center py-4">
+                                                    <TableCell className="text-center py-4" onClick={event => event.stopPropagation()}>
                                                         <Button
                                                             variant="ghost"
                                                             size="sm"
                                                             className="h-8 px-3 text-sm hover:bg-red-500/20 hover:text-red-400 text-slate-400"
+                                                            aria-label={`Cancel ${order.coin} order`}
                                                             onClick={() => handleCancelOrder(order.oid, order.coin)}
                                                             disabled={!!actionLoading}
                                                         >
@@ -645,6 +750,7 @@ export function PositionsTable() {
                                 {trades.map((trade) => {
                                     const isBuy = trade.action === 'buy';
                                     const isClosing = trade.status === 'closed';
+                                    const showAsset = () => onShowAsset(trade.symbol, chartFill(trade));
                                     const accentBorder = isBuy ? 'border-l-4 border-l-emerald-500' : 'border-l-4 border-l-rose-500';
                                     const actionBadgeClass = isBuy
                                         ? 'border-emerald-500/30 text-emerald-300 bg-emerald-500/5'
@@ -664,14 +770,15 @@ export function PositionsTable() {
                                     return (
                                         <div
                                             key={trade.id}
-                                            className={`group relative overflow-hidden rounded-xl border border-slate-800 bg-gradient-to-br from-slate-950/80 to-slate-900/80 p-4 transition-all hover:border-slate-700 hover:from-slate-900 hover:to-slate-900 ${accentBorder}`}
+                                            className={`group relative cursor-pointer overflow-hidden rounded-xl border border-slate-800 bg-gradient-to-br from-slate-950/80 to-slate-900/80 p-4 transition-all hover:border-slate-700 hover:from-slate-900 hover:to-slate-900 ${accentBorder}`}
+                                            onClick={showAsset}
                                         >
                                             <div className="flex items-center justify-between">
                                                 {/* Left: Symbol, Position Side & Action */}
                                                 <div className="flex flex-col gap-1">
                                                     <div className="flex items-center gap-2 flex-wrap">
                                                         <span className="text-xl font-bold text-slate-100 tracking-tight">
-                                                            {trade.symbol}
+                                                            {renderAssetButton(trade.symbol, showAsset)}
                                                         </span>
                                                         <Badge
                                                             variant="outline"

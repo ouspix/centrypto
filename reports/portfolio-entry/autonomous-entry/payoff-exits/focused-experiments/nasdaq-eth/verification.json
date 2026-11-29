@@ -1,0 +1,27 @@
+{
+  "checkpoint_sha256": "8d18a43bb288996ca03c384ce4638a210cd3b5af03fe324f0fc2daed1e394d01",
+  "source_hashes_verified": 11,
+  "original_archive_sha256": "aa266e6254a4cfacc7b37083dd6d04cab4d34f0809264205da79ded0e17ae080",
+  "fit": {
+    "scheduled_exits_checked": 72,
+    "original_run_reconciliation": {
+      "original_eligible": 72,
+      "identical_results": true
+    },
+    "asof_market_input_rows_verified": 72,
+    "qualified_decisions_verified": 72,
+    "priced_fills_verified": 210,
+    "ledger_sha256": "ea2a55431c18a7bf1022e8712338ba8277468231058ad44e219b31cdc22f83d1"
+  },
+  "evaluate": {
+    "scheduled_exits_checked": 180,
+    "original_run_reconciliation": {
+      "original_eligible": 180,
+      "identical_results": true
+    },
+    "asof_market_input_rows_verified": 180,
+    "qualified_decisions_verified": 180,
+    "priced_fills_verified": 590,
+    "ledger_sha256": "ad94d1cf6fbec51dcbec2c325cc060d751eb241e8fc8dc80b0f9225237cd0d29"
+  }
+}

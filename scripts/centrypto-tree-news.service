@@ -1,0 +1,14 @@
+[Unit]
+Description=Centrypto Tree News stream
+
+[Service]
+Type=simple
+WorkingDirectory=/srv/centrypto-checkpoint
+Environment=DOTENV_CONFIG_PATH=.env.local
+ExecStart=/usr/bin/flock --nonblock --no-fork %t/centrypto-tree-news.lock /usr/local/bin/node --import tsx -r dotenv/config scripts/start_tree_news.ts
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=default.target

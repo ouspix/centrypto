@@ -1,5 +1,8 @@
 import catalog from "@/config/news-sources.json";
 
+export const TREE_NEWS_URL = "https://news.treeofalpha.com/";
+export const TREE_NEWS_INSTANCE = "tree-news";
+
 export type SourceProfile = {
     publisher: string;
     language: string;

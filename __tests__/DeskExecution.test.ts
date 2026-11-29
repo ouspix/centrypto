@@ -225,6 +225,43 @@ afterEach(async () => {
     await fs.rm(dir, { recursive: true, force: true });
 });
 describe("autonomous desk execution", () => {
+    it("checks joint exposure again before signing, allows exits without a shock profile and records actual exit timing", async () => {
+        const profile = (coin:string) => ({coin,asOf:Math.floor(Date.now()/300000)*300000,samples:2016,btcBeta:1,ethBeta:1,rally:.02,drop:.02});
+        await db.deskBook.update({where:{id:book.id},data:{mandateJson:JSON.stringify({...mandate,maxRiskPerTradeUsd:14,costAllowanceBps:50})}});
+        for (const [key,kind,data] of [
+            ["shared-market-shock:v1","market_shock_policy",{shockFraction:.05}],
+            ["market-shock-profile:"+perp.coin,"market_shock_profile",profile(perp.coin)],
+            ["market-shock-profile:BTC","market_shock_profile",profile("BTC")],
+        ] as const) await db.deskRecord.create({data:{bookId:book.id,key,kind,role:kind==="market_shock_policy"?"operator":"host",dataJson:JSON.stringify(data)}});
+        expect((await engine.preview(book.id,buy())).sharedShock?.budgetUsd).toBe(14);
+        const original = fixture.venue.account;
+        fixture.beforeSign = async () => {
+            fixture.venue.account = async (...args) => {
+                const a = await original(...args);
+                return {...a,positions:new Map(a.positions).set("perp:BTC",1),marks:new Map(a.marks).set("testnet:perp:BTC",100)};
+            };
+        };
+        const denied = await engine.execute(book.id,"joint-too-large",buy());
+        expect(denied.reason).toMatch(/shared market shock/i);
+        expect(fixture.actions).toHaveLength(0);
+        fixture.beforeSign = undefined;
+        fixture.venue.account = original;
+        await engine.execute(book.id,"room-to-buy",buy());
+        await engine.reconcile(book.id);
+        await db.deskRecord.deleteMany({where:{bookId:book.id,kind:"market_shock_profile"}});
+        const shift = await db.deskShift.create({data:{bookId:book.id,version:1,mode:"live",status:"running",briefJson:"{}"}});
+        const declared = await db.deskRecord.create({data:{bookId:book.id,shiftId:shift.id,key:"lead-choice",kind:"tool",role:"lead",
+            dataJson:JSON.stringify({name:"record_candidate_comparison",args:{portfolioChoice:{holdingInstrumentId:perp.id,choice:"exit_to_cash"}}})}});
+        const decision = await db.deskRecord.create({data:{bookId:book.id,key:"actual-exit",kind:"portfolio_comparison",
+            role:"lead",dataJson:JSON.stringify({holdingInstrumentId:perp.id,choice:"exit_to_cash",mode:"live"})}});
+        await engine.execute(book.id,"cash-now",{instrumentId:perp.id,side:"sell",quantity:2,reduceOnly:true,limitPrice:100,thesis:"Close the owned position"});
+        await engine.reconcile(book.id);
+        await engine.reconcile(book.id);
+        const receipts = await db.deskRecord.findMany({where:{bookId:book.id,kind:"exit_timing"}});
+        expect(receipts).toHaveLength(1);
+        expect(JSON.parse(receipts[0].dataJson)).toMatchObject({quantity:-2,decisions:[{recordId:decision.id}],
+            declaredExits:[{recordId:declared.id}],firstDeclaredExitToFillMs:expect.any(Number),firstDecisionToFillMs:expect.any(Number)});
+    });
     it("requires an allocation for preview and submission, persists its origin, and leaves reductions available", async () => {
         const order = { ...buy(), strategyVersion: "desk-discretionary-1", proposalKey: "allocation-test", maxHoldHours: 2,
             entryExpiresAt: new Date(Date.now() + 60000).toISOString() };
@@ -407,6 +444,30 @@ describe("autonomous desk execution", () => {
         expect((await engine.execute(book.id,"partial-ioc",{...buy(),takeProfitPrice:104})).id).toBe(entry.id);
         expect(fixture.actions).toHaveLength(actions);
     });
+    it("settles a decimal split close only after both fills, including on restart", async () => {
+        fixture.bid = 1;
+        fixture.ask = 1.0004;
+        const entry = {...buy(), quantity:240.1, limitPrice:1.0005, stopPrice:.98};
+        await engine.execute(book.id, "decimal-entry", entry);
+        await engine.reconcile(book.id);
+        fixture.withholdFills = true;
+        const close = await engine.execute(book.id, "decimal-close", {...entry, side:"sell", reduceOnly:true, limitPrice:1, stopPrice:undefined});
+        const fill = fixture.fills.pop()!;
+        fixture.fills.push({...fill, sz:"24.8"});
+        fixture.withholdFills = false;
+        const writes = fixture.actions.length;
+        await engine.reconcile(book.id);
+        expect(await db.deskIntent.findUniqueOrThrow({where:{id:close.id}})).toMatchObject({state:"settling",filledQty:24.8});
+        fixture.fills.push({...fill, tid:fill.tid+1000, sz:"215.3"});
+        engine = new DeskExecution(db, fixture.venue);
+        await engine.reconcile(book.id);
+        await engine.reconcile(book.id);
+        expect(await db.deskIntent.count({where:{id:close.id,state:"filled",filledQty:240.1,reservedUsd:0}})).toBe(1);
+        expect(await db.deskCashFlow.count({where:{intentId:close.id,kind:"fill"}})).toBe(2);
+        const receipt = await db.deskRecord.findUniqueOrThrow({where:{bookId_key:{bookId:book.id,key:"settlement:"+close.id}}});
+        expect(JSON.parse(receipt.dataJson)).toMatchObject({executedQuantity:240.1,unfilledQuantity:0});
+        expect(fixture.actions).toHaveLength(writes);
+    });
     it("retains reservations until delayed terminal fills are journaled and recovers beyond the rolling window",async()=>{
         fixture.partial=true;fixture.partialStatus="filled";fixture.withholdFills=true;
         const entry=await engine.execute(book.id,"delayed-partial",buy());
@@ -434,6 +495,57 @@ describe("autonomous desk execution", () => {
         expect(await db.deskIntent.findUniqueOrThrow({where:{id:entry.id}})).toMatchObject({state:"unknown",reservedUsd:expect.any(Number)});
         expect((await db.deskIntent.findUniqueOrThrow({where:{id:entry.id}})).reservedUsd).toBeGreaterThan(0);
     });
+    it.each(["target", "stop", "foreign-position", "foreign-order", "reserved", "other-suspension",
+        "missing-entry-fill", "wrong-child", "wrong-quantity", "not-reduce-only", "nonterminal"])(
+        "verifies a journaled bracket close across restart (%s)", async condition => {
+            const entry = await engine.execute(book.id, "bracket", { ...buy(), takeProfitPrice: 104 });
+            await engine.reconcile(book.id);
+            const where = { bookId: book.id, instrumentId: perp.id };
+            const child = condition === "stop" ? entry.stopCloid! : entry.targetCloid!;
+            const oid = 500;
+            const price = condition === "stop" ? 98 : 104;
+            fixture.pos.clear();
+            // The venue snapshot is flat one poll before the trade history catches up.
+            await engine.reconcile(book.id);
+            expect(await db.deskInventory.findFirstOrThrow({ where })).toMatchObject({ quantity: 2, suspended: true });
+            const time = Date.now();
+            const receipt = { oid: String(oid), cloid: child, coin: perp.coin, side: "A" as const, status: "filled",
+                reduceOnly: true, originalQuantity: 2, remainingQuantity: 0, statusTimestamp: time };
+            fixture.statuses.set(oid, receipt);
+            fixture.fills.push(...[0.5, 1.5].map((size, index) => ({ ...fixture.fills[0], oid, tid: 501 + index,
+                time, side: "A" as const, px: String(price), sz: String(size) })));
+            fixture.open = [{ coin: perp.coin, oid: 499, side: "A", sz: "2", limitPx: "98", reduceOnly: true }];
+            const actions = fixture.actions.length;
+            await engine.reconcile(book.id);
+            const before = await db.deskInventory.findFirstOrThrow({ where });
+            expect(before).toMatchObject({ quantity: 0, suspended: true });
+            expect(await db.deskCashFlow.count({ where: { ...where, kind: "protection" } })).toBe(2);
+            fixture.withholdFills = true; // Only durable fills are available to the next worker.
+            if (condition !== "foreign-order") fixture.open = [];
+            if (condition === "foreign-position") fixture.pos.set(positionKey(perp), 0.5);
+            if (condition === "reserved") await db.deskIntent.update({ where: { id: entry.id }, data: { reservedUsd: 1 } });
+            if (condition === "other-suspension") await db.deskInventory.update({ where: { id: before.id }, data: { reason: "Operator hold" } });
+            if (condition === "missing-entry-fill") await db.deskCashFlow.deleteMany({ where: { ...where, kind: "fill" } });
+            if (condition === "wrong-child") receipt.cloid = "foreign";
+            if (condition === "wrong-quantity") receipt.remainingQuantity = 1;
+            if (condition === "not-reduce-only") receipt.reduceOnly = false;
+            if (condition === "nonterminal") receipt.status = "open";
+
+            engine = new DeskExecution(db, fixture.venue);
+            await engine.reconcile(book.id);
+            await engine.reconcile(book.id);
+            const repaired = condition === "stop" || condition === "target";
+            const after = await db.deskInventory.findFirstOrThrow({ where });
+            expect(after).toMatchObject({ quantity: 0, suspended: !repaired, realizedUsd: before.realizedUsd });
+            expect(await db.deskRecord.count({ where: { bookId: book.id, kind: "inventory_reconciliation" } })).toBe(repaired ? 1 : 0);
+            if (repaired) {
+                const audit = await db.deskRecord.findFirstOrThrow({ where: { bookId: book.id, kind: "inventory_reconciliation" } });
+                expect(JSON.parse(audit.dataJson)).toMatchObject({ intentId: entry.id, protectionCloid: child, protectionOid: String(oid), executedQuantity: 2 });
+                expect(await db.deskCashFlow.count({ where })).toBe(3);
+                expect(after.reason).toBeNull();
+            }
+            expect(fixture.actions).toHaveLength(actions);
+        });
     it.each(["repair", "foreign-position", "foreign-order", "other-suspension", "missing-close-flow"])(
         "reconciles a suspended flat close only with complete proof (%s)", async condition => {
             await engine.execute(book.id, "entry", buy());
@@ -474,6 +586,48 @@ describe("autonomous desk execution", () => {
         expect((await db.deskIntent.findUniqueOrThrow({where:{id:pending.id}})).reservedUsd).toBe(100);
         await db.deskIntent.update({where:{id:pending.id},data:{requestJson:"{}"}});
         await expect(engine.preview(book.id,plan)).rejects.toThrow(/Aggregate open risk/);
+        expect(fixture.actions).toHaveLength(0);
+    });
+    it.each(["buy", "sell"] as const)("applies the depth minimum to the %s entry side without imposing it on the future exit", async side => {
+        await db.deskBook.update({ where: { id: book.id }, data: { mandateJson: JSON.stringify({ ...mandate, minDepthUsd: 2500 }) } });
+        let entrySufficient = true;
+        fixture.venue.book = async () => ({
+            time: Date.now(),
+            levels: [
+                [{ px: String(fixture.bid), sz: side === "sell" && entrySufficient ? "30" : "12.33" }],
+                [{ px: String(fixture.ask), sz: side === "buy" && entrySufficient ? "30" : "12.33" }],
+            ],
+        });
+        const order = { ...buy(), side, limitPrice: side === "buy" ? 100.05 : 100, stopPrice: side === "buy" ? 98 : 102 };
+        expect((await engine.preview(book.id, order)).quantity).toBe(2);
+        entrySufficient = false;
+        await expect(engine.preview(book.id, order)).rejects.toThrow(/executable depth/);
+        expect(fixture.actions).toHaveLength(0);
+    });
+    it.each(["buy", "sell"] as const)("measures only executable %s levels at the wire limit and preserves the price on retry", async side => {
+        const order = { ...buy(), side, limitPrice: side === "buy" ? 100.05 : 99.99, stopPrice: side === "buy" ? 98 : 102 };
+        fixture.venue.book = async () => ({ time: Date.now(), levels: [
+            [{ px: "100", sz: "0.5" }, { px: "99.99", sz: "0.25" }, { px: "99.98", sz: "100" }],
+            [{ px: "100.04", sz: "0.5" }, { px: "100.05", sz: "0.25" }, { px: "100.06", sz: "100" }],
+        ] });
+        expect((await engine.preview(book.id, order)).limitDepth).toEqual({ status: "partial", availableQuantity: .75, fillableQuantity: .75 });
+        const priced = await engine.previewEntrySize(book.id,order);
+        expect(priced).toMatchObject({quantity:.75,status:"partial"});
+        expect(priced.average).toBeCloseTo(side === "buy" ? (100.04*.5+100.05*.25)/.75 : (100*.5+99.99*.25)/.75);
+        expect(await db.deskIntent.count({where:{bookId:book.id}})).toBe(0);
+        expect((await engine.preview(book.id, { ...order, quantity: .6 })).limitDepth).toMatchObject({ status: "full", fillableQuantity: .6 });
+        const blocked = { ...order, limitPrice: side === "buy" ? 100.03 : 100.01 };
+        expect((await engine.preview(book.id, blocked)).limitDepth).toEqual({ status: "price_blocked", availableQuantity: 0, fillableQuantity: 0 });
+        const result = await engine.execute(book.id, "blocked", blocked);
+        expect(result).toMatchObject({ state: "rejected", filledQty: 0, reservedUsd: 0, reason: expect.stringContaining("Price blocked") });
+        expect((await engine.execute(book.id, "blocked", blocked)).id).toBe(result.id);
+        expect(fixture.actions).toHaveLength(0);
+    });
+    it("checks the limit again when the ask moves between preparation and signing", async () => {
+        expect((await engine.preview(book.id, buy())).limitDepth?.status).toBe("full");
+        fixture.beforeSign = async () => { fixture.ask = 100.06; };
+        const result = await engine.execute(book.id, "moved", buy());
+        expect(result).toMatchObject({ state: "rejected", filledQty: 0, reason: expect.stringContaining("current ask 100.06") });
         expect(fixture.actions).toHaveLength(0);
     });
     it("rejects mandate breaches, stale quotes and foreign positions before signing", async () => {

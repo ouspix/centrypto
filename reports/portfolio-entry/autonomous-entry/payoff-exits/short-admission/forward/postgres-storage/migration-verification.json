@@ -1,0 +1,21 @@
+{
+  "historical": {
+    "sha256": "18219c8c1bfd453b824a8ce36b108d98e4671a55d068d167baf261729d243909",
+    "sources": {
+      "candle_asof": 403580,
+      "candle_observed": 403612,
+      "gal_attempt": 9627,
+      "gal_success": 353,
+      "native_mark_oracle": 15981
+    },
+    "rows": 833153
+  },
+  "projected_live_latest_receipt_ms": {
+    "native_mark_oracle": 1795954588627,
+    "candle_asof": 1795954500361,
+    "candle_observed": 1795954500361
+  },
+  "mirrored_settlements": 30967,
+  "pending_export": 0,
+  "verified_at_ms": 1795954594889
+}

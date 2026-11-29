@@ -1,4 +1,4 @@
-export const NEWS_ADAPTERS = ["x", "reddit", "discord", "telegram", "article", "rss"] as const;
+export const NEWS_ADAPTERS = ["x", "reddit", "discord", "telegram", "article", "rss", "tree-news"] as const;
 export type NewsAdapter = typeof NEWS_ADAPTERS[number];
 export type CoverageStatus = "healthy" | "incomplete" | "pending" | "unavailable" | "no_sources";
 export type NewsRelation = "direct" | "indirect" | "venue" | "collateral" | "market" | "unresolved";

@@ -1,4 +1,5 @@
-import type { PrismaClient, DeskBook, DeskIntent } from "@prisma/client";
+import type { Prisma, PrismaClient, DeskBook, DeskIntent, DeskInventory } from "@prisma/client";
+import { recordExitTiming } from "./exit-timing";
 import type { DeskInstrument } from "./instruments";
 import { finite, positive, positionKey, fx, type DeskAccount, type DeskVenue, type VenueStatus } from "./execution-types";
 import { inventoryAfter, LIVE_ORDER_STATES } from "./execution-risk";
@@ -8,6 +9,7 @@ export function keyed(bookId: string, instrumentId: string) {
     return { bookId_instrumentId: { bookId, instrumentId } };
 }
 const active = (i: DeskIntent) => LIVE_ORDER_STATES.includes(i.state);
+const inventoryMismatch = "Exchange inventory differs from desk ledger";
 const terminalStatus=(status:string)=>status==="filled"||status==="canceled"||status==="rejected"||status==="scheduledCancel"||/^(?:margin|vaultWithdrawal|openInterestCap|selfTrade|reduceOnly|siblingFilled|delisted|liquidated)Canceled$/.test(status)||/^(?:tick|minTradeNtl|perpMargin|reduceOnly|badAloPx|iocCancel|badTriggerPx|marketOrderNoLiquidity|positionIncreaseAtOpenInterestCap|positionFlipAtOpenInterestCap|tooAggressiveAtOpenInterestCap|openInterestIncrease|insufficientSpotBalance|oracle|perpMaxPosition)Rejected$/.test(status);
 /** A terminal IOC may report filled with a nonzero canceled remainder. */
 function terminalFilledQuantity(order:DeskIntent,status:NonNullable<VenueStatus>,through:number){
@@ -17,6 +19,62 @@ function terminalFilledQuantity(order:DeskIntent,status:NonNullable<VenueStatus>
     if(original===undefined||remaining===undefined)return status.status==="filled"?order.quantity:null;
     if(!Number.isFinite(original)||!Number.isFinite(remaining)||original<=0||remaining<0||remaining>original||Math.abs(original-order.quantity)>Math.max(1e-9,order.quantity*1e-9))return null;
     return original-remaining;
+}
+
+async function clearFlatMismatch(tx: Prisma.TransactionClient, inventory: DeskInventory, key: string,
+    evidence: { intentId: string; executedQuantity: number; proof: string; protectionOid?: string; protectionCloid?: string }) {
+    const cleared = await tx.deskInventory.updateMany({
+        where: { id: inventory.id, since: inventory.since, quantity: 0, suspended: true, reason: inventoryMismatch, updatedAt: inventory.updatedAt },
+        data: { suspended: false, reason: null },
+    });
+    if (cleared.count) {
+        const { bookId, instrumentId } = inventory;
+        await tx.deskRecord.upsert({ where: { bookId_key: { bookId, key } }, create: { bookId, key, kind: "inventory_reconciliation", role: "host",
+            dataJson: JSON.stringify({ instrumentId, priorReason: inventory.reason, quantity: 0, venueQuantity: 0,
+                ...evidence, reconciledAt: new Date().toISOString() }) }, update: {} });
+    }
+    return cleared.count > 0;
+}
+
+// Bracket fills belong to an already settled entry. They never pass through the
+// active-intent settlement loop, including when a worker restarts after the fill.
+async function reconcileBracketClose(db: PrismaClient, venue: DeskVenue, book: DeskBook, inventory: DeskInventory,
+    instrument: DeskInstrument, orders: DeskIntent[], through: number) {
+    const { bookId, instrumentId, since } = inventory;
+    if (orders.some(o => o.instrumentId === instrumentId && (active(o) || o.reservedUsd > 0))) return;
+    const flows = await db.deskCashFlow.findMany({ where: { bookId, instrumentId, occurredAt: { gte: since },
+        kind: { in: ["fill", "protection"] } }, orderBy: [{ occurredAt: "asc" }, { kind: "asc" }, { venueKey: "asc" }] });
+    const opening = flows[0], close = flows.at(-1);
+    if (!opening || opening.kind !== "fill" || +opening.occurredAt !== +since || close?.kind !== "protection" ||
+        +close.occurredAt > through || flows.some(f => !f.intentId) ||
+        Math.abs(flows.reduce((sum, f) => sum + f.quantity, 0)) > 1e-9) return;
+
+    const parent = orders.find(o => o.id === close.intentId && o.instrumentId === instrumentId);
+    const oid = Number(close.venueKey.split(":").at(-1));
+    if (!parent || !Number.isSafeInteger(oid) || oid <= 0) return;
+    // A historical receipt can be unavailable while other instruments still need protection.
+    const status = await venue.status(book, oid).catch(() => null);
+    const protectionCloid = status?.cloid;
+    if (!status || !protectionCloid || ![parent.stopCloid, parent.targetCloid].includes(protectionCloid) ||
+        status.oid !== String(oid) || status.coin !== instrument.coin || status.reduceOnly !== true ||
+        status.side !== (parent.side === "buy" ? "A" : "B") || !terminalStatus(status.status) ||
+        status.statusTimestamp === undefined || status.statusTimestamp < +close.occurredAt || status.statusTimestamp > through) return;
+    const childFills = flows.filter(f => f.kind === "protection" && f.intentId === parent.id && f.venueKey.endsWith(":" + oid));
+    const executedQuantity = childFills.reduce((sum, f) => sum + Math.abs(f.quantity), 0);
+    const { originalQuantity, remainingQuantity } = status;
+    if (originalQuantity === undefined || remainingQuantity === undefined || remainingQuantity < 0 ||
+        !(originalQuantity > remainingQuantity) || Math.abs(originalQuantity - remainingQuantity - executedQuantity) > 1e-9 ||
+        childFills.some(f => Math.sign(f.quantity) !== (status.side === "B" ? 1 : -1))) return;
+
+    await db.$transaction(async tx => {
+        const pending = await tx.deskIntent.count({ where: { bookId, instrumentId,
+            OR: [{ state: { in: LIVE_ORDER_STATES } }, { reservedUsd: { gt: 0 } }] } });
+        if (pending) return;
+        await clearFlatMismatch(tx, inventory, "flat-reconciliation:protection:" + close.venueKey, {
+            intentId: parent.id, protectionOid: status.oid, protectionCloid, executedQuantity,
+            proof: "Terminal reduce-only bracket order matched to signed fills, balanced episode, flat venue and ledger, no open orders or pending intents.",
+        });
+    });
 }
 export async function syncLedger(db: PrismaClient, venue: DeskVenue, book: DeskBook, instruments: DeskInstrument[]) {
     const bookId = book.id,
@@ -184,6 +242,10 @@ export async function syncLedger(db: PrismaClient, venue: DeskVenue, book: DeskB
                 },
             });
             const request = JSON.parse(order.requestJson);
+            if (inv && inv.quantity * signed < 0) {
+                await recordExitTiming(tx, {bookId, instrumentId:i.id, venueKey, intentId:order.id, since:inv.since,
+                    filledAt:new Date(time), quantity:signed, price:px, feeUsd:fee*rate, protection:isChild});
+            }
             if(!inv?.quantity && next.quantity && request.strategyVersion && request.maxHoldHours){
                 const key=`position-plan:${i.id}`;
                 const dataJson=JSON.stringify({instrumentId:i.id,strategyVersion:request.strategyVersion,proposalKey:request.proposalKey,openedAt:new Date(time).toISOString(),maxHoldUntil:new Date(time+request.maxHoldHours*3600000).toISOString(),intentId:order.id});
@@ -220,13 +282,18 @@ export async function syncLedger(db: PrismaClient, venue: DeskVenue, book: DeskB
         const status=statuses.get(old.id),expected=status?terminalFilledQuantity(old,status,end):null;
         if(expected===null||!status||account.openOrders.some(o=>String(o.oid)===status.oid||o.cloid===old.cloid))continue;
         const current=await db.deskIntent.findUniqueOrThrow({where:{id:old.id}}),instrument=instruments.find(i=>i.id===old.instrumentId);
-        if(!instrument||Math.abs(current.filledQty-expected)>Math.max(1e-9,old.quantity*1e-9))continue;
+        if (!instrument) continue;
+        const confirmedQty = Number(expected.toFixed(instrument.szDecimals));
+        // A split fill can round differently in Postgres and the Prisma Float decoder.
+        // Use the same sub-lot interval for the proof and its conditional write.
+        const tolerance = Math.min(Math.max(1e-9, old.quantity * 1e-9), 0.25 * 10 ** -instrument.szDecimals);
+        if (Math.abs(expected - confirmedQty) > tolerance || Math.abs(current.filledQty - confirmedQty) > tolerance) continue;
         const inventory=await db.deskInventory.findUnique({where:keyed(bookId,old.instrumentId)}),live=account.positions.get(positionKey(instrument))??0;
         if(Math.abs((inventory?.quantity??0)-live)>Math.max(1e-9,Math.abs(live)*1e-9))continue;
         // A delayed close can be journaled after an earlier account/ledger mismatch.
         // Only repair that specific suspension with a terminal, fully journaled
         // reduce-only close, exact flat agreement and no remaining venue orders.
-        const repairFlat = inventory?.suspended && inventory.reason === "Exchange inventory differs from desk ledger" &&
+        const repairFlat = inventory?.suspended && inventory.reason === inventoryMismatch &&
             inventory.quantity === 0 && live === 0 && expected > 0 && JSON.parse(old.requestJson).reduceOnly === true &&
             !account.openOrders.some(o => o.coin === instrument.coin) &&
             !orders.some(o => o.id !== old.id && o.instrumentId === old.instrumentId && active(o));
@@ -237,21 +304,20 @@ export async function syncLedger(db: PrismaClient, venue: DeskVenue, book: DeskB
                     occurredAt: { gte: inventory.since }, kind: { in: ["fill", "protection"] } } });
                 const closeQty = flows.filter(f => f.intentId === old.id && f.kind === "fill").reduce((n, f) => n + Math.abs(f.quantity), 0);
                 if (Math.abs(closeQty - expected) > 1e-9 || Math.abs(flows.reduce((n, f) => n + f.quantity, 0)) > 1e-9) return;
-                const cleared = await tx.deskInventory.updateMany({ where: { id: inventory.id, quantity: 0,
-                    suspended: true, reason: inventory.reason, updatedAt: inventory.updatedAt },
-                    data: { suspended: false, reason: null } });
-                if (!cleared.count) return;
-                await tx.deskRecord.upsert({ where: { bookId_key: { bookId, key: "flat-reconciliation:" + old.id } },
-                    create: { bookId, key: "flat-reconciliation:" + old.id, kind: "inventory_reconciliation", role: "host",
-                        dataJson: JSON.stringify({ instrumentId: old.instrumentId, intentId: old.id,
-                            priorReason: inventory.reason, quantity: 0, venueQuantity: 0, executedQuantity: closeQty,
-                            proof: "Terminal reduce-only close, exact journaled fills, balanced episode, flat venue and ledger, no open venue orders or other active intents.",
-                            reconciledAt: new Date().toISOString() }) }, update: {} });
+                const cleared = await clearFlatMismatch(tx, inventory, "flat-reconciliation:" + old.id, {
+                    intentId: old.id, executedQuantity: closeQty,
+                    proof: "Terminal reduce-only close, exact journaled fills, balanced episode, flat venue and ledger, no open venue orders or other active intents.",
+                });
+                if (!cleared) return;
             }
-            const changed=await tx.deskIntent.updateMany({where:{id:old.id,state:"settling",filledQty:current.filledQty},
-                data:{state:status.status==="filled"?"filled":"terminal",reservedUsd:0}});
+            const changed = await tx.deskIntent.updateMany({
+                where: {id:old.id, state:"settling", updatedAt:current.updatedAt,
+                    filledQty:{gte:confirmedQty - tolerance, lte:confirmedQty + tolerance}},
+                data: {state:status.status === "filled" ? "filled" : "terminal", filledQty:confirmedQty, reservedUsd:0},
+            });
+            if (!changed.count && repairFlat) throw new Error("Close changed during flat inventory reconciliation. Retry from fresh state.");
             if(changed.count)await tx.deskRecord.upsert({where:{bookId_key:{bookId,key:"settlement:"+old.id}},
-                create:{bookId,key:"settlement:"+old.id,kind:"order_reconciliation",role:"host",dataJson:JSON.stringify({intentId:old.id,oid:status.oid,venueStatus:status.status,venueStatusAt:status.statusTimestamp??null,requestedQuantity:old.quantity,executedQuantity:current.filledQty,unfilledQuantity:old.quantity-current.filledQty,releasedReservationUsd:current.reservedUsd,reconciledAt:new Date().toISOString(),proof:"Terminal venue status; exact journaled executed quantity; no live entry order; account and owned inventory agree. No exchange write."})},update:{}});
+                create:{bookId,key:"settlement:"+old.id,kind:"order_reconciliation",role:"host",dataJson:JSON.stringify({intentId:old.id,oid:status.oid,venueStatus:status.status,venueStatusAt:status.statusTimestamp??null,requestedQuantity:old.quantity,executedQuantity:confirmedQty,unfilledQuantity:Number((old.quantity-confirmedQty).toFixed(instrument.szDecimals)),releasedReservationUsd:current.reservedUsd,reconciledAt:new Date().toISOString(),proof:"Terminal venue status; exact journaled executed quantity; no live entry order; account and owned inventory agree. No exchange write."})},update:{}});
         });
     }
     for (const order of orders) await reconcileAbsentSubmission(db, venue, book, instruments, order);
@@ -265,10 +331,13 @@ export async function syncLedger(db: PrismaClient, venue: DeskVenue, book: DeskB
         const i = instruments.find((v) => v.id === inv.instrumentId);
         if (!i) throw new Error("Unresolved held instrument " + inv.instrumentId);
         const qty = account.positions.get(positionKey(i)) ?? 0;
-        if (Math.abs(qty - inv.quantity) > Math.max(1e-9, Math.abs(qty) * 1e-9))
-            await db.deskInventory.update({
-                where: { id: inv.id },
-                data: { suspended: true, reason: "Exchange inventory differs from desk ledger" },
+        if (inv.suspended && inv.reason === inventoryMismatch && inv.quantity === 0 && qty === 0 &&
+            i.kind === "perp" && !account.openOrders.some(o => o.coin === i.coin))
+            await reconcileBracketClose(db, venue, book, inv, i, orders, end);
+        if (!inv.suspended && Math.abs(qty - inv.quantity) > Math.max(1e-9, Math.abs(qty) * 1e-9))
+            await db.deskInventory.updateMany({
+                where: { id: inv.id, suspended: false, updatedAt: inv.updatedAt },
+                data: { suspended: true, reason: inventoryMismatch },
             });
         const usdMark = positive(account.marks.get(i.id), "held instrument mark") * fx(i, account);
         deskGrossUsd += Math.abs(qty) * usdMark;

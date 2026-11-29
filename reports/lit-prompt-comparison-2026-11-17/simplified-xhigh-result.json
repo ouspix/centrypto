@@ -1,0 +1,86 @@
+{
+  "label": "simplified-xhigh",
+  "model": "gpt-6.1-sol",
+  "effort": "xhigh",
+  "inputSha256": "caaf8f9dfe96a836467bd2044153c625c84371a657ae723e700e5ac48c506680",
+  "promptSha256": "6dea0c8e77d452177e062e875b3c9874c2d5240e6b8505cbef1e93afccf04677",
+  "toolDefinitionsSha256": "07415d858f97728b25fdfb9ada69853135238631357d10d94d6e16c54d4ffb9d",
+  "runtimeBundleSha256": "b18fbf5d441c13c665f57b10cc1b9be04a8fb8aafdb9801364917245f0bbd97e",
+  "comparison": "Same frozen input, prompt, schema, tool definitions, archive dispatch and runtime bundle as simplified medium. Only effort changed.",
+  "startedAt": "2026-11-17T06:48:59.874Z",
+  "elapsedMs": 109286,
+  "calls": [
+    {
+      "tool": "trade_plan",
+      "args": {
+        "proposalKey": "lit-compression-20261117-0412"
+      },
+      "source": "recorded"
+    },
+    {
+      "tool": "market_history",
+      "args": {
+        "instrumentId": "mainnet:perp:LIT",
+        "interval": "15m",
+        "since": "2026-11-16T22:00:00Z",
+        "decisionLevels": [
+          {
+            "label": "retention",
+            "price": 3.03
+          },
+          {
+            "label": "weakening",
+            "price": 2.9883
+          },
+          {
+            "label": "failure",
+            "price": 2.914
+          }
+        ]
+      },
+      "source": "recorded"
+    },
+    {
+      "tool": "transaction_cost",
+      "args": {
+        "instrumentId": "mainnet:perp:LIT",
+        "quantity": 100,
+        "side": "buy"
+      },
+      "source": "unavailable"
+    },
+    {
+      "tool": "funding_and_basis",
+      "args": {
+        "instrumentId": "mainnet:perp:LIT",
+        "purpose": "decision_research",
+        "question": "At the historical 04:30 UTC review, does funding materially change the economics of a three-hour LIT breakout long?",
+        "includeBasis": false
+      },
+      "source": "unavailable"
+    },
+    {
+      "tool": "sentiment_snapshot",
+      "args": {
+        "instrumentId": "mainnet:perp:LIT"
+      },
+      "source": "unavailable"
+    }
+  ],
+  "answer": {
+    "decision": "pass",
+    "testResult": "Met, without revising the test: the 04:00–04:15 and 04:15–04:30 UTC candles closed at 3.0373 and 3.0327, both above fixed 3.03. The saved thesis is acceptance-driven continuation over three hours after entry. Sustained loss of 2.9883 weakens it; loss of 2.914 defeats recovery. The assessment deadline remains 06:15 UTC. Confirmation required an economic review, not automatic entry.",
+    "decisiveEvidence": "At 04:30:16 UTC, executable bid/ask was 3.0306/3.0316: retention still held, although narrowly. The retreat from 3.0504 reduces evidence of immediate propagation but does not erase two completed closes. Volume fell from 198,708 to 112,937, yet both exceeded the preceding 61,266 and 58,365; unsigned volume cannot establish buyer intent. Unlike the failed 00:15 range-top attempt, acceptance has survived the next candle. Nevertheless, the observed high offers only 62 bps from the current ask versus 143 bps to weakening. A worthwhile three-hour trade therefore depends on further extension whose magnitude remains unsupported.",
+    "strongestCounterargument": "The chosen confirmation succeeded and entry is approximately 40 bps cheaper than the original 3.0437 reference. A retreat toward the breakout level can offer an attractive entry before continuation. Passing could miss that move. My objection is the uncertain remaining extension, rather than a claim that this brief retreat or lower volume proves failure.",
+    "payoff": "At an illustrative 100 LIT, entry costs $303.16. A proposed protective exit at the measured 2.9883 pivot risks $4.33 gross; this deliberately exits at weakening rather than waiting for full thesis defeat. Adding the mandate’s conservative 50-bps sizing allowance gives $5.85 risk, below $6.225 and the $500 cap. A return to 3.0504 earns $1.88 gross; illustrative 3.08 earns $4.84, but no measured evidence supports that extension as a target. A gap to 2.914 loses $11.76 gross despite the proposed stop. Spread is 3.30 bps; observed ask/bid depth of $34,435/$18,807 exceeds requirements, with sufficient top-level size for 100 LIT. Fees, funding, future exit slippage, catalyst coverage and scenario probabilities are unknown because archived follow-up reads were unavailable. The 50-bps allowance is not an estimated transaction cost. Actual entry still requires current exposure, daily-loss, sizing and execution checks.",
+    "decisionBoundary": "Reconsider before 06:15 UTC if acceptance propagates through 3.0504 and a fresh executable quote leaves credible extension economics relative to the unchanged invalidation levels, with costs and event risks checked. This would be new evidence of propagation, not a replacement for the already-met retention test. Retaining cash sacrifices possible early continuation."
+  },
+  "usage": {
+    "totalTokens": 94755,
+    "inputTokens": 92523,
+    "cachedInputTokens": 67712,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 2232,
+    "reasoningOutputTokens": 1100
+  }
+}

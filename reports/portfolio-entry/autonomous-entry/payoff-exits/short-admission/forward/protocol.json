@@ -1,0 +1,12 @@
+{
+  "entry_start": "2026-12-01T00:00:00+00:00",
+  "entry_end": "2027-03-01T00:00:00+00:00",
+  "valuation": "2027-03-02T00:05:00+00:00",
+  "collect_until": "2027-03-03T00:05:00+00:00",
+  "checkpoint": "0ea9c07a4e58ac8a5bfc0f5769a873d0807866672c9d0d1d1cb9e5571b8229f4",
+  "matched_exposure_tolerance": 0.2,
+  "mark_max_gap_seconds": 20,
+  "oracle_max_delay_seconds": 15,
+  "min_priced_position_fraction": 0.95,
+  "min_news_covered_decision_fraction": 0.9
+}

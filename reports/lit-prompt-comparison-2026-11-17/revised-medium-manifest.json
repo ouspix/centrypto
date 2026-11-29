@@ -1,0 +1,11 @@
+{
+  "label": "revised-medium",
+  "model": "gpt-6.1-sol",
+  "effort": "medium",
+  "inputSha256": "caaf8f9dfe96a836467bd2044153c625c84371a657ae723e700e5ac48c506680",
+  "promptSha256": "f16fcc563260cadbd3fc483c60f3131525b1306202c203c160ca6d3c39724fe8",
+  "toolDefinitionsSha256": "07415d858f97728b25fdfb9ada69853135238631357d10d94d6e16c54d4ffb9d",
+  "runtimeBundleSha256": "b18fbf5d441c13c665f57b10cc1b9be04a8fb8aafdb9801364917245f0bbd97e",
+  "comparison": "Revised production lead prompt, same frozen input, output schema, tool definitions, archive dispatch and runtime bundle as the prior experiments. Medium effort.",
+  "startedAt": "2026-11-17T07:40:02.581Z"
+}

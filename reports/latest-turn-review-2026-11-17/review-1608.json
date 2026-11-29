@@ -1,0 +1,344 @@
+{
+  "reviewedAt": "2026-11-17T15:08:28.291Z",
+  "scope": "Completed live reviews started 14:00 UTC through the first desk-39 turn; research notes also sampled.",
+  "versions": {
+    "desk-38-closed-position-watch-dependencies": 12,
+    "desk-39-concise-lead-decisions": 1
+  },
+  "allReviewedLiveNotesPreferCash": true,
+  "liveReviews": [
+    {
+      "shiftId": "3c34f263-96ff-482a-9d12-c9343da753e9",
+      "createdAt": "2026-11-17T14:01:40.889",
+      "endedAt": "2026-11-17T14:02:17.56",
+      "roleVersion": "desk-38-closed-position-watch-dependencies",
+      "note": {
+        "thesis": "TRB’s tested proxy lost $5.47 in validation and $7.62 under holdout cost stress, with complete data coverage. Its results provide no demonstrated advantage over cash. TRX closure reflects expiration, not a research rejection.",
+        "dissent": "TRB holdout was near breakeven. The momentum proxy does not settle the exact failed-expansion mechanism or historical executable liquidity.",
+        "summary": "Retain cash. Closed expired TRB and TRX live proposals; incorporated TRB research rejection. No orders.",
+        "followUpAt": null,
+        "evidenceIds": [
+          "788dd3d2-8621-4631-89ac-bb97469ac330",
+          "mainnet:perp:TRX@1794913124968:0.30543:0.30547"
+        ],
+        "invalidation": "Distinct economic evidence or a causally justified failed-expansion hypothesis could warrant fresh assessment; expired permissions remain closed."
+      }
+    },
+    {
+      "shiftId": "c205f7e0-545d-4777-a169-7d314cefd960",
+      "createdAt": "2026-11-17T14:02:21.535",
+      "endedAt": "2026-11-17T14:04:05.463",
+      "roleVersion": "desk-38-closed-position-watch-dependencies",
+      "note": {
+        "thesis": "XTEN’s recovery above 0.18065 resolves the prior failed-impulse objection. However, complete depth within 15bps was only $0.36 ask/$585.81 bid versus $2,500 required, independently blocking allocation.",
+        "dissent": "The substantial recovery remains partly retained; sparse pullback trading does not prove exhausted demand or negative expectancy.",
+        "summary": "Retain cash; no orders. Saved XTEN pass and actionable depth watch. Closed APE’s exhausted assessment and disabled obsolete monitoring.",
+        "followUpAt": null,
+        "evidenceIds": [
+          "mainnet:perp:XTEN@1794924171434:0.18219:0.1822",
+          "mainnet:perp:APE@1794922643818:0.07891:0.07901"
+        ],
+        "invalidation": "Both-sided compliant depth warrants fresh economics review under watch 1c475792-332a-47f8-b9ce-c4fa2e314ebe; loss of 0.17617 undermines recovery."
+      }
+    },
+    {
+      "shiftId": "5b059bd8-e61a-41d2-b05a-45bea1ed0e31",
+      "createdAt": "2026-11-17T14:07:23.932",
+      "endedAt": "2026-11-17T14:08:41.146",
+      "roleVersion": "desk-38-closed-position-watch-dependencies",
+      "note": {
+        "thesis": "XMR’s erased expansion makes short the stronger candidate, but recurrent recovery from 504.23 contests a full unwind. AVNT’s actively traded upper-range surrender weakens immediate long allocation.",
+        "dissent": "XMR may continue lower before its base fails; AVNT’s pullback may precede renewed expansion. Unknown payoff does not establish negative expectancy.",
+        "summary": "Retain cash; no orders. Saved XMR and AVNT passes with confirmed watches. Closed expired TURBO entry.",
+        "followUpAt": null,
+        "evidenceIds": [
+          "mainnet:perp:XMR@1794924478160:507.93:507.98",
+          "mainnet:perp:AVNT@1794924469932:0.073798:0.073871"
+        ],
+        "invalidation": "Material supply or demand evidence could reverse either pass. Recovery above 518.28 weakens XMR short; loss of 0.072507 undermines AVNT recovery."
+      }
+    },
+    {
+      "shiftId": "a9732066-d1b6-4846-8751-45971fc2091d",
+      "createdAt": "2026-11-17T14:12:26.529",
+      "endedAt": "2026-11-17T14:13:41.304",
+      "roleVersion": "desk-38-closed-position-watch-dependencies",
+      "note": {
+        "thesis": "BERA funding normalization resolves the short carry objection, but stronger recent recovery participation and live retention above two recent closes outweigh immediate downside allocation.",
+        "dissent": "Upper rejection may still propagate renewed selling. Unsigned volume and normalized funding cannot identify remaining directional inventory.",
+        "summary": "Retain cash; no orders. Saved BERA pass and watch 442a58d1-6dc0-4886-8ac6-63dd0fe1b434. Closed expired UMA assessment.",
+        "followUpAt": null,
+        "evidenceIds": [
+          "mainnet:perp:BERA@1794924773079:0.08633:0.08636",
+          "opportunity-scan:16:1794924753103"
+        ],
+        "invalidation": "Sustained recovery above 0.08745 weakens the short thesis; material supply or demand evidence warrants reassessment."
+      }
+    },
+    {
+      "shiftId": "c8bb126e-d1a3-45f5-86da-18b550ff7fae",
+      "createdAt": "2026-11-17T14:17:29.507",
+      "endedAt": "2026-11-17T14:18:35.461",
+      "roleVersion": "desk-38-closed-position-watch-dependencies",
+      "note": {
+        "thesis": "HYPE’s full repair and live price above recent closes weaken the prior short case. Repeated upper-range reversals narrowly outweigh immediate long allocation despite sufficient liquidity.",
+        "dissent": "Recovery on lower turnover may reflect diminished supply and precede expansion. Unsigned volume cannot establish weak demand or negative expectancy.",
+        "summary": "Retain cash; no orders. Saved HYPE pass and watch 5adf1b25-77af-4ff0-9cdb-502298d56f4d. Closed expired USELESS entry.",
+        "followUpAt": null,
+        "evidenceIds": [
+          "mainnet:perp:HYPE@1794925072170:69.9:69.901",
+          "opportunity-scan:16:1794925060551"
+        ],
+        "invalidation": "Loss of 68.256 undermines recovery; material attributable demand or supply could reverse the pass."
+      }
+    },
+    {
+      "shiftId": "11b9210c-6641-483a-83b3-7ce4c92520b6",
+      "createdAt": "2026-11-17T14:22:30.065",
+      "endedAt": "2026-11-17T14:24:02.124",
+      "roleVersion": "desk-38-closed-position-watch-dependencies",
+      "note": {
+        "thesis": "CASHCAT liquidity now passes, resolving the historical blocker. Cheaper entry improves recovery payoff, but erased midday expansion and live price below three recent closes favor cash.",
+        "dissent": "Retained morning lows may reflect diminishing supply and precede recovery. Unsigned volume cannot identify residual sellers.",
+        "summary": "Retain cash; no orders. Saved CASHCAT pass and watch 9f57a613-1a23-4fd1-845e-eec800ca35e9. Closed expired USUAL entry.",
+        "followUpAt": null,
+        "evidenceIds": [
+          "mainnet:perp:CASHCAT@1794925386272:0.047343:0.047352",
+          "opportunity-scan:16:1794925366069"
+        ],
+        "invalidation": "Loss of 0.046569 undermines recovery; material demand or supply evidence could reverse the pass."
+      }
+    },
+    {
+      "shiftId": "08b48767-f70d-44f8-ab09-8663a880a685",
+      "createdAt": "2026-11-17T14:32:34.09",
+      "endedAt": "2026-11-17T14:35:02.268",
+      "roleVersion": "desk-38-closed-position-watch-dependencies",
+      "note": {
+        "thesis": "NEAR is stronger: primary evidence confirms issuance-cap ratification, but implementation is deferred and actively traded recovery surrendered. BANANA additionally fails required depth at roughly $400 per side versus $2,500.",
+        "dissent": "Scarcity expectations can reprice before implementation; retained recovery could precede renewed expansion. Unsigned volume cannot establish residual sellers.",
+        "summary": "Retain cash; no orders. Saved NEAR and BANANA passes with confirmed watches.",
+        "followUpAt": null,
+        "evidenceIds": [
+          "web-4a695684018670dd82bb9dd0",
+          "mainnet:perp:NEAR@1794925987442:3.2431:3.2432",
+          "mainnet:perp:BANANA@1794925986913:2.7015:2.7095"
+        ],
+        "invalidation": "Material governance or implementation changes warrant NEAR reassessment. BANANA needs both-sided depth recovery and fresh economics review."
+      }
+    },
+    {
+      "shiftId": "2a2b4341-2806-42c9-8a0a-2e0c579a8739",
+      "createdAt": "2026-11-17T14:37:36.472",
+      "endedAt": "2026-11-17T14:38:47.667",
+      "roleVersion": "desk-38-closed-position-watch-dependencies",
+      "note": {
+        "thesis": "BCH repaired its earlier failed rebound and liquidity passes. Repeated upper-range rejection and hourly relative lag narrowly outweigh immediate continuation allocation.",
+        "dissent": "Live price exceeds the latest three completed closes. Active consolidation could precede expansion; unsigned volume cannot identify residual sellers.",
+        "summary": "Retain cash; no orders. Saved BCH pass and confirmed watch. Closed expired HYPE short proposal.",
+        "followUpAt": null,
+        "evidenceIds": [
+          "mainnet:perp:BCH@1794926279531:212.5:212.53",
+          "opportunity-scan:16:1794926225646"
+        ],
+        "invalidation": "Loss of 210.08 undermines recovery; material demand or supply evidence could reverse the pass."
+      }
+    },
+    {
+      "shiftId": "a1e9dff1-4dc5-4215-b80d-65bf0ed47d99",
+      "createdAt": "2026-11-17T14:42:37.959",
+      "endedAt": "2026-11-17T14:44:11.332",
+      "roleVersion": "desk-38-closed-position-watch-dependencies",
+      "note": {
+        "thesis": "RUNE retains substantial recovery; BIO’s upper rejection supports a short. Both fail required $2,500 entry depth: RUNE asks $495; BIO bids $2,248.",
+        "dissent": "Recovery may continue and BIO’s rejection may propagate. Unsigned volume and OI cannot establish persistent directional flows.",
+        "summary": "Retain cash; no orders. Saved RUNE and BIO passes, recorded comparison and confirmed depth-recovery watches.",
+        "followUpAt": null,
+        "evidenceIds": [
+          "mainnet:perp:RUNE@1794926582277:0.55723:0.55791",
+          "mainnet:perp:BIO@1794926581227:0.016503:0.016529"
+        ],
+        "invalidation": "RUNE loss of 0.55353 weakens recovery; BIO restoration above 0.016687 weakens short. Depth recovery prompts fresh economics assessment."
+      }
+    },
+    {
+      "shiftId": "38a07a9b-5c95-4182-9782-e2b52cf7e45e",
+      "createdAt": "2026-11-17T14:47:41.076",
+      "endedAt": "2026-11-17T14:49:25.249",
+      "roleVersion": "desk-38-closed-position-watch-dependencies",
+      "note": {
+        "thesis": "BIGTIME’s higher entry improves short payoff, but retained recovery and the latest full pullback repair outweigh fading the upper rejection.",
+        "dissent": "Upper rejection could precede renewed downside. Unsigned volume and OI cannot establish persistent demand or supply.",
+        "summary": "Retain cash; no orders. Saved BIGTIME pass and outcome watch. Closed BIO’s stale monitoring commitment.",
+        "followUpAt": null,
+        "evidenceIds": [
+          "mainnet:perp:BIGTIME@1794926893171:0.004424:0.004427",
+          "opportunity-scan:16:1794926841515"
+        ],
+        "invalidation": "Material fresh supply or substantial failure of retained recovery warrants reassessment."
+      }
+    },
+    {
+      "shiftId": "38503858-2700-42ed-9e7e-0cef6c62888e",
+      "createdAt": "2026-11-17T14:52:45.794",
+      "endedAt": "2026-11-17T14:54:09.819",
+      "roleVersion": "desk-38-closed-position-watch-dependencies",
+      "note": {
+        "thesis": "SKR’s repeated upper rejection and live quote below three recent closes outweigh retained recovery. Funding turned positive, removing long carry support; measured depth passes.",
+        "dissent": "Retained recovery may precede renewed expansion. Unsigned turnover cannot establish persistent selling.",
+        "summary": "Retain cash; no orders. Saved SKR pass and watch 178d9548-27ba-4f93-b7c8-bc9fd224f401. Closed expired WLFI proposal.",
+        "followUpAt": null,
+        "evidenceIds": [
+          "mainnet:perp:SKR@1794927195558:0.009902:0.009907",
+          "opportunity-scan:16:1794927151809"
+        ],
+        "invalidation": "Material demand or supply evidence could reverse the decision. Loss of 0.00981 weakens recovery."
+      }
+    },
+    {
+      "shiftId": "8381e714-b3f0-4d56-89e4-3f53b8cf89b3",
+      "createdAt": "2026-11-17T14:57:46.733",
+      "endedAt": "2026-11-17T14:59:02.354",
+      "roleVersion": "desk-38-closed-position-watch-dependencies",
+      "note": {
+        "thesis": "BNB’s repeated upper-range failures and surrendered repair outweigh retained morning recovery. Measured depth is sufficient.",
+        "dissent": "Retained recovery may precede renewed expansion. Unsigned volume cannot establish persistent selling.",
+        "summary": "Retain cash; no orders. Saved BNB pass and watch 6cb1b318-00b2-4f2b-aff3-75215d534a01. Closed expired TRUMP and XAI proposals.",
+        "followUpAt": null,
+        "evidenceIds": [
+          "mainnet:perp:BNB@1794927484709:591.74:591.82",
+          "opportunity-scan:16:1794927467743"
+        ],
+        "invalidation": "Material demand or supply evidence could reverse the pass. Loss of 586.76 undermines recovery."
+      }
+    },
+    {
+      "shiftId": "379a5eae-9637-4e9f-8f03-1f4d671c4174",
+      "createdAt": "2026-11-17T15:04:06.249",
+      "endedAt": "2026-11-17T15:05:50.741",
+      "roleVersion": "desk-39-concise-lead-decisions",
+      "note": {
+        "thesis": "Upper rejection and live retreat strengthen the short case, but retained lower-range recovery narrowly outweighs extrapolating a full unwind. Depth is sufficient and costs modest; the objection is economic persistence.",
+        "dissent": "Failure may propagate before the lower base breaks. Falling OI and unsigned volume cannot distinguish continued selling from exhaustion.",
+        "summary": "Retain cash; pass ETH short. Proposal and pass watch saved; no orders.",
+        "followUpAt": null,
+        "evidenceIds": [
+          "mainnet:perp:ETH@1794927873758:1808:1808.1",
+          "opportunity-scan:16:1794927810326"
+        ],
+        "invalidation": "Sustained recovery above $1,832.1 weakens the short thesis. Material supply or demand evidence could reverse the pass."
+      }
+    }
+  ],
+  "latestProposal": {
+    "key": "eth-failed-recovery-20261117-1504",
+    "legs": [
+      {
+        "side": "sell",
+        "quantity": null,
+        "entryPrice": null,
+        "instrumentId": "mainnet:perp:ETH"
+      }
+    ],
+    "status": "parked",
+    "thesis": "ETH local recovery failure supports short, but retained lower recovery favors cash.",
+    "horizon": "3h intraday evaluation",
+    "revision": 1,
+    "economics": "Bid1808 to1785.3 gives125.55bps gross;1805.4 congestion13.27bps;1832.1 restoration costs133.30bps. Estimated9bps roundtrip fees plus0.234bps short funding over3h at current variable rate before future spread/walking. Spread0.553bps.15:04:40 illustrative0.2ETH sell cost quote averaged1807.4,fee0.162666USD; fixed1785.3 retest then122.28bps gross. No probabilities. Lower-bound bid5.63m/ask6.71mUSD depth sufficient.50bps sizing allowance separate from costs.",
+    "updatedAt": "2026-11-17T15:05:33.017Z",
+    "updatedBy": "lead",
+    "validUntil": "2026-11-17T18:05:00Z",
+    "evidenceIds": [
+      "mainnet:perp:ETH@1794927873758:1808:1808.1",
+      "opportunity-scan:16:1794927810326"
+    ],
+    "decisionPlan": {
+      "action": "pass",
+      "reason": "Cash narrowly preferred; short stronger than long. Rejection1832.1 closed1819.4 on11172ETH, followed by7312ETH decline to1814.1; live1808 extends below three recent closes. Relative BTC lag73.8bps supports failure. Yet earlier1785.8-to1821.4 recovery included14327.7ETH expansion through1805.6 to1817.8; current retreat retains that lower range. Earlier1805.4 congestion generated recovery. This demonstrated lower-range recovery contests extrapolating local failure into full unwind to1785.3. Costs modest and depth sufficient; contested persistence independently determines pass. Unknown probabilities do not imply negative expectancy.",
+      "mechanism": "Failed upper recovery can propagate exposure reduction during broad hourly weakening.",
+      "assessment": {
+        "observations": [
+          {
+            "fact": "15:04:33UTC1808/1808.1 below1814.1,1819.4,1821.2,1832.1; above1805.4,1785.3. Last two completed declines18484.6ETH. Provisional forming1807.4 corroborates retreat.",
+            "evidenceId": "mainnet:perp:ETH@1794927873758:1808:1808.1"
+          },
+          {
+            "fact": "15:03UTC hourly-109.46bps, relative BTC-73.80bps, OI-1.02%,4h+91.07bps.",
+            "evidenceId": "opportunity-scan:16:1794927810326"
+          }
+        ],
+        "decisionBoundary": "Material attributable supply or demand changes weighting of local failure versus retained recovery.",
+        "horizonRationale": "Three hours spans another multi-hour recovery/rejection cycle.",
+        "competingExplanation": "Position contraction may exhaust selling and retain lower recovery; alternatively failure propagates before base breaks.",
+        "alternativeExpression": "Long considered; upper rejection and live below recent closes oppose buying.",
+        "discriminatingEvidence": "Upper failure is observed; residual inventory is unidentified. Attributable material flow/economic evidence can change weighting; another unchanged OI read cannot."
+      },
+      "nextAction": "Observe short pass through18:05UTC; material economic evidence permits fresh assessment.",
+      "uncertainty": "Unsigned volume/OI cannot identify residual sellers or exhaustion. Funding variable. News incomplete; tomorrow minutes outside3h, exact time unavailable.",
+      "changeReason": "New admitted short nomination and completed upper failure replace recovery-long stagnation premise; no old entry renewed.",
+      "confirmation": null,
+      "horizonHours": 3,
+      "sufficientEvidence": "Weigh completed upper failure against retained lower recovery; material supply or demand can change the judgment.",
+      "thesisInvalidation": "Sustained restoration1832.1 weakens short."
+    },
+    "invalidation": "Sustained restoration1832.1 weakens short; loss1785.3 undermines retained recovery.",
+    "researchPlan": [],
+    "sourceShiftId": "379a5eae-9637-4e9f-8f03-1f4d671c4174",
+    "missingEvidence": []
+  },
+  "tokens": {
+    "shiftId": "379a5eae-9637-4e9f-8f03-1f4d671c4174",
+    "model": "gpt-6.1-sol",
+    "totalTokens": 407942,
+    "inputTokens": 405071,
+    "cachedInputTokens": 354432,
+    "outputTokens": 2871,
+    "reasoningOutputTokens": 119
+  },
+  "health": {
+    "observedAt": "2026-11-17T15:08:28.29031",
+    "lastSync": "2026-11-17T15:08:26.079",
+    "lastError": null,
+    "localOpenPositions": 0,
+    "pendingIntents": 0
+  },
+  "verifiedArithmetic": {
+    "grossShortTo1785_3Bps": 125.553097345133,
+    "restorationTo1832_1Bps": 133.29646017699065,
+    "grossShortAtNew1807_4To1785_3Bps": 122.2750912913585,
+    "measuredOneWayFeeBps": 4.5,
+    "threeHourShortFundingBps": 0.23406299999999997
+  },
+  "findings": [
+    {
+      "finding": "New prompt active",
+      "evidence": "Service startup 2026-11-17 16:01:25 CET reports desk-39; first live desk-39 review completed 16:05:50 CET."
+    },
+    {
+      "finding": "Hard liquidity rejections are distinguished from economics",
+      "evidence": "RUNE ask depth $495 and BIO bid depth $2,248 fail the configured $2,500 minimum. ETH depth passes and is acknowledged."
+    },
+    {
+      "finding": "First new-prompt ETH calculations are consistent with saved market data",
+      "evidence": "Archived 15m bars and quotes support the stated upper rejection and retained lower recovery; costs and 50bps conservative sizing allowance are separated."
+    },
+    {
+      "finding": "Reversal condition is still vague and shifts the evidence type",
+      "evidence": "ETH decisionBoundary requires material attributable supply/demand; set_watch uses a material-news dependency for a technical failed-recovery thesis. No specific attributable event or measurable threshold defines that condition. This also appears in preceding BNB/SKR reviews."
+    },
+    {
+      "finding": "Pass is defensible but not validated as superior",
+      "evidence": "Counterevidence is real and the agent may retain cash; one new-prompt case cannot establish whether it weights that evidence well or improves trading performance."
+    },
+    {
+      "finding": "Restart execution contention resolved",
+      "evidence": "Twelve busy messages from 16:01:25 through 16:02:22 CET; subsequent synchronization succeeds, current lastError null, no local positions or pending intents."
+    }
+  ],
+  "limitations": [
+    "Local logs and archived tool evidence; no new orders or configuration changes.",
+    "One completed desk-39 decision in the reviewed sample.",
+    "No counterfactual fills, outcomes or profitability estimated.",
+    "Token totals across different live cases are not a controlled prompt-cost comparison."
+  ]
+}

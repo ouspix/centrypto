@@ -6,6 +6,7 @@ import { SWING_DESK_MANDATE } from "@/lib/desk/mandate";
 
 const fixture = vi.hoisted(() => ({
     book: {} as DeskBook, shift: {} as DeskShift,
+    entrySizePreview: vi.fn(),
     intent: vi.fn(), plan: vi.fn(), account: vi.fn(), preview: vi.fn(), execute: vi.fn(), wake: vi.fn(), instruments: vi.fn(), quote: vi.fn(), snapshot: vi.fn(), history: vi.fn(), record: vi.fn(), candles: vi.fn(),
 }));
 vi.mock("@/lib/rate-limit/hyperliquid-limiter", async original => ({
@@ -29,7 +30,7 @@ vi.mock("@/lib/desk/derivatives", async original => ({
 }));
 import Ajv from "ajv";
 vi.mock("@/lib/desk/execution", async original => ({
-    ...await original<typeof import("@/lib/desk/execution")>(), previewDeskOrder: fixture.preview, executeDeskOrder: fixture.execute,
+    ...await original<typeof import("@/lib/desk/execution")>(), previewDeskOrder: fixture.preview, previewDeskEntrySize:fixture.entrySizePreview, executeDeskOrder: fixture.execute,
 }));
 import { deskTools } from "@/lib/desk/tools";
 
@@ -47,6 +48,25 @@ it("keeps candle resolution caches separate and preserves forming status across 
     expect(cached.candles[1].closed).toBe(false);
     expect(fixture.candles).toHaveBeenCalledTimes(1);
     await history.run({ instrumentId: perpId, interval: "1h", since }, { ...context, callId: "hour" });
+    expect(fixture.candles).toHaveBeenCalledTimes(2);
+});
+
+it("returns compact batched evidence and refreshes quotes without fetching candles", async () => {
+    const overview = deskTools(fixture.book, fixture.shift).find(t => t.name === "market_overview")!;
+    const validate = new Ajv().compile(overview.inputSchema);
+    expect(validate({ instrumentIds: Array(13).fill(perpId) })).toBe(false);
+    fixture.candles.mockResolvedValue([{ t: now - 3600000, T: now - 1, c: "100", h: "101", l: "99" }]);
+    const args = { instrumentIds: [perpId, "unknown", spotId] };
+    const first: any = await overview.run(args, context);
+    expect(first.observations.map((r: any) => r.instrumentId)).toEqual(args.instrumentIds);
+    expect(first.observations[0]).toMatchObject({ bid: 99, ask: 101, lastCompleted: { close: 100 },
+        entryDepth: { sell: { status: expect.any(String) }, buy: { status: expect.any(String) } } });
+    expect(first.observations[1].unavailable).toContain("unavailable");
+    expect(first.observations[2].priceEvidenceId).toContain(spotId);
+    expect(first.observations[0]).not.toHaveProperty("candles");
+    const next: any = await overview.run({ ...args, view: "quotes" }, { ...context, callId: "quote-only" });
+    expect(next.observations[0].priceEvidenceId).toBe(first.observations[0].priceEvidenceId);
+    expect(next.observations[0]).not.toHaveProperty("recentCloses");
     expect(fixture.candles).toHaveBeenCalledTimes(2);
 });
 
@@ -82,6 +102,85 @@ beforeEach(() => {
     vi.stubGlobal("fetch", vi.fn(() => { throw new Error("Unexpected network request"); }));
 });
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
+
+it("prices live entry, funding and fee scenarios only at risk-checked fillable lots", async () => {
+    fixture.book.kind = "directional";
+    fixture.shift.mode = "live";
+    const q = {instrumentId:perpId,time:now,bid:99.99,ask:100.01,bids:[{px:"99.99",sz:"55"}],asks:[{px:"100.01",sz:"50"}]};
+    fixture.quote.mockResolvedValue(q);
+    fixture.account.mockResolvedValue({positions:[],openOrders:[],collateral:{accountMode:"unifiedAccount",spotUsdcAvailable:1254,status:"unified_usdc_collateral_present"}});
+    fixture.plan.mockImplementation(async ({where}) => where.bookId_key.key === "shared-market-shock:v1"
+        ? {kind:"market_shock_policy",role:"operator",dataJson:'{"shockFraction":0.05}'}
+        : {kind:"market_shock_profile",role:"host",dataJson:JSON.stringify({coin:"SOL",asOf:now,samples:2016,btcBeta:1,ethBeta:1,rally:.01,drop:.01})});
+    fixture.entrySizePreview.mockResolvedValue({quantity:.8, average:100.02, limitPrice:100.05, depthTime:now, status:"partial", quote:q});
+    const tools = deskTools(fixture.book,fixture.shift);
+    const scenarios = tools.find(t=>t.name==="assess_trade_scenarios")!;
+    const cost = tools.find(t=>t.name==="transaction_cost")!;
+    const args = {instrumentId:perpId, side:"buy", quantity:2.4, stopPrice:98, limitPrice:100.05, entryPrice:100.05,
+        entryFeeRate:.001, exitFeeRate:.001, horizonHours:4, assumptions:"Funding and exit friction scale per unit",evidenceIds:[],
+        scenarios:[105,98].map(exitPrice=>({label:String(exitPrice),exitPrice,probability:null,fundingQuote:-.12,otherCostsQuote:.06}))};
+    fixture.entrySizePreview.mockRejectedValueOnce(new Error("Desk execution busy; retry with the same intent key"));
+    const pending = scenarios.run({...args,proportionalCashFlows:true},context);
+    await vi.advanceTimersByTimeAsync(500);
+    const result:any = await pending;
+    expect(fixture.entrySizePreview).toHaveBeenCalledWith("book",expect.objectContaining({quantity:1.1,stopPrice:98,limitPrice:100.05}));
+    expect(result).toMatchObject({quantity:.8,entryPrice:100.02,decisionSizing:{quantity:.8,status:"partial_depth",receipt:expect.stringMatching(/^decision-size:/)}});
+    expect(result.scenarios[0].netPnlQuote).toBeCloseTo(.8 * (105-100.02) - .8 * (105+100.02)*.001 - .06);
+    expect(await scenarios.run(args,context)).toMatchObject({status:"resize_cash_flows", scenarios:[]});
+    const costs = await cost.run(args,context) as {unpricedQuantity:number};
+    expect(costs).toMatchObject({requestedQuantity:2.4,quantity:.8,filledEstimate:.8,average:100.02});
+    expect(costs.unpricedQuantity).toBeCloseTo(1.6);
+    fixture.entrySizePreview.mockResolvedValueOnce({quantity:0,average:null,limitPrice:100.05,depthTime:now,status:"price_blocked",quote:q});
+    expect(await scenarios.run(args,context)).toMatchObject({status:"price_blocked",decisionSizing:{quantity:0},scenarios:[]});
+    await expect(scenarios.run({...args,stopPrice:undefined},context)).rejects.toThrow(/stopPrice/);
+    expect(fixture.execute).not.toHaveBeenCalled();
+    fixture.plan.mockReset();
+});
+
+it("sizes the MOODENG ticket at its limit and prices the same lots at the walked fill", async () => {
+    fixture.book.kind = "directional";
+    fixture.shift.mode = "live";
+    const instrumentId = "mainnet:perp:MOODENG";
+    const q = {instrumentId,time:now,bid:.02535,ask:.025357,bids:[{px:".02535",sz:"500000"}],asks:[{px:".025357",sz:"500000"}]};
+    fixture.instruments.mockResolvedValue(nativeInstruments(false,[{name:"MOODENG",szDecimals:0}],{tokens:[],universe:[]}));
+    fixture.account.mockResolvedValue({positions:[],openOrders:[],collateral:{accountMode:"unifiedAccount",spotUsdcAvailable:1254,status:"unified_usdc_collateral_present"}});
+    fixture.quote.mockResolvedValue(q);
+    fixture.plan.mockResolvedValue(null);
+    fixture.entrySizePreview.mockImplementation(async (_,ticket) => ({quantity:ticket.quantity,average:q.ask,
+        limitPrice:ticket.limitPrice,depthTime:now,status:"full",quote:q}));
+    const size = deskTools(fixture.book,fixture.shift).find(t=>t.name==="size_swing_trade")!;
+    const args = {instrumentId,side:"buy",quantity:4058,limitPrice:.0254,stopPrice:.024553};
+    const cap = 102.898706;
+    const uncapped:any = await size.run(args,context);
+    expect(uncapped.decisionSizing).toMatchObject({quantity:4058,maxNotionalUsd:null});
+    expect(uncapped.decisionSizing.notionalUsd).toBeCloseTo(cap,6);
+    expect(uncapped.decisionSizing.limitNotionalUsd).toBeCloseTo(103.0732,6);
+    const capped:any = await size.run({...args,maxNotionalUsd:cap},context);
+    expect(capped.decisionSizing).toMatchObject({quantity:4051,maxNotionalUsd:cap});
+    expect(capped.decisionSizing.limitNotionalUsd).toBeCloseTo(102.8954,6);
+    expect(capped.decisionSizing.notionalUsd).toBeCloseTo(4051*q.ask,6);
+    expect(await size.run({...args,maxNotionalUsd:5},context)).toMatchObject({quantity:0,decisionSizing:{limitNotionalUsd:0}});
+    expect(fixture.entrySizePreview).toHaveBeenCalledTimes(2);
+});
+
+it("sizes the live desk's second entry against outstanding same-direction orders", async () => {
+    fixture.book.kind = "directional";
+    fixture.account.mockResolvedValue({
+        positions: [], openOrders: [{coin:"BTC", side:"B", price:"50000", quantity:"0.001", orderId:"7", reduceOnly:false}],
+        collateral: {accountMode:"unifiedAccount", spotUsdcAvailable:1254, status:"unified_usdc_collateral_present"},
+    });
+    fixture.quote.mockResolvedValue({instrumentId:perpId, time:now, bid:99.99, ask:100.01,
+        bids:[{px:"99.99",sz:"50"}], asks:[{px:"100.01",sz:"50"}]});
+    const profile = (coin:string) => ({kind:"market_shock_profile", role:"host", dataJson:JSON.stringify({
+        coin, asOf:now, samples:2016, btcBeta:1, ethBeta:1, rally:.02, drop:.02,
+    })});
+    fixture.plan.mockResolvedValueOnce({kind:"market_shock_policy",role:"operator",dataJson:'{"shockFraction":0.05}'})
+        .mockResolvedValueOnce(profile("SOL")).mockResolvedValueOnce(profile("BTC"));
+    const tool = deskTools(fixture.book,fixture.shift).find(t => t.name === "size_swing_trade")!;
+    const size:any = await tool.run({instrumentId:perpId,side:"buy",limitPrice:100.01,stopPrice:99},context);
+    expect(size.sharedShock.maxNewNotionalUsd).toBeCloseTo(63.1818);
+    expect(size.quantity).toBe(.61);
+});
 
 it("shares full depth with sizing while exposing calculated band totals alongside a compact preview",async()=>{
     const asks=Array.from({length:7},(_,n)=>({px:String(100.01+n*.01),sz:n===6?"30":"1"}));
@@ -208,11 +307,14 @@ it("recovery rechecks a bounded ticket and reuses its durable intent without sub
     const tool = deskTools(fixture.book, fixture.shift).find(t => t.name === "recover_missed_fill")!;
     const args = { intentId: "original", quantity: 1, limitPrice: 100, reassessment: "Fresh evidence retains the thesis within the original cap" };
     const lead = { ...context, role: "lead" as const };
+    fixture.preview.mockResolvedValueOnce({ limitDepth: { status: "price_blocked", fillableQuantity: 0 } });
+    expect(await tool.run(args, { ...lead, callId: "waiting" })).toMatchObject({ status: "price_blocked", submitted: false });
+    expect(fixture.execute).not.toHaveBeenCalled();
     await tool.run(args, lead);
     expect(fixture.preview).toHaveBeenCalledWith("book", expect.objectContaining({ quantity: 1, limitPrice: 100, stopPrice: 99 }));
     expect((await tool.run(args, { ...lead, callId: "again" }) as any).reused).toBe(true);
     expect(fixture.execute).toHaveBeenCalledTimes(1);
-    expect(fixture.preview).toHaveBeenCalledTimes(1);
+    expect(fixture.preview).toHaveBeenCalledTimes(2);
 });
 
 

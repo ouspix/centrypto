@@ -24,6 +24,40 @@ export type TradeStatus = 'open' | 'closed';
 export type TradeSide = 'long' | 'short';
 export type TradeAction = 'buy' | 'sell';
 
+type OpeningFill = {
+    time: number;
+    price: number;
+    size: number;
+};
+
+type ReplayedPosition = {
+    quantity: number;
+    openedAt?: number;
+    entryPrice: number | null;
+    untrackedSize: number;
+    openingFills: OpeningFill[];
+};
+
+const POSITION_EPSILON = 1e-9;
+
+// Apply the same oldest-first convention as the hold-time analytics. Any position
+// already open before the available fills is older than the recorded executions.
+function matchOpeningFills(position: ReplayedPosition, size: number): OpeningFill[] {
+    const matched: OpeningFill[] = [];
+    let remaining = size - Math.min(size, position.untrackedSize);
+    position.untrackedSize = Math.max(0, position.untrackedSize - size);
+
+    while (remaining > POSITION_EPSILON && position.openingFills.length > 0) {
+        const opening = position.openingFills[0];
+        const matchedSize = Math.min(remaining, opening.size);
+        matched.push({ ...opening, size: matchedSize });
+        remaining -= matchedSize;
+        opening.size -= matchedSize;
+        if (opening.size <= POSITION_EPSILON) position.openingFills.shift();
+    }
+    return matched;
+}
+
 export type Trade = {
     id: string;
     symbol: string;
@@ -41,11 +75,15 @@ export type Trade = {
     status: TradeStatus;
     openedAt: Date;
     closedAt?: Date;
+    entryFills?: OpeningFill[];
+    closedSize?: number;
     userAddress: string;
     strategyName?: string;
     action: TradeAction;
     type: string; // 'Open Long', 'Close Short', etc.
 };
+
+export type OpenPositionHolding = { openedAt: number; quantity: number };
 
 export type TradeAnalytics = {
     totalTrades: number;
@@ -113,6 +151,13 @@ export class TradeHistoryService {
      * Get all trades (fills) for a user from Hyperliquid
      */
     async getTrades(userAddress: string, isTestnet: boolean = false, limit: number = 100, sinceMs?: number): Promise<Trade[]> {
+        return (await this.getHistory(userAddress, isTestnet, limit, sinceMs)).trades;
+    }
+
+    async getHistory(userAddress: string, isTestnet: boolean, limit: number, sinceMs?: number): Promise<{
+        trades: Trade[];
+        openPositionHoldings: Record<string, OpenPositionHolding>;
+    }> {
         try {
             const [fills, clearinghouseState]: [VenueFill[], unknown] = await Promise.all([
                 getUserFills(userAddress, isTestnet),
@@ -123,7 +168,7 @@ export class TradeHistoryService {
             const leverageByCloid = new Map(snapshots.map(row => [row.cloid, row]));
             const leverageByOid = new Map(snapshots.flatMap(row => row.oid ? [[`${row.coin}:${row.oid}`, row] as const] : []));
 
-            const positions = new Map<string, { quantity: number; entryPrice: number | null }>();
+            const positions = new Map<string, ReplayedPosition>();
             // Hyperliquid returns the newest fills first, including fills in the same block.
             // Keep their execution order when replaying cost basis before applying the UI range.
             const chronological = [...fills].reverse().sort((a, b) => a.time - b.time);
@@ -142,22 +187,36 @@ export class TradeHistoryService {
                 const side: TradeSide = isShort ? 'short' : 'long';
 
                 let previousEntry: number | null = null;
+                let entryFills: OpeningFill[] | undefined;
+                let closedSize: number | undefined;
                 if (canReplay && Number.isFinite(delta) && Number.isFinite(price)) {
                     const previous = positions.get(fill.coin);
-                    if (previous && Math.abs(previous.quantity - start) < 1e-9) {
-                        previousEntry = previous.entryPrice;
+                    const position = previous && Math.abs(previous.quantity - start) < POSITION_EPSILON
+                        ? previous
+                        : { quantity: start, entryPrice: null, untrackedSize: Math.abs(start), openingFills: [] };
+                    previousEntry = position.entryPrice;
+                    if (isClose) {
+                        closedSize = Math.min(Math.abs(start), size);
+                        entryFills = matchOpeningFills(position, closedSize);
                     }
                     const end = start + delta;
-                    if (Math.abs(end) < 1e-9) {
+                    if (Math.abs(end) < POSITION_EPSILON) {
                         positions.delete(fill.coin);
+                    } else if (start === 0 || start * end < 0) {
+                        positions.set(fill.coin, {
+                            quantity: end, entryPrice: price, untrackedSize: 0,
+                            openedAt: fill.time,
+                            openingFills: [{ time: fill.time, price, size: Math.abs(end) }],
+                        });
                     } else {
-                        let entryPrice = previousEntry;
-                        if (start === 0 || start * end < 0) {
-                            entryPrice = price;
-                        } else if (!isClose && previousEntry !== null) {
-                            entryPrice = (Math.abs(start) * previousEntry + size * price) / Math.abs(end);
+                        if (!isClose && size > 0) {
+                            position.openingFills.push({ time: fill.time, price, size });
+                            if (previousEntry !== null) {
+                                position.entryPrice = (Math.abs(start) * previousEntry + size * price) / Math.abs(end);
+                            }
                         }
-                        positions.set(fill.coin, { quantity: end, entryPrice });
+                        position.quantity = end;
+                        positions.set(fill.coin, position);
                     }
                 } else if (!isSpot) {
                     positions.delete(fill.coin);
@@ -192,6 +251,8 @@ export class TradeHistoryService {
                     status: isClose ? 'closed' : 'open',
                     openedAt: timestamp,
                     closedAt: isClose ? timestamp : undefined,
+                    entryFills,
+                    closedSize,
                     userAddress,
                     action,
                     type,
@@ -203,10 +264,13 @@ export class TradeHistoryService {
                 ? mapped.filter(trade => trade.openedAt.getTime() >= sinceMs)
                 : mapped;
 
-            return filtered.slice(0, limit);
+            const openPositionHoldings = Object.fromEntries([...positions].flatMap(([symbol, position]) =>
+                position.openedAt === undefined ? [] : [[symbol, { openedAt: position.openedAt, quantity: position.quantity }] as const],
+            ));
+            return { trades: filtered.slice(0, limit), openPositionHoldings };
         } catch (error) {
             console.error("Failed to get trades:", error);
-            return [];
+            return { trades: [], openPositionHoldings: {} };
         }
     }
 

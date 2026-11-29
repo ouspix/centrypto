@@ -1,7 +1,7 @@
 import { parseBithumbNotices } from "./bithumb-notices.mjs";
 
 const BRIDGE = "http://127.0.0.1:4318";
-let polling = false;
+const pollingLanes = new Set();
 let initializing = false;
 let foregroundQueue = Promise.resolve();
 let creatingFeedParser = null;
@@ -13,14 +13,16 @@ async function request(route, method = "GET", body) {
     return response.json();
 }
 async function collect(task) {
-    if (task.source.adapter === "rss") return collectFeed(task);
-    const foreground = task.source.adapter === "telegram" && new URL(task.source.url).hostname === "web.telegram.org";
+    const url = new URL(task.source.url);
+    const telegramPreview = task.source.adapter === "telegram" && url.hostname === "t.me" && url.pathname.startsWith("/s/");
+    if (task.source.adapter === "rss" || telegramPreview) return collectMarkup(task, telegramPreview);
+    const foreground = task.source.adapter === "telegram" && url.hostname === "web.telegram.org";
     if (!foreground) return collectSource(task, false);
     const pending = foregroundQueue.then(() => collectSource(task, true));
     foregroundQueue = pending.catch(() => {});
     return pending;
 }
-async function collectFeed(task) {
+async function collectMarkup(task, telegramPreview) {
     let stage = "navigation";
     try {
         const url = new URL(task.source.url);
@@ -30,10 +32,13 @@ async function collectFeed(task) {
         // redirects rejected, request the known same-origin feed directly.
         if(url.hostname==="www.coindesk.com"&&url.pathname==="/arc/outboundfeeds/rss/")url.pathname="/arc/outboundfeeds/rss";
         const bithumbNotices = task.source.feedFormat === "bithumb-notices";
-        const accept = bithumbNotices ? "application/json" : "application/rss+xml, application/atom+xml, application/xml, text/xml";
-        const response = await fetch(url.href, { credentials: "omit", redirect: "error", headers: { Accept: accept }, signal: AbortSignal.timeout(15000) });
-        if ([401, 403].includes(response.status)) return await request("/v1/captures", "POST", { taskId: task.id, status: "inaccessible", captures: [] });
-        if (!response.ok) throw new Error("Feed unavailable");
+        const accept = telegramPreview ? "text/html" : bithumbNotices ? "application/json" : "application/rss+xml, application/atom+xml, application/xml, text/xml";
+        const timeout = telegramPreview ? 25000 : 15000;
+        const response = await fetch(url.href, { credentials: "omit", redirect: "error", headers: { Accept: accept }, signal: AbortSignal.timeout(timeout) });
+        if (!response.ok) {
+            const status = !telegramPreview && [401, 403].includes(response.status) ? "inaccessible" : "parser_failed";
+            return await request("/v1/captures", "POST", { taskId: task.id, status, captures: [], failureStage: stage, httpStatus: response.status });
+        }
         const reader = response.body.getReader();
         const decoder = new TextDecoder();
         let bytes = 0;
@@ -57,13 +62,14 @@ async function collectFeed(task) {
         const parserUrl = chrome.runtime.getURL("rss-parser.html");
         const contexts = await chrome.runtime.getContexts({ contextTypes: ["OFFSCREEN_DOCUMENT"], documentUrls: [parserUrl] });
         if (!contexts.length) {
-            if (!creatingFeedParser) creatingFeedParser = chrome.offscreen.createDocument({ url: "rss-parser.html", reasons: ["DOM_PARSER"], justification: "Parse registered public RSS text without download tabs or media." }).finally(() => { creatingFeedParser = null; });
+            if (!creatingFeedParser) creatingFeedParser = chrome.offscreen.createDocument({ url: "rss-parser.html", reasons: ["DOM_PARSER"], justification: "Parse registered public feeds and Telegram previews without tabs or media." }).finally(() => { creatingFeedParser = null; });
             await creatingFeedParser;
         }
-        const result = await chrome.runtime.sendMessage({ target: "rss-parser", source: { ...task.source, feedXml: feedBody, seenIds: task.seenIds || [] } });
+        const markup = telegramPreview ? { telegramHtml: feedBody } : { feedXml: feedBody };
+        const result = await chrome.runtime.sendMessage({ target: "rss-parser", source: { ...task.source, ...markup, seenIds: task.seenIds || [] } });
         if (!result) throw new Error("Feed parser unavailable");
         stage = "submit";
-        await request("/v1/captures", "POST", { taskId: task.id, ...result });
+        await request("/v1/captures", "POST", { taskId: task.id, ...result, ...(result.status === "parser_failed" ? { failureStage: "extract" } : {}) });
     } catch (error) {
         await request("/v1/captures", "POST", { taskId: task.id, status: "parser_failed", captures: [], failureStage: stage, errorName: error?.name || "Error" }).catch(() => {});
     }
@@ -81,9 +87,18 @@ async function collectSource(task, foreground) {
         // Telegram intentionally opens unread history in background tabs. Briefly
         // foreground the selected group so its normal client loads the live end.
         await chrome.tabs.update(tab.id, { url: task.source.url, ...(foreground ? { active: true } : {}) });
-        for (let attempt = 0; attempt < 40; attempt++) {
+        const expected = new URL(task.source.url);
+        for (let attempt = 0; ; attempt++) {
             const state = await chrome.tabs.get(tab.id);
-            if (state.status === "complete") break;
+            if (state.status === "complete" && !state.pendingUrl && state.url?.startsWith("https:")) {
+                const actual = new URL(state.url);
+                if (!(await chrome.permissions.contains({ origins: [actual.origin + "/*"] }))) {
+                    return await request("/v1/captures", "POST", { taskId: task.id, status: "inaccessible", captures: [] });
+                }
+                if (actual.origin === expected.origin || task.source.adapter !== "telegram") break;
+                return await request("/v1/captures", "POST", { taskId: task.id, status: "inaccessible", captures: [] });
+            }
+            if (attempt === 39) throw new DOMException("Source did not finish navigating", "TimeoutError");
             await new Promise(resolve => setTimeout(resolve, 500));
         }
         // Every capture is initiated by a leased, allowlisted source task. Normal browsing is never captured.
@@ -108,20 +123,22 @@ async function collectSource(task, foreground) {
     } }
 }
 async function poll() {
-    if (polling) return;
-    polling = true;
+    await Promise.allSettled([drain("feeds", 3), drain("telegram", 2), drain("browser", 2)]);
+}
+async function drain(lane, concurrency) {
+    if (pollingLanes.has(lane)) return;
+    pollingLanes.add(lane);
+    // Isolate slow Telegram responses and browser navigations from feed leases.
     try {
-        // Drain overdue work in bounded batches without exceeding two tabs.
-        // Waiting for the next 30-second alarm after every pair otherwise caps
-        // throughput below the configured one-/five-minute registry cadence.
         for (let batch = 0; batch < 6; batch++) {
-            const { tasks } = await request("/v1/tasks");
+            const { tasks } = await request(`/v1/tasks/${lane}`);
+            await chrome.storage.local.set({ lastBridgeSuccess: new Date().toISOString() }).catch(() => {});
             if (!tasks.length) break;
-            await Promise.all(tasks.slice(0, 2).map(collect));
+            await Promise.allSettled(tasks.slice(0, concurrency).map(collect));
         }
-        await chrome.storage.local.set({ lastBridgeSuccess: new Date().toISOString() });
-    } catch { /* Durable leases expire on the bridge; a later alarm resumes collection. */ }
-    finally { polling = false; }
+    } finally {
+        pollingLanes.delete(lane);
+    }
 }
 async function initialize() {
     if (initializing) return;

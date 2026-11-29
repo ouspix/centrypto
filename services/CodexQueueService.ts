@@ -1,7 +1,7 @@
 import "server-only";
 import crypto from "crypto";
 import { prisma } from "@/lib/db";
-import { CODEX_MODELS, CodexError, CodexInput, inspectCodex, runCodex } from "@/lib/llm/codex-runner";
+import { CODEX_MODELS, CODEX_TRADER_MODEL, LEGACY_CODEX_TRADER_MODEL, CodexError, CodexInput, inspectCodex, runCodex } from "@/lib/llm/codex-runner";
 
 const pause = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 export class CodexQueueService {
@@ -79,7 +79,8 @@ export class CodexQueueService {
             const job = await prisma.codexJob.findFirst({ where: { status: "pending", cancelRequested: false, notBefore: { lte: now } }, orderBy: [{ priority: "desc" }, { createdAt: "asc" }] });
             if (!job) return false;
             jobId = job.id;
-            const claimed = await prisma.codexJob.updateMany({ where: { id: job.id, status: "pending" }, data: { status: "running", startedAt: now, attempts: { increment: 1 } } });
+            const model = job.purpose === "trader" && job.model === LEGACY_CODEX_TRADER_MODEL ? CODEX_TRADER_MODEL : job.model;
+            const claimed = await prisma.codexJob.updateMany({ where: { id: job.id, status: "pending" }, data: { status: "running", model, startedAt: now, attempts: { increment: 1 } } });
             if (!claimed.count) return false;
             const controller = new AbortController();
             const abort = () => controller.abort();
@@ -92,7 +93,7 @@ export class CodexQueueService {
             }, 500);
             try {
                 const payload = JSON.parse(job.payloadJson);
-                const result = await runCodex({ model: job.model as CodexInput["model"], ...payload, schema: JSON.parse(job.schemaJson) }, { signal: controller.signal });
+                const result = await runCodex({ model: model as CodexInput["model"], ...payload, schema: JSON.parse(job.schemaJson) }, { signal: controller.signal });
                 await prisma.codexJob.update({ where: { id: job.id }, data: { status: "completed", resultJson: result.text, usageJson: JSON.stringify(result.usage), payloadJson: "{}", finishedAt: new Date() } });
             } finally { clearInterval(timer); signal?.removeEventListener("abort", abort); }
             return true;

@@ -1,7 +1,7 @@
 import { retireProposalWatches } from "./watch-state";
 import { entryDecisionSchema, validateEntryDecisionChange, type EntryDecision } from "./entry-decision";
-import { validateAllocationReview } from "./allocation-review";
-import { EXECUTABLE_STRATEGIES } from "./decision-policy";
+import { assertEventNotionalCap, validateAllocationReview } from "./allocation-review";
+import { DISCRETIONARY_VERSION, EXECUTABLE_STRATEGIES } from "./decision-policy";
 import { parseDeskMandate, type DeskMandate } from "./mandate";
 import Ajv from "ajv";
 import type { DeskBook, DeskShift, Prisma, PrismaClient } from "@prisma/client";
@@ -425,6 +425,11 @@ export async function saveTradeProposal(
         if(draft.legs.some(l=>!items.some(i=>i.id===l.instrumentId)))throw new Error("Resolve each leg to an instrument on this book's network first.");
     }
     return journalTransaction(db, book, shift, signal, async (tx) => {
+        // Serialize closure with requestWatch so it also retires alerts being
+        // registered by another caller against the last active revision.
+        if (draft.status === "closed" && !(await tx.deskBook.updateMany({
+            where: {id: book.id, version: book.version}, data: {updatedAt: new Date()},
+        })).count) throw new Error("Book changed; proposal closure revoked");
         const existing = await tx.deskRecord.findUnique({
             where: { bookId_key: { bookId: book.id, key } },
         });
@@ -448,6 +453,10 @@ export async function saveTradeProposal(
             );
         }
         validateEntryDecisionChange(prior?.decisionPlan, draft.decisionPlan);
+        const references = draft.decisionPlan?.historyReview?.map(r => r.sourceId) ?? [];
+        if (references.length && await tx.deskRecord.count({ where: { bookId: book.id, id: { in: references },
+            kind: { in: ["proposal_revision", "proposal_review", "note", "case_lesson", "case_outcome", "candidate_comparison", "research_observation", "research_disposition"] } } }) !== new Set(references).size)
+            throw new Error("History review references an unavailable source record in this book.");
         const { expectedRevision, ...fields } = draft;
         const proposal: TradeProposal = {
             ...fields,
@@ -460,6 +469,23 @@ export async function saveTradeProposal(
         if (proposal.status !== "closed" && proposal.decisionPlan && proposal.setup &&
             proposal.decisionPlan.horizonHours !== proposal.setup.holdHours)
             throw new Error("Preserved decision horizon and executable setup holdHours must agree; revise the plan explicitly.");
+        if (book.kind === "directional" && shift.mode === "live" && proposal.status === "candidate" &&
+            proposal.setup?.strategyVersion === DISCRETIONARY_VERSION && proposal.decisionPlan?.action === "enter") {
+            const entryTerms = (p: TradeProposal) => JSON.stringify([p.status, p.legs, p.setup, p.decisionPlan, p.economics,
+                p.evidenceIds.filter(id => id.startsWith("decision-size:"))]);
+            if (!prior || entryTerms(prior) !== entryTerms(proposal)) {
+                const receipts = await tx.deskRecord.findMany({where: {bookId:book.id, shiftId:shift.id, kind:"decision_size",
+                    role:"host", key:{in:proposal.evidenceIds}}, select:{dataJson:true}});
+                const sizes = receipts.map(row => JSON.parse(row.dataJson));
+                for (const leg of proposal.legs) {
+                    const sized = sizes.find(s => s.quantity > 0 && s.instrumentId === leg.instrumentId && s.side === leg.side &&
+                        s.quantity === leg.quantity && s.limitPrice === leg.entryPrice && s.stopPrice === proposal.setup!.stopPrice);
+                    if (!sized)
+                        throw new Error("For a live enter decision, include this shift's decisionSizing.receipt in evidenceIds and use its exact quantity, limitPrice and stopPrice on the proposal. Reprice any changed ticket.");
+                    assertEventNotionalCap(sized.quantity, sized.limitPrice, proposal.decisionPlan.allocation?.eventRisk.maxNotionalUsd);
+                }
+            }
+        }
         const dataJson = JSON.stringify(proposal);
         if (existing) {
             const changed = await tx.deskRecord.updateMany({

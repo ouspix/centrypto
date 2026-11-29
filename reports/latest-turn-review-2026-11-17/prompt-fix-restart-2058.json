@@ -1,0 +1,65 @@
+{
+  "version": "desk-40-entry-depth-and-deadlines",
+  "changes": [
+    "Entry minDepthUsd applies to asks for buys and bids for sells. Exit liquidity is assessed separately and cannot be mislabeled as a mandatory second depth threshold.",
+    "Assessment validity and entry expiry are separate from fill-relative maximum holding duration. Separately justified absolute thesis/event exits and existing position deadlines remain binding.",
+    "Shared rule text is rendered in all lead and specialist modes; older contrary notes must be corrected."
+  ],
+  "validation": {
+    "targetedTests": 77,
+    "testFiles": 5,
+    "command": "TMPDIR=/dev/shm npx vitest run __tests__/DeskRoundtable.test.ts __tests__/DeskAllocationReview.test.ts __tests__/DeskExecution.test.ts __tests__/DeskLiquidity.test.ts __tests__/DeskEntryDecision.test.ts --pool=forks --maxWorkers=1 --minWorkers=1",
+    "typecheck": "passed",
+    "lint": "passed",
+    "renderedRoleModeCombinations": 20,
+    "leadPromptWords": 2702,
+    "limitation": "Disk-backed test fixtures timed out during setup under high I/O pressure. Full same suite passed using temporary SQLite databases on RAM-backed /dev/shm."
+  },
+  "restart": {
+    "requestedUTC": "2026-11-17T19:58:02Z",
+    "service": "MainPID=262735\nExecMainStartTimestamp=Tue 2026-11-17 20:58:02 CET\nActiveState=active\nSubState=running\n",
+    "logs": "Nov 17 20:58:02 Mellitop systemd[1]: Stopping centrypto-checkpoint-desk.service - /usr/local/bin/npm run desk:worker...\nNov 17 20:58:02 Mellitop systemd[1]: centrypto-checkpoint-desk.service: Deactivated successfully.\nNov 17 20:58:02 Mellitop systemd[1]: Stopped centrypto-checkpoint-desk.service - /usr/local/bin/npm run desk:worker.\nNov 17 20:58:02 Mellitop systemd[1]: centrypto-checkpoint-desk.service: Consumed 16min 34.357s CPU time, 1.0G memory peak, 0B memory swap peak.\nNov 17 20:58:02 Mellitop systemd[1]: Started centrypto-checkpoint-desk.service - /usr/local/bin/npm run desk:worker.\nNov 17 20:58:02 Mellitop npm[262735]: > centrypto@0.1.0 desk:worker\nNov 17 20:58:02 Mellitop npm[262735]: > DOTENV_CONFIG_PATH=.env.local tsx -r dotenv/config scripts/start_trading_desk.ts\nNov 17 20:58:02 Mellitop npm[262778]: [Trading desk] Started pid=262778 roleVersion=desk-40-entry-depth-and-deadlines\nNov 17 20:58:14 Mellitop npm[262778]: prisma:error\nNov 17 20:58:14 Mellitop npm[262778]: Invalid `prisma.$queryRaw()` invocation:\nNov 17 20:58:14 Mellitop npm[262778]: Raw query failed. Code: `57014`. Message: `ERROR: canceling statement due to statement timeout`\n"
+  },
+  "state": {
+    "asOf": "2026-11-17T19:59:02.827409",
+    "book": {
+      "enabled": true,
+      "version": 16,
+      "heartbeatAt": "2026-11-17T19:58:55.566",
+      "lastError": null
+    },
+    "execution": {
+      "lastSync": "2026-11-17T19:59:01.019",
+      "lastError": null
+    },
+    "newShifts": null
+  },
+  "files": [
+    {
+      "path": "lib/desk/lead-instructions.ts",
+      "sha256": "a8e3cf1927b76f96ab56f984829869e819864ca81bc07b811432b664a493f297"
+    },
+    {
+      "path": "lib/desk/roles.ts",
+      "sha256": "05406662b34bf0f9ce41c2d835d0a4c310300d440a38c0068c7daf9350a7923d"
+    },
+    {
+      "path": "__tests__/DeskAllocationReview.test.ts",
+      "sha256": "29c945eb2edb44905175f7a60fe68a515d7d820b790667e9d363b3b12ebb6d1f"
+    },
+    {
+      "path": "__tests__/DeskExecution.test.ts",
+      "sha256": "5c0d5e5912740dbcf4610233f7e85fe3ec5cffb6c2e183606da15413871416ee"
+    }
+  ],
+  "firstVerifiedLiveTurn": {
+    "verifiedAt": "2026-11-17T19:59:56.178241",
+    "id": "610b1ec7-287b-4f8a-9383-48dd6f910b9f",
+    "mode": "live",
+    "status": "running",
+    "roleVersion": "desk-40-entry-depth-and-deadlines",
+    "createdAt": "2026-11-17T19:59:06.118",
+    "endedAt": null,
+    "error": null
+  }
+}

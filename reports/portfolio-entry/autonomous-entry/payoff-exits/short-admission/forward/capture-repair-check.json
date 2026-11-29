@@ -1,0 +1,17 @@
+{
+  "activated_utc": "2026-11-27T17:05:59+00:00",
+  "observed_through_utc": "2026-11-27T17:10:30.272000+00:00",
+  "samples": 28,
+  "median_gap_seconds": 10.0,
+  "maximum_gap_seconds": 10.463,
+  "gaps_exceeding_frozen_threshold": 0,
+  "candle_receipts_since_activation": 620,
+  "frozen_lock_sha256": "9c9cb20a41f76b27709860507c9f94d8acb4010514a1fbf954dc26188ec7263a",
+  "frozen_files_verified": 38,
+  "deployed_source_hashes": {
+    "isolated_capture.py": "cca37326994a5f8c62b868784435f0b7a822f1279d99d2bda72234e66f8d4297",
+    "capture-isolation.conf": "a35d38c6752ec9ea58f217d2cec00be17325c5501a07460a53e751724bf02aed",
+    "centrypto-ordered-short-marks.service": "8e9c8cb313d0a4e2d44a7e1326a64ac8ca134dcfee86f74dd78cffebf5bae7c3",
+    "verify_capture_isolation.py": "2e94023d55a8f722847663b10d6363802d8bf693f519515400d3bb5f7cf402e2"
+  }
+}

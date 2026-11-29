@@ -1,0 +1,18 @@
+{
+  "shiftId": "905c7349-0844-4b12-9761-d69266519b59",
+  "roleVersion": "desk-38-closed-position-watch-dependencies",
+  "model": "gpt-6.1-sol",
+  "effort": "medium",
+  "currentPromptWords": 5360,
+  "simplifiedPromptWords": 364,
+  "inputSha256": "caaf8f9dfe96a836467bd2044153c625c84371a657ae723e700e5ac48c506680",
+  "toolDefinitionsSha256": "07415d858f97728b25fdfb9ada69853135238631357d10d94d6e16c54d4ffb9d",
+  "sourceRuntimeSha256": "d4ed7ec4d3562c749f996eee7dce62f10da1f03b24080f903b381761458a19b4",
+  "limits": [
+    "One historical case, one sample per prompt.",
+    "Original complete session unavailable, starting context reconstructed.",
+    "Archived tools answer only supported saved requests.",
+    "Current prompt instructions plus a common historical replay wrapper.",
+    "The isolated transport meters usage locally. All registered handlers read saved evidence only."
+  ]
+}

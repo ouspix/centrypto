@@ -13,6 +13,16 @@ const pairedOwner = process.env.NEWS_COLLECTOR_OWNER_ADDRESS?.toLowerCase();
 if (!pairedOwner || !/^0x[0-9a-f]{40}$/.test(pairedOwner)) throw new Error("An authenticated collector owner pairing is required");
 const port = 4318;
 const paused = ["login_required", "challenge", "inaccessible", "permission_required"];
+const feeds = { adapter: "rss" };
+const telegramPreviews = { adapter: "telegram", url: { startsWith: "https://t.me/s/" } };
+const fetchSources = { OR: [feeds, telegramPreviews] };
+const pollLanes = {
+    "/v1/tasks": { limit: 2, source: {} },
+    "/v1/tasks/fetch": { limit: 4, source: fetchSources },
+    "/v1/tasks/feeds": { limit: 3, source: feeds },
+    "/v1/tasks/telegram": { limit: 2, source: telegramPreviews },
+    "/v1/tasks/browser": { limit: 2, source: { NOT: fetchSources } },
+};
 let lastBrowserSeen = 0;
 let observing = false;
 async function observationCycle() {
@@ -67,14 +77,15 @@ const server = http.createServer(async (request, response) => {
             const sources = await prisma.newsSource.findMany({ where: { ownerAddress: pairedOwner, enabled: true, collector: { instanceId, ownerAddress: pairedOwner, enabled: true } }, select: { url: true } });
             return send(200, { origins: [...new Set(sources.map(source => new URL(source.url).origin + "/*"))] });
         }
-        if (request.method === "GET" && url.pathname === "/v1/tasks") {
+        if (request.method === "GET" && Object.hasOwn(pollLanes, url.pathname)) {
+            const { limit, source: lane } = pollLanes[url.pathname as keyof typeof pollLanes];
             lastBrowserSeen = Date.now();
             await prisma.newsCollector.updateMany({ where: { instanceId, ownerAddress: pairedOwner, enabled: true }, data: { lastSyncAt: new Date() } });
             const now = new Date();
-            const candidates = await prisma.newsSource.findMany({ where: { ownerAddress: pairedOwner, enabled: true, collector: { instanceId, ownerAddress: pairedOwner, enabled: true }, status: { notIn: paused }, nextPollAt: { lte: now }, OR: [{ leaseUntil: null }, { leaseUntil: { lt: now } }] }, orderBy: [{ nextPollAt: "asc" }, { priority: "desc" }], take: 4 });
+            const candidates = await prisma.newsSource.findMany({ where: { ownerAddress: pairedOwner, enabled: true, collector: { instanceId, ownerAddress: pairedOwner, enabled: true }, status: { notIn: paused }, nextPollAt: { lte: now }, OR: [{ leaseUntil: null }, { leaseUntil: { lt: now } }], AND: [lane] }, orderBy: [{ nextPollAt: "asc" }, { priority: "desc" }], take: limit * 2 });
             const tasks = [];
             for (const source of candidates) {
-                if (tasks.length === 2) break;
+                if (tasks.length === limit) break;
                 const id = crypto.randomUUID();
                 const claimed = await prisma.newsSource.updateMany({ where: { id: source.id, enabled: true, updatedAt: source.updatedAt, OR: [{ leaseUntil: null }, { leaseUntil: { lt: now } }] }, data: { leaseTaskId: id, leaseUntil: new Date(Date.now() + 90_000), nextPollAt: new Date(Date.now() + source.intervalSeconds * 1000) } });
                 if (claimed.count) tasks.push({ id, source: { id: source.id, name: source.name, adapter: source.adapter, url: source.url, ...(source.adapter === "rss" ? collectionPolicy(source.url) : {}) }, seenIds: JSON.parse(source.cursorJson) });
@@ -87,18 +98,23 @@ const server = http.createServer(async (request, response) => {
             const source = await prisma.newsSource.findFirst({ where: { ownerAddress: pairedOwner, leaseTaskId: result.taskId, enabled: true, leaseUntil: { gt: new Date() }, collector: { instanceId, ownerAddress: pairedOwner, enabled: true } } });
             if (!source) return send(409, { error: "Source lease expired or source changed" });
             const captures = result.captures.map((capture: unknown) => validateCapture(capture, source as CollectorSource));
-            const exclusionNote = source.adapter === "rss" && Number.isInteger(result.dateExclusions) && result.dateExclusions > 0 && result.dateExclusions <= 100_000
-                ? `Excluded ${result.dateExclusions} feed entries with unavailable or future publication dates` : null;
-            const dateDiagnostic = source.adapter === "telegram" && result.status === "parser_failed" && typeof result.dateDiagnostic?.header === "string" && typeof result.dateDiagnostic?.clock === "string"
+            const exclusionNote = ["rss", "telegram"].includes(source.adapter) && Number.isInteger(result.dateExclusions) && result.dateExclusions > 0 && result.dateExclusions <= 100_000
+                ? `Excluded ${result.dateExclusions} entries with unavailable or future publication dates` : null;
+            const httpFailure = result.failureStage === "navigation" && Number.isInteger(result.httpStatus) && result.httpStatus >= 400 && result.httpStatus <= 599
+                ? `Source HTTP ${result.httpStatus}` : null;
+            const dateDiagnostic = httpFailure ?? (source.adapter === "telegram" && result.status === "parser_failed" && typeof result.dateDiagnostic?.header === "string" && typeof result.dateDiagnostic?.clock === "string"
                 ? `Telegram publication date unavailable: ${JSON.stringify({ header: result.dateDiagnostic.header.slice(0, 60), clock: result.dateDiagnostic.clock.slice(0, 30) })}`
-                : result.status === "parser_failed" && ["navigation", "inject", "extract", "submit"].includes(result.failureStage) ? `Collector ${result.failureStage} failed (${["Error", "TypeError", "ReferenceError", "SyntaxError", "AbortError", "TimeoutError"].includes(result.errorName) ? result.errorName : "Error"})` : result.status;
+                : result.status === "parser_failed" && ["navigation", "inject", "extract", "submit"].includes(result.failureStage) ? `Collector ${result.failureStage} failed (${["Error", "TypeError", "ReferenceError", "SyntaxError", "AbortError", "TimeoutError"].includes(result.errorName) ? result.errorName : "Error"})` : result.status);
+            const previewTimedOut = source.adapter === telegramPreviews.adapter && source.url.startsWith(telegramPreviews.url.startsWith) &&
+                result.status === "parser_failed" && result.failureStage === "navigation" && result.errorName === "TimeoutError";
+            const retryDelay = previewTimedOut ? source.intervalSeconds * 1000 : 300_000;
             if (["healthy", "partial"].includes(result.status) && !captures.length) {
                 try { validateEmptyCaptureResult(source.adapter, result); }
                 catch { return send(400, { error: "Successful capture requires evidence or a parsed feed" }); }
             }
             let inserted = 0;
             await prisma.$transaction(async tx => {
-                const claimed = await tx.newsSource.updateMany({ where: { id: source.id, leaseTaskId: result.taskId, enabled: true }, data: { leaseTaskId: null, leaseUntil: null, status: result.status, lastError: result.status === "healthy" ? null : result.status === "partial" ? exclusionNote : dateDiagnostic, ...(["healthy", "partial"].includes(result.status) ? { lastSuccessAt: new Date(), cursorJson: JSON.stringify([...new Set(captures.map((capture: { externalId: string }) => capture.externalId))].slice(-50)) } : { nextPollAt: new Date(Date.now() + 300_000) }) } });
+                const claimed = await tx.newsSource.updateMany({ where: { id: source.id, leaseTaskId: result.taskId, enabled: true }, data: { leaseTaskId: null, leaseUntil: null, status: result.status, lastError: result.status === "healthy" ? null : result.status === "partial" ? exclusionNote : dateDiagnostic, ...(["healthy", "partial"].includes(result.status) ? { lastSuccessAt: new Date(), cursorJson: JSON.stringify([...new Set(captures.map((capture: { externalId: string }) => capture.externalId))].slice(-50)) } : { nextPollAt: new Date(Date.now() + retryDelay) }) } });
                 if (!claimed.count) throw new Error("Source was disabled or changed");
                 if (captures.length) {
                     const rows = captures.map((capture: ReturnType<typeof validateCapture>) => ({ ownerAddress: source.ownerAddress, sourceId: source.id, externalId: capture.externalId, revisionHash: hashText(capture.text), storyHash: storyFingerprint(capture.text), canonicalUrl: capture.canonicalUrl, author: capture.author, text: capture.text, publishedAt: capture.publishedAt ? new Date(capture.publishedAt) : null, collectedAt: new Date(capture.collectedAt), completeness: capture.completeness, mediaLinksJson: JSON.stringify(capture.mediaLinks), expiresAt: new Date(Date.now() + 30 * 86_400_000) }));

@@ -17,9 +17,23 @@ async function main() {
         if (!collector) throw new Error("The paired collector is unavailable");
         const service = new NewsIntelligenceService();
         const existing = new Set((await service.sources(address)).map(source => source.url));
-        const additions = catalog.filter(source => !existing.has(new URL(source.url).toString()));
+        const args = process.argv.slice(2);
+        const requested = args.indexOf("--source-url");
+        const arkham = args.indexOf("--arkham-group");
+        if (requested >= 0 && arkham >= 0) throw new Error("Select one source per scoped run");
+        let candidates: Array<{ name: string; url: string; adapter: string; priority: number; isPrivate?: boolean; enabled?: boolean }> = catalog;
+        if (requested >= 0) {
+            candidates = catalog.filter(source => source.url === args[requested + 1]);
+            if (!candidates.length) throw new Error("Source URL is not in the catalog");
+        }
+        if (arkham >= 0) {
+            const url = args[arkham + 1];
+            if (!/^https:\/\/web\.telegram\.org\/a\/#-100\d+$/.test(url ?? "")) throw new Error("Use the exact Telegram Web A URL of the dedicated Arkham alert group");
+            candidates = [{ name: "Arkham Alerts · Telegram", url, adapter: "telegram", priority: 1, isPrivate: true }];
+        }
+        const additions = candidates.filter(source => !existing.has(new URL(source.url).toString()));
         const apply = process.argv.includes("--apply");
         if (apply) for (const source of additions) await service.saveSource(address, source);
-        console.log(JSON.stringify({ applied: apply, additions: additions.map(source => ({ name: source.name, adapter: source.adapter, url: source.url })), preservedExisting: existing.size }));
+        console.log(JSON.stringify({ applied: apply, additions: additions.map(source => ({ name: source.name, adapter: source.adapter, ...(source.isPrivate ? {} : { url: source.url }) })), preservedExisting: existing.size }));
     } finally { await newsDb.$disconnect(); await prisma.$disconnect(); }
 }

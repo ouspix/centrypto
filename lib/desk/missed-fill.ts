@@ -5,7 +5,7 @@ export function missedFillReview(intent: Pick<DeskIntent, "id" | "intentKey" | "
     const order = JSON.parse(intent.requestJson);
     const expires = Date.parse(order.entryExpiresAt);
     const eligible = intent.state === "rejected" && intent.filledQty === 0 &&
-        /could not immediately match/i.test(intent.reason ?? "") &&
+        /(?:could not immediately match|^Price blocked: zero executable quantity)/i.test(intent.reason ?? "") &&
         !intent.intentKey.endsWith(recoverySuffix) && !order.reduceOnly &&
         !!order.strategyVersion && Number.isFinite(expires) && expires > now;
     return { eligible, intentId: intent.id, originalOrder: order,

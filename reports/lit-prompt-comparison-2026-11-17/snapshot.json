@@ -1,0 +1,3000 @@
+{
+  "input": {
+    "question": "One review of two completed15m closes versus fixed3.03 after prior failed range-top attempts. Assess live quote and remaining3h economics if retained; no automatic order. Original assessment expires06:15UTC.",
+    "openingBrief": {
+      "book": "directional",
+      "network": "mainnet",
+      "executionEnvironment": "live_mainnet",
+      "mode": "live",
+      "roleVersion": "desk-38-closed-position-watch-dependencies",
+      "asOf": "2026-11-17T04:30:07.383Z",
+      "mandate": {
+        "capitalUsd": 1245,
+        "maxOrderUsd": 500,
+        "maxInstrumentUsd": 500,
+        "maxGrossLeverage": 1,
+        "maxDailyLossUsd": 24.9,
+        "maxRiskPerTradeUsd": 6.225,
+        "maxSlippageBps": 15,
+        "minDepthUsd": 2500,
+        "maxOpenRiskUsd": 50,
+        "maxConcurrentPositions": 10,
+        "costAllowanceBps": 50
+      },
+      "riskPolicy": {
+        "source": "current_book_mandate",
+        "bookId": "452c08b3-4a70-41dd-b7ee-216d465b116e",
+        "bookVersion": 16,
+        "mandate": {
+          "capitalUsd": 1245,
+          "maxOrderUsd": 500,
+          "maxInstrumentUsd": 500,
+          "maxGrossLeverage": 1,
+          "maxDailyLossUsd": 24.9,
+          "maxRiskPerTradeUsd": 6.225,
+          "maxSlippageBps": 15,
+          "minDepthUsd": 2500,
+          "maxOpenRiskUsd": 50,
+          "maxConcurrentPositions": 10,
+          "costAllowanceBps": 50
+        },
+        "hostLimits": {
+          "capitalUsd": 1245,
+          "sizingGrossLeverage": 1,
+          "sizingHeadroomBps": 200
+        },
+        "sizingPolicy": {
+          "capitalCeilingUsd": 1245,
+          "maxGrossLeverage": 1,
+          "aggregateRiskLimitUsd": 50,
+          "maxConcurrentPositions": 10,
+          "costAllowanceBps": 50
+        },
+        "instruction": "The versioned mandate is the operator's current configuration. Host safeguards and conservative sizing constraints are separate and remain enforced. Sizing fallbacks apply only to omitted optional fields. Strategy descriptions, activation snapshots and old journal amounts are not current limits. Available capacity is not an instruction to trade. Fresh execution checks remain authoritative; this read grants no orders or settings changes."
+      },
+      "activeRoles": [
+        "lead"
+      ],
+      "workflow": "selective_collaboration",
+      "routineOnly": true,
+      "verifiedFlat": true,
+      "reviewIntervalSeconds": 1800,
+      "discoveryScanAt": 1794889805513,
+      "triggers": [
+        {
+          "id": "2ed7ac2c-f9a3-445d-b377-bd3a90cc4dcd",
+          "kind": "watch",
+          "priority": 6,
+          "dueAt": "2026-11-17T04:30:02.376Z",
+          "payload": {
+            "role": "lead",
+            "watchId": "f723ce8f-1659-441b-97f9-a19b59b74d14",
+            "subjects": [
+              {
+                "id": "2a0f0ba3f832d665c77840980ebe1737c2832d8ce757469e3b2ae497020b2391",
+                "thesis": "One review of two completed15m closes versus fixed3.03 after prior failed range-top attempts. Assess live quote and remaining3h economics if retained; no automatic order. Original assessment expires06:15UTC.",
+                "eventKey": null,
+                "proposalKey": "lit-compression-20261117-0412",
+                "sourceShiftId": "28d2d488-9993-4893-a89b-8cec58cda8bf"
+              }
+            ],
+            "proposalKeys": [
+              "lit-compression-20261117-0412"
+            ],
+            "overdueMs": 1376,
+            "instruction": "Review every retained subject. This is a review obligation, never stale entry permission; use fresh facts where needed.",
+            "thesis": "One review of two completed15m closes versus fixed3.03 after prior failed range-top attempts. Assess live quote and remaining3h economics if retained; no automatic order. Original assessment expires06:15UTC.",
+            "instrumentId": "mainnet:perp:LIT",
+            "eventKey": null,
+            "condition": "review",
+            "threshold": null
+          }
+        }
+      ],
+      "coalescedWakes": 0,
+      "admission": {
+        "requiredWorkOnly": true,
+        "requiredInstrumentIds": [],
+        "deferredInstrumentIds": [],
+        "candidates": [],
+        "cheapChecks": [],
+        "modelCalled": false,
+        "failure": null,
+        "instruction": "Handle the required events and existing exposure now. Unrelated opportunity candidates are queued separately for admission. Do not refill this review with a fresh market screen or discretionary new-entry comparisons. This does not restrict protective actions, event-specific investigation or explicit operator instructions."
+      },
+      "allocationContext": {
+        "evidenceId": "allocation-context:7768ddd0c925c2d0586b2ab440c23b890aff00bfa15ac93741a971dee492118b",
+        "asOf": "2026-11-17T04:30:10.080Z",
+        "source": "owned_fill_ledger",
+        "windowFrom": "2026-11-10T04:30:10.080Z",
+        "holdings": [],
+        "pending": [],
+        "directionalExposure": [
+          {
+            "side": "buy",
+            "instruments": [],
+            "basisNotionalUsd": 0,
+            "pendingNotionalUsd": 0,
+            "basisToStopUsd": 0
+          },
+          {
+            "side": "sell",
+            "instruments": [],
+            "basisNotionalUsd": 0,
+            "pendingNotionalUsd": 0,
+            "basisToStopUsd": 0
+          }
+        ],
+        "patternOutcomes": [
+          {
+            "family": "legacy_unclassified",
+            "side": "buy",
+            "closedEpisodes": 14,
+            "openEpisodes": 0,
+            "closedNetUsd": 1.4881110000000408,
+            "closedFeesUsd": 2.94197,
+            "closedFundingUsd": -0.022718000000000002
+          },
+          {
+            "family": "continuation",
+            "side": "sell",
+            "closedEpisodes": 4,
+            "openEpisodes": 0,
+            "closedNetUsd": 2.0472580000000318,
+            "closedFeesUsd": 0.9424790000000001,
+            "closedFundingUsd": 0.001051
+          }
+        ],
+        "recentClosed": [
+          {
+            "instrumentId": "mainnet:perp:HYPE",
+            "side": "buy",
+            "family": "legacy_unclassified",
+            "drivers": [],
+            "entryIds": [
+              "3daba106-5ebc-4b52-be46-533872920443"
+            ],
+            "openedAt": "2026-11-13T11:12:11.523Z",
+            "closedAt": "2026-11-13T13:12:20.199Z",
+            "netUsd": 4.9196230000000565,
+            "feesUsd": 0.271177,
+            "fundingUsd": -0.0064
+          },
+          {
+            "instrumentId": "mainnet:perp:ETH",
+            "side": "buy",
+            "family": "legacy_unclassified",
+            "drivers": [],
+            "entryIds": [
+              "86ccfc24-38b7-47ba-bb1a-859c6cc32eba"
+            ],
+            "openedAt": "2026-11-13T12:17:22.560Z",
+            "closedAt": "2026-11-13T13:16:07.442Z",
+            "netUsd": -2.071662000000034,
+            "feesUsd": 0.42216299999999995,
+            "fundingUsd": -0.002139
+          },
+          {
+            "instrumentId": "mainnet:perp:BNB",
+            "side": "buy",
+            "family": "legacy_unclassified",
+            "drivers": [],
+            "entryIds": [
+              "0b78cb82-7836-4e24-b012-7f301f962874"
+            ],
+            "openedAt": "2026-11-13T12:50:01.564Z",
+            "closedAt": "2026-11-13T14:37:06.153Z",
+            "netUsd": -0.2427979999999934,
+            "feesUsd": 0.03648,
+            "fundingUsd": -0.001058
+          },
+          {
+            "instrumentId": "mainnet:perp:LIT",
+            "side": "buy",
+            "family": "legacy_unclassified",
+            "drivers": [],
+            "entryIds": [
+              "8c0fc3bb-5c2b-4591-9684-f2bd1747d4a0"
+            ],
+            "openedAt": "2026-11-13T13:46:35.549Z",
+            "closedAt": "2026-11-13T15:16:44.632Z",
+            "netUsd": -2.880918000000001,
+            "feesUsd": 0.126829,
+            "fundingUsd": -0.003689
+          },
+          {
+            "instrumentId": "mainnet:perp:JTO",
+            "side": "sell",
+            "family": "continuation",
+            "drivers": [
+              "Marketwide exposure reduction after failed recovery"
+            ],
+            "entryIds": [
+              "054692dc-78d8-4021-b279-8468653f3f81"
+            ],
+            "openedAt": "2026-11-13T22:25:26.013Z",
+            "closedAt": "2026-11-13T22:36:46.476Z",
+            "netUsd": -2.75584899999999,
+            "feesUsd": 0.313639,
+            "fundingUsd": 0
+          },
+          {
+            "instrumentId": "mainnet:perp:PENGU",
+            "side": "sell",
+            "family": "continuation",
+            "drivers": [
+              "Marketwide exposure reduction after failed recovery"
+            ],
+            "entryIds": [
+              "af530db2-2295-4bc3-89d2-0f2827737782"
+            ],
+            "openedAt": "2026-11-14T13:06:29.926Z",
+            "closedAt": "2026-11-14T13:25:05.888Z",
+            "netUsd": 1.342822999999993,
+            "feesUsd": 0.198571,
+            "fundingUsd": 0
+          },
+          {
+            "instrumentId": "mainnet:perp:kPEPE",
+            "side": "sell",
+            "family": "continuation",
+            "drivers": [
+              "Marketwide exposure reduction after failed recovery"
+            ],
+            "entryIds": [
+              "5f4f5413-7340-4265-93f3-419cf15861ed"
+            ],
+            "openedAt": "2026-11-14T15:42:39.034Z",
+            "closedAt": "2026-11-14T16:10:42.166Z",
+            "netUsd": 2.497816000000035,
+            "feesUsd": 0.158997,
+            "fundingUsd": 0.001051
+          },
+          {
+            "instrumentId": "mainnet:perp:HYPE",
+            "side": "sell",
+            "family": "continuation",
+            "drivers": [
+              "Marketwide exposure reduction after failed recovery"
+            ],
+            "entryIds": [
+              "67ea4009-5b13-46a1-85eb-f42cf820647a"
+            ],
+            "openedAt": "2026-11-14T16:35:30.159Z",
+            "closedAt": "2026-11-14T16:45:24.305Z",
+            "netUsd": 0.9624679999999936,
+            "feesUsd": 0.271272,
+            "fundingUsd": 0
+          }
+        ],
+        "attribution": {
+          "unattributedFlows": 0,
+          "unclassifiedHistory": true,
+          "instruction": "Only episodes with an observed opening in this window are included. Legacy trades have no recorded family; do not invent one. Incomplete/pre-window cash flows are excluded and counted. Open episodes are not realized round trips. Different symbols/adjacent trades are not independent samples."
+        },
+        "instruction": "Treat repeated recovery/continuation trades and shared event exposure as possible common bets, including pending orders. Family labels are trader judgments, not measured correlations; changing a label creates no diversification. Same-side totals remain visible across families. Basis notionals/stop distances are historical references, exclude costs/gaps and are not fresh forward risk: use current marks, execution checks and a common adverse scenario for the joint downside. Actual closed net includes fees and funding. This short selected sample neither proves nor disproves an edge, sets no performance cutoff, and never forces shorts or trades. Explain the incremental allocation versus cash in decisionPlan.allocation.theme.",
+        "executionObservedAt": "2026-11-17T04:30:03.091Z",
+        "executionError": null
+      }
+    },
+    "historicalCoverage": [
+      {
+        "name": "trade_plan",
+        "args": {
+          "proposalKey": "lit-compression-20261117-0412"
+        },
+        "observedAt": "2026-11-17T04:30:15.319Z"
+      },
+      {
+        "name": "market_history",
+        "args": {
+          "instrumentId": "mainnet:perp:LIT",
+          "interval": "15m",
+          "since": "2026-11-16T22:00:00Z",
+          "decisionLevels": [
+            {
+              "label": "retention",
+              "price": 3.03
+            },
+            {
+              "label": "weakening",
+              "price": 2.9883
+            },
+            {
+              "label": "failure",
+              "price": 2.914
+            }
+          ]
+        },
+        "observedAt": "2026-11-17T04:30:15.822Z"
+      }
+    ],
+    "contextCoverage": "Reconstructed starting context. Original full input, prior-role memory and complete tool history were not retained. The final original decision and later market outcomes are withheld."
+  },
+  "definitions": [
+    {
+      "name": "read_desk_work",
+      "description": "Read the complete persistent work ledger: every saved proposal including expired unresolved drafts, tasks, research jobs, studies and watches with IDs/owners/thresholds/links. Local database only, no market or account fetch. Pages contain at most 50 rows; larger requested limits are capped explicitly with pageSize and nextCursor. Follow nextCursor to retrieve the rest. state=all includes archived and observational records. A waiting job/watch needs no polling.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "enum": [
+              "live",
+              "research",
+              "all"
+            ]
+          },
+          "state": {
+            "enum": [
+              "attention",
+              "waiting",
+              "observing",
+              "closed",
+              "all"
+            ]
+          },
+          "owner": {
+            "enum": [
+              "catalyst",
+              "derivatives",
+              "execution",
+              "risk",
+              "lead"
+            ]
+          },
+          "kind": {
+            "enum": [
+              "proposal",
+              "research",
+              "watch",
+              "study",
+              "task"
+            ]
+          },
+          "instrumentId": {
+            "type": "string"
+          },
+          "ids": {
+            "type": "array",
+            "maxItems": 30,
+            "items": {
+              "type": "string"
+            }
+          },
+          "cursor": {
+            "type": "string"
+          },
+          "details": {
+            "type": "boolean"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Requested page size; capped at 50. Follow nextCursor for remaining rows."
+          }
+        }
+      }
+    },
+    {
+      "name": "news_strategy_context",
+      "description": "Assess the unactivated news-momentum-1 candidate against the latest material event revision, a current exact primary-source read, original arrival quote and closed 5m breakout. Host-sourced data only. Records an assessment, never grants entry permission; old events, relays and unbound source claims fail closed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "eventKey": {
+            "type": "string"
+          },
+          "instrumentId": {
+            "type": "string"
+          },
+          "evidenceId": {
+            "type": "string"
+          },
+          "side": {
+            "enum": [
+              "buy",
+              "sell"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "eventKey",
+          "instrumentId",
+          "evidenceId",
+          "side"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "screening_catalog",
+      "description": "Read market screening views, metrics, units and data requirements.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "market_context",
+      "description": "Read Hyperliquid benchmark structure, breadth, positioning, liquidity, News Intelligence and official upcoming events. Omit fields for the complete view, select sections to narrow, use fresh=true for a newer snapshot or snapshotId for recorded evidence.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sections": {
+            "type": "array",
+            "maxItems": 6,
+            "items": {
+              "type": "string",
+              "enum": [
+                "benchmarks",
+                "breadth",
+                "positioning",
+                "liquidity",
+                "news",
+                "calendar"
+              ]
+            }
+          },
+          "benchmarks": {
+            "type": "array",
+            "maxItems": 6,
+            "items": {
+              "type": "string",
+              "maxLength": 40
+            }
+          },
+          "eventDays": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "snapshotId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "fresh": {
+            "type": "boolean"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "screen_markets",
+      "description": "Find native perpetual research candidates by setup view, horizon, side, benchmark, metric filters and ordering. Read screening_catalog for available measurements. Held instruments and explicit nominations have separate receipts. Results prioritize investigation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "preset": {
+            "type": "string",
+            "enum": [
+              "balanced",
+              "relative",
+              "compression",
+              "breakout",
+              "pullback",
+              "dislocation",
+              "catalyst"
+            ]
+          },
+          "timeframe": {
+            "type": "string",
+            "enum": [
+              "15m",
+              "1h",
+              "4h"
+            ]
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "both",
+              "long",
+              "short"
+            ]
+          },
+          "benchmark": {
+            "type": "string",
+            "enum": [
+              "BTC",
+              "ETH"
+            ]
+          },
+          "filters": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "metric",
+                "op",
+                "value"
+              ],
+              "properties": {
+                "metric": {
+                  "type": "string",
+                  "enum": [
+                    "relativeBtcBps",
+                    "relativeEthBps",
+                    "normalizedRelativeBtc",
+                    "normalizedRelativeEth",
+                    "returnBps",
+                    "atrBps",
+                    "realizedVolBps",
+                    "volatilityPercentile",
+                    "trendEfficiency",
+                    "trendReturnBps",
+                    "compression",
+                    "rangePosition",
+                    "relativeVolume",
+                    "highDistanceAtr",
+                    "lowDistanceAtr",
+                    "displacementAtr",
+                    "retracementAtr",
+                    "volume24h",
+                    "oiChange1hPct",
+                    "openInterestUsd",
+                    "fundingHourly",
+                    "fundingPercentile",
+                    "basisBps",
+                    "spreadBps"
+                  ]
+                },
+                "op": {
+                  "type": "string",
+                  "enum": [
+                    "gte",
+                    "lte",
+                    "gt",
+                    "lt",
+                    "eq"
+                  ]
+                },
+                "value": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "sort": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "metric",
+                "order"
+              ],
+              "properties": {
+                "metric": {
+                  "type": "string",
+                  "enum": [
+                    "relativeBtcBps",
+                    "relativeEthBps",
+                    "normalizedRelativeBtc",
+                    "normalizedRelativeEth",
+                    "returnBps",
+                    "atrBps",
+                    "realizedVolBps",
+                    "volatilityPercentile",
+                    "trendEfficiency",
+                    "trendReturnBps",
+                    "compression",
+                    "rangePosition",
+                    "relativeVolume",
+                    "highDistanceAtr",
+                    "lowDistanceAtr",
+                    "displacementAtr",
+                    "retracementAtr",
+                    "volume24h",
+                    "oiChange1hPct",
+                    "openInterestUsd",
+                    "fundingHourly",
+                    "fundingPercentile",
+                    "basisBps",
+                    "spreadBps"
+                  ]
+                },
+                "order": {
+                  "type": "string",
+                  "enum": [
+                    "asc",
+                    "desc"
+                  ]
+                }
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "nominate": {
+            "type": "array",
+            "maxItems": 5,
+            "items": {
+              "type": "string",
+              "maxLength": 120
+            }
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 512
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "setup_outcomes",
+      "description": "Read prospective accepted, parked and rejected setup price outcomes by strategy version. These are price reactions, separate from modeled fills and actual book P&L.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "strategy_profile",
+      "description": "Refresh the current book mandate and decision policy only when openingBrief.strategyProfile is missing or a policy change needs checking. The host already supplies this same profile at the start of each role turn. No venue read; inactive news has no independent budget.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "swing_context",
+      "description": "Staged candle context for one native perp. entryAssessment is an advisory continuation-pattern diagnostic, not a discretionary veto. Hourly resumption is not required. Default auto loads hourly candles first, then 15m only if hourly trend and 4h regime align, then 5m only if 15m resumption qualifies. Request stage=hourly for research planning; stage=setup or entry explicitly requests that resolution. No depth/account/funding calls. Closed candles are reused within the shift.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "instrumentId": {
+            "type": "string"
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "hourly",
+              "setup",
+              "entry"
+            ]
+          }
+        },
+        "required": [
+          "instrumentId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "technical_analysis",
+      "description": "Read Centrypto technical indicators, returns, volatility, volume, RSI, bands, ATR and MACD for an exact instrument. Missing/stale or insufficient history is explicit; unavailable indicators are null, not neutral defaults.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "instrumentId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "instrumentId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "market_regime",
+      "description": "Read measured market breadth and benchmark structure.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "market_structure",
+      "description": "Read Centrypto momentum, breakout, pullback, participation and preset execution diagnostics for an exact perpetual. These rule-based signals and historical edge estimates are hypotheses, not fair value or trade approval.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "instrumentId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "instrumentId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "sentiment_snapshot",
+      "description": "Read current News Intelligence directional assessments for this exact instrument, with evidence dates, confidence, contradictions, causal mappings and source coverage. No relevant evidence is not neutral sentiment; expired or ambiguous signals are excluded.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "instrumentId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "instrumentId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "historical_move_study",
+      "description": "Bound plausible price sensitivities from non-overlapping historical candle outcomes after a stated move. Requires at least 20 complete samples; does not assign scenario probabilities or forecast value. Use with technical_analysis and transaction_cost to investigate unknown magnitude.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "instrumentId": {
+            "type": "string"
+          },
+          "historyHours": {
+            "type": "integer",
+            "minimum": 6,
+            "maximum": 168
+          },
+          "horizonMinutes": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 240
+          },
+          "lookbackMinutes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 240
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "any",
+              "up",
+              "down"
+            ]
+          },
+          "minimumMoveBps": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "instrumentId",
+          "historyHours",
+          "horizonMinutes",
+          "lookbackMinutes",
+          "direction",
+          "minimumMoveBps"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "opportunity_diagnostics",
+      "description": "Read this desk book's proposals, research and observed outcome records for an exact instrument. These are dated evidence, not live approval or hypothetical-fill P&L.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "instrumentId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "instrumentId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "research_backlog",
+      "description": "Read this book's live AND research ideas, oldest due first, linked replay attempts and dispositions. A read-only research shift can investigate a live idea without changing its trade proposal or placing orders.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      }
+    },
+    {
+      "name": "prospective_tests",
+      "description": "Read current-book frozen forward studies, timestamped decisions, modeled results, gaps and open modeled positions. No new market or account requests. A still-running study is not complete evidence; completion wakes review.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      }
+    },
+    {
+      "name": "entry_filter_comparison",
+      "description": "Read the latest predeclared matched-data comparison of stacked, 15m-only and 5m-only entry filters. Includes exact rules, costs, periods, coverage and promotion limitations. No new data requests or activation.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      }
+    },
+    {
+      "name": "research_landscape",
+      "description": "Read the last 60 frozen experiments: tested families, sides, assets and parameters, including failed attempts. Identify an untested mechanism/direction before submitting research. No market/account reads or new experiments.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      }
+    },
+    {
+      "name": "backtest_catalog",
+      "description": "Inspect both multi-day candle research and historical L2/top-of-book coverage and supported explicit desk rules on this book's network. Research shares desk risk checks; paper mode means active testnet trading.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      }
+    },
+    {
+      "name": "retry_backtest",
+      "description": "Recover a failed experiment without changing its saved dates, rules, costs or instrument metadata. Returns the existing retry if already queued/running/completed. Original failed evidence remains immutable. Use after a verified runtime repair; no market discovery or account lookup is needed.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "runId"
+        ],
+        "properties": {
+          "runId": {
+            "type": "string",
+            "maxLength": 100
+          }
+        }
+      }
+    },
+    {
+      "name": "backtest_strategy",
+      "description": "Queue a historical desk experiment. Research trend_pullback, breakout, momentum or mean_reversion with a stated market mechanism, long/short/both as appropriate. Current entry absence does not prohibit research. mean_reversion REQUIRES meanReference=prior_sma (deviation from preceding closes arithmetic mean) or lookback_price (return reversal); stops/targets remain fixed, never an implicit mean exit. To test the optional continuation-1 multi-timeframe reference sequence use trend_pullback with entryFilter=stacked at intervalSeconds=300. setup_only/entry_only drop one gate for research; omission is a single-interval proxy. Use reuseDatasetRunId to compare corrected rules against an existing frozen candle dataset without refetching history/funding; preserve dates, interval and instruments. Read ruleDefinitions in results. Save the proposal before submitting its proposalKey. For directional swing ideas use engine=candles, source=venue_candles, intervalSeconds=3600 and 30-180 days (90 preferred), or 900 for finer recent history; trend_pullback shares continuation reference closed-bar features. Use variants only, no additionalWindows for candles. Data/funding retrieved automatically for any native perp. Actual historical resolution, coverage, purge, frozen holdout and stress results are explicit. For engine=depth: explicit recorded DeskOrders (an empty list means no trades) OR up to six named momentum/mean-reversion/breakout rules with your chosen parameters. State hypothesis and cost assumptions. For substantive evidence use additionalWindows: 3-8 distinct dates with fixed rules and costs, selected before viewing performance. Link proposalKey when testing a backlog idea. A single window is only a smoke test. The host fixes the book mandate. Rules use chronological development/validation/holdout partitions; unresolved exposed intervals prevent selection, while short gaps with independent price coverage are modeled conservatively and labeled. Compare dataQuality and the observed-only reference. Returns a run ID immediately; end the task without polling. Completion schedules one review, which can use backtest_status. No policy deployment or live order.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "hypothesis",
+          "source",
+          "start",
+          "end",
+          "instrumentIds",
+          "intervalSeconds",
+          "feeBpsPerSide",
+          "extraSlippageBps"
+        ],
+        "properties": {
+          "hypothesis": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 2000
+          },
+          "engine": {
+            "type": "string",
+            "enum": [
+              "depth",
+              "candles"
+            ],
+            "description": "Use candles for multi-day swing research; depth for short execution replay."
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "archive",
+              "collector",
+              "venue_candles"
+            ]
+          },
+          "reuseDatasetRunId": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Reuse the immutable candle dataset of a completed current-book run. Dates, interval and instruments must match exactly. Changes to rule/cost assumptions are explicit; no historical data or funding refetch."
+          },
+          "proposalKey": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+          },
+          "additionalWindows": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 7,
+            "description": "Campaign: 2-7 additional chronological, non-overlapping windows on different UTC dates. Same fixed variants/costs for all windows. Select dates before examining returns.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "start",
+                "end"
+              ],
+              "properties": {
+                "start": {
+                  "type": "string"
+                },
+                "end": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "start": {
+            "type": "string"
+          },
+          "end": {
+            "type": "string"
+          },
+          "instrumentIds": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "intervalSeconds": {
+            "type": "integer",
+            "enum": [
+              10,
+              30,
+              60,
+              300,
+              900,
+              3600
+            ]
+          },
+          "feeBpsPerSide": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "extraSlippageBps": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "variants": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "signal",
+                "side",
+                "lookbackBars",
+                "thresholdBps",
+                "orderUsd",
+                "stopBps",
+                "targetBps",
+                "maxHoldBars",
+                "cooldownBars"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "signal": {
+                  "type": "string",
+                  "enum": [
+                    "momentum",
+                    "mean_reversion",
+                    "breakout",
+                    "trend_pullback"
+                  ]
+                },
+                "meanReference": {
+                  "type": "string",
+                  "enum": [
+                    "lookback_price",
+                    "prior_sma"
+                  ],
+                  "description": "Required for new mean_reversion rules. lookback_price fades the lookback return; prior_sma fades deviation from the arithmetic mean of preceding lookbackBars closes. Both use fixed stop/target/time exits, not an SMA exit."
+                },
+                "entryFilter": {
+                  "type": "string",
+                  "enum": [
+                    "stacked",
+                    "setup_only",
+                    "entry_only"
+                  ],
+                  "description": "Candle trend_pullback at 300 seconds only. Stacked reproduces live 1h/4h alignment + 15m + 5m resumption. Alternatives drop one resumption gate. Omission is the legacy single-interval proxy."
+                },
+                "side": {
+                  "type": "string",
+                  "enum": [
+                    "long",
+                    "short",
+                    "both"
+                  ]
+                },
+                "lookbackBars": {
+                  "type": "integer",
+                  "minimum": 2,
+                  "maximum": 360
+                },
+                "thresholdBps": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 5000
+                },
+                "orderUsd": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "stopBps": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 5000
+                },
+                "targetBps": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 10000
+                },
+                "maxHoldBars": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2160
+                },
+                "cooldownBars": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 360
+                }
+              },
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "signal": {
+                        "const": "mean_reversion"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "meanReference"
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "orders": {
+            "type": "array",
+            "maxItems": 200,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "decidedAt",
+                "evidenceAvailableAt",
+                "order"
+              ],
+              "properties": {
+                "decidedAt": {
+                  "type": "string"
+                },
+                "evidenceAvailableAt": {
+                  "type": "string"
+                },
+                "order": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "instrumentId",
+                    "side",
+                    "quantity",
+                    "limitPrice",
+                    "thesis"
+                  ],
+                  "properties": {
+                    "instrumentId": {
+                      "type": "string"
+                    },
+                    "side": {
+                      "type": "string",
+                      "enum": [
+                        "buy",
+                        "sell"
+                      ]
+                    },
+                    "quantity": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "limitPrice": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "stopPrice": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "takeProfitPrice": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "reduceOnly": {
+                      "type": "boolean"
+                    },
+                    "thesis": {
+                      "type": "string"
+                    },
+                    "eventId": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "backtest_status",
+      "description": "Read a prior run once in its completion review. Observations are shared across roles for this shift. New submissions and pending runs defer to their completion event: no polling. Results include validation, holdout, stress and limitations; they never approve trading.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "runId"
+        ],
+        "properties": {
+          "runId": {
+            "type": "string",
+            "maxLength": 100
+          }
+        }
+      }
+    },
+    {
+      "name": "backtest_cancel",
+      "description": "Cancel this book's queued or running historical research job; no effect on venue trading.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "runId"
+        ],
+        "properties": {
+          "runId": {
+            "type": "string",
+            "maxLength": 100
+          }
+        }
+      }
+    },
+    {
+      "name": "read_research_evidence",
+      "description": "Read an owner-scoped evidence artifact in bounded JSON text chunks, including complete tool observations or a research dataset/result. Offset counts characters. Hash identifies the complete uncompressed JSON.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "artifactId",
+          "offset"
+        ],
+        "properties": {
+          "artifactId": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "allocation_context",
+      "description": "Refresh local common-driver exposure and seven-day actual closed outcomes after fees/funding when openingBrief.allocationContext is missing or exposure changed. Same-side totals include pending entries. Family labels are judgments, not measured correlations or diversification. No orders or performance gate.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "trade_plan",
+      "description": "Retrieve a saved live proposal by its exact key, including expired plans outside the brief. Includes the decisionPlan and recent criteria history for evaluating the original entry test. No order authorization.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "proposalKey": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "proposalKey"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "size_swing_trade",
+      "description": "Supply the exact intended limitPrice when known; re-size if it changes. Derive size from stop distance and conservative cost allowance under fresh collateral, existing exposure, commitments, aggregate risk and lot precision. Includes every position, no diversification credit. Returns an illustrative preview size, never submits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "instrumentId": {
+            "type": "string"
+          },
+          "side": {
+            "enum": [
+              "buy",
+              "sell"
+            ],
+            "type": "string"
+          },
+          "stopPrice": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "limitPrice": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "required": [
+          "instrumentId",
+          "side",
+          "stopPrice"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "assess_trade_scenarios",
+      "description": "Calculate conditional outcomes for a concrete trade, plus entry sensitivity at the current quote with fixed exits. Choose scenario count and horizon for the mechanism, not a mandatory favorable/base/adverse template. Give each scenario a basis: why that level and outcome belong at this horizon and what remains an assumption. Supply decimal fee rates, signed funding and additional costs. Null probabilities do not imply a pass; this calculator neither verifies assumptions nor previews/submits orders.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "instrumentId",
+          "side",
+          "quantity",
+          "entryPrice",
+          "entryFeeRate",
+          "exitFeeRate",
+          "horizonHours",
+          "assumptions",
+          "evidenceIds",
+          "scenarios"
+        ],
+        "properties": {
+          "instrumentId": {
+            "type": "string"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "buy",
+              "sell"
+            ]
+          },
+          "quantity": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "entryPrice": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "horizonHours": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "entryFeeRate": {
+            "type": "number",
+            "minimum": 0,
+            "exclusiveMaximum": 1
+          },
+          "exitFeeRate": {
+            "type": "number",
+            "minimum": 0,
+            "exclusiveMaximum": 1
+          },
+          "assumptions": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1400
+          },
+          "evidenceIds": {
+            "type": "array",
+            "maxItems": 12,
+            "items": {
+              "type": "string",
+              "maxLength": 250
+            }
+          },
+          "scenarios": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "label",
+                "exitPrice",
+                "probability",
+                "fundingQuote",
+                "otherCostsQuote"
+              ],
+              "properties": {
+                "basis": {
+                  "type": "string",
+                  "minLength": 10,
+                  "maxLength": 700
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "exitPrice": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "probability": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "fundingQuote": {
+                  "type": "number"
+                },
+                "otherCostsQuote": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "find_instruments",
+      "description": "Find tradable instruments by exact venue identity, symbol or base name.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "order_book",
+      "description": "Fresh book with host-calculated USD liquidity inside the mandate's midpoint slippage band, from all returned venue levels. Use liquidity.bids/asks totals and coverage; displayed six levels are only a preview. Shared for up to three seconds; fresh execution checks remain required.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "instrumentId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "instrumentId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "market_history",
+      "description": "OHLCV plus livePriceEvidence comparing timestamped executable bid/ask with the last completed and forming candles. Supply up to six decisionLevels to expose disagreements across a saved threshold. Completed evidence and live location must both be weighed; forming does not mean irrelevant. Choose a horizon-relevant interval. No entry veto or automatic signal.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "instrumentId": {
+            "type": "string"
+          },
+          "since": {
+            "type": "string"
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1m",
+              "5m",
+              "15m",
+              "1h"
+            ]
+          },
+          "decisionLevels": {
+            "type": "array",
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "label",
+                "price"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "price": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "instrumentId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "funding_and_basis",
+      "description": "Read funding and positioning for a concrete decision. purpose=decision_research plus question allows investigation before any candle pattern or proposal. Choose includeBasis only if spot/perp pricing answers that question; it additionally fetches spot metadata and both books. Reuse fresh observations. Legacy setup_cost, carry_research and position_risk are supported.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "instrumentId": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "decision_research",
+              "setup_cost",
+              "carry_research",
+              "position_risk"
+            ]
+          },
+          "question": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 1000
+          },
+          "proposalKey": {
+            "type": "string"
+          },
+          "includeBasis": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "instrumentId",
+          "purpose"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "funding_history",
+      "description": "Summarize 1–72 hours of settled hourly funding for a native perp, including missing samples and sign changes. Use for a concrete carry thesis; historical persistence is not a forecast.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "instrumentId": {
+            "type": "string"
+          },
+          "hours": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 72
+          },
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "decision_research",
+              "setup_cost",
+              "carry_research",
+              "position_risk"
+            ]
+          },
+          "question": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 1000
+          },
+          "proposalKey": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "instrumentId",
+          "hours",
+          "purpose"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "account_exposure",
+      "description": "Whole account exposure and working orders; includes manual holdings that are observation-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "desk_blotter",
+      "description": "Owned inventory, executable intents, recent fills, fees, performance, and timestamped native stop and local time-exit verification. Stale evidence is explicitly unverified.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "transaction_cost",
+      "description": "Estimate one-way taker fees and walking available depth at the requested size; exclude unknown costs explicitly.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "instrumentId": {
+            "type": "string"
+          },
+          "side": {
+            "enum": [
+              "buy",
+              "sell"
+            ],
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "required": [
+          "instrumentId",
+          "side",
+          "quantity"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "price_since_event",
+      "description": "Compare the executable book with the pre-event price and deadline for an event revision.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "eventKey": {
+            "type": "string"
+          },
+          "instrumentId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "eventKey",
+          "instrumentId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "news_history",
+      "description": "Inspect dated event revisions, sources and corrections.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "eventKey": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "eventKey"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search_news",
+      "description": "Search captured evidence for a named asset, issuer or public event, including unlisted assets.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "read_evidence",
+      "description": "Read original local news evidence by ID.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 8
+          }
+        },
+        "required": [
+          "ids"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "outcomes",
+      "description": "Recent recorded technical opportunities and forward outcomes for this account and instrument.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "instrumentId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "instrumentId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "assess_portfolio_choices",
+      "description": "Compare holding an OWNED native USDC perp, exiting to cash and an optional replacement on the SAME forward horizon. Uses current owned quantity, walked quotes and fee schedule; excludes sunk entry PnL/fees. Supply 2-4 conditional scenarios with executable future exits and explicit signed funding/additional costs; probabilities may all be null. Candidate quantity is hypothetical, not sized/approved. Respect original deadlines (earlier exit then cash). Returns no winner, orders or replacement permission.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "holdingInstrumentId",
+          "candidateInstrumentId",
+          "candidateSide",
+          "candidateQuantity",
+          "horizonHours",
+          "assumptions",
+          "evidenceIds",
+          "scenarios"
+        ],
+        "properties": {
+          "holdingInstrumentId": {
+            "type": "string"
+          },
+          "candidateInstrumentId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "candidateSide": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "buy",
+              "sell",
+              null
+            ]
+          },
+          "candidateQuantity": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "exclusiveMinimum": 0
+          },
+          "horizonHours": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 48
+          },
+          "assumptions": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 900
+          },
+          "evidenceIds": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "scenarios": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "label",
+                "basis",
+                "holdingExitPrice",
+                "holdingFundingUsd",
+                "holdingOtherCostsUsd",
+                "candidateExitPrice",
+                "candidateFundingUsd",
+                "candidateOtherCostsUsd",
+                "probability"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100,
+                  "pattern": "\\S",
+                  "description": "Short scenario name, for example Stop or Extension. Explain the scenario in basis."
+                },
+                "basis": {
+                  "type": "string",
+                  "minLength": 10,
+                  "maxLength": 900
+                },
+                "holdingExitPrice": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "holdingFundingUsd": {
+                  "type": "number"
+                },
+                "holdingOtherCostsUsd": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "candidateExitPrice": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "exclusiveMinimum": 0
+                },
+                "candidateFundingUsd": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "candidateOtherCostsUsd": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "probability": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "preview_order",
+      "description": "Check a concrete ticket against fresh venue data and the effective mandate. Accepts work_order fields; ticket is optional and ignored. Include strategyVersion, proposalKey, maxHoldHours and entryExpiresAt from the saved setup. An omitted strategyVersion alone can be recovered from that exact current active proposal; no horizon or expiry is inferred. Returns a previewReceipt, not a fill guarantee. Never signs, submits or reserves.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "instrumentId": {
+            "type": "string"
+          },
+          "side": {
+            "enum": [
+              "buy",
+              "sell"
+            ],
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "limitPrice": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "reduceOnly": {
+            "type": "boolean"
+          },
+          "stopPrice": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "takeProfitPrice": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "thesis": {
+            "type": "string"
+          },
+          "strategyVersion": {
+            "type": "string",
+            "enum": [
+              "continuation-1",
+              "desk-discretionary-1"
+            ]
+          },
+          "proposalKey": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+          },
+          "maxHoldHours": {
+            "type": "number",
+            "minimum": 2,
+            "maximum": 48
+          },
+          "entryExpiresAt": {
+            "type": "string"
+          },
+          "eventId": {
+            "type": "string",
+            "description": "Canonical news eventKey if the thesis originates from an event in news_history."
+          },
+          "ticket": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "Optional work_order reference; ignored by this read-only preview. It never submits or reserves an order."
+          }
+        },
+        "required": [
+          "instrumentId",
+          "side",
+          "quantity",
+          "limitPrice",
+          "thesis"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "strategyVersion"
+              ]
+            },
+            "then": {
+              "required": [
+                "proposalKey",
+                "maxHoldHours",
+                "entryExpiresAt"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "public_research_topics",
+      "description": "List approved public research subjects. Filter by a public name or ticker. This filter stays on the desk.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "match": {
+            "type": "string",
+            "maxLength": 80
+          }
+        }
+      }
+    },
+    {
+      "name": "search_public_sources",
+      "description": "Research current public sources about a catalog subject. Returns dated, attributable evidence IDs. Search requests never include positions or trade intentions.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "topicId",
+          "angle"
+        ],
+        "properties": {
+          "topicId": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "angle": {
+            "type": "string",
+            "enum": [
+              "official announcement",
+              "primary confirmation and counterparty statements",
+              "security and operational status",
+              "governance and upcoming deadlines",
+              "tokenomics and unlocks",
+              "liquidity and funding",
+              "counterevidence and corrections"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "read_public_source",
+      "description": "Verify an unexpired public receipt from this book. Failed reads preserve the prior dated finding separately and provide a bounded primary/counterparty recovery step; they do not retract it.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "evidenceId"
+        ],
+        "properties": {
+          "evidenceId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "read_trade_proposals",
+      "description": "Read the proposal board available for this review.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "observations": [
+    {
+      "name": "trade_plan",
+      "args": {
+        "proposalKey": "lit-compression-20261117-0412"
+      },
+      "observedAt": "2026-11-17T04:30:15.319Z",
+      "artifactId": "d8825854baa1719ab26f77de04cb90b768d2a8b4e2bd61fbcf7606cd963b74be",
+      "sha256": "2785bf3acff3ee803bfee3bc3d2f05569eeaf1e787f7551ed51dfb3cdf8fb869",
+      "result": {
+        "status": "found",
+        "proposal": {
+          "key": "lit-compression-20261117-0412",
+          "status": "parked",
+          "legs": [
+            {
+              "instrumentId": "mainnet:perp:LIT",
+              "side": "buy",
+              "quantity": null,
+              "entryPrice": 3.0437
+            }
+          ],
+          "thesis": "Acceptance above repeatedly rejected3.03 range top may propagate relative-strength continuation.",
+          "horizon": "Three hours after separately approved entry; assessment expires06:15UTC.",
+          "invalidation": "Sustained loss2.9883 weakens acceptance; loss2.914 defeats recovery.",
+          "economics": "Meaningful profit needs beyond-range extension, magnitude uncertain. Return from3.0437 to2.9883 loses about182bps gross before costs. No live target or size selected.",
+          "evidenceIds": [
+            "mainnet:perp:LIT@1794888772479:3.0435:3.0437",
+            "59e30cf948566ee7e418c5f1e7a27793c955b5d147b9a7fe3d671d9e8d1a6b1f"
+          ],
+          "missingEvidence": [],
+          "researchPlan": [],
+          "validUntil": "2026-11-17T06:15:00Z",
+          "decisionPlan": {
+            "action": "wait",
+            "mechanism": "Acceptance above range top may shift short-term price discovery upward.",
+            "horizonHours": 3,
+            "sufficientEvidence": "Two consecutive completed15m closes above3.03 within2h, then fresh entry-relative economics/events/exposure assessment; price test alone insufficient.",
+            "thesisInvalidation": "Sustained loss2.9883 weakens acceptance; loss2.914 defeats recovery.",
+            "reason": "Live bid3.0435 above3.03 and104.92bps above completed3.0119 supports provisional breakout. Repeated prior reversals and lighter completed volume leave acceptance unresolved; retain cash.",
+            "confirmation": {
+              "condition": "Two consecutive completed15m closes above3.03 within2h.",
+              "observationMinutes": 30,
+              "horizonRelevance": "Earlier failures unfolded over15–30minutes; retention tests that failure mode within3h propagation. Delay risks missed extension and worse price."
+            },
+            "uncertainty": "Unsigned volume identifies neither intent nor remaining extension; news coverage incomplete. Separate frozen LIT short study unchanged.",
+            "nextAction": "Review completed retention at04:30UTC against unchanged3.03; no automatic entry.",
+            "changeReason": null,
+            "assessment": {
+              "observations": [
+                {
+                  "evidenceId": "mainnet:perp:LIT@1794888772479:3.0435:3.0437",
+                  "fact": "04:12:52UTC live3.0435/3.0437 above3.03; completed3.0119 below. Ask/bid depth43712/68172USD. Completed volumes61266/58365 versus earlier964523 near top; forming171023 provisional."
+                }
+              ],
+              "competingExplanation": "Another transient overshoot rather than durable repricing.",
+              "discriminatingEvidence": "Two closes above fixed3.03 distinguish retention from earlier failed attempts; unsigned volume cannot distinguish intent.",
+              "horizonRationale": "Repeated reversals/recoveries span several hours;3h allows propagation without assuming multi-day persistence.",
+              "decisionBoundary": "Met retention prompts allocation review; failed retention or adverse catalyst favors pass.",
+              "alternativeExpression": null
+            }
+          },
+          "revision": 1,
+          "updatedBy": "lead",
+          "updatedAt": "2026-11-17T04:13:45.309Z",
+          "sourceShiftId": "28d2d488-9993-4893-a89b-8cec58cda8bf"
+        },
+        "decisionHistory": [
+          {
+            "revision": 1,
+            "at": "2026-11-17T04:13:45.309Z",
+            "decisionPlan": {
+              "action": "wait",
+              "mechanism": "Acceptance above range top may shift short-term price discovery upward.",
+              "horizonHours": 3,
+              "sufficientEvidence": "Two consecutive completed15m closes above3.03 within2h, then fresh entry-relative economics/events/exposure assessment; price test alone insufficient.",
+              "thesisInvalidation": "Sustained loss2.9883 weakens acceptance; loss2.914 defeats recovery.",
+              "reason": "Live bid3.0435 above3.03 and104.92bps above completed3.0119 supports provisional breakout. Repeated prior reversals and lighter completed volume leave acceptance unresolved; retain cash.",
+              "confirmation": {
+                "condition": "Two consecutive completed15m closes above3.03 within2h.",
+                "observationMinutes": 30,
+                "horizonRelevance": "Earlier failures unfolded over15–30minutes; retention tests that failure mode within3h propagation. Delay risks missed extension and worse price."
+              },
+              "uncertainty": "Unsigned volume identifies neither intent nor remaining extension; news coverage incomplete. Separate frozen LIT short study unchanged.",
+              "nextAction": "Review completed retention at04:30UTC against unchanged3.03; no automatic entry.",
+              "changeReason": null,
+              "assessment": {
+                "observations": [
+                  {
+                    "evidenceId": "mainnet:perp:LIT@1794888772479:3.0435:3.0437",
+                    "fact": "04:12:52UTC live3.0435/3.0437 above3.03; completed3.0119 below. Ask/bid depth43712/68172USD. Completed volumes61266/58365 versus earlier964523 near top; forming171023 provisional."
+                  }
+                ],
+                "competingExplanation": "Another transient overshoot rather than durable repricing.",
+                "discriminatingEvidence": "Two closes above fixed3.03 distinguish retention from earlier failed attempts; unsigned volume cannot distinguish intent.",
+                "horizonRationale": "Repeated reversals/recoveries span several hours;3h allows propagation without assuming multi-day persistence.",
+                "decisionBoundary": "Met retention prompts allocation review; failed retention or adverse catalyst favors pass.",
+                "alternativeExpression": null
+              }
+            }
+          }
+        ],
+        "entryExpired": true,
+        "instruction": "Evaluate the saved sufficient evidence and invalidation before adding confirmation. Changed criteria need new material evidence. A stored plan is not order approval. Expired entries require a fresh assessment and plan."
+      }
+    },
+    {
+      "name": "market_history",
+      "args": {
+        "instrumentId": "mainnet:perp:LIT",
+        "interval": "15m",
+        "since": "2026-11-16T22:00:00Z",
+        "decisionLevels": [
+          {
+            "label": "retention",
+            "price": 3.03
+          },
+          {
+            "label": "weakening",
+            "price": 2.9883
+          },
+          {
+            "label": "failure",
+            "price": 2.914
+          }
+        ]
+      },
+      "observedAt": "2026-11-17T04:30:15.822Z",
+      "artifactId": "9335eeeebc64932d1bf99b30fa4b106afe4e26c7130b4b29286cf3fdd8846554",
+      "sha256": "84a98d5b5b5be8a146419091ac22dcc683dff6365e18c2405d8aa6389e37ff95",
+      "result": {
+        "interval": "15m",
+        "requestedSince": "2026-11-16T22:00:00.000Z",
+        "returnedBars": 28,
+        "omittedEarlierBars": 0,
+        "note": "A completed candle records past retention; the live bid/ask may already contradict it. Forming observations are provisional, not irrelevant. Weigh these clocks explicitly against the thesis horizon without moving saved tests merely because price changed.",
+        "livePriceEvidence": {
+          "observedAt": "2026-11-17T04:30:15.795Z",
+          "candleSnapshotAt": "2026-11-17T04:30:15.332Z",
+          "lastCompleted": {
+            "openedAt": "2026-11-17T04:15:00.000Z",
+            "closedAt": "2026-11-17T04:29:59.999Z",
+            "close": 3.0327,
+            "low": 3.0291,
+            "high": 3.0497
+          },
+          "forming": {
+            "openedAt": "2026-11-17T04:30:00.000Z",
+            "observedAt": "2026-11-17T04:30:15.332Z",
+            "close": 3.0325,
+            "low": 3.0325,
+            "high": 3.0336,
+            "final": false
+          },
+          "recentCompletedRelations": [
+            {
+              "closedAt": "2026-11-17T03:59:59.999Z",
+              "close": 3.0119,
+              "liveSide": "above",
+              "bidVsCloseBps": 62.08705468309095
+            },
+            {
+              "closedAt": "2026-11-17T04:14:59.999Z",
+              "close": 3.0373,
+              "liveSide": "below",
+              "bidVsCloseBps": -22.059065617489047
+            },
+            {
+              "closedAt": "2026-11-17T04:29:59.999Z",
+              "close": 3.0327,
+              "liveSide": "below",
+              "bidVsCloseBps": -6.924522702542735
+            }
+          ],
+          "live": {
+            "status": "fresh",
+            "at": "2026-11-17T04:30:16.008Z",
+            "bid": 3.0306,
+            "ask": 3.0316,
+            "bidVsCompletedBps": -6.924522702542735,
+            "askVsCompletedBps": -3.6271309394275697
+          },
+          "levels": [
+            {
+              "label": "retention",
+              "price": 3.03,
+              "completedSide": "above",
+              "liveSide": "above",
+              "oppositeSides": false
+            },
+            {
+              "label": "weakening",
+              "price": 2.9883,
+              "completedSide": "above",
+              "liveSide": "above",
+              "oppositeSides": false
+            },
+            {
+              "label": "failure",
+              "price": 2.914,
+              "completedSide": "above",
+              "liveSide": "above",
+              "oppositeSides": false
+            }
+          ],
+          "instruction": "Completed candles establish past retention; live bid/ask establish current executable location. Weigh both on the thesis horizon. A forming candle is provisional, not nonexistent. Explain disagreement and what would change the choice; neither signal automatically wins. Fresh quotes and existing execution checks are still required for any order."
+        },
+        "holdingSensitivity": null,
+        "candlesObserved": {
+          "retrievedAt": "2026-11-17T04:30:15.577Z",
+          "expiresAt": "2026-11-17T04:30:30.577Z",
+          "reused": false
+        },
+        "before": {
+          "t": 1794865500000,
+          "T": 1794866399999,
+          "s": "LIT",
+          "i": "15m",
+          "o": "2.7767",
+          "c": "2.7801",
+          "h": "2.8169",
+          "l": "2.7593",
+          "v": "815076.0",
+          "n": 4606
+        },
+        "current": {
+          "instrumentId": "mainnet:perp:LIT",
+          "time": 1794889816008,
+          "bid": 3.0306,
+          "ask": 3.0316,
+          "spreadBps": 3.29913232819732,
+          "bids": [
+            {
+              "px": "3.0306",
+              "sz": "240.0",
+              "n": 2
+            },
+            {
+              "px": "3.0304",
+              "sz": "21.0",
+              "n": 1
+            },
+            {
+              "px": "3.0303",
+              "sz": "202.0",
+              "n": 1
+            },
+            {
+              "px": "3.0301",
+              "sz": "200.0",
+              "n": 1
+            },
+            {
+              "px": "3.03",
+              "sz": "660.0",
+              "n": 1
+            },
+            {
+              "px": "3.0299",
+              "sz": "35.0",
+              "n": 1
+            },
+            {
+              "px": "3.0298",
+              "sz": "332.0",
+              "n": 2
+            },
+            {
+              "px": "3.0297",
+              "sz": "202.0",
+              "n": 1
+            },
+            {
+              "px": "3.0294",
+              "sz": "331.0",
+              "n": 2
+            },
+            {
+              "px": "3.0293",
+              "sz": "202.0",
+              "n": 1
+            },
+            {
+              "px": "3.029",
+              "sz": "202.0",
+              "n": 1
+            },
+            {
+              "px": "3.0288",
+              "sz": "1136.0",
+              "n": 2
+            },
+            {
+              "px": "3.0287",
+              "sz": "321.0",
+              "n": 3
+            },
+            {
+              "px": "3.0286",
+              "sz": "40.0",
+              "n": 1
+            },
+            {
+              "px": "3.0285",
+              "sz": "132.0",
+              "n": 1
+            },
+            {
+              "px": "3.0284",
+              "sz": "260.0",
+              "n": 2
+            },
+            {
+              "px": "3.0282",
+              "sz": "85.0",
+              "n": 1
+            },
+            {
+              "px": "3.0281",
+              "sz": "1203.0",
+              "n": 2
+            },
+            {
+              "px": "3.028",
+              "sz": "205.0",
+              "n": 2
+            },
+            {
+              "px": "3.0277",
+              "sz": "200.0",
+              "n": 1
+            }
+          ],
+          "asks": [
+            {
+              "px": "3.0316",
+              "sz": "552.0",
+              "n": 2
+            },
+            {
+              "px": "3.0319",
+              "sz": "202.0",
+              "n": 1
+            },
+            {
+              "px": "3.0322",
+              "sz": "374.0",
+              "n": 3
+            },
+            {
+              "px": "3.0323",
+              "sz": "200.0",
+              "n": 1
+            },
+            {
+              "px": "3.0324",
+              "sz": "132.0",
+              "n": 1
+            },
+            {
+              "px": "3.0325",
+              "sz": "100.0",
+              "n": 1
+            },
+            {
+              "px": "3.0326",
+              "sz": "324.0",
+              "n": 3
+            },
+            {
+              "px": "3.0328",
+              "sz": "232.0",
+              "n": 2
+            },
+            {
+              "px": "3.0329",
+              "sz": "1811.0",
+              "n": 3
+            },
+            {
+              "px": "3.033",
+              "sz": "1396.0",
+              "n": 2
+            },
+            {
+              "px": "3.0331",
+              "sz": "400.0",
+              "n": 2
+            },
+            {
+              "px": "3.0332",
+              "sz": "280.0",
+              "n": 2
+            },
+            {
+              "px": "3.0334",
+              "sz": "1742.0",
+              "n": 3
+            },
+            {
+              "px": "3.0335",
+              "sz": "1592.0",
+              "n": 2
+            },
+            {
+              "px": "3.0336",
+              "sz": "788.0",
+              "n": 4
+            },
+            {
+              "px": "3.0337",
+              "sz": "150.0",
+              "n": 2
+            },
+            {
+              "px": "3.0338",
+              "sz": "280.0",
+              "n": 2
+            },
+            {
+              "px": "3.034",
+              "sz": "200.0",
+              "n": 1
+            },
+            {
+              "px": "3.0341",
+              "sz": "399.0",
+              "n": 2
+            },
+            {
+              "px": "3.0343",
+              "sz": "199.0",
+              "n": 1
+            }
+          ],
+          "priceEvidenceId": "mainnet:perp:LIT@1794889816008:3.0306:3.0316",
+          "liquidity": {
+            "reference": "midpoint",
+            "midpoint": 3.0311000000000003,
+            "maxSlippageBps": 15,
+            "minDepthUsd": 2500,
+            "observedAt": "2026-11-17T04:30:16.008Z",
+            "bids": {
+              "orderSide": "sell",
+              "boundary": 3.0265533500000004,
+              "observedDepthQuote": 18807.071300000003,
+              "observedDepthUsd": 18807.071300000003,
+              "status": "sufficient",
+              "coverage": "lower_bound",
+              "returnedLevels": 20,
+              "levelsWithinBand": 20
+            },
+            "asks": {
+              "orderSide": "buy",
+              "boundary": 3.0356466500000003,
+              "observedDepthQuote": 34435.0167,
+              "observedDepthUsd": 34435.0167,
+              "status": "sufficient",
+              "coverage": "lower_bound",
+              "returnedLevels": 20,
+              "levelsWithinBand": 20
+            },
+            "instruction": "Use these calculated totals, not sums of displayed levels. Buy entry uses asks; sell entry uses bids. Lower-bound depth can prove sufficiency, but below-threshold incomplete coverage does not prove insufficient liquidity. This snapshot is not order approval; fresh preview repeats all risk and execution checks."
+          },
+          "observation": {
+            "retrievedAt": "2026-11-17T04:30:15.794Z",
+            "expiresAt": "2026-11-17T04:30:18.794Z",
+            "reused": false
+          }
+        },
+        "returnSinceBps": 902.8452213949146,
+        "candles": [
+          {
+            "t": 1794865500000,
+            "T": 1794866399999,
+            "s": "LIT",
+            "i": "15m",
+            "o": "2.7767",
+            "c": "2.7801",
+            "h": "2.8169",
+            "l": "2.7593",
+            "v": "815076.0",
+            "n": 4606,
+            "closed": true
+          },
+          {
+            "t": 1794866400000,
+            "T": 1794867299999,
+            "s": "LIT",
+            "i": "15m",
+            "o": "2.7791",
+            "c": "2.8067",
+            "h": "2.8237",
+            "l": "2.779",
+            "v": "318257.0",
+            "n": 2133,
+            "closed": true
+          },
+          {
+            "t": 1794867300000,
+            "T": 1794868199999,
+            "s": "LIT",
+            "i": "15m",
+            "o": "2.8066",
+            "c": "2.7935",
+            "h": "2.8081",
+            "l": "2.7669",
+            "v": "204826.0",
+            "n": 1364,
+            "closed": true
+          },
+          {
+            "t": 1794868200000,
+            "T": 1794869099999,
+            "s": "LIT",
+            "i": "15m",
+            "o": "2.7947",
+            "c": "2.8213",
+            "h": "2.8273",
+            "l": "2.7744",
+            "v": "54728.0",
+            "n": 467,
+            "closed": true
+          },
+          {
+            "t": 1794869100000,
+            "T": 1794869999999,
+            "s": "LIT",
+            "i": "15m",
+            "o": "2.8206",
+            "c": "2.8987",
+            "h": "2.9124",
+            "l": "2.8199",
+            "v": "633515.0",
+            "n": 3863,
+            "closed": true
+          },
+          {
+            "t": 1794870000000,
+            "T": 1794870899999,
+            "s": "LIT",
+            "i": "15m",
+            "o": "2.9006",
+            "c": "2.9727",
+            "h": "2.9951",
+            "l": "2.8788",
+            "v": "1234418.0",
+            "n": 5296,
+            "closed": true
+          },
+          {
+            "t": 1794870900000,
+            "T": 1794871799999,
+            "s": "LIT",
+            "i": "15m",
+            "o": "2.9735",
+            "c": "2.9768",
+            "h": "3.03",
+            "l": "2.9676",
+            "v": "964523.0",
+            "n": 4167,
+            "closed": true
+          },
+          {
+            "t": 1794871800000,
+            "T": 1794872699999,
+            "s": "LIT",
+            "i": "15m",
+            "o": "2.9784",
+            "c": "2.917",
+            "h": "2.9843",
+            "l": "2.8945",
+            "v": "643440.0",
+            "n": 4994,
+            "closed": true
+          },
+          {
+            "t": 1794872700000,
+            "T": 1794873599999,
+            "s": "LIT",
+            "i": "15m",
+            "o": "2.9175",
+            "c": "2.9646",
+            "h": "2.9989",
+            "l": "2.9101",
+            "v": "214968.0",
+            "n": 1484,
+            "closed": true
+          },
+          {
+            "t": 1794873600000,
+            "T": 1794874499999,
+            "s": "LIT",
+            "i": "15m",
+            "o": "2.9663",
+            "c": "2.9726",
+            "h": "2.9962",
+            "l": "2.9427",
+            "v": "278311.0",
+            "n": 2361,
+            "closed": true
+          },
+          {
+            "t": 1794874500000,
+            "T": 1794875399999,
+            "s": "LIT",
+            "i": "15m",
+            "o": "2.9725",
+            "c": "3.0219",
+            "h": "3.03",
+            "l": "2.9673",
+            "v": "231504.0",
+            "n": 1986,
+            "closed": true
+          },
+          {
+            "t": 1794875400000,
+            "T": 1794876299999,
+            "s": "LIT",
+            "i": "15m",
+            "o": "3.0196",
+            "c": "2.9461",
+            "h": "3.0196",
+            "l": "2.9391",
+            "v": "345959.0",
+            "n": 3712,
+            "closed": true
+          },
+          {
+            "t": 1794876300000,
+            "T": 1794877199999,
+            "s": "LIT",
+            "i": "15m",
+            "o": "2.9465",
+            "c": "2.9194",
+            "h": "2.9524",
+            "l": "2.8994",
+            "v": "474945.0",
+            "n": 3719,
+            "closed": true
+          },
+          {
+            "t": 1794877200000,
+            "T": 1794878099999,
+            "s": "LIT",
+            "i": "15m",
+            "o": "2.9194",
+            "c": "2.9778",
+            "h": "2.9878",
+            "l": "2.9101",
+            "v": "313927.0",
+            "n": 2614,
+            "closed": true
+          },
+          {
+            "t": 1794878100000,
+            "T": 1794878999999,
+            "s": "LIT",
+            "i": "15m",
+            "o": "2.979",
+            "c": "2.9336",
+            "h": "3.0096",
+            "l": "2.93",
+            "v": "862815.0",
+            "n": 5436,
+            "closed": true
+          },
+          {
+            "t": 1794879000000,
+            "T": 1794879899999,
+            "s": "LIT",
+            "i": "15m",
+            "o": "2.933",
+            "c": "2.9733",
+            "h": "2.9805",
+            "l": "2.8969",
+            "v": "1709998.0",
+            "n": 8826,
+            "closed": true
+          },
+          {
+            "t": 1794879900000,
+            "T": 1794880799999,
+            "s": "LIT",
+            "i": "15m",
+            "o": "2.9719",
+            "c": "2.9724",
+            "h": "2.9944",
+            "l": "2.9438",
+            "v": "188383.0",
+            "n": 1617,
+            "closed": true
+          },
+          {
+            "t": 1794880800000,
+            "T": 1794881699999,
+            "s": "LIT",
+            "i": "15m",
+            "o": "2.9722",
+            "c": "2.9567",
+            "h": "3.0011",
+            "l": "2.9567",
+            "v": "154748.0",
+            "n": 1531,
+            "closed": true
+          },
+          {
+            "t": 1794881700000,
+            "T": 1794882599999,
+            "s": "LIT",
+            "i": "15m",
+            "o": "2.9565",
+            "c": "2.9599",
+            "h": "2.9687",
+            "l": "2.9409",
+            "v": "129882.0",
+            "n": 1077,
+            "closed": true
+          },
+          {
+            "t": 1794882600000,
+            "T": 1794883499999,
+            "s": "LIT",
+            "i": "15m",
+            "o": "2.9598",
+            "c": "2.934",
+            "h": "2.9691",
+            "l": "2.9272",
+            "v": "89570.0",
+            "n": 781,
+            "closed": true
+          },
+          {
+            "t": 1794883500000,
+            "T": 1794884399999,
+            "s": "LIT",
+            "i": "15m",
+            "o": "2.9342",
+            "c": "2.9202",
+            "h": "2.9398",
+            "l": "2.914",
+            "v": "67519.0",
+            "n": 509,
+            "closed": true
+          },
+          {
+            "t": 1794884400000,
+            "T": 1794885299999,
+            "s": "LIT",
+            "i": "15m",
+            "o": "2.9201",
+            "c": "2.9716",
+            "h": "2.9884",
+            "l": "2.9176",
+            "v": "187302.0",
+            "n": 1372,
+            "closed": true
+          },
+          {
+            "t": 1794885300000,
+            "T": 1794886199999,
+            "s": "LIT",
+            "i": "15m",
+            "o": "2.9743",
+            "c": "3.009",
+            "h": "3.0221",
+            "l": "2.9652",
+            "v": "149562.0",
+            "n": 1234,
+            "closed": true
+          },
+          {
+            "t": 1794886200000,
+            "T": 1794887099999,
+            "s": "LIT",
+            "i": "15m",
+            "o": "3.0089",
+            "c": "3.004",
+            "h": "3.034",
+            "l": "2.9883",
+            "v": "61266.0",
+            "n": 736,
+            "closed": true
+          },
+          {
+            "t": 1794887100000,
+            "T": 1794887999999,
+            "s": "LIT",
+            "i": "15m",
+            "o": "3.0018",
+            "c": "3.0119",
+            "h": "3.0145",
+            "l": "2.9964",
+            "v": "58365.0",
+            "n": 472,
+            "closed": true
+          },
+          {
+            "t": 1794888000000,
+            "T": 1794888899999,
+            "s": "LIT",
+            "i": "15m",
+            "o": "3.0118",
+            "c": "3.0373",
+            "h": "3.0504",
+            "l": "3.0108",
+            "v": "198708.0",
+            "n": 1035,
+            "closed": true
+          },
+          {
+            "t": 1794888900000,
+            "T": 1794889799999,
+            "s": "LIT",
+            "i": "15m",
+            "o": "3.0389",
+            "c": "3.0327",
+            "h": "3.0497",
+            "l": "3.0291",
+            "v": "112937.0",
+            "n": 866,
+            "closed": true
+          },
+          {
+            "t": 1794889800000,
+            "T": 1794890699999,
+            "s": "LIT",
+            "i": "15m",
+            "o": "3.0336",
+            "c": "3.0325",
+            "h": "3.0336",
+            "l": "3.0325",
+            "v": "177.0",
+            "n": 3,
+            "closed": false
+          }
+        ]
+      }
+    }
+  ],
+  "allocation": {
+    "evidenceId": "allocation-context:7768ddd0c925c2d0586b2ab440c23b890aff00bfa15ac93741a971dee492118b",
+    "asOf": "2026-11-17T04:30:10.080Z",
+    "source": "owned_fill_ledger",
+    "windowFrom": "2026-11-10T04:30:10.080Z",
+    "holdings": [],
+    "pending": [],
+    "directionalExposure": [
+      {
+        "side": "buy",
+        "instruments": [],
+        "basisNotionalUsd": 0,
+        "pendingNotionalUsd": 0,
+        "basisToStopUsd": 0
+      },
+      {
+        "side": "sell",
+        "instruments": [],
+        "basisNotionalUsd": 0,
+        "pendingNotionalUsd": 0,
+        "basisToStopUsd": 0
+      }
+    ],
+    "patternOutcomes": [
+      {
+        "family": "legacy_unclassified",
+        "side": "buy",
+        "closedEpisodes": 14,
+        "openEpisodes": 0,
+        "closedNetUsd": 1.4881110000000408,
+        "closedFeesUsd": 2.94197,
+        "closedFundingUsd": -0.022718000000000002
+      },
+      {
+        "family": "continuation",
+        "side": "sell",
+        "closedEpisodes": 4,
+        "openEpisodes": 0,
+        "closedNetUsd": 2.0472580000000318,
+        "closedFeesUsd": 0.9424790000000001,
+        "closedFundingUsd": 0.001051
+      }
+    ],
+    "recentClosed": [
+      {
+        "instrumentId": "mainnet:perp:HYPE",
+        "side": "buy",
+        "family": "legacy_unclassified",
+        "drivers": [],
+        "entryIds": [
+          "3daba106-5ebc-4b52-be46-533872920443"
+        ],
+        "openedAt": "2026-11-13T11:12:11.523Z",
+        "closedAt": "2026-11-13T13:12:20.199Z",
+        "netUsd": 4.9196230000000565,
+        "feesUsd": 0.271177,
+        "fundingUsd": -0.0064
+      },
+      {
+        "instrumentId": "mainnet:perp:ETH",
+        "side": "buy",
+        "family": "legacy_unclassified",
+        "drivers": [],
+        "entryIds": [
+          "86ccfc24-38b7-47ba-bb1a-859c6cc32eba"
+        ],
+        "openedAt": "2026-11-13T12:17:22.560Z",
+        "closedAt": "2026-11-13T13:16:07.442Z",
+        "netUsd": -2.071662000000034,
+        "feesUsd": 0.42216299999999995,
+        "fundingUsd": -0.002139
+      },
+      {
+        "instrumentId": "mainnet:perp:BNB",
+        "side": "buy",
+        "family": "legacy_unclassified",
+        "drivers": [],
+        "entryIds": [
+          "0b78cb82-7836-4e24-b012-7f301f962874"
+        ],
+        "openedAt": "2026-11-13T12:50:01.564Z",
+        "closedAt": "2026-11-13T14:37:06.153Z",
+        "netUsd": -0.2427979999999934,
+        "feesUsd": 0.03648,
+        "fundingUsd": -0.001058
+      },
+      {
+        "instrumentId": "mainnet:perp:LIT",
+        "side": "buy",
+        "family": "legacy_unclassified",
+        "drivers": [],
+        "entryIds": [
+          "8c0fc3bb-5c2b-4591-9684-f2bd1747d4a0"
+        ],
+        "openedAt": "2026-11-13T13:46:35.549Z",
+        "closedAt": "2026-11-13T15:16:44.632Z",
+        "netUsd": -2.880918000000001,
+        "feesUsd": 0.126829,
+        "fundingUsd": -0.003689
+      },
+      {
+        "instrumentId": "mainnet:perp:JTO",
+        "side": "sell",
+        "family": "continuation",
+        "drivers": [
+          "Marketwide exposure reduction after failed recovery"
+        ],
+        "entryIds": [
+          "054692dc-78d8-4021-b279-8468653f3f81"
+        ],
+        "openedAt": "2026-11-13T22:25:26.013Z",
+        "closedAt": "2026-11-13T22:36:46.476Z",
+        "netUsd": -2.75584899999999,
+        "feesUsd": 0.313639,
+        "fundingUsd": 0
+      },
+      {
+        "instrumentId": "mainnet:perp:PENGU",
+        "side": "sell",
+        "family": "continuation",
+        "drivers": [
+          "Marketwide exposure reduction after failed recovery"
+        ],
+        "entryIds": [
+          "af530db2-2295-4bc3-89d2-0f2827737782"
+        ],
+        "openedAt": "2026-11-14T13:06:29.926Z",
+        "closedAt": "2026-11-14T13:25:05.888Z",
+        "netUsd": 1.342822999999993,
+        "feesUsd": 0.198571,
+        "fundingUsd": 0
+      },
+      {
+        "instrumentId": "mainnet:perp:kPEPE",
+        "side": "sell",
+        "family": "continuation",
+        "drivers": [
+          "Marketwide exposure reduction after failed recovery"
+        ],
+        "entryIds": [
+          "5f4f5413-7340-4265-93f3-419cf15861ed"
+        ],
+        "openedAt": "2026-11-14T15:42:39.034Z",
+        "closedAt": "2026-11-14T16:10:42.166Z",
+        "netUsd": 2.497816000000035,
+        "feesUsd": 0.158997,
+        "fundingUsd": 0.001051
+      },
+      {
+        "instrumentId": "mainnet:perp:HYPE",
+        "side": "sell",
+        "family": "continuation",
+        "drivers": [
+          "Marketwide exposure reduction after failed recovery"
+        ],
+        "entryIds": [
+          "67ea4009-5b13-46a1-85eb-f42cf820647a"
+        ],
+        "openedAt": "2026-11-14T16:35:30.159Z",
+        "closedAt": "2026-11-14T16:45:24.305Z",
+        "netUsd": 0.9624679999999936,
+        "feesUsd": 0.271272,
+        "fundingUsd": 0
+      }
+    ],
+    "attribution": {
+      "unattributedFlows": 0,
+      "unclassifiedHistory": true,
+      "instruction": "Only episodes with an observed opening in this window are included. Legacy trades have no recorded family; do not invent one. Incomplete/pre-window cash flows are excluded and counted. Open episodes are not realized round trips. Different symbols/adjacent trades are not independent samples."
+    },
+    "instruction": "Treat repeated recovery/continuation trades and shared event exposure as possible common bets, including pending orders. Family labels are trader judgments, not measured correlations; changing a label creates no diversification. Same-side totals remain visible across families. Basis notionals/stop distances are historical references, exclude costs/gaps and are not fresh forward risk: use current marks, execution checks and a common adverse scenario for the joint downside. Actual closed net includes fees and funding. This short selected sample neither proves nor disproves an edge, sets no performance cutoff, and never forces shorts or trades. Explain the incremental allocation versus cash in decisionPlan.allocation.theme.",
+    "executionObservedAt": "2026-11-17T04:30:03.091Z",
+    "executionError": null
+  }
+}

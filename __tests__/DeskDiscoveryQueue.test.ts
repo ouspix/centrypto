@@ -23,16 +23,17 @@ it("covers all eligible symbols and requires two distinct fresh collector snapsh
     expect(advanceDiscovery(state, first, origin + 60000)).toBeNull();
     const later = origin + 60000;
     const updated = advanceDiscovery(state, scan(later), later)!;
-    expect(selectDiscoveryBatch(updated, later)).toHaveLength(3);
-    expect(updated.candidates["mainnet:perp:COIN11"].consecutive).toBe(0);
+    expect(selectDiscoveryBatch(updated, later)).toHaveLength(11);
+    expect(updated.candidates["mainnet:perp:COIN11"].consecutive).toBe(1);
     expect(selectDiscoveryBatch(updated, later + 120001)).toEqual([]);
 });
 
-it("uses two highest scores plus oldest and applies both persisted cooldowns", () => {
+it("nominates new names below the top ten and applies both persisted cooldowns", () => {
     const later = origin + 60000;
     const state = advanceDiscovery(advanceDiscovery(null, scan(origin), origin), scan(later), later)!;
     state.candidates["mainnet:perp:COIN4"].qualifiedAt = origin;
-    expect(selectDiscoveryBatch(state, later).map(c => c.symbol)).toEqual(["COIN0", "COIN1", "COIN4"]);
+    expect(new Set(selectDiscoveryBatch(state, later).map(c => c.symbol))).toEqual(new Set(ids));
+    expect(state.candidates["mainnet:perp:COIN11"]).toMatchObject({ priority: false, reason: "unreviewed" });
     state.lastDispatchedAt = later;
     state.delivered["mainnet:perp:COIN0"] = later;
     const restored = JSON.parse(JSON.stringify(state)) as DiscoveryState;
@@ -43,13 +44,44 @@ it("uses two highest scores plus oldest and applies both persisted cooldowns", (
     expect(selectDiscoveryBatch(qualified, retry + 1).map(c => c.symbol)).not.toContain("COIN0");
 });
 
-it("uses a rotating unexamined name only to fill available batch capacity", () => {
+it.each([0, 1])("sends the entire eligible flat pool including a new nomination behind a backlog across restart on scanner version %s", version => {
+    const now = origin + 3600000;
+    const state = advanceDiscovery(advanceDiscovery(null, scan(now - 60000), now - 60000), scan(now), now)!;
+    state.featureVersion = version;
+    for (const c of Object.values(state.candidates)) c.qualifiedAt = null;
+    for (const [i, symbol] of ["COIN0", "COIN4", "COIN5", "COIN6", "COIN7"].entries())
+        state.candidates["mainnet:perp:" + symbol].qualifiedAt = origin + i;
+    state.delivered["mainnet:perp:COIN0"] = now - 900000;
+    state.candidates["mainnet:perp:COIN7"].qualifiedAt = now;
+    const restored = JSON.parse(JSON.stringify(state)) as DiscoveryState;
+    expect(selectDiscoveryBatch(restored, now, true).map(c => c.symbol)).toEqual(["COIN4", "COIN5", "COIN6", "COIN0", "COIN7"]);
+    expect(selectDiscoveryBatch(restored, now, false)[0].symbol).toBe("COIN0");
+    for (const c of selectDiscoveryBatch(restored, now, true)) restored.delivered[c.instrumentId] = now;
+    expect(selectDiscoveryBatch(restored, now, true).map(c => c.symbol)).toEqual([]);
+});
+
+it("holds a flat batch for fifteen minutes across restart and uses five minutes when exposure returns", () => {
+    let state = advanceDiscovery(null, scan(origin), origin)!;
+    state.lastDispatchedAt = origin;
+    for (let minute = 1; minute <= 15; minute++) {
+        const at = origin + minute * 60000;
+        state = advanceDiscovery(state, scan(at), at)!;
+        if (minute === 5) {
+            state = JSON.parse(JSON.stringify(state)) as DiscoveryState;
+            expect(selectDiscoveryBatch(state, at, false)).toHaveLength(12);
+        }
+        if (minute === 15) expect(selectDiscoveryBatch(state, at, true).length).toBeGreaterThan(3);
+        else expect(selectDiscoveryBatch(state, at, true)).toHaveLength(0);
+    }
+    expect(selectDiscoveryBatch(state, origin + 18 * 60000, true)).toEqual([]);
+});
+
+it("sends only qualified names even with a small batch", () => {
     const later = origin + 60000;
     const state = advanceDiscovery(advanceDiscovery(null, scan(origin), origin), scan(later), later)!;
     for (const row of Object.values(state.candidates)) if (!["COIN0", "COIN1"].includes(row.observation.symbol)) row.qualifiedAt = null;
     const batch = selectDiscoveryBatch(state, later);
-    expect(batch).toHaveLength(3);
-    expect(batch[2].reason).toBe("rotating_coverage");
+    expect(batch.map(c => c.symbol)).toEqual(["COIN0", "COIN1"]);
 });
 
 it("does not treat missing or recovered data as a change and requeues material changes after two samples", () => {

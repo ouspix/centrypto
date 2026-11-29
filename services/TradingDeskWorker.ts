@@ -1,3 +1,4 @@
+import { syncLearningCases } from "@/lib/desk/case-learning";
 import { observeSwingSetups } from "@/lib/desk/setup-outcomes";
 import "server-only";
 import type { DeskBook } from "@prisma/client";
@@ -21,6 +22,7 @@ export { isDeskStorageCorruption } from "@/lib/desk/errors";
 type Task = { done: Promise<void>; stop: AbortController };
 export class TradingDeskWorker {
     private tasks = new Map<string, Task>();
+    private caseReviewAt = new Map<string, number>();
     private lastScan = new Map<string, number>();
     private lastRecovery = new Map<string, number>();
     private discoverySchedule = new Map<string, { nextAt: number; failures: number }>();
@@ -162,6 +164,10 @@ export class TradingDeskWorker {
                     await processWatches(book);
                     await observeSwingSetups(prisma,book);
                 });
+            }
+            if (Date.now() >= (this.caseReviewAt.get(id) ?? 0)) {
+                this.caseReviewAt.set(id, Date.now() + 30000);
+                this.start("case-learning:" + id, book, () => syncLearningCases(prisma, book));
             }
             if (!book.enabled && !dueResearch && !running) continue;
             if (book.enabled && book.kind === "directional") {

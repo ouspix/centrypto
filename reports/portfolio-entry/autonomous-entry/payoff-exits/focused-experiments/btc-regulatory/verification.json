@@ -1,0 +1,45 @@
+{
+  "checkpoint_sha256": "fa4ccb5b1f7016f1373166e462921e62ae91c661c8dfe23bb40cbcfefee22e4b",
+  "source_hashes_verified": 17,
+  "original_archive_sha256": "aa266e6254a4cfacc7b37083dd6d04cab4d34f0809264205da79ded0e17ae080",
+  "fit": {
+    "scheduled_exits_checked": 27646,
+    "original_onset_rows": 158,
+    "onset_story_ids": 163,
+    "publication_to_archive_minutes_p50_p90_max": [
+      2.216666666666667,
+      64.60333333333334,
+      115.0
+    ],
+    "original_run_reconciliation": {
+      "original_eligible": 27559,
+      "boundary_rows_recovered": 6,
+      "identical_fills_and_net": true
+    },
+    "asof_market_input_rows_verified": 27565,
+    "qualified_decisions_verified": 27565,
+    "priced_fills_verified": 0,
+    "ledger_sha256": "d8cb47ab589aabbf99e19155b099c9c57e501b693159c4e3544af421c6c25953"
+  },
+  "evaluate": {
+    "scheduled_exits_checked": 64607,
+    "original_onset_rows": 207,
+    "onset_story_ids": 209,
+    "publication_to_archive_minutes_p50_p90_max": [
+      2.216666666666667,
+      62.37666666666668,
+      113.8
+    ],
+    "original_run_reconciliation": {
+      "original_eligible": 64376,
+      "boundary_rows_recovered": 6,
+      "identical_fills_and_net": true
+    },
+    "asof_market_input_rows_verified": 64382,
+    "qualified_decisions_verified": 64382,
+    "priced_fills_verified": 3,
+    "ledger_sha256": "d2de05e8b3875fd13b83242c6e79d693eaca23bf08c89101bdc946ec0b944fe8",
+    "onsets_rejected_by_edge_gate_in_all_books": 207,
+    "onset_rejection_ledger_sha256": "2c7494ce5613c2c00e6dc4e158d5968bd6d2cf66fdf6931c4399c1a26dc8d003"
+  }
+}

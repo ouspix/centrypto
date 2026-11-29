@@ -17,6 +17,7 @@ import type { RevisionDetails } from "@/lib/news/desk-routing";
 const fixture = vi.hoisted(() => ({
     client: null as PrismaClient | null,
     metadataDown: false,
+    symbols: ["SOL"],
     model: vi.fn<[DeskTurn], Promise<string>>(),
     quote: vi.fn(),
     preview: vi.fn(),
@@ -70,7 +71,7 @@ vi.mock("@/lib/desk/instruments", async (orig) => {
         ...actual,
         listInstruments: async (test: boolean) => {
             if (fixture.metadataDown) throw new Error("metadata unavailable");
-            return actual.nativeInstruments(test, [{ name: "SOL", szDecimals: 2 }], { tokens: [], universe: [] });
+            return actual.nativeInstruments(test, fixture.symbols.map(name => ({ name, szDecimals: 2 })), { tokens: [], universe: [] });
         },
     };
 });
@@ -79,6 +80,10 @@ vi.mock("@/lib/desk/market", async (orig) => ({
     collectMids: fixture.mids,
     accountExposure: fixture.exposure,
     publicQuote: fixture.quote,
+    freshPerpBooks: async (_testnet: boolean, ids: string[]) => new Map(await Promise.all(ids.map(async id => {
+        const q = await fixture.quote({ id, coin: id.split(":").at(-1) });
+        return [id, { time: q.time, levels: [q.bids, q.asks] }] as const;
+    }))),
 }));
 
 import { TradingDeskWorker } from "@/services/TradingDeskWorker";
@@ -98,6 +103,7 @@ import { monitorLiquidityWatches } from "@/lib/desk/pass-review";
 import { admitReview } from "@/lib/desk/review-triage";
 import { syncDiscoveryReviews } from "@/lib/desk/review-memory";
 import { catalystInvestigation } from "@/lib/desk/catalyst-memory";
+import { recoverFilledReview } from "@/lib/desk/filled-review";
 import { checkpointRoleNote, scheduleRoleFollowUp, reserveBacktestRun } from "@/lib/desk/journal";
 import { loadTradeProposals, saveTradeProposal, loadTradeProposalReviews, type ProposalDraft } from "@/lib/desk/proposals";
 
@@ -233,6 +239,7 @@ afterAll(async () => {
 beforeEach(async () => {
     vi.clearAllMocks();
     fixture.metadataDown = false;
+    fixture.symbols = ["SOL"];
     fixture.watchFailures = 0;
     fixture.exposure.mockReset().mockResolvedValue({ positions: [], openOrders: [], spot: [] });
     fixture.newsRows.mockReset().mockResolvedValue([]);
@@ -274,7 +281,14 @@ afterEach(async () => {
 });
 
 describe("desk worker shift with local-only exchange and Codex fixtures", () => {
+    function candidateBook(bidSize = "100", askSize = "100") {
+        return { time: Date.now(), bid: 99.99, ask: 100.01,
+            bids: [{ px: "99.99", sz: bidSize }, { px: "99", sz: "100" }],
+            asks: [{ px: "100.01", sz: askSize }, { px: "101", sz: "100" }] };
+    }
+
     async function admissionFixture() {
+        fixture.quote.mockImplementation(() => candidateBook());
         const book = await newBook(), now = Date.now();
         const items = nativeInstruments(false, [{ name: "SOL", szDecimals: 2 }], { tokens: [], universe: [] });
         const tick = { symbol: "SOL", ts: new Date(now), markPrice: 105, openInterest: 100, fundingRate: 0, volume24h: 10000 };
@@ -286,9 +300,142 @@ describe("desk worker shift with local-only exchange and Codex fixtures", () => 
                 payload: { comparisonBrief: { candidates: [{ instrumentId: sol, nominatedFrom: "priority_entry" }] } } }] }) } });
         return { book, shift, state };
     }
-    const triageResponse = (decision: "review" | "monitor") => JSON.stringify({ candidates: [{ instrumentId: sol, decision,
-        reason: decision === "review" ? "Changed entry may repair earlier payoff" : "Previous objection remains unchanged",
-        nextEvidence: "Investigate whether the changed price preserves the thesis" }] });
+    const triageResponse = (decision: "review" | "monitor", side: "long" | "short" = "long") => JSON.stringify({
+        candidates: decision === "review" ? [{ instrumentId: sol, side, reason: "Changed entry may repair earlier payoff" }] : [] });
+
+    it("links every completed fill episode to a blinded quality review and preserves unknown outcomes for selected passes", async () => {
+        const { syncLearningCases, registerPassCases, passSample } = await import("@/lib/desk/case-learning");
+        const { reviewLearningCase } = await import("@/lib/desk/case-review");
+        const book = await newBook(), signal = new AbortController().signal;
+        const start = new Date(Date.UTC(2026,10,1,0));
+        for (const [coin, net, thesis] of [["A", -2, "Signed release increased demand; retention is uncertain."], ["B", 3, "High volume alone proves an institution bought."]] as const) {
+            const id = "mainnet:perp:"+coin;
+            for (const closing of [false,true]) {
+                const intent = await db.deskIntent.create({data:{bookId:book.id, instrumentId:id, intentKey:coin+closing, asset:1, coin,
+                    cloid:randomUUID(), policyVersion:1, fingerprint:"fixture", state:"terminal", side:closing?"sell":"buy",
+                    requestJson:JSON.stringify({thesis,reduceOnly:closing,maxHoldHours:2}), quantity:1, filledQty:1,
+                    arrivalPrice:100,limitPrice:100,reservedUsd:0,createdAt: start }});
+                await db.deskCashFlow.create({data:{bookId:book.id,intentId:intent.id,instrumentId:id,venueKey:intent.id,kind:"fill",
+                    quantity:closing?-1:1,price:closing?100+net:100,feeUsd:.1,shortfallUsd:0,pnlUsd:(closing?net:0)-.1,occurredAt:new Date(+start+(closing?7200000:0))}});
+            }
+        }
+        let shiftId="sample";
+        while (!passSample(shiftId,sol)) shiftId += "a";
+        const candidate = {instrumentId:sol,stage:"investigated" as const,disposition:"pass",mechanism:"Finite recovery",support:"Recovery held",objection:"No durable extension",
+            nextStep:"Retain cash",evidenceIds:["fact"],evaluationHours:3};
+        await db.$transaction(tx=>registerPassCases(tx,book.id,shiftId,{candidates:[candidate],relativeReason:"No remaining tested payoff",coverageReason:null,
+            preferredInstrumentId:null},12,new Map(),start));
+        await syncLearningCases(db,book);
+        await syncLearningCases(db,book);
+        const seeds=await db.deskRecord.findMany({where:{bookId:book.id,kind:"case_seed"}});
+        expect(seeds).toHaveLength(3);
+        const rows=await db.deskRecord.findMany({where:{bookId:book.id,kind:"case_outcome"}});
+        expect(rows.map(r=>JSON.parse(r.dataJson).outcome.netUsd).filter(Number.isFinite).sort()).toEqual([-2.2,2.8]);
+        expect(JSON.parse(rows.find(r=>r.key.includes("pass-case:"))!.dataJson).outcome.grossBps).toBeNull();
+        for (const seed of seeds) {
+            const shift=await db.deskShift.create({data:{bookId:book.id,version:book.version,mode:"research",createdAt:start,status:"running",lease:randomUUID(),
+                leaseUntil:new Date(Date.now()+90000),briefJson:JSON.stringify({triggers:[{kind:"hypothesis_research"}]})}});
+            await db.deskRecord.create({data:{bookId:book.id,shiftId:shift.id,key:"case-assignment:"+shift.id,kind:"case_assignment",role:"host",dataJson:JSON.stringify({caseKey:seed.key})}});
+            const calls:string[]=[];
+            const fake = async (turn:DeskTurn) => {
+                expect(turn.tools).toEqual([]);
+                const input=JSON.parse(turn.input);
+                if (!input.quality) {
+                    expect(turn.input).not.toMatch(/netUsd|grossBps|closedAt/);
+                    const unsupported=input.seed.thesis.includes("proves");
+                    const review=unsupported?"Unfounded participant attribution":"Bounded thesis with competing explanation";
+                    calls.push(review);
+                    return JSON.stringify({review,decisiveEvidence:input.seed.thesis,unresolved:"Persistence uncertain"});
+                }
+                expect(await db.deskRecord.findFirst({where:{bookId:book.id,key:"case-quality:"+seed.key}})).not.toBeNull();
+                if(input.seed.instrumentId.endsWith(":A")) expect([input.quality.review,input.outcome.netUsd]).toEqual(["Bounded thesis with competing explanation",-2.2]);
+                if(input.seed.instrumentId.endsWith(":B")) expect([input.quality.review,input.outcome.netUsd]).toEqual(["Unfounded participant attribution",2.8]);
+                calls.push("revealed");return JSON.stringify({attribution:"Unresolved",lesson:"Verify participant identity",applicability:"Unsigned volume",counterexample:"Attributed signed flow"});
+            };
+            const followup = { ...shift, briefJson: JSON.stringify({triggers:[{kind:"hypothesis_research",payload:{question:{instrumentId:sol}}}]}) };
+            expect(await reviewLearningCase(db,book,followup,signal,fake)).toBe(false);
+            expect(calls).toHaveLength(0);
+            expect(await reviewLearningCase(db,book,shift,signal,fake)).toBe(true);
+            await reviewLearningCase(db,book,shift,signal,fake);
+            expect(calls).toHaveLength(2);
+            await db.deskShift.update({where:{id:shift.id},data:{status:"completed",endedAt:new Date(),leaseUntil:null}});
+        }
+        expect(await db.deskRecord.count({where:{kind:"case_lesson"}})).toBe(3);
+        expect(await db.deskRecord.count({where:{kind:"case_review_due"}})).toBe(0);
+    });
+
+    it("prioritizes a recurring live question and reviews one representative per overlapping pass window", async () => {
+        const { reviewLearningCase } = await import("@/lib/desk/case-review");
+        const book = await newBook();
+        const now = new Date("2026-11-29T08:00:00Z");
+        const close = new Date(+now - 5 * 3600000);
+        const insert = async (key: string, kind: string, value: object, createdAt = close) =>
+            db.deskRecord.create({ data: { bookId: book.id, key, kind, role: "host", dataJson: JSON.stringify(value), createdAt } });
+        const add = async (name: string, instrumentId: string, offset: number, side = "sell") => {
+            const caseKey = "pass-case:" + name;
+            const at = new Date(+close + offset * 60000);
+            await insert(caseKey, "case_seed", { kind: "pass", at, deadline: new Date(+at + 7200000), side, instrumentId }, at);
+            const outcome = await insert("revision:" + caseKey, "case_outcome", { instrumentId });
+            await insert("outcome:" + caseKey, "case_outcome_latest", { sourceId: outcome.id, outcome: { coverage: "observed", grossBps: 17 } });
+            await insert("review-due:" + caseKey, "case_review_due", { caseKey });
+            return caseKey;
+        };
+        const unrelated = await add("old", "mainnet:perp:ETH", -15);
+        const representative = await add("main", sol, 0);
+        const peer = await add("parallel", sol, 30);
+        const opposite = await add("opposite", sol, 30, "buy");
+        const later = await add("later", sol, 90);
+        await insert("candidate-comparison:current:lead", "candidate_comparison",
+            { mode: "live", candidates: [{ instrumentId: sol }] }, new Date(+now - 60000));
+        const shift = await db.deskShift.create({ data: { bookId: book.id, version: book.version, mode: "research", createdAt: now,
+            status: "running", lease: randomUUID(), leaseUntil: new Date(Date.now() + 90000),
+            briefJson: JSON.stringify({ triggers: [{ kind: "hypothesis_research" }] }) } });
+        const assess = vi.fn(async (turn: DeskTurn) => {
+            const input = JSON.parse(turn.input);
+            expect(input.seed.instrumentId).toBe(sol);
+            if (input.quality) return JSON.stringify({ attribution: "Observed move", lesson: "Compare persistence on the horizon",
+                applicability: "Related declines", counterexample: "Rapid rebound" });
+            expect(turn.input).not.toContain("grossBps");
+            return JSON.stringify({ review: "Pass", decisiveEvidence: "Observed closes", unresolved: "Exit depth" });
+        });
+        const signal = new AbortController().signal;
+        expect(await reviewLearningCase(db, book, shift, signal, assess)).toBe(true);
+        expect(await reviewLearningCase(db, book, shift, signal, assess)).toBe(true);
+        expect(assess).toHaveBeenCalledTimes(2);
+        const find = (key: string) => db.deskRecord.findUniqueOrThrow({ where: { bookId_key: { bookId: book.id, key } } });
+        expect(JSON.parse((await find("review-due:" + peer)).dataJson)).toMatchObject({ representativeCaseKey: representative });
+        expect((await find("outcome:" + peer)).kind).toBe("case_outcome_latest");
+        expect((await find("lesson:" + representative + ":1")).kind).toBe("case_lesson");
+        for (const key of [unrelated, opposite, later]) expect((await find("review-due:" + key)).kind).toBe("case_review_due");
+    });
+
+    it("brings closed cross-mode research to a renamed candidate and requires an applicability judgment on a new entry draft", async () => {
+        const { book, shift } = await admissionFixture();
+        const earlier = { ...proposalDraft(), key: "old-key", status: "closed", revision: 4, updatedAt: new Date(Date.now()-3600000).toISOString(),
+            researchPlan: [{ status:"resolved", result:"Generic two-hour expansion lost after costs. Relative conditioning was untested.", evidenceIds:["frozen-run"] }] };
+        const old = await db.deskRecord.create({ data: { bookId:book.id, shiftId:"older", role:"lead", kind:"proposal_revision",
+            key:`proposal:${book.version}:research:old-key:revision:4`, dataJson:JSON.stringify(earlier) } });
+        for (let i=0; i<18; i++) await db.deskRecord.create({ data: { bookId:book.id, shiftId:"unrelated-" + i, role:"lead", kind:"note",
+            key:"newer-" + i, dataJson:JSON.stringify({ ...note("lead"), summary:"Unrelated news" }) } });
+        const { runRoundtable } = await import("@/lib/desk/roundtable");
+        const { shiftHistory } = await import("@/lib/desk/case-memory");
+        const stored = vi.fn(async (draft: ProposalDraft) => ({ ...draft, revision:1, updatedBy:"lead" as const, updatedAt:new Date().toISOString(), sourceShiftId:shift.id }));
+        await runRoundtable({ shiftId:shift.id, brief:JSON.parse(shift.briefJson), mode:"live", tools:[], history:shiftHistory(db,book.id,shift.id),
+            save:async()=>{}, saveProposal:stored, transport:async turn => {
+                const packet = JSON.parse(turn.input).candidateHistory[0];
+                expect(packet.sources).toContainEqual(expect.objectContaining({sourceId:old.id,status:"closed",mode:"research",references:expect.arrayContaining(["frozen-run"])}));
+                const draft = { ...proposalDraft(), key:"renamed", status:"candidate", decisionPlan: { action:"enter", mechanism:"Relative persistence", horizonHours:2,
+                    sufficientEvidence:"Retention above the previous range", thesisInvalidation:"Loss of sustained relative strength", reason:"New independent demand evidence",
+                    confirmation:null, uncertainty:"Regime may reverse", nextAction:"Preview the bounded ticket", changeReason:null } };
+                expect(await tool(turn,"update_trade_proposal",draft)).toMatchObject({recorded:false});
+                expect(stored).not.toHaveBeenCalled();
+                await tool(turn,"update_trade_proposal",{...draft,decisionPlan:{...draft.decisionPlan,historyReview:[
+                    {sourceId:old.id,applicability:"Generic surge result is adverse. The cited independent release changes the demand mechanism."}]}});
+                return JSON.stringify(note("lead"));
+            } });
+        expect(stored).toHaveBeenCalledTimes(1);
+        expect(await db.deskIntent.count()).toBe(0);
+    });
 
     it("supplies portfolio capacity to triage and invalidates cached decisions after exposure changes without bypassing its budget", async () => {
         const { book, shift } = await admissionFixture();
@@ -339,7 +486,14 @@ describe("desk worker shift with local-only exchange and Codex fixtures", () => 
             hold: alternative, exitToCash: alternative, rotate: { ...alternative, available: false, caseAgainst: "No credible replacement on this slate" },
             livePriceReconciliation: "Live bid and completed close differ; horizon supports holding under explicit uncertainty", choice: "hold", reason: "Forward evidence favors holding after costs", changeCondition: "Changed thesis evidence would reverse choice" };
         const receipt = await tools.find(t => t.name === "record_portfolio_comparison")!.run(choice, { ...ctx, callId: "journal-choice" });
-        expect(receipt).toMatchObject({ recorded: true, executionAuthorized: false, portfolioRecorded: true });
+        expect(receipt).toMatchObject({ recorded: true, executionAuthorized: false, portfolioRecorded: true, positionReview:{version:1} });
+        const journal = tools.find(t => t.name === "record_portfolio_comparison")!;
+        expect(await journal.run({...choice,materialChange:"unchanged"}, {...ctx,callId:"same"})).toMatchObject({positionReview:{version:1,reused:true}});
+        expect(await journal.run({...choice,choice:"exit_to_cash",materialChange:"Release delayed beyond the remaining time",reason:"The original catalyst no longer fits the deadline"},
+            {...ctx,callId:"changed"})).toMatchObject({positionReview:{version:2,reused:false}});
+        const revisions = await db.deskRecord.findMany({where:{bookId:book.id,kind:"position_review"},orderBy:{id:"asc"}});
+        expect(JSON.parse(revisions[1].dataJson)).toMatchObject({previousSourceId:revisions[0].id, originalExitDeadline:deadline,choice:"exit_to_cash"});
+        expect(JSON.parse(revisions[0].dataJson).choice).toBe("hold");
         expect(await db.deskRecord.count({ where: { bookId: book.id, kind: "portfolio_comparison" } })).toBe(1);
         expect(await db.deskIntent.count({ where: { bookId: book.id } })).toBe(0);
         expect((await db.deskRecord.findUniqueOrThrow({ where: { bookId_key: { bookId: book.id, key: "position-plan:" + sol } } })).dataJson).toBe(plan);
@@ -364,6 +518,7 @@ describe("desk worker shift with local-only exchange and Codex fixtures", () => 
         }
         expect(fixture.model).not.toHaveBeenCalled();
         expect(fixture.exposure).not.toHaveBeenCalled();
+        expect(fixture.quote).not.toHaveBeenCalled();
         const queued = await db.deskWake.findMany({ where: { bookId: book.id, key: { startsWith: "candidate-admission:" } } });
         expect(queued).toHaveLength(1);
         expect(queued[0]).toMatchObject({ shiftId: null, expiresAt });
@@ -482,6 +637,94 @@ describe("desk worker shift with local-only exchange and Codex fixtures", () => 
         expect(JSON.parse(queued.payload).comparisonBrief.candidates.map((c: any) => c.instrumentId)).toEqual([sol]);
     });
 
+    it("checks the whole flat batch and sends all seven depth-confirmed picks to the lead and vetoes one ineligible side", async () => {
+        const { book, shift, state } = await admissionFixture();
+        fixture.symbols = ["SOL", "EIGEN", "BTC", "FIL", "JTO", "MEGA", "SUI", "LINK", "APT"];
+        const ids = fixture.symbols.map(symbol => "mainnet:perp:" + symbol);
+        for (const [i, id] of ids.entries()) {
+            const source = state.candidates[sol];
+            state.candidates[id] = { ...source, observation: { ...source.observation, instrumentId: id, symbol: fixture.symbols[i] } };
+        }
+        await db.deskRecord.update({ where: { bookId_key: { bookId: book.id, key: `opportunity-state:${book.version}` } }, data: { dataJson: JSON.stringify(state) } });
+        const opening = JSON.parse(shift.briefJson);
+        opening.triggers[0].payload = { selectionPolicy: "all_eligible", comparisonBrief: { candidates: ids.map(instrumentId => ({ instrumentId })) } };
+        const active = await db.deskShift.update({ where: { id: shift.id }, data: { briefJson: JSON.stringify(opening) } });
+        const liveBook = { ...book, mandateJson: JSON.stringify({ ...DEFAULT_DESK_MANDATE, minDepthUsd: 2500 }) };
+        fixture.quote.mockImplementation(item => {
+            if (item.coin === "BTC") return candidateBook("1", "1");
+            if (item.coin === "EIGEN") return candidateBook(String(2753 / 99.99), String(2161 / 100.01));
+            return candidateBook();
+        });
+        const eligible = ids.filter(id => !id.endsWith(":EIGEN") && !id.endsWith(":BTC"));
+        fixture.model.mockImplementation(async turn => {
+            const pool = JSON.parse(turn.input).candidates;
+            expect(pool.map((c: any) => c.instrumentId)).toEqual(ids.filter(id => !id.endsWith(":BTC")));
+            expect(turn.tools).toHaveLength(0);
+            expect(pool.find((c: any) => c.instrumentId === ids[1]).eligibleSides).toEqual(["short"]);
+            expect(pool.every((c: any) => c.eligibleSides.length && !("liquidity" in c))).toBe(true);
+            return JSON.stringify({ candidates: pool.map((c: any) => ({ instrumentId: c.instrumentId,
+                side: c.instrumentId === ids[1] ? "long" : "short", reason: "Changed entry deserves comparison" })) });
+        });
+        const result = await admitReview(liveBook, active, new AbortController().signal);
+        expect(result.opening.admission.failure).toBeNull();
+        expect(result.opening.triggers[0].payload.comparisonBrief.candidates.map((c: any) => c.instrumentId)).toEqual(eligible);
+        expect(result.opening.triggers[0].payload.comparisonBrief.candidates[0]).toMatchObject({ side: "short", entryDepth: { checkedSides: "bids", status: "sufficient" } });
+        expect(JSON.stringify(result.opening)).not.toContain(ids[1]);
+        expect(fixture.model).toHaveBeenCalledTimes(1);
+        const row = await db.deskRecord.findFirstOrThrow({ where: { bookId: book.id, kind: "review_admission" } });
+        const audit = JSON.parse(row.dataJson);
+        expect(Object.keys(audit.entryDepthChecks).sort()).toEqual([...ids].sort());
+        expect(audit.entryDepthChecks["mainnet:perp:BTC"].status).toBe("insufficient");
+        expect(audit.entryDepthChecks[ids[1]]).toMatchObject({ bidStatus: "sufficient", askStatus: "insufficient" });
+        expect(audit.cheapChecks).toContainEqual({ instrumentId: ids[1], reason: "Proposed long failed asks depth at preflight" });
+        expect(audit.accepted).toEqual(eligible);
+        expect(audit.modelInputIds).toHaveLength(8);
+    });
+
+    it("delivers every pick from multiple Luna requests in one Sol review and records the full comparison", async () => {
+        const { book, shift, state } = await admissionFixture();
+        fixture.symbols = Array.from({ length: 179 }, (_, i) => "TEST" + i);
+        const ids = fixture.symbols.map(symbol => "mainnet:perp:" + symbol);
+        const source = state.candidates[sol];
+        const nominees = ids.map((instrumentId, i) => {
+            const observation = { ...source.observation, instrumentId, symbol: fixture.symbols[i] };
+            state.candidates[instrumentId] = { ...source, observation };
+            return { instrumentId, symbol: observation.symbol, nominatedFrom: "unreviewed", queueDelayMs: 50 };
+        });
+        await db.deskRecord.update({ where: { bookId_key: { bookId: book.id, key: `opportunity-state:${book.version}` } },
+            data: { dataJson: JSON.stringify(state) } });
+        const opening = JSON.parse(shift.briefJson);
+        opening.triggers[0].payload.comparisonBrief.candidates = nominees;
+        const active = await db.deskShift.update({ where: { id: shift.id }, data: { briefJson: JSON.stringify(opening) } });
+        const seen: string[] = [];
+        fixture.model.mockImplementation(async turn => {
+            const input = JSON.parse(turn.input);
+            if (turn.meter?.kind === "triage") {
+                const rows = input.candidates as { instrumentId: string; eligibleSides: string[] }[];
+                seen.push(...rows.map(r => r.instrumentId));
+                return JSON.stringify({ candidates: rows.map(r => ({ instrumentId: r.instrumentId,
+                    side: r.eligibleSides[0], reason: "Fresh directional move" })) });
+            }
+            expect(turn.role).toBe("lead");
+            expect(turn.input.length).toBeLessThan(200000);
+            expect(input.opportunityScan.comparisonBrief.candidates.map((c: any) => c.instrumentId)).toEqual(ids);
+            await tool(turn, "record_candidate_comparison", {
+                candidates: ids.map(instrumentId => ({ instrumentId, stage: "screen_only", mechanism: "Directional move",
+                    evidenceIds: ["observed-market"], support: "Strong relative return", objection: "Momentum has faded",
+                    disposition: "pass", nextStep: "Wait for renewed demand" })),
+                preferredInstrumentId: null, relativeReason: "Cash preferred on available evidence",
+                coverageReason: "Screened every candidate against its observed return",
+            });
+            return JSON.stringify(note("lead"));
+        });
+        await runShift(book, active, new AbortController().signal);
+        expect(seen).toEqual(ids);
+        expect(fixture.model.mock.calls.filter(([t]) => t.meter?.kind === "triage")).toHaveLength(2);
+        expect(fixture.model.mock.calls.filter(([t]) => t.meter?.kind === "role")).toHaveLength(1);
+        const saved = await db.deskRecord.findFirstOrThrow({ where: { shiftId: shift.id, kind: "candidate_comparison" } });
+        expect(JSON.parse(saved.dataJson).candidates.map((c: any) => c.instrumentId)).toEqual(ids);
+    });
+
     it("defers a triage rejection without loading the full desk or creating orders", async () => {
         const { book, shift } = await admissionFixture();
         fixture.model.mockImplementation(async turn => {
@@ -503,6 +746,12 @@ describe("desk worker shift with local-only exchange and Codex fixtures", () => 
         expect((await admitReview(book, shift, new AbortController().signal)).review).toBe(true);
         await db.$disconnect(); fixture.client = db = new Client({ datasources: { db: { url } } });
         expect((await admitReview(book, shift, new AbortController().signal)).review).toBe(true);
+        expect(fixture.model).toHaveBeenCalledTimes(1);
+        fixture.quote.mockImplementationOnce(() => candidateBook())
+            .mockImplementationOnce(() => ({ ...candidateBook(), time: Date.now() - 6000 }));
+        const stale = await admitReview(book, shift, new AbortController().signal);
+        expect(stale.review).toBe(false);
+        expect(stale.opening.triggers).toEqual([]);
         expect(fixture.model).toHaveBeenCalledTimes(1);
         await db.deskRecord.create({ data: { bookId: book.id, shiftId: shift.id, key: "comparison", kind: "candidate_comparison", role: "derivatives",
             dataJson: JSON.stringify({ candidates: [{ instrumentId: sol, stage: "investigated", mechanism: "Range recovery", objection: "Unchanged supply",
@@ -556,34 +805,109 @@ describe("desk worker shift with local-only exchange and Codex fixtures", () => 
         expect(saved.reviewMemoryVersion).toBe(1);
     });
 
-    it("blocks a one-sided recovery before inference and rearms its existing watch without extending the deadline", async () => {
+    it("sends a named bid-depth recovery directly to the lead during triage cooldown", async () => {
         const { book, shift } = await admissionFixture();
         const deadline = new Date(Date.now() + 600000);
         const watch = await db.deskWatch.create({ data: { bookId: book.id, key: `routine:lead:${book.version}:live:depth`, mode: "live", kind: "pass",
             instrumentId: sol, side: "sell", thesis: "Wait for recovered bids", deadline, outcomeJson: JSON.stringify({ revisitWhen: "bid_depth", depthReopenedAt: new Date().toISOString() }) } });
-        const wake = { id: "watch", kind: "watch", payload: { instrumentId: sol, watchId: watch.id, condition: "depth_recovery" } };
+        await db.deskRecord.create({ data: { bookId: book.id, key: `review-triage-state:${book.version}`, kind: "review_triage_state",
+            role: "host", dataJson: JSON.stringify({ nextAt: Date.now() + 300000, failures: 0, decisions: {} }) } });
+        const wake = { id: "watch", kind: "watch", payload: { instrumentId: sol, watchId: watch.id, condition: "depth_recovery",
+            revisitWhen: "bid_depth", bidUsd: 5000, askUsd: 40, observedAt: Date.now() } };
         shift.briefJson = JSON.stringify({ triggers: [wake] });
         await db.deskShift.update({ where: { id: shift.id }, data: { briefJson: shift.briefJson } });
         fixture.quote.mockImplementation(async () => ({ time: Date.now(), bid: 99.99, ask: 100.01,
             bids: [{ px: "99.99", sz: "100" }], asks: [{ px: "100.01", sz: ".1" }, { px: "101", sz: "100" }] }));
-        expect((await admitReview(book, shift, new AbortController().signal)).review).toBe(false);
+        const result = await admitReview(book, shift, new AbortController().signal);
+        expect(result.review).toBe(true);
+        expect(result.opening.admission).toMatchObject({ requiredWorkOnly: true, modelCalled: false, directWatchIds: [watch.id], requiredInstrumentIds: [sol] });
         expect(fixture.model).not.toHaveBeenCalled();
-        const after = await db.deskWatch.findUniqueOrThrow({ where: { id: watch.id } });
-        expect(after.deadline).toEqual(deadline);
-        expect(JSON.parse(after.outcomeJson!).depthReopenedAt).toBeUndefined();
-        expect(JSON.parse(after.outcomeJson!).admissionRetryAt).toBeGreaterThan(Date.now());
+        expect(fixture.quote).not.toHaveBeenCalled();
+        await db.deskWatch.update({ where: { id: watch.id }, data: { deadline: new Date(Date.now() - 1) } });
+        expect((await admitReview(book, shift, new AbortController().signal)).review).toBe(false);
     });
 
-    it("does not interpret incomplete liquidity as a reason to suppress discovery", async () => {
+    it("delivers a fill with its due named watch and defers only unrelated scanner names", async () => {
+        const { book, shift } = await admissionFixture();
+        const deadline = new Date(Date.now() + 600000);
+        const watch = await db.deskWatch.create({ data: { bookId: book.id, key: `routine:lead:${book.version}:live:mixed`, mode: "live",
+            kind: "pass", instrumentId: sol, side: "buy", thesis: "Reassess on recovered asks", deadline, outcomeJson: JSON.stringify({ revisitWhen: "ask_depth" }) } });
+        const payload = { comparisonBrief: { candidates: [{ instrumentId: sol }, { instrumentId: "mainnet:perp:ETH" }] } };
+        const source = await db.deskWake.create({ data: { bookId: book.id, version: book.version, key: "mixed-recovery",
+            kind: "opportunity_scan", mode: "live", priority: 5, shiftId: shift.id, dueAt: new Date(), expiresAt: deadline, payload: JSON.stringify(payload) } });
+        const triggers = [
+            { id: "fill", kind: "fill", payload: { kind: "fill" } },
+            { id: "watch", kind: "watch", payload: { condition: "depth_recovery", revisitWhen: "ask_depth", watchId: watch.id, instrumentId: sol,
+                observedAt: Date.now(), askUsd: 4980, bidUsd: 100, threshold: 2500 } },
+            { id: source.id, kind: source.kind, payload },
+        ];
+        const opening = await admitReview(book, { ...shift, briefJson: JSON.stringify({ triggers }) }, new AbortController().signal);
+        expect(opening.opening.triggers.map((t: { kind: string }) => t.kind)).toEqual(["fill", "watch"]);
+        expect(opening.opening.admission).toMatchObject({ directWatchIds: [watch.id], deferredInstrumentIds: ["mainnet:perp:ETH"], modelCalled: false });
+        const retry = await db.deskWake.findUniqueOrThrow({ where: { bookId_key: { bookId: book.id, key: `candidate-admission:${source.id}` } } });
+        expect(JSON.parse(retry.payload).comparisonBrief.candidates).toEqual([{ instrumentId: "mainnet:perp:ETH" }]);
+        expect(fixture.model).not.toHaveBeenCalled();
+        expect(fixture.quote).not.toHaveBeenCalled();
+    });
+
+    it("defers unconfirmed scanner depth before inference and distinguishes incomplete coverage from insufficient depth", async () => {
         const { book, shift } = await admissionFixture();
         await db.deskWatch.create({ data: { bookId: book.id, key: `routine:lead:${book.version}:live:depth`, mode: "live", kind: "pass",
             instrumentId: sol, thesis: "Wait for depth", deadline: new Date(Date.now() + 600000), outcomeJson: JSON.stringify({ revisitWhen: "both_depth" }) } });
         fixture.quote.mockImplementation(async () => ({ time: Date.now(), bid: 99.99, ask: 100.01,
             bids: [{ px: "99.99", sz: ".1" }], asks: [{ px: "100.01", sz: ".1" }] }));
-        fixture.model.mockImplementation(async turn => {
-            expect(JSON.parse(turn.input).candidates[0].liquidity.status).toBe("unavailable"); return triageResponse("review");
-        });
-        expect((await admitReview(book, shift, new AbortController().signal)).review).toBe(true);
+        const result = await admitReview(book, shift, new AbortController().signal);
+        expect(result.review).toBe(false);
+        expect(result.opening.admission.entryDepthChecks[sol]).toMatchObject({ status: "unavailable", bidStatus: "incomplete", askStatus: "incomplete" });
+        expect(fixture.model).not.toHaveBeenCalled();
+    });
+
+    it.each([
+        ["long", ".1", "100", "asks", true], ["long", "100", ".1", "asks", false],
+        ["short", "100", ".1", "bids", true], ["short", ".1", "100", "bids", false],
+        [null, ".1", "100", "either", true], [null, ".1", ".1", "either", false],
+        ["short", "100", "100", "bids", true],
+    ] as const)("checks the nominated %s entry against bid size %s and ask size %s", async (side, bid, ask, checkedSides, passes) => {
+        const { book, shift, state } = await admissionFixture();
+        state.candidates[sol].observation.setup = { view: "breakout", side, boundary: null, beyond: null, displacement: null };
+        await db.deskRecord.update({ where: { bookId_key: { bookId: book.id, key: `opportunity-state:${book.version}` } }, data: { dataJson: JSON.stringify(state) } });
+        fixture.quote.mockImplementation(() => candidateBook(bid, ask));
+        fixture.model.mockResolvedValue(triageResponse("review", side ?? "long"));
+        const result = await admitReview(book, shift, new AbortController().signal);
+        expect(result.review).toBe(passes);
+        const eligibleSides = [...(ask === "100" ? ["long"] : []), ...(bid === "100" ? ["short"] : [])];
+        expect(fixture.model).toHaveBeenCalledTimes(eligibleSides.length ? 1 : 0);
+        if (eligibleSides.length) expect(JSON.parse(fixture.model.mock.calls[0][0].input).candidates[0].eligibleSides).toEqual(eligibleSides);
+        const depth = result.opening.admission.entryDepthChecks[sol];
+        if (passes) {
+            const proposed = side ?? "long";
+            expect(depth).toMatchObject({ checkedSides: proposed === "long" ? "asks" : "bids", status: "sufficient" });
+            expect(result.opening.triggers[0].payload.comparisonBrief.candidates[0]).toMatchObject({ side: proposed, eligibleSides, entryDepth: depth });
+        } else expect(depth).toMatchObject({ checkedSides: "either", status: eligibleSides.length ? "sufficient" : "insufficient" });
+    });
+
+    it.each(["long", "short"] as const)("withholds a %s market-move handoff when its entry side thins during inference", async side => {
+        const { book, shift } = await admissionFixture();
+        shift.briefJson = JSON.stringify({ triggers: [{ id: "move", kind: "market_move", payload: { moves: [{ instrumentId: sol, previous: 100, mid: 105, move: .05 }] } }] });
+        fixture.quote.mockImplementationOnce(() => candidateBook()).mockImplementation(() => side === "long" ? candidateBook("100", "1") : candidateBook("1", "100"));
+        fixture.model.mockResolvedValue(triageResponse("review", side));
+        const result = await admitReview(book, shift, new AbortController().signal);
+        expect(result.review).toBe(false);
+        expect(result.opening.triggers).toEqual([]);
+        const row = await db.deskRecord.findFirstOrThrow({ where: { bookId: book.id, kind: "review_admission" } });
+        expect(JSON.parse(row.dataJson)).toMatchObject({ accepted: [], handoffDepthChecks: {
+            [sol]: { side, depth: { checkedSides: side === "long" ? "asks" : "bids", status: "insufficient" } },
+        } });
+    });
+
+    it.each([true, false])("enforces scanner depth when optional model triage is off (liquid=%s)", async liquid => {
+        const { book, shift } = await admissionFixture();
+        vi.stubEnv("DESK_REVIEW_TRIAGE", "off");
+        fixture.quote.mockImplementation(() => liquid ? candidateBook() : { ...candidateBook(), time: Date.now() - 30000 });
+        const result = await admitReview(book, shift, new AbortController().signal);
+        expect(result.review).toBe(liquid);
+        expect(result.opening.admission.entryDepthChecks[sol].status).toBe(liquid ? "sufficient" : "unavailable");
+        expect(fixture.model).not.toHaveBeenCalled();
     });
 
     it("backs off malformed triage and allows urgent and actual-fill reviews without invoking triage", async () => {
@@ -609,13 +933,12 @@ describe("desk worker shift with local-only exchange and Codex fixtures", () => 
         expect(await db.deskCashFlow.count({ where: { bookId: book.id } })).toBe(2);
     });
 
-    it("checks depth again after triage so a transient recovery cannot launch the full review", async () => {
+    it("rechecks legacy unspecified recovery alerts after triage", async () => {
         const { book, shift } = await admissionFixture();
         const watch = await db.deskWatch.create({ data: { bookId: book.id, key: `routine:lead:${book.version}:live:depth`, mode: "live", kind: "pass",
             instrumentId: sol, thesis: "Depth recovered", deadline: new Date(Date.now() + 600000), outcomeJson: JSON.stringify({ revisitWhen: "both_depth" }) } });
         shift.briefJson = JSON.stringify({ triggers: [{ id: "watch", kind: "watch", payload: { condition: "depth_recovery", instrumentId: sol, watchId: watch.id } }] });
-        fixture.quote.mockResolvedValueOnce({ time: Date.now(), bid: 99.99, ask: 100.01,
-            bids: [{ px: "99.99", sz: "100" }], asks: [{ px: "100.01", sz: "100" }] });
+        fixture.quote.mockResolvedValueOnce(candidateBook()).mockImplementation(() => candidateBook(".1", ".1"));
         fixture.model.mockResolvedValue(triageResponse("review"));
         expect((await admitReview(book, shift, new AbortController().signal)).review).toBe(false);
         expect(fixture.quote).toHaveBeenCalledTimes(2);
@@ -654,13 +977,14 @@ describe("desk worker shift with local-only exchange and Codex fixtures", () => 
     });
 
     it("claims durable discovery only after urgent work and records the investigated baseline", async () => {
+        fixture.quote.mockImplementation(() => candidateBook());
         vi.stubEnv("DESK_DISCOVERY_MODE", "live");
         const created = await newBook();
         const now = Date.now();
         const book = await db.deskBook.update({ where: { id: created.id }, data: { nextReviewAt: new Date(now + 1800000) } });
         const items = nativeInstruments(false, [{ name: "SOL", szDecimals: 2 }], { tokens: [], universe: [] });
-        const scan = (at: number) => {
-            const tick = { symbol: "SOL", ts: new Date(at), markPrice: 105, openInterest: 10, volume24h: 1000, fundingRate: 0 };
+        const scan = (at: number, markPrice = 105) => {
+            const tick = { symbol: "SOL", ts: new Date(at), markPrice, openInterest: 10, volume24h: 1000, fundingRate: 0 };
             const older = { ...tick, markPrice: 100 };
             return discoverMarket(items, [tick], [older], [older], [], [], at);
         };
@@ -682,12 +1006,12 @@ describe("desk worker shift with local-only exchange and Codex fixtures", () => 
             expect(turn.role).toBe("lead");
             if (turn.meter?.kind === "triage") {
                 expect(turn.tools).toEqual([]);
-                expect(turn.budget?.wallMs).toBe(30000);
-                return JSON.stringify({ candidates: [{ instrumentId: sol, decision: "review", reason: "New recovery warrants investigation", nextEvidence: "Inspect the surviving recovery and payoff" }] });
+                expect(turn.budget?.wallMs).toBeGreaterThanOrEqual(30000);
+                return JSON.stringify({ candidates: [{ instrumentId: sol, side: "long", reason: "New recovery warrants investigation" }] });
             }
             expect(JSON.parse(turn.input).opportunityScan.comparisonBrief.candidates[0]).toMatchObject({ instrumentId: sol, queueDelayMs: 501 });
             await tool(turn, "record_candidate_comparison", { candidates: [{ instrumentId: sol, mechanism: "Candidate recovery hypothesis", stage: "investigated",
-                evidenceIds: ["test-evidence"], support: "Observed price returned to range", objection: "Current liquidity is insufficient", disposition: "pass", nextStep: "Wait for material new evidence" }],
+                evidenceIds: ["test-evidence"], support: "Observed price returned to range", objection: "Recovery hypothesis lacked follow-through", disposition: "pass", unsizedPassReason:"The recovery failed its observed persistence test.", nextStep: "Wait for material new evidence" }],
                 preferredInstrumentId: null, relativeReason: "Cash remains preferable after review", coverageReason: "Only one qualifying candidate in fixture" });
             return JSON.stringify(note("lead"));
         });
@@ -696,25 +1020,76 @@ describe("desk worker shift with local-only exchange and Codex fixtures", () => 
         const saved = await db.deskRecord.findUniqueOrThrow({ where: { bookId_key: { bookId: book.id, key } } });
         expect(JSON.parse(saved.dataJson).reviews[sol].observed.observedAt).toBe(scanAt);
         expect(await db.deskRecord.count({ where: { bookId: book.id, kind: "opportunity_review" } })).toBe(1);
-        expect(await claimShift(book, new Date(now + 60000))).toBeNull();
+        let checkpoint = JSON.parse(saved.dataJson);
+        const start = checkpoint.lastDispatchedAt;
+        expect(start).toBe(now + 1);
+        for (let minute = 1; minute <= 15; minute++) {
+            const at = start + minute * 60000;
+            checkpoint = advanceDiscovery(checkpoint, scan(at, 110), at)!;
+            await db.deskRecord.update({ where: { id: saved.id }, data: { dataJson: JSON.stringify(checkpoint) } });
+            if (minute === 6) {
+                await db.$disconnect();
+                fixture.client = db = new Client({ datasources: { db: { url } } });
+                await queueWake(db, book, "fill-between-batches", "fill", "live", { kind: "fill" }, 6, new Date(at));
+                const fill = (await claimShift(book, new Date(at)))!;
+                expect(JSON.parse(fill.briefJson).triggers.map((t: any) => t.kind)).toEqual(["fill"]);
+                await db.deskShift.update({ where: { id: fill.id }, data: { status: "completed", endedAt: new Date(at) } });
+            }
+            const next = await claimShift(book, new Date(at));
+            if (minute < 15) expect(next).toBeNull();
+            else expect(JSON.parse(next!.briefJson).triggers[0].payload).toMatchObject({ verifiedFlat: true, reviewIntervalMs: 900000 });
+        }
         expect(await db.deskIntent.count({ where: { bookId: book.id } })).toBe(0);
     });
 
-    it("keeps incomplete liquidity actionable and wakes independently when sufficient depth appears", async () => {
+    it.each([
+        ["bid_depth", "50", "1", 1], ["ask_depth", "50", "1", 0],
+        ["both_depth", "50", "1", 0], ["both_depth", "50", "50", 1],
+    ] as const)("checks exactly the requested %s condition on %s bids and %s asks", async (revisitWhen, bids, asks, count) => {
         const book = await newBook();
+        await db.deskWatch.create({ data: { bookId: book.id, key: `routine:lead:${book.version}:live:test-sides`, mode: "live",
+            kind: "pass", deadline: new Date(Date.now() + 600000), instrumentId: sol, side: "sell",
+            thesis: "Revisit the specified side", outcomeJson: JSON.stringify({ revisitWhen }) } });
+        fixture.quote.mockImplementation(() => candidateBook(bids, asks));
+        await monitorLiquidityWatches(book, new Map(), new AbortController().signal);
+        expect(await db.deskWake.count({ where: { bookId: book.id, kind: "watch" } })).toBe(count);
+    });
+
+    it("coalesces an ask-only recovery behind an active shift and delivers it to the lead before queued research", async () => {
+        const { book, shift: active } = await admissionFixture();
         await db.deskWatch.create({ data: { bookId: book.id, key: `routine:lead:${book.version}:live:ask-depth`, mode: "live",
             kind: "pass", status: "open", deadline: new Date(Date.now() + 600000), instrumentId: sol, side: "buy",
             thesis: "Wait for compliant ask depth", outcomeJson: JSON.stringify({ revisitWhen: "ask_depth" }) } });
-        let size = 1;
         fixture.quote.mockImplementation(async () => ({ time: Date.now(), bid: 99.99, ask: 100.01,
-            bids: [{ px: "99.99", sz: String(size) }], asks: [{ px: "100.01", sz: String(size) }] }));
+            bids: [{ px: "99.99", sz: "1" }], asks: [{ px: "100.01", sz: "1" }] }));
         const lastChecked = new Map<string, number>(), signal = new AbortController().signal;
         await monitorLiquidityWatches(book, lastChecked, signal);
         expect(await db.deskWake.count({ where: { bookId: book.id } })).toBe(0);
         const pass = await db.deskWatch.findFirstOrThrow({ where: { bookId: book.id } });
         expect(JSON.parse(pass.outcomeJson ?? "{}").depthBlockedAt).toBeUndefined();
-        size = 50;
+        fixture.quote.mockImplementation(() => candidateBook("1", "50"));
         await monitorLiquidityWatches(book, lastChecked, signal);
+        await queueWake(db, book, "another-research", "research", "research", {}, 8);
+        expect(await claimShift(book)).toBeNull(); // The current shift owns the lead.
+        fixture.quote.mockImplementation(() => candidateBook("1", "60"));
+        await monitorLiquidityWatches(book, lastChecked, signal);
+        const wakes = await db.deskWake.findMany({ where: { bookId: book.id, kind: "watch" } });
+        expect(wakes).toHaveLength(1);
+        expect(wakes[0].expiresAt).toEqual(pass.deadline);
+        expect(JSON.parse(wakes[0].payload)).toMatchObject({ revisitWhen: "ask_depth", askUsd: 5000.5,
+            latestObservation: { conditionMet: true, askUsd: 6000.6 } });
+        await db.deskShift.update({ where: { id: active.id }, data: { status: "completed", endedAt: new Date() } });
+        const direct = (await claimShift(book))!;
+        expect(JSON.parse(direct.briefJson).activeRoles).toEqual(["lead"]);
+        fixture.model.mockImplementation(async turn => {
+            expect(turn.role).toBe("lead");
+            expect(turn.meter?.kind).not.toBe("triage");
+            expect(turn.input).toContain("6000.6");
+            return JSON.stringify(note("lead"));
+        });
+        await runShift(book, direct, signal);
+        expect(fixture.model).toHaveBeenCalledTimes(1);
+        expect((await db.deskShift.findUniqueOrThrow({ where: { id: direct.id } })).status).toBe("completed");
         await monitorLiquidityWatches(book, lastChecked, signal);
         expect(await db.deskWake.count({ where: { bookId: book.id, kind: "watch" } })).toBe(1);
     });
@@ -889,6 +1264,34 @@ describe("desk worker shift with local-only exchange and Codex fixtures", () => 
             dataJson:JSON.stringify({key:"expired",setup:{entryExpiresAt:new Date(0).toISOString()}})}});
         expect(await tool.run({proposalKey:"expired"},ctx)).toMatchObject({status:"found",entryExpired:true});
         expect(await db.deskIntent.count()).toBe(0);
+    });
+
+    it.each(["market_sample","opportunity_scan"] as const)("commits the %s observation if retention fails and prunes on the next sample", async kind => {
+        const book = await newBook();
+        const old = await db.deskRecord.create({data:{bookId:book.id,key:"old:"+kind,kind,role:"host",dataJson:"{}",
+            createdAt:new Date(Date.now()-2*86400000)}});
+        fixture.mids.mockResolvedValue([{instrumentId:sol,mid:100}]);
+        const {discoverMarket} = await import("@/lib/desk/discovery");
+        const discovery = await import("@/lib/desk/discovery-scan");
+        const {monitorOpportunities} = await import("@/lib/desk/opportunity-reviews");
+        const mockScan = vi.spyOn(discovery,"readDiscoveryScan").mockImplementation(async()=>discoverMarket([],[],[],[],[],[]));
+        if (pgFixture) {
+            await db.$executeRawUnsafe("CREATE FUNCTION fail_fixture_cleanup() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'retention timeout'; END $$");
+            await db.$executeRawUnsafe('CREATE TRIGGER fail_cleanup BEFORE DELETE ON "DeskRecord" FOR EACH ROW EXECUTE FUNCTION fail_fixture_cleanup()');
+        } else {
+            await db.$executeRawUnsafe(`CREATE TRIGGER fail_cleanup BEFORE DELETE ON "DeskRecord" BEGIN SELECT RAISE(ABORT,'retention timeout'); END`);
+        }
+        const sample = (at: number) => kind === "market_sample" ? sampleMarket(book,new Date(at))
+            : monitorOpportunities(book,new AbortController().signal);
+        try {
+            const now = Date.now();
+            await expect(sample(now)).rejects.toThrow();
+            expect(await db.deskRecord.count({where:{bookId:book.id,kind}})).toBe(2);
+            await db.$executeRawUnsafe(pgFixture ? 'DROP TRIGGER fail_cleanup ON "DeskRecord"' : "DROP TRIGGER fail_cleanup");
+            await sample(now+300000);
+            expect(await db.deskRecord.findUnique({where:{id:old.id}})).toBeNull();
+            expect(await db.deskRecord.count({where:{bookId:book.id,kind}})).toBe(2);
+        } finally { mockScan.mockRestore(); }
     });
 
     it("finds instrument proposals older than unrelated desk traffic", async () => {
@@ -1493,6 +1896,98 @@ describe("desk worker shift with local-only exchange and Codex fixtures", () => 
         expect(await db.deskShift.findUniqueOrThrow({ where: { id: shift.id } })).toMatchObject({ status: "completed", error: null });
         expect(await db.deskIntent.count()).toBe(0);
         expect(await db.deskRecord.count({ where: { shiftId: shift.id, kind: "candidate_comparison" } })).toBe(1);
+    });
+
+    it("resumes a confirmed zero-fill from its saved comparison even when the wider proposal board exceeds the input budget", async () => {
+        const { book, shift } = await admissionFixture();
+        const scan = JSON.parse(shift.briefJson).triggers[0];
+        const retry = await db.deskShift.update({ where: { id: shift.id }, data: { attempts: 2 } });
+        const key = `candidate-comparison:${shift.id}:lead`;
+        await db.deskRecord.create({ data: { bookId: book.id, shiftId: shift.id, key, kind: "candidate_comparison", role: "lead",
+            dataJson: JSON.stringify({ mode: "live", preferredInstrumentId: sol, relativeReason: "Short at the original price only.",
+                candidates: [{ instrumentId: sol, stage: "investigated", disposition: "enter" }] }) } });
+        await db.deskRecord.create({ data: { bookId: book.id, shiftId: shift.id, key: "work", kind: "dispatch", role: "lead", dataJson: '{"name":"work_order"}' } });
+        const unrelated = { ...proposalDraft(), revision: 1, thesis: "x".repeat(205000), updatedAt: new Date().toISOString() };
+        await db.deskRecord.create({ data: { bookId: book.id, key: `proposal:${book.version}:live:unrelated`, kind: "trade_proposal",
+            role: "lead", dataJson: JSON.stringify(unrelated) } });
+        const order = await db.deskIntent.create({ data: { bookId: book.id, intentKey: shift.id + ":entry", cloid: randomUUID(), instrumentId: sol, asset: 0,
+            coin: "SOL", requestJson: '{"proposalKey":"short","entryExpiresAt":"2026-11-20T17:20:00Z"}', fingerprint: "entry", state: "unknown",
+            policyVersion: book.version, arrivalPrice: 99, quantity: 1, filledQty: 0, limitPrice: 100, reservedUsd: 0, side: "sell" } });
+        expect(await recoverFilledReview(db, book, retry, [scan])).toBeNull();
+        await db.deskIntent.update({ where: { id: order.id }, data: { state: "rejected", reason: "Order could not immediately match" } });
+        expect(await recoverFilledReview(db, book, retry, [scan, { ...scan, kind: "risk" }])).toBeNull();
+        fixture.model.mockImplementation(async turn => {
+            const input = JSON.parse(turn.input);
+            expect(input.openingBrief.zeroFillReview).toMatchObject({ comparisonKey: key, fills: [],
+                orders: [{ id: order.id, reason: "Order could not immediately match", filledQty: 0, limitPrice: 100 }] });
+            expect(input.sharedProposals).toEqual([]);
+            expect(turn.input.length).toBeLessThan(200000);
+            expect(input.comparisonWork).toBeUndefined();
+            expect(input.opportunityScan).toBeUndefined();
+            for (const name of ["work_order", "recover_missed_fill", "screen_markets", "record_candidate_comparison"]) {
+                expect(turn.tools.some(t => t.name === name)).toBe(false);
+            }
+            return JSON.stringify(note("lead"));
+        });
+        await runShift(book, retry, new AbortController().signal);
+        expect(fixture.model).toHaveBeenCalledTimes(1);
+        expect(await db.deskShift.findUniqueOrThrow({ where: { id: shift.id } })).toMatchObject({ status: "completed" });
+        expect(await db.deskIntent.count()).toBe(1);
+    });
+
+    it("resumes a filled opportunity from the saved comparison and finishes only the outstanding position review", async () => {
+        const { book, shift } = await admissionFixture();
+        const ids = [sol, ...Array.from({ length: 15 }, (_, i) => "mainnet:perp:OTHER" + i)];
+        const scan = { id: "scan", kind: "opportunity_scan", payload: { comparisonBrief: { candidates: ids.map(instrumentId => ({ instrumentId })) } } };
+        const retry = await db.deskShift.update({ where: { id: shift.id }, data: { attempts: 2, briefJson: JSON.stringify({ triggers: [scan], verifiedFlat: true }) } });
+        const key = `candidate-comparison:${shift.id}:lead`;
+        const comparison = { mode: "live", preferredInstrumentId: sol, relativeReason: "A bounded short was preferred to cash.",
+            candidates: ids.map((instrumentId, i) => ({ instrumentId, stage: i ? "screen_only" : "investigated" })) };
+        await db.deskRecord.create({ data: { bookId: book.id, shiftId: shift.id, key, kind: "candidate_comparison", role: "lead", dataJson: JSON.stringify(comparison) } });
+        await db.deskRecord.create({ data: { bookId: book.id, shiftId: shift.id, key: "dispatched", kind: "dispatch", role: "lead", dataJson: '{"name":"work_order"}' } });
+        const order = await db.deskIntent.create({ data: { bookId: book.id, intentKey: shift.id + ":entry", cloid: randomUUID(), instrumentId: sol, asset: 0,
+            coin: "SOL", requestJson: "{}", fingerprint: "entry", state: "filled", policyVersion: book.version, arrivalPrice: 100, quantity: 1, filledQty: 1, limitPrice: 100, reservedUsd: 0, side: "sell" } });
+        // A holding, order status or unrelated fill alone cannot establish this shift's fill.
+        await db.deskInventory.create({ data: { bookId: book.id, instrumentId: sol, quantity: -1, basis: 100, stopPrice: 105 } });
+        const fill = { bookId: book.id, instrumentId: sol, venueKey: "fill", kind: "fill", quantity: -1, price: 100, feeUsd: .01, pnlUsd: -.01, shortfallUsd: 0, occurredAt: new Date() };
+        await db.deskCashFlow.create({ data: { ...fill, venueKey: "unrelated", intentId: null } });
+        expect(await recoverFilledReview(db, book, retry, [scan])).toBeNull();
+        await db.deskCashFlow.create({ data: { ...fill, intentId: order.id } });
+        expect(await recoverFilledReview(db, book, retry, [scan, { ...scan, kind: "risk" }])).toBeNull();
+        expect(await recoverFilledReview(db, book, retry, [{ ...scan, payload: { comparisonBrief: { candidates: [{ instrumentId: "new" }] } } }])).toBeNull();
+        await db.deskExecutionState.upsert({ where: { bookId: book.id }, create: { bookId: book.id, lastSync: new Date() }, update: { lastSync: new Date() } });
+        fixture.model.mockImplementation(async turn => {
+            const input = JSON.parse(turn.input), opening = input.openingBrief;
+            expect(opening.filledReview).toMatchObject({ comparisonKey: key, investigated: [sol], screened: ids.slice(1), fills: [{ instrumentId: sol, quantity: -1, price: 100 }] });
+            expect(opening.verifiedFlat).toBeUndefined();
+            expect(input.opportunityScan).toBeUndefined();
+            expect(input.comparisonWork).toBeUndefined();
+            const names = turn.tools.map(t => t.name);
+            for (const hidden of ["screen_markets", "record_candidate_comparison", "work_order", "recover_missed_fill"]) expect(names).not.toContain(hidden);
+            if (!opening.filledReview.recordedHoldings.length) {
+                expect(input.portfolioWork.missingHoldingInstrumentIds).toEqual([sol]);
+                await expect(tool(turn, "market_overview", { instrumentIds: ids })).rejects.toThrow("owned instruments");
+                await tool(turn, "market_overview", { instrumentIds: [sol], view: "quotes" });
+                const choice = { available: true, caseFor: "Forward downside persists", caseAgainst: "Repair is possible", costs: "Allow for the closing spread", uncertainty: "Unknown future depth", evidenceIds: [key] };
+                await tool(turn, "record_portfolio_comparison", { holdingInstrumentId: sol, candidateInstrumentId: null, horizonHours: 1,
+                    valuationBasis: "Quoted market after the fill", priceEvidenceId: null, priceClaims: [], hold: choice, exitToCash: choice,
+                    rotate: { ...choice, available: false }, choice: "hold", reason: "Downside outweighs exit costs", changeCondition: "Durable price recovery",
+                    livePriceReconciliation: "Freshly observed book; no quantitative comparison with prior closes",
+                    forwardCase: { advantageOverCash: "Remaining downside after spread", evidenceWeighting: "Rebound remains uncertain", remainingTimeCase: "Move can resolve within the hour", assumptionAtRisk: "Liquidity could reverse" } });
+                throw new Error("interrupted after position journal");
+            }
+            expect(input.portfolioWork.missingHoldingInstrumentIds).toEqual([]);
+            return JSON.stringify(note("lead"));
+        });
+        await expect(runShift(book, retry, new AbortController().signal)).rejects.toThrow("interrupted after position journal");
+        const resumed = (await claimShift(book, new Date(Date.now() + 20000)))!;
+        await runShift(book, resumed, new AbortController().signal);
+        expect(fixture.model).toHaveBeenCalledTimes(2);
+        expect(await db.deskRecord.count({ where: { shiftId: shift.id, kind: "candidate_comparison" } })).toBe(1);
+        expect(await db.deskRecord.count({ where: { shiftId: shift.id, kind: "portfolio_comparison" } })).toBe(1);
+        expect(await db.deskIntent.count({ where: { bookId: book.id } })).toBe(1);
+        const finished = await db.deskRecord.findFirstOrThrow({ where: { shiftId: shift.id, kind: "opportunity_review" } });
+        expect(JSON.parse(finished.dataJson)).toMatchObject({ investigated: [sol], comparisonRecorded: true, candidates: scan.payload.comparisonBrief.candidates });
     });
 
     it("resumes the same shift after a failed lead turn and process restart without replaying specialists or losing their watches", async () => {
@@ -2162,6 +2657,47 @@ describe("persistent desk work ledger",()=>{
         const {workLedgerTools}=await import("@/lib/desk/work-ledger");
         return {book,shift,context,call:async(name:string,args:Record<string,unknown>,role="lead")=>workLedgerTools(db,book,shift).find(t=>t.name===name)!.run(args,{...context,callId:randomUUID(),role:role as any})};
     }
+    it("binds a priced live pass to the host sizing for the same instrument and shift",async()=>{
+        const {book,shift,context} = await session();
+        const compare = deskTools(book,shift).find(t => t.name === "record_candidate_comparison")!;
+        const receipt = "decision-size:" + "1".repeat(24);
+        const sizing = {instrumentId:sol,side:"sell",receipt,quantity:1.1,notionalUsd:110,averageEntryPrice:100,
+            limitPrice:100,stopPrice:102,status:"sized_for_preview",observedAt:new Date().toISOString()};
+        const candidate = {instrumentId:sol,stage:"investigated",disposition:"pass",mechanism:"Continuation short",
+            support:"Hourly weakness persisted",objection:"Limited payoff at current size",nextStep:"Monitor its outcome",evidenceIds:["fixture"]};
+        const compareWith = (fields:Record<string,unknown>) => compare.run({candidates:[{...candidate,...fields}],
+            preferredInstrumentId:null,relativeReason:"Cash preferred after checking priced outcomes",coverageReason:null},{...context,callId:randomUUID()});
+        await expect(compareWith({})).rejects.toThrow(/sizing/i);
+        await expect(compareWith({sizingReceipt:receipt})).rejects.toThrow(/matching host/i);
+        await db.deskRecord.create({data:{bookId:book.id,shiftId:shift.id,kind:"decision_size",role:"host",key:receipt,dataJson:JSON.stringify(sizing)}});
+        await expect(compareWith({unsizedPassReason:"An unpriced statement cannot replace a priced decision."})).rejects.toThrow(/sizing/i);
+        await expect(compareWith({sizingReceipt:receipt,entrySide:"buy"})).rejects.toThrow(/matching host/i);
+        await compareWith({sizingReceipt:receipt,entrySide:"sell"});
+        const row=await db.deskRecord.findFirstOrThrow({where:{bookId:book.id,shiftId:shift.id,kind:"candidate_comparison"}});
+        expect(JSON.parse(row.dataJson).decisionSizes).toEqual([sizing]);
+    });
+    it("binds the live executable proposal to the same sized ticket",async()=>{
+        const {book,shift,context} = await session();
+        const {reviewedProposal} = await import("./fixtures/allocation-review");
+        const base = proposalDraft();
+        const reviewed = reviewedProposal({proposalKey:base.key, instrumentId:sol, side:"sell", quantity:1.1,
+            limitPrice:100, stopPrice:102, entryExpiresAt:base.validUntil, maxHoldHours:2, thesis:base.thesis});
+        const draft = {...base, status:reviewed.status, legs:reviewed.legs, setup:{...reviewed.setup!,riskBudgetUsd:1},
+            decisionPlan:reviewed.decisionPlan};
+        const save = (p:ProposalDraft) => saveTradeProposal(db,book,shift,"lead",p,context.signal);
+        await expect(save(draft)).rejects.toThrow(/decisionSizing.receipt/);
+        const receipt = "decision-size:" + "2".repeat(24);
+        await db.deskRecord.create({data:{bookId:book.id,shiftId:shift.id,kind:"decision_size",role:"host",key:receipt,
+            dataJson:JSON.stringify({instrumentId:sol,side:"sell",quantity:1.1,limitPrice:100,stopPrice:102})}});
+        draft.evidenceIds.push(receipt);
+        await expect(save({...draft,legs:[{...draft.legs[0],quantity:2.4}]})).rejects.toThrow(/exact quantity/);
+        await expect(save({...draft,setup:{...draft.setup,stopPrice:103}})).rejects.toThrow(/exact quantity/);
+        const eventRisk = draft.decisionPlan!.allocation!.eventRisk;
+        eventRisk.maxNotionalUsd = 109.99;
+        await expect(save(draft)).rejects.toThrow(/event-risk notional cap/);
+        eventRisk.maxNotionalUsd = 110;
+        expect((await save(draft)).legs).toEqual(reviewed.legs);
+    });
     it("coalesces paraphrased price alerts, retains subjects and preserves distinct thresholds",async()=>{
         const {requestWatch}=await import("@/lib/desk/routine-work"),{book,shift}=await session();
         const input={kind:"above",instrumentId:sol,side:"buy",threshold:100,thesis:"Reclaim price",deadline:new Date(Date.now()+3600000)};
@@ -2238,6 +2774,280 @@ describe("persistent desk work ledger",()=>{
         const page=await call("read_desk_work",{ids:[result.itemId],state:"all"}) as any;
         expect(page.items[0]).toMatchObject({owner:"catalyst",state:"waiting"});
         expect(await db.deskRecord.count({where:{bookId:book.id,kind:"desk_task_revision"}})).toBe(1);
+    });
+    it("prices a confirmation scenario before deciding and preserves the cash decision and its original terms on replay", async () => {
+        const { book, shift, context } = await session();
+        const timingScenario = {side:"sell", condition:"A sustained lower close", informationGain:"Tests whether the range recovery failed",
+            levelBasis:"The earlier low and the recovered range", assumedLaterEntry:95, objective:90, adverseExit:105};
+        fixture.quote.mockImplementation(async () => ({bid:100,ask:101,time:Date.now(),
+            bids:[{px:"100",sz:"100"}],asks:[{px:"101",sz:"100"}]}));
+        const tools = deskTools(book, shift);
+        const peek = await tools.find(t => t.name === "order_book")!.run({instrumentId: sol, timingScenario}, context) as any;
+        expect(peek.timingComparison).toMatchObject({observedEntry:100,moveToAssumedEntryBps:500,shareOfFavorableMoveUsed:.5});
+        expect(await db.deskRecord.count({where:{bookId:book.id,kind:"candidate_comparison"}})).toBe(0);
+        const row = {instrumentId:sol, entrySide:"sell", timingScenario, mechanism:"A failed rebound can unwind",stage:"investigated",
+            disposition:"pass",support:"Prices fell below the previous close",objection:"Selling volume is fading",
+            unsizedPassReason:"Range recovery remains plausible",nextStep:"Reassess if the recovery fails",evidenceIds:["fixture"]};
+        const args = {candidates:[row], preferredInstrumentId:null,relativeReason:"Cash preferred given weak participation",coverageReason:null};
+        const compare = tools.find(t => t.name === "record_candidate_comparison")!;
+        await expect(compare.run({...args,candidates:[{...row,entrySide:"buy"}]},{...context,callId:randomUUID()})).rejects.toThrow("entrySide");
+        const receipt = await compare.run(args,{...context,callId:randomUUID()}) as any;
+        expect(receipt.timingComparisons[0].timingComparison).toMatchObject({observedEntry:100,shareOfFavorableMoveUsed:.5});
+        expect(receipt.passWatches[0]).toMatchObject({side:"sell",reference:100});
+        const saved = await db.deskRecord.findFirstOrThrow({where:{bookId:book.id,kind:"candidate_comparison"}});
+        const {summarizeCase} = await import("@/lib/desk/case-memory");
+        expect(summarizeCase(saved,{instrumentId:sol})).toMatchObject({timingScenario,
+            timingComparison:{observedEntry:100,shareOfFavorableMoveUsed:.5}});
+        const again = deskTools(book,shift).find(t => t.name === "record_candidate_comparison")!;
+        const retried = await again.run({...args,candidates:[{...row,timingScenario:{...timingScenario,assumedLaterEntry:92}}]},
+            {...context,callId:randomUUID()}) as any;
+        expect(retried.timingComparisons).toEqual(receipt.timingComparisons);
+        expect(await db.deskIntent.count()).toBe(0);
+    });
+
+    it("keeps the cited WLFI timing preview when the quote at the pass reverses the cost of waiting", async () => {
+        const { book, shift, context } = await session();
+        const id = "mainnet:perp:WLFI";
+        fixture.symbols = ["WLFI"];
+        const scenario = {side:"buy", condition:"The recovery holds above .017223", assumedLaterEntry:.01725,
+            objective:.017559, adverseExit:.016674, informationGain:"Tests whether recovery holds", levelBasis:"Current forming high and low"};
+        const quote = (bid:number, ask:number) => ({time:Date.now(), bid, ask,
+            bids:[{px:String(bid),sz:"200000"}], asks:[{px:String(ask),sz:"200000"}]});
+        fixture.quote.mockImplementation(async () => quote(.017168,.017188));
+        const peek = await deskTools(book,shift).find(t=>t.name==="order_book")!.run({instrumentId:id,timingScenario:scenario},context) as any;
+        fixture.quote.mockImplementation(async () => quote(.017365,.017381));
+        const row = {instrumentId:id,entrySide:"buy",stage:"investigated",disposition:"pass",mechanism:"Recovery may hold",
+            timingScenario:{...scenario,condition:"A retained recovery above .017223"},support:"Three rising closes",
+            objection:"Recovery may exhaust",nextStep:"Observe four-hour return",unsizedPassReason:"Recovery risk persists across sizes",
+            evidenceIds:[peek.priceEvidenceId]};
+        const args = {candidates:[row],preferredInstrumentId:null,relativeReason:"Cash preferred on competing explanations",coverageReason:null};
+        const receipt = await deskTools(book,shift).find(t=>t.name==="record_candidate_comparison")!.run(args,{...context,callId:randomUUID()}) as any;
+        const item = receipt.timingComparisons[0];
+        expect(item.timingComparison.moveToAssumedEntryBps).toBeCloseTo(-75.37,2);
+        expect(item.timingReconciliation).toMatchObject({status:"linked",waitCostReversed:true,preview:{priceEvidenceId:peek.priceEvidenceId,
+            comparison:{observedEntry:.017188}}});
+        expect(item.timingReconciliation.preview.comparison.moveToAssumedEntryBps).toBeCloseTo(36.07,2);
+        expect(receipt.passWatches[0].reference).toBe(.017381);
+        const saved = await db.deskRecord.findFirstOrThrow({where:{bookId:book.id,kind:"candidate_comparison"}});
+        const {historicalTiming,readTimingPreviews,reconcileTiming}=await import("@/lib/desk/timing-evidence");
+        const legacy = JSON.parse(saved.dataJson);
+        delete legacy.candidates[0].timingReconciliation;
+        const recovered = await historicalTiming(db,book.id,shift.id,saved.id,legacy);
+        expect((recovered.candidates[0] as any).timingReconciliation).toEqual(item.timingReconciliation);
+        const previews = await readTimingPreviews(db,book.id,shift.id,legacy.candidates,saved.id);
+        for (const change of [{entrySide:"sell",timingScenario:{...scenario,side:"sell"}}, {timingScenario:{...scenario,objective:.018}},
+            {instrumentId:"mainnet:perp:OTHER"}, {timingPriceEvidenceId:"unknown"}]) {
+            expect(reconcileTiming({...legacy.candidates[0],...change},item.timingComparison,previews).status).toBe("unlinked_preview");
+        }
+        const other = {...previews[0],priceEvidenceId:"second-quote"};
+        const ambiguous = {...legacy.candidates[0],evidenceIds:[peek.priceEvidenceId,other.priceEvidenceId]};
+        expect(reconcileTiming(ambiguous,item.timingComparison,[...previews,other]).status).toBe("ambiguous_preview");
+        expect(reconcileTiming({...ambiguous,timingPriceEvidenceId:peek.priceEvidenceId},item.timingComparison,[...previews,other]).status).toBe("linked");
+        expect(await db.deskIntent.count()).toBe(0);
+    });
+
+    it("saves every pass and the sampled executable side in the last comparison call, and reuses it on restart", async () => {
+        const { book, shift, context } = await session();
+        const { passSample, syncLearningCases } = await import("@/lib/desk/case-learning");
+        const ids = Array.from({ length: 7 }, (_, i) => "mainnet:perp:PASS" + i);
+        // Make both a sampled buy and a sampled sell deterministic across fixture shift IDs.
+        for (const [index, prefix] of [[0,"BUY"],[1,"SELL"]] as const) {
+            let suffix = 0;
+            while (!passSample(shift.id, "mainnet:perp:" + prefix + suffix)) suffix++;
+            ids[index] = "mainnet:perp:" + prefix + suffix;
+        }
+        fixture.symbols = ids.map(id => id.split(":")[2]);
+        const candidates = ids.map((instrumentId,i) => ({ instrumentId, entrySide: i % 2 ? "sell" : "buy",
+            stage:"screen_only", disposition:"pass", mechanism:"Temporary expansion", support:"Expansion visible",
+            objection:"Reversal remains plausible", nextStep:"Observe three-hour outcome", evidenceIds:["fixture"], evaluationHours:3 }));
+        const args = { candidates, preferredInstrumentId:null, relativeReason:"Cash preserves optionality", coverageReason:"Screened the admitted directions" };
+        fixture.quote.mockImplementation(async item => {
+            const i = ids.indexOf(item.id);
+            return { time: Date.now(), bid: 100 + i, ask: 101 + i,
+                bids: [{ px: String(100 + i), sz: "10" }], asks: [{ px: String(101 + i), sz: "10" }] };
+        });
+        const compare = () => deskTools(book,shift).find(t => t.name === "record_candidate_comparison")!.run(args,context) as Promise<any>;
+        const first = await compare();
+        expect(fixture.quote).toHaveBeenCalledTimes(ids.length);
+        expect(first.passWatches).toHaveLength(7);
+        expect(first.passWatches.map((w:any) => w.reference)).toEqual([101,101,103,103,105,105,107]);
+        expect((await compare()).passWatches).toEqual(first.passWatches);
+        const seeds = await db.deskRecord.findMany({where:{bookId:book.id,kind:"case_seed"}});
+        expect(seeds.length).toBeGreaterThanOrEqual(2);
+        for (const row of seeds) {
+            const seed = JSON.parse(row.dataJson), watch = first.passWatches.find((w:any) => w.instrumentId===seed.instrumentId);
+            expect(seed).toMatchObject({watchId:watch.watchId,reference:watch.reference,side:watch.side,deadline:watch.deadline,quoteAt:Date.parse(watch.referenceAt)});
+        }
+        expect(await db.deskWatch.count({where:{bookId:book.id}})).toBe(7);
+        expect(await db.deskIntent.count()).toBe(0);
+        const seed = JSON.parse(seeds[0].dataJson);
+        const horizon = new Date(seed.deadline);
+        const clock = vi.spyOn(Date, "now").mockReturnValue(+horizon + 1000);
+        try {
+            fixture.quote.mockResolvedValue({bid:98,ask:99,time:+horizon-1000});
+            await processWatches(book);
+            expect(await db.deskWatch.count({where:{bookId:book.id,status:"open"}})).toBe(7);
+            fixture.quote.mockResolvedValue({bid:98,ask:99,time:+horizon+1000});
+            await processWatches(book);
+        } finally { clock.mockRestore(); }
+        const original = await db.deskWatch.findUniqueOrThrow({where:{id:seed.watchId}});
+        expect(original.status).toBe("elapsed");
+        await syncLearningCases(db,book,new Date(+horizon+90000));
+        const outcome = await db.deskRecord.findUniqueOrThrow({where:{bookId_key:{bookId:book.id,key:"outcome:pass-case:"+shift.id+":"+seed.instrumentId}}});
+        expect(JSON.parse(outcome.dataJson).outcome).toMatchObject({price:seed.side==="buy"?98:99,reference:seed.reference,coverage:"observed"});
+    });
+    it("keeps the watch on a quote outage and shares the first timely recovery with the sample", async () => {
+        const { book, shift, context } = await session();
+        const { passSample } = await import("@/lib/desk/case-learning");
+        const { retryPassReferences } = await import("@/lib/desk/pass-tracking");
+        let id = "mainnet:perp:REC";
+        while (!passSample(shift.id,id)) id += "X";
+        fixture.symbols=[id.split(":")[2]];
+        fixture.quote.mockRejectedValue(new Error("venue unavailable"));
+        const args = { candidates:[{instrumentId:id,entrySide:"sell",stage:"screen_only",disposition:"pass",mechanism:"Observed rebound",
+            evidenceIds:["fixture"],support:"Price recovered",objection:"Uncertain continuation",nextStep:"Observe outcome"}],
+            preferredInstrumentId:null,relativeReason:"Cash preferred given uncertainty",coverageReason:"Screen-only assessment" };
+        const compare = deskTools(book,shift).find(t=>t.name==="record_candidate_comparison")!;
+        const saved = await compare.run(args,context) as any;
+        expect(saved.passWatches[0]).toMatchObject({reference:null,coverage:"missing_entry_quote",entryQuoteGap:{reason:"book_unavailable",bookTime:null}});
+        expect(Date.parse(saved.passWatches[0].retryUntil)).toBeGreaterThan(Date.now());
+        fixture.quote.mockImplementation(async()=>({time:Date.now()-9000,bid:110,ask:112}));
+        await retryPassReferences(db,book,new Date());
+        const lookup=()=>db.deskWatch.findUniqueOrThrow({where:{id:saved.passWatches[0].watchId}});
+        const pending = await lookup();
+        expect(pending.referencePrice).toBeNull();
+        expect(JSON.parse(pending.outcomeJson!)).toMatchObject({entryQuoteGap:{reason:"stale_book"}});
+        fixture.quote.mockImplementation(async()=>({time:Date.now(),bid:111,ask:113}));
+        await retryPassReferences(db,book,new Date());
+        await retryPassReferences(db,book,new Date());
+        const priced = await lookup();
+        expect(priced.referencePrice).toBe(111);
+        expect(JSON.parse(priced.outcomeJson!)).not.toHaveProperty("entryQuoteGap");
+        for (const row of await db.deskRecord.findMany({where:{bookId:book.id,kind:{in:["case_seed","case_pending"]}}}))
+            expect(JSON.parse(row.dataJson)).toMatchObject({reference:111,watchId:saved.passWatches[0].watchId,referenceSource:"first observed executable book after decision"});
+        expect(await db.deskIntent.count()).toBe(0);
+    });
+    it("repairs a sampled legacy pass from its dated later watch, preserving the original horizon and source time", async () => {
+        const {book,shift}=await session();
+        const {linkSampleReference}=await import("@/lib/desk/pass-tracking");
+        const at=new Date(Date.now()-120000), quoteAt=new Date(+at+45000), deadline=new Date(+at+7200000);
+        const key="pass-case:"+shift.id+":"+sol;
+        const seed={at:at.toISOString(),deadline:deadline.toISOString(),instrumentId:sol,reference:null,side:"buy"};
+        for(const [name,kind] of [[key,"case_seed"],["case-due:"+seed.deadline+":"+key,"case_pending"]])
+            await db.deskRecord.create({data:{bookId:book.id,key:name,kind,role:"host",shiftId:shift.id,dataJson:JSON.stringify({key,...seed})}});
+        const watch=await db.deskWatch.create({data:{bookId:book.id,key:"legacy:"+shift.id,kind:"pass",mode:"live",side:"buy",
+            instrumentId:sol,thesis:"Tracked recovery",deadline,referencePrice:91,outcomeJson:JSON.stringify({referenceAt:quoteAt.toISOString(),referenceSource:"book at pass decision"})}});
+        await db.$transaction(tx=>linkSampleReference(tx,book.id,shift.id,watch));
+        await db.$transaction(tx=>linkSampleReference(tx,book.id,shift.id,{...watch,referencePrice:1000}));
+        for(const row of await db.deskRecord.findMany({where:{bookId:book.id,kind:{in:["case_seed","case_pending"]}}}))
+            expect(JSON.parse(row.dataJson)).toMatchObject({at:seed.at,deadline:seed.deadline,quoteAt:+quoteAt,reference:91,
+                watchId:watch.id,entryLagMs:45000,referenceSource:"subsequent same-shift pass-watch quote"});
+    });
+    it("tracks a compared pass with no proposal and coalesces a retry carrying an unsaved draft key", async () => {
+        const { book, shift, context } = await session();
+        const tools = deskTools(book, shift);
+        const compare = tools.find(t => t.name === "record_candidate_comparison")!;
+        await compare.run({ candidates: [{ instrumentId: sol, stage: "investigated", disposition: "pass", entrySide: "buy", mechanism: "long recovery",
+            support: "Strong bid", objection: "Limited upside", unsizedPassReason:"The recovery premise lacks supporting evidence.", nextStep: "Measure the outcome", evidenceIds: ["fixture"] }],
+            preferredInstrumentId: null, relativeReason: "Cash preferred on current economics", coverageReason: null }, context);
+        const key = `candidate-comparison:${shift.id}:lead`;
+        const set = tools.find(t => t.name === "set_watch")!;
+        const args = { kind: "pass", side: "buy", instrumentId: sol, deadline: new Date(Date.now() + 60000).toISOString(),
+            passBasis: "independent_reason", thesis: "Measure recovery after declining the entry." };
+        const first = await set.run(args, { ...context, callId: randomUUID() }) as { watchId: string };
+        expect(first).toMatchObject({ comparisonKey: key, purpose: "outcome_observation_only", followUpEligible: false });
+        expect(await set.run({ ...args, proposalKey: "unsaved" }, { ...context, callId: randomUUID() })).toMatchObject({
+            watchId: first.watchId, comparisonKey: key, subjectCount: 1 });
+        const watch = await db.deskWatch.findUniqueOrThrow({ where: { id: first.watchId } });
+        expect(JSON.parse(watch.outcomeJson!).ledger).toMatchObject({ proposalKeys: [], subjects: [{ comparisonKey: key }] });
+        expect(await db.deskRecord.count({ where: { bookId: book.id, kind: "trade_proposal" } })).toBe(0);
+        expect(await db.deskIntent.count()).toBe(0);
+    });
+    it.each(["buy", "sell"] as const)("wakes a %s entry-price watch only on the executable side and within expiry", async side => {
+        const { book, shift, context } = await session();
+        const deadline = new Date(Date.now() + 60000);
+        const set = deskTools(book, shift).find(t => t.name === "set_watch")!;
+        const receipt = await set.run({ kind: side === "buy" ? "below" : "above", instrumentId: sol, threshold: 100, side,
+            priceReference: "entry_quote", deadline: deadline.toISOString(), thesis: "Review the original bounded ticket." }, context) as { watchId: string };
+        fixture.mids.mockResolvedValue([{ instrumentId: sol, mid: 100 }]);
+        await processWatches(book);
+        const key = "watch:" + receipt.watchId;
+        expect(await db.deskWake.count({ where: { key } })).toBe(0);
+        fixture.quote.mockResolvedValue({ bid: 100, ask: 100, time: Date.now() });
+        await processWatches(book);
+        const wake = await db.deskWake.findFirstOrThrow({ where: { key } });
+        expect(wake.expiresAt).toEqual(deadline);
+        expect(JSON.parse(wake.payload)).toMatchObject({ entryQuote: 100, side });
+    });
+    it.each([
+        ["buy", "return"], ["sell", "return"], ["buy", "expire"],
+    ] as const)("continues a blocked CHIP %s callback through its original window (%s)", async (side, outcome) => {
+        const {book, shift, context} = await session();
+        fixture.symbols = ["CHIP"];
+        const instrumentId = "mainnet:perp:CHIP", proposalKey = "chip-repair", limit = 0.02584;
+        const deadline = new Date(Date.now() + 8 * 60000);
+        const order = {instrumentId, proposalKey, side, quantity: 4060, limitPrice: limit, thesis: "Retained four-hour repair.",
+            stopPrice: side === "buy" ? 0.0251 : 0.0266, takeProfitPrice: side === "buy" ? 0.0266 : 0.0251,
+            maxHoldHours: 4, entryExpiresAt: deadline.toISOString(), strategyVersion: "desk-discretionary-1"};
+        const {reviewedProposal} = await import("./fixtures/allocation-review");
+        const proposal = reviewedProposal(order);
+        await db.deskRecord.create({data: {bookId: book.id, shiftId: shift.id, role: "lead", kind: "trade_proposal",
+            key: `proposal:${book.version}:live:${proposalKey}`, dataJson: JSON.stringify(proposal)}});
+        const args = {instrumentId, proposalKey, side, kind: side === "buy" ? "below" : "above", threshold: limit,
+            priceReference: "entry_quote", deadline: order.entryExpiresAt, thesis: order.thesis};
+        const original = await deskTools(book, shift).find(t => t.name === "set_watch")!.run(args, context) as {watchId: string};
+        const quote = (bid: number, ask: number, time: number) => fixture.quote.mockResolvedValue({bid, ask, time});
+        quote(limit, limit, Date.now());
+        await processWatches(book);
+        await db.deskShift.update({where: {id: shift.id}, data: {status: "completed", endedAt: new Date()}});
+        const callback = (await claimShift(book))!;
+        expect(JSON.parse(callback.briefJson)).toMatchObject({routineOnly: true, triggers: [{kind: "watch", payload: {watchId: original.watchId}}]});
+        const tools = deskTools(book, callback);
+        const run = (name: string, input: Record<string, unknown>) => tools.find(t => t.name === name)!.run(input,
+            {...context, shiftId: callback.id, callId: randomUUID()});
+        const denied = {watchId: null, status: "not_scheduled"};
+        expect(await run("set_watch", args)).toMatchObject(denied);
+        const depthTime = Date.now();
+        const blocked = {reducing: false, depthTime, limitPrice: limit, quantity: 4060,
+            limitDepth: {status: "price_blocked", availableQuantity: 0, fillableQuantity: 0}};
+        fixture.preview.mockResolvedValue(blocked);
+        await run("preview_order", order);
+        expect(await run("set_watch", {...args, threshold: limit + 0.0001})).toMatchObject(denied);
+        expect(await run("set_watch", {...args, deadline: new Date(+deadline + 60000).toISOString()})).toMatchObject(denied);
+        expect(await run("set_watch", {...args, keepAfterClosure: true})).toMatchObject(denied);
+        expect(await run("set_watch", {...args, kind: "review", priceReference: undefined})).toMatchObject(denied);
+        const next = await run("set_watch", args) as {watchId: string};
+        expect(next).toMatchObject({status: "open", followUpEligible: true, deadline: order.entryExpiresAt});
+        expect(await run("set_watch", args)).toMatchObject({status: "coalesced", watchId: next.watchId});
+        const key = "watch:" + next.watchId;
+        quote(limit, limit, depthTime);
+        await processWatches(book);
+        quote(0.02582, 0.025853, depthTime + 1);
+        await processWatches(book);
+        expect(await db.deskWake.count({where: {key}})).toBe(0);
+        quote(limit, limit, depthTime + 2);
+        if (outcome === "expire") {
+            const clock = vi.spyOn(Date, "now").mockReturnValue(+deadline);
+            try { await processWatches(book); } finally { clock.mockRestore(); }
+            expect(await db.deskWatch.findUnique({where: {id: next.watchId}})).toMatchObject({status: "elapsed"});
+            expect(await db.deskWake.count({where: {key}})).toBe(0);
+        } else {
+            await processWatches(book);
+            await processWatches(book);
+            const wakes = await db.deskWake.findMany({where: {key}});
+            expect(wakes).toHaveLength(1);
+            expect(wakes[0].expiresAt).toEqual(deadline);
+            expect(JSON.parse(wakes[0].payload)).toMatchObject({side, entryQuote: limit, proposalKeys: [proposalKey]});
+            expect(await run("set_watch", args)).toMatchObject({watchId: next.watchId, status: "triggered"});
+            fixture.preview.mockResolvedValue({...blocked, limitDepth: {status: "partial", fillableQuantity: 100}});
+            await run("preview_order", order);
+            expect(await run("set_watch", args)).toMatchObject(denied);
+            await saveTradeProposal(db, book, callback, "lead", {...proposalDraft(), key: proposalKey, legs: proposal.legs,
+                expectedRevision: 1, status: "closed"}, context.signal);
+            expect(await db.deskWake.findUnique({where: {id: wakes[0].id}})).toMatchObject({expiresAt: new Date(0), shiftId: null});
+            expect(await run("set_watch", args)).toMatchObject(denied);
+        }
+        expect(await db.deskIntent.count({where: {bookId: book.id}})).toBe(0);
     });
     it("returns an actionable missing-proposal receipt and keeps closed passes observation-only",async()=>{
         const {requestWatch}=await import("@/lib/desk/routine-work"),{book,shift}=await session();

@@ -12,7 +12,7 @@ import { listInstruments, nativePerpBase } from "@/lib/desk/instruments";
 import { assetNewsMatch, buildRevision, legacySymbolMatch, type RevisionDetails } from "@/lib/news/desk-routing";
 import fs from "fs/promises";
 import path from "path";
-import { sourceProfile, SourceProfile } from "@/lib/news/source-catalog";
+import { sourceProfile, SourceProfile, TREE_NEWS_INSTANCE } from "@/lib/news/source-catalog";
 import { newsAccountAddress } from "@/lib/news/account";
 
 const DAY = 86_400_000;
@@ -38,7 +38,7 @@ export class NewsIntelligenceService {
         }
         if (mode !== "true") {
             try {
-                const collectors = await newsDb.newsCollector.findMany({ where: { ownerAddress: owner(address), enabled: true }, select: { healthJson: true } });
+                const collectors = await newsDb.newsCollector.findMany({ where: { ownerAddress: owner(address), enabled: true, instanceId: { not: TREE_NEWS_INSTANCE } }, select: { healthJson: true } });
                 if (!collectors.length || !collectors.every(collector => {
                     const health = json<{ observation?: { ready: boolean; checkedAt: string } }>(collector.healthJson, {});
                     const age = health.observation ? asOf.getTime() - new Date(health.observation.checkedAt).getTime() : Infinity;
@@ -69,14 +69,17 @@ export class NewsIntelligenceService {
         const data = validateSource(input);
         const ownerAddress = owner(address);
         if (!process.env.NEWS_COLLECTOR_OWNER_ADDRESS || process.env.NEWS_COLLECTOR_OWNER_ADDRESS.toLowerCase() !== ownerAddress) throw new Error("This wallet is not paired with the collector browser");
+        const stream = data.adapter === "tree-news";
         if (id) {
             const current = await newsDb.newsSource.findFirst({ where: { id, ownerAddress } });
             if (!current) throw new Error("Source not found");
+            if (stream !== (current.adapter === "tree-news")) throw new Error("Add Tree News as its own source");
             const result = await newsDb.newsSource.updateMany({ where: { id, ownerAddress }, data: { ...data, status: "pending", lastError: null, nextPollAt: new Date(), leaseUntil: null, leaseTaskId: null } });
             return result;
         }
-        let collector = await newsDb.newsCollector.findFirst({ where: { ownerAddress, instanceId: process.env.NEWS_COLLECTOR_INSTANCE_ID || "racknerd" } });
-        if (!collector) collector = await newsDb.newsCollector.create({ data: { ownerAddress, instanceId: process.env.NEWS_COLLECTOR_INSTANCE_ID || "racknerd", name: "RackNerd collector" } });
+        const instanceId = stream ? TREE_NEWS_INSTANCE : process.env.NEWS_COLLECTOR_INSTANCE_ID || "racknerd";
+        let collector = await newsDb.newsCollector.findFirst({ where: { ownerAddress, instanceId } });
+        if (!collector) collector = await newsDb.newsCollector.create({ data: { ownerAddress, instanceId, name: stream ? "Tree News stream" : "RackNerd collector" } });
         return newsDb.newsSource.create({ data: { ...data, ownerAddress, collectorId: collector.id } });
     }
 

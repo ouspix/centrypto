@@ -88,7 +88,7 @@ export function positive(v: unknown, label: string): number {
     return n;
 }
 export type VenueStatus = { oid: string; status: string; cloid?: string | null;
-    coin?:string;side?:"B"|"A";originalQuantity?:number;remainingQuantity?:number;statusTimestamp?:number;
+    coin?:string;side?:"B"|"A";reduceOnly?:boolean;originalQuantity?:number;remainingQuantity?:number;statusTimestamp?:number;
 } | null;
 export type SignedAction = { type: string } & Record<string, unknown>;
 export type DeskVenue = {

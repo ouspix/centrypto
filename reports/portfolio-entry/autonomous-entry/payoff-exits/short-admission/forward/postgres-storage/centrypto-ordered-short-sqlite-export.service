@@ -1,0 +1,14 @@
+[Unit]
+Description=Export the ordered short PostgreSQL archive for the frozen evaluator
+After=centrypto-ordered-short-capture.service centrypto-ordered-short-marks.service
+
+[Service]
+WorkingDirectory=/srv/centrypto-checkpoint
+Environment=OPENBLAS_NUM_THREADS=1
+ExecStart=/srv/centrypto-checkpoint/data/research/python -u reports/portfolio-entry/autonomous-entry/payoff-exits/short-admission/forward/postgres-storage/archive_runtime.py export-sqlite
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=default.target

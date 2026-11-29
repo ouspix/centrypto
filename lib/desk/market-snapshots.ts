@@ -39,30 +39,48 @@ function historyFor(isTestnet: boolean) {
     return state;
 }
 
-async function readBars(isTestnet: boolean, symbols: string[], from: number, end: number) {
+// Historical candles for different symbols share heap pages. Read them together, and
+// keep each statement small even when warming a full week or refreshing a wide market.
+const maxCandleWindow = 12 * hour;
+const maxSourceCandles = batchSize * (maxCandleWindow / minute);
+
+export async function readMarketBars(isTestnet: boolean, symbols: string[], from: number, end: number, signal: AbortSignal) {
     const db = isTestnet ? marketDbTest : marketDbMain;
-    // The database returns complete aggregates only, keeping 1m history off the SSH tunnel.
-    return db.$transaction(async tx => {
-        await tx.$executeRaw`SET LOCAL statement_timeout = '6s'`;
-        return tx.$queryRaw<Array<SwingBar & { symbol: string }>>`
-            SELECT names.symbol, buckets.*
-            FROM unnest(${symbols}::text[]) AS names(symbol)
-            CROSS JOIN LATERAL (
-                SELECT floor(extract(epoch FROM "openTime") / 900)::double precision * 900000 AS at,
-                    (array_agg("open" ORDER BY "openTime"))[1] AS open, max("high") AS high,
-                    min("low") AS low, (array_agg("close" ORDER BY "openTime" DESC))[1] AS close,
-                    sum("volume" * "close") AS volume
-                FROM "MarketCandle"
-                WHERE "timeframe" = '1m' AND "symbol" = names.symbol
-                    AND "openTime" >= ${new Date(from)} AND "openTime" < ${new Date(end)}
-                    AND "open" > 0 AND "close" > 0 AND "low" > 0 AND "volume" >= 0
-                    AND "high" >= greatest("open", "close") AND "low" <= least("open", "close")
-                    AND "openTime" = date_trunc('minute', "openTime")
-                GROUP BY floor(extract(epoch FROM "openTime") / 900)
+    const rows: Array<SwingBar & { symbol: string }> = [];
+    if (!symbols.length || from >= end) return rows;
+
+    // Both callers pass closed 15-minute boundaries. Splitting a bucket would
+    // lose the bar because each query checks for all 15 valid source minutes.
+    const bucketsPerRead = Math.max(1, Math.floor(maxSourceCandles / (symbols.length * (step / minute))));
+    const windowMs = Math.min(maxCandleWindow, bucketsPerRead * step);
+    for (let start = from; start < end; start += windowMs) {
+        signal.throwIfAborted();
+        const until = Math.min(start + windowMs, end);
+        const page = await db.$transaction(async tx => {
+            await tx.$executeRaw`SET LOCAL statement_timeout = '6s'`;
+            return tx.$queryRaw<Array<SwingBar & { symbol: string }>>`
+                SELECT symbol, extract(epoch FROM bucket)::double precision * 1000 AS at,
+                       max(open) FILTER (WHERE "openTime" = bucket) AS open,
+                       max(high) AS high, min(low) AS low,
+                       max(close) FILTER (WHERE "openTime" = bucket + interval '14 minutes') AS close,
+                       sum(volume * close) AS volume
+                FROM (
+                    SELECT symbol, "openTime", open, high, low, close, volume,
+                           date_bin(interval '15 minutes', "openTime", timestamp '1970-01-01') AS bucket
+                    FROM "MarketCandle"
+                    WHERE timeframe = '1m' AND symbol = ANY(${symbols}::text[])
+                      AND "openTime" >= ${new Date(start)} AND "openTime" < ${new Date(until)}
+                      AND open > 0 AND close > 0 AND low > 0 AND volume >= 0
+                      AND high >= greatest(open, close) AND low <= least(open, close)
+                      AND "openTime" = date_trunc('minute', "openTime")
+                ) AS minutes
+                GROUP BY symbol, bucket
                 HAVING count(*) = 15
-            ) AS buckets
-            ORDER BY names.symbol, buckets.at`;
-    }, { maxWait: 1000, timeout: 12_000 });
+                ORDER BY symbol, bucket`;
+        }, { maxWait: 1000, timeout: 12_000 });
+        rows.push(...page);
+    }
+    return rows;
 }
 
 async function fundingSamples(isTestnet: boolean, symbols: string[], asOf: number) {
@@ -106,7 +124,7 @@ export async function refreshMarketFeatures(isTestnet: boolean, signal: AbortSig
         .slice(0, batchSize - cold.length);
     async function merge(selected: string[], from: number) {
         if (!selected.length) return;
-        const rows = await readBars(isTestnet, selected, from, closedThrough);
+        const rows = await readMarketBars(isTestnet, selected, from, closedThrough, signal);
         signal.throwIfAborted();
         const map = new Map(selected.map(symbol => [symbol, (state.bars.get(symbol) ?? [])
             .filter(bar => bar.at >= closedThrough - history && bar.at < from)]));

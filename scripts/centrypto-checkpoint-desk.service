@@ -1,0 +1,19 @@
+[Unit]
+Description=Centrypto checkpoint trading desk
+Wants=network-online.target postgresql.service centrypto-vps-tunnel.service
+After=network-online.target postgresql.service centrypto-vps-tunnel.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=centrypto
+Group=centrypto
+WorkingDirectory=/srv/centrypto-checkpoint
+Environment=DOTENV_CONFIG_PATH=.env.local
+ExecStart=/usr/local/bin/node --import tsx -r dotenv/config scripts/start_trading_desk.ts
+Restart=always
+RestartSec=5
+TimeoutStopSec=40
+
+[Install]
+WantedBy=multi-user.target

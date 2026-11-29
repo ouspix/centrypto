@@ -89,7 +89,7 @@ describe("desk token accounting", () => {
     });
     it("counts cumulative totals once across repeats, failed calls, crashes and charged retries; keeps different books separate", async () => {
         const start = { model: deskModel, role: "lead", kind: "role" as const, bookId: "A", shiftId: "shared-shift" };
-        const first = await beginTokenMeter({ ...start, threadId: "first" }, db, new Date("2026-11-02T22:59:59.999Z"));
+        const first = await beginTokenMeter({ ...start, threadId: "first", model: "gpt-6.2-sol" }, db, new Date("2026-11-02T22:59:59.999Z"));
         await Promise.all([
             first.snapshot("turn-a", counts(1)),
             first.snapshot("turn-a", counts(3)),
@@ -147,12 +147,22 @@ describe("desk token accounting", () => {
 const readline=require("node:readline"),crypto=require("node:crypto");
 if(process.argv.includes("--version")){console.log("codex-cli 0.166.0");process.exit(0);}
 const write=x=>console.log(JSON.stringify(x)),threadId=crypto.randomUUID(),turnId=crypto.randomUUID();
+let budgetCall=0;
+const requestTool=()=>{budgetCall++;write({id:"tool-"+budgetCall,method:"item/tool/call",params:{threadId,turnId,callId:"call-"+budgetCall,tool:"fixture_read",arguments:{}}});};
 readline.createInterface({input:process.stdin}).on("line",line=>{
- const {id,method,params}=JSON.parse(line),res=result=>write({id,result}),event=(method,p)=>write({method,params:{threadId,turnId,...p}});
+ const {id,method,params,result}=JSON.parse(line),res=result=>write({id,result}),event=(method,p)=>write({method,params:{threadId,turnId,...p}});
+ if(budgetCall && id==="tool-"+budgetCall) {
+  if(result.success !== (budgetCall<=32))process.exit(3);
+  if(budgetCall===24 && !result.contentItems.some(item=>item.text.includes("remaining in this turn: 8")))process.exit(4);
+  if(budgetCall<34){requestTool();return;}
+  event("item/completed",{item:{type:"agentMessage",text:"final verdict",phase:"final_answer"}});
+  event("turn/completed",{turn:{id:turnId,status:"completed"}});return;
+ }
  if(method==="initialize")res({});if(method==="config/read")res({config:{}});
- if(method==="thread/start")res({thread:{id:threadId},model:"gpt-6.1-sol",modelProvider:"openai"});
+ if(method==="thread/start")res({thread:{id:threadId},model:params.model,modelProvider:"openai"});
  if(method==="turn/start"){
   res({turn:{id:turnId}});event("turn/started",{turn:{id:turnId}});
+  if(params.input[0].text==="budget"){requestTool();return;}
   const count=${counts.toString()};
   for(const n of [1,3,3])event("thread/tokenUsage/updated",{tokenUsage:{total:count(n),last:count(1)}});
   const failed=params.input[0].text==="fail";
@@ -182,6 +192,15 @@ readline.createInterface({input:process.stdin}).on("line",line=>{
                 unfinished: 0,
                 counts: { totalTokens: "600" },
             });
+            expect(await codexDeskTransport({ ...turn, meter: { kind: "triage", bookId: "protocol" } })).toBe("done");
+            expect(await db.deskTokenUsage.findFirst({ where: { bookId: "protocol", kind: "triage" } })).toMatchObject({ model: "gpt-6-luna" });
+            expect(await db.deskTokenUsage.findFirst({ where: { bookId: "protocol", kind: "role" } })).toMatchObject({ model: "gpt-6.1-sol" });
+            expect((await readBookUsage("protocol", null, db)).allTime.byKind).toContainEqual({ kind: "triage", attempts: 1, totalTokens: "300" });
+            const run = vi.fn(async () => ({ observed: true }));
+            expect(await codexDeskTransport({ ...turn, input: "budget", tools: [{
+                name: "fixture_read", description: "Fixture", access: "read", inputSchema: { type: "object" }, run,
+            }] })).toBe("final verdict");
+            expect(run).toHaveBeenCalledTimes(32);
             await expect(verifyDeskRuntime(undefined, "probe-fixture")).rejects.toThrow();
             expect(deskProbeCoolingDown()).toBe(true);
             await expect(verifyDeskRuntime(undefined, "probe-fixture")).rejects.toThrow("cooling down");

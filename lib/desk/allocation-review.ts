@@ -52,7 +52,7 @@ export const allocationReviewSchema = { type: "object", additionalProperties: fa
             name: { type: "string", minLength: 1, maxLength: 200 }, at: { type: ["string", "null"] }, relevance: explanation,
         } } },
         action: { enum: ["enter_as_sized", "reduce_size", "exit_before_event", "wait", "pass"] }, rationale: explanation,
-        maxNotionalUsd: { type: ["number", "null"], exclusiveMinimum: 0 }, exitBefore: { type: ["string", "null"] }, evidenceIds: ids,
+        maxNotionalUsd: { type: ["number", "null"], exclusiveMinimum: 0, description: "Independent event-risk cap on quantity times ticket limitPrice. Use null when there is no separate event cap. Supply a chosen cap to live sizing before approving the quantity." }, exitBefore: { type: ["string", "null"] }, evidenceIds: ids,
     } },
     theme: { type: "object", additionalProperties: false, required: ["family", "driver", "correlatedInstrumentIds", "jointDownside", "marginalCase", "evidenceIds"], properties: {
         family: { enum: [...allocationFamilies] }, driver: explanation, correlatedInstrumentIds: ids,
@@ -81,6 +81,11 @@ export function validateAllocationReview(value: unknown): asserts value is Alloc
 }
 
 /** Require a review matching the ticket, not a model score, win-rate or payoff ratio. */
+export function assertEventNotionalCap(quantity: number, limitPrice: number, cap: number | null | undefined) {
+    if (cap != null && quantity * limitPrice > cap + 1e-8)
+        throw new Error("Order exceeds the trader's event-risk notional cap. Re-size at the ticket limit with the chosen maxNotionalUsd.");
+}
+
 export function assertAllocationTicket(proposal: any, order: DeskOrder, now = Date.now()) {
     if (!proposal || !["candidate", "active"].includes(proposal.status) || !(Date.parse(proposal.validUntil) > now) ||
         !(Date.parse(proposal.setup?.entryExpiresAt) > now) || proposal.decisionPlan?.action !== "enter")
@@ -97,8 +102,7 @@ export function assertAllocationTicket(proposal: any, order: DeskOrder, now = Da
         throw new Error("Order differs from the reviewed allocation; revise the exact plan before previewing or submitting.");
     const event = review.eventRisk;
     if (["wait", "pass"].includes(event.action)) throw new Error("The event-risk decision does not authorize an entry.");
-    if (event.maxNotionalUsd !== null && order.quantity * order.limitPrice > event.maxNotionalUsd + 1e-8)
-        throw new Error("Order exceeds the trader's event-risk notional cap.");
+    assertEventNotionalCap(order.quantity, order.limitPrice, event.maxNotionalUsd);
     // Test the latest possible fill, not just this preview time. The local time
     // exit remains fill-relative; this does not invent a blackout or change it.
     if (event.exitBefore !== null && Date.parse(order.entryExpiresAt!) + order.maxHoldHours! * 3600000 > Date.parse(event.exitBefore))

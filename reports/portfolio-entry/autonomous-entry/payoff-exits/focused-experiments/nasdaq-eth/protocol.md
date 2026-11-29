@@ -1,0 +1,11 @@
+# Nasdaq and ETH after the cash close
+
+The primary question is whether the completed NDX daily return improves a crypto-only entry policy for ETH's next hour. The discovery association of approximately 0.337 used 71 sessions and its interval included zero.
+
+- Fit November 13, 2025 to February 28, 2026 UTC. Freeze coefficients, scaling and gates for March 1 through November 14, 2026 UTC. The latter is retrospective chronological replication. March–April, May–August, and August–November overlap earlier Centrypto selection, validation or retrospective research. Stop before the November 15 market-input receipt switch.
+- Use scheduled Nasdaq cash sessions and actual early-close hours in New York time. Decide exactly five minutes after each cash close. Match NDX by the session date and use the return from the preceding Nasdaq session. FRED verifies the official daily value. The test assumes the completed value can be obtained at decision time. Historical live receipt timestamps are unavailable.
+- Both arms use ETH and BTC cash-close-to-close returns, their last completed one-hour returns and ETH volatility over twelve completed five-minute returns. Arm B adds just NDX. Models use ridge regression with a fitted intercept, sample-mean squared loss and penalty 0.1 on squared standardized coefficients. Standardize and fit on eligible discovery observations only.
+- Forecast the ETH log move from the last completed close at decision time to the last completed close at the 60-minute horizon. Trade long or short only when the modeled price move exceeds round-trip execution costs for that direction and scenario. Choose the greater forecast net if both sides qualify. Use the common execution and analysis rules in the shared protocol.
+- Compare paired net after costs across every eligible session under base and stress. Advance requires positive incremental and total P&L in both scenarios and positive lower 95% bounds on paired differences in both. Reject if neither scenario has positive incremental P&L on complete observations. Use inconclusive otherwise, or if insufficient data compromises the comparison.
+
+Source calendars and index series are documented in the study README and data manifest.

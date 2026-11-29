@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { useTrading } from "@/context/TradingContext"
 import { cn } from "@/lib/utils"
+import type { ScreenerConfig } from "@/lib/screener-config"
 import {
     readActiveScreeningConfig,
     screeningConfigFromAppliedEventDetail,
@@ -46,7 +47,7 @@ export function HyperliquidFeed() {
     })
     const [status, setStatus] = useState<"connected" | "disconnected" | "connecting">("disconnected")
     const enrichedDataRef = useRef<Record<string, any>>({})
-    const [screeningConfig, setScreeningConfig] = useState<any>(null)
+    const [screeningConfig, setScreeningConfig] = useState<ScreenerConfig | null>(null)
     const wsRef = useRef<WebSocket | null>(null)
     const pingIntervalRef = useRef<NodeJS.Timeout | null>(null)
     const { selectedPair, setSelectedPair, setMarketState, isTestnet } = useTrading()
@@ -201,23 +202,21 @@ export function HyperliquidFeed() {
         }
     }, [selectedPair, setMarketState, isTestnet]) // WebSocket only needs to reconnect on network or pair change, NOT config
 
-    // Fetch screened symbols from the screener API (applies all layers)
+    // The screener still returns a capped shortlist with all four layers off.
+    const activeScreeningConfig = screeningConfig && (
+        screeningConfig.layer1Enabled || screeningConfig.layer2Enabled ||
+        screeningConfig.layer3Enabled || screeningConfig.layer4Enabled
+    ) ? screeningConfig : null
     const [allowedSymbols, setAllowedSymbols] = useState<Set<string> | null>(null)
 
-    // Fetch screened symbols from the screener API
     useEffect(() => {
-        console.log('[HyperliquidFeed] Screener effect triggered', {
-            hasConfig: !!screeningConfig,
-            isTestnet,
-            configKeys: screeningConfig ? Object.keys(screeningConfig) : []
-        })
-
-        if (!screeningConfig) {
+        if (!activeScreeningConfig) {
             setAllowedSymbols(null)
             setScreenerNotice(null)
             return
         }
 
+        const controller = new AbortController()
         const fetchScreenedSymbols = async () => {
             console.log('[HyperliquidFeed] Fetching screened symbols...', { isTestnet })
             try {
@@ -226,12 +225,14 @@ export function HyperliquidFeed() {
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         isTestnet,
-                        screeningConfig
-                    })
+                        screeningConfig: activeScreeningConfig
+                    }),
+                    signal: controller.signal
                 })
 
                 if (!response.ok) {
                     const payload = await response.json().catch(() => ({}))
+                    if (controller.signal.aborted) return
                     setScreenerNotice(payload.readiness?.message || payload.details || 'Market data not ready')
                     console.error('Failed to fetch screened symbols:', response.statusText)
                     setAllowedSymbols(null)
@@ -239,28 +240,30 @@ export function HyperliquidFeed() {
                 }
 
                 const data = await response.json()
+                if (controller.signal.aborted) return
                 setScreenerNotice(null)
                 console.log('[HyperliquidFeed] Screened symbols fetched:', data.symbols.length)
                 setAllowedSymbols(new Set(data.symbols.map((s: any) => s.symbol)))
             } catch (error) {
+                if (controller.signal.aborted) return
                 console.error('Failed to fetch screened symbols', error)
                 setScreenerNotice('Screener is unavailable')
                 setAllowedSymbols(null)
             }
         }
 
-        // Debounce config changes only, fetch immediately on network change
         const timeout = setTimeout(fetchScreenedSymbols, 500)
 
         return () => {
             clearTimeout(timeout)
+            controller.abort()
         }
-    }, [screeningConfig, isTestnet])
+    }, [activeScreeningConfig, isTestnet])
 
     const filteredTickers = useMemo(() => {
         const { key, direction } = sort
         const order = direction === "ascending" ? 1 : -1
-        const visible = allowedSymbols
+        const visible = activeScreeningConfig && allowedSymbols
             ? allTickers.filter(ticker => allowedSymbols.has(ticker.coin))
             : [...allTickers]
 
@@ -273,7 +276,7 @@ export function HyperliquidFeed() {
             if (!isFiniteNumber(right)) return -1
             return order * (left - right) || byAsset
         })
-    }, [allTickers, allowedSymbols, sort])
+    }, [activeScreeningConfig, allTickers, allowedSymbols, sort])
 
     function sortBy(key: SortKey) {
         setSort(current => ({

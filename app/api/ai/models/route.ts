@@ -1,3 +1,4 @@
+import { CODEX_TRADER_MODEL } from "@/lib/llm/codex-runner";
 import { NextResponse } from 'next/server';
 import { CodexQueueService } from '@/services/CodexQueueService';
 
@@ -38,10 +39,10 @@ export async function GET() {
 
     try {
         const health = await new CodexQueueService().availability();
-        const unavailableReason = !health.available ? 'worker_unavailable' : health.models['gpt-6.1-sol']?.error || (health.backoffUntil && health.backoffUntil > new Date() ? 'quota' : null);
-        models.push({ name: 'codex:gpt-6.1-sol', provider: 'codex', modelId: 'gpt-6.1-sol', available: health.available && !!health.models['gpt-6.1-sol']?.available && (!health.backoffUntil || health.backoffUntil <= new Date()), unavailableReason, reasoningEfforts: ['medium'] });
+        const unavailableReason = !health.available ? 'worker_unavailable' : health.models[CODEX_TRADER_MODEL]?.error || (health.backoffUntil && health.backoffUntil > new Date() ? 'quota' : null);
+        models.push({ name: `codex:${CODEX_TRADER_MODEL}`, provider: 'codex', modelId: CODEX_TRADER_MODEL, available: health.available && !!health.models[CODEX_TRADER_MODEL]?.available && (!health.backoffUntil || health.backoffUntil <= new Date()), unavailableReason, reasoningEfforts: ['medium'] });
     } catch {
-        models.push({ name: 'codex:gpt-6.1-sol', provider: 'codex', modelId: 'gpt-6.1-sol', available: false, reasoningEfforts: ['medium'] });
+        models.push({ name: `codex:${CODEX_TRADER_MODEL}`, provider: 'codex', modelId: CODEX_TRADER_MODEL, available: false, reasoningEfforts: ['medium'] });
     }
     return NextResponse.json({ models: models.map(model => ({ provider: 'openrouter', available: true, ...model })) }, { headers: { 'Cache-Control': 'no-store' } });
 }

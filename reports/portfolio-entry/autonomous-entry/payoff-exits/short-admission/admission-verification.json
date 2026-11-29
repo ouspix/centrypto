@@ -1,0 +1,20 @@
+{
+  "teacher": {
+    "opportunities": 88074,
+    "positive_shorts": 88074,
+    "verified_entries": 21202,
+    "opportunity_ledger_sha256": "7e39461ccd238cd4dde2d837d19818e05cf64ec430621ffe7ec4be48dfd9fafd"
+  },
+  "development": {
+    "opportunities": 223018,
+    "positive_shorts": 223018,
+    "verified_entries": 62268,
+    "opportunity_ledger_sha256": "68625b481e38efc1b0580842397aeeb36e4ab79d7c1c5e7b2209b751c2ff2795"
+  },
+  "final": {
+    "opportunities": 290667,
+    "positive_shorts": 4312,
+    "verified_entries": 66544,
+    "opportunity_ledger_sha256": "e6696c7815d40039be2a82d5d45a853c99004acbfc854fc9a73740fce1a69faf"
+  }
+}

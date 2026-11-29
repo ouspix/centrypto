@@ -22,8 +22,10 @@ export function NewsIntelligencePanel() {
     const symbol = selectedPair.replace(/-PERP$/, "");
     const activeWallet = useRef(walletSessionAddress);
     activeWallet.current = walletSessionAddress;
-    const activePair = useRef(selectedPair);
-    activePair.current = selectedPair;
+    const [assetOnly, setAssetOnly] = useState(false);
+    const newsSymbol = assetOnly ? symbol : null;
+    const activeSymbol = useRef(newsSymbol);
+    activeSymbol.current = newsSymbol;
     const [briefing, setBriefing] = useState<NewsContext | null>(null);
     const [sources, setSources] = useState<Source[]>([]);
     const [events, setEvents] = useState<NewsSignal[]>([]);
@@ -43,19 +45,20 @@ export function NewsIntelligencePanel() {
 
     const refresh = useCallback(async (signal?: AbortSignal) => {
         if (!walletSessionAddress) return;
-        const query = `?symbol=${encodeURIComponent(symbol)}`;
+        const query = newsSymbol ? `?symbol=${encodeURIComponent(newsSymbol)}` : "";
         const [briefingResponse, sourceResponse, eventResponse, healthResponse] = await Promise.all([
             fetch(`/api/news/briefing${query}`, { signal }), fetch("/api/news/sources", { signal }), fetch(`/api/news/events${query}`, { signal }), fetch("/api/news/collector", { signal })
         ]);
         if (![briefingResponse, sourceResponse, eventResponse, healthResponse].every(response => response.ok)) throw new Error("News intelligence could not be loaded. Check your wallet session and database connection.");
         const [nextBriefing, nextSources, nextEvents, health] = await Promise.all([briefingResponse.json(), sourceResponse.json(), eventResponse.json(), healthResponse.json()]);
-        if (signal?.aborted || activeWallet.current !== walletSessionAddress || activePair.current !== selectedPair) return;
+        if (signal?.aborted || activeWallet.current !== walletSessionAddress || activeSymbol.current !== newsSymbol) return;
         setBriefing(nextBriefing);
         setSources(nextSources.sources);
         setEvents(nextEvents.events);
         const modelError = health.codex.models["gpt-6-luna"]?.error;
         setCodexStatus(health.codex.backoffUntil && new Date(health.codex.backoffUntil) > new Date() ? "Local Codex allowance is cooling down; evidence remains queued" : modelError === "authentication" ? "Sign in to Codex on this PC to resume Luna analysis" : modelError === "model_unavailable" ? "GPT-6 Luna access is unavailable for this Codex account" : health.codex.available && health.codex.models["gpt-6-luna"]?.available ? "Local Luna worker available" : "Local Luna worker unavailable; collected evidence remains queued");
-        const collectorHealth = health.collectors.map((collector: { healthJson: string }) => { try { return JSON.parse(collector.healthJson); } catch { return {}; } });
+        const collectorHealth = health.collectors.filter((collector: { instanceId?: string }) => collector.instanceId !== "tree-news")
+            .map((collector: { healthJson: string }) => { try { return JSON.parse(collector.healthJson); } catch { return {}; } });
         if (health.contextMode === "healthy") {
             setRolloutStatus("Trading uses current signals whose cited sources are all healthy.");
         } else if (health.contextMode === "false") {
@@ -67,7 +70,7 @@ export function NewsIntelligencePanel() {
         const lost = collectorHealth.reduce((sum: number, item: { retention?: { unprocessedRemoved: number } }) => sum + (item.retention?.unprocessedRemoved || 0), 0);
         setRetentionNotice(lost ? `${lost} older unprocessed evidence item(s) expired or exceeded backlog retention. Historical coverage has gaps.` : "");
         setError("");
-    }, [selectedPair, symbol, walletSessionAddress]);
+    }, [newsSymbol, walletSessionAddress]);
 
     useEffect(() => {
         setDraft(emptySource); setEditingId(null); setShowSources(false); setBusy(false);
@@ -106,9 +109,9 @@ export function NewsIntelligencePanel() {
 
     const inspectEvidence = async (signal: NewsSignal) => {
         const requestedWallet = walletSessionAddress;
-        const requestedPair = selectedPair;
+        const requestedSymbol = newsSymbol;
         const request = ++evidenceRequest.current;
-        const isCurrent = () => activeWallet.current === requestedWallet && activePair.current === requestedPair && evidenceRequest.current === request;
+        const isCurrent = () => activeWallet.current === requestedWallet && activeSymbol.current === requestedSymbol && evidenceRequest.current === request;
         setEvidenceFor(signal.eventKey); setEvidence([]); setEvidenceLoading(true); setError("");
         try {
             const response = await fetch(`/api/news/evidence?ids=${signal.evidenceIds.map(encodeURIComponent).join(",")}`);
@@ -126,13 +129,17 @@ export function NewsIntelligencePanel() {
             <div className="flex min-w-0 items-center gap-3">
                 <span className="rounded-lg border border-sky-400/20 bg-sky-400/10 p-2 text-sky-300"><Newspaper aria-hidden="true" className="h-4 w-4" /></span>
                 <div>
-                    <h2 className="text-sm font-semibold">News intelligence <span className="ml-1 text-slate-500">· {symbol}</span></h2>
+                    <h2 className="text-sm font-semibold">News intelligence</h2>
                     <p className="mt-0.5 text-xs text-slate-400">AI summaries of collected news</p>
                 </div>
             </div>
             <button type="button" onClick={() => setShowSources(value => !value)} aria-expanded={showSources} className="shrink-0 rounded-md border border-slate-700 px-3 py-1.5 text-xs text-slate-300 transition hover:border-slate-500 hover:text-white disabled:opacity-50" disabled={!walletSessionAddress}>Sources</button>
         </div>
         {!walletSessionAddress ? <p className="min-h-0 overflow-y-auto p-4 text-sm text-slate-300">Verify your wallet session to view private news intelligence and configure collection.</p> : <div className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain">
+            <div role="group" aria-label="News scope" className="flex flex-wrap gap-2 px-4 pt-3 text-xs">
+                <button type="button" aria-pressed={!assetOnly} onClick={() => setAssetOnly(false)} className="rounded-md border border-slate-700 px-2.5 py-1 text-slate-300 hover:border-slate-500 aria-pressed:border-sky-400/40 aria-pressed:bg-sky-400/10 aria-pressed:text-sky-300">All markets</button>
+                <button type="button" aria-pressed={assetOnly} onClick={() => setAssetOnly(true)} className="rounded-md border border-slate-700 px-2.5 py-1 text-slate-300 hover:border-slate-500 aria-pressed:border-sky-400/40 aria-pressed:bg-sky-400/10 aria-pressed:text-sky-300">{symbol}</button>
+            </div>
             <div role="status" aria-live="polite" className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 px-4 py-3 text-xs text-slate-400">
                 <span className="flex items-center gap-2">
                     <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${briefing?.status === "healthy" ? "bg-emerald-400" : "bg-amber-400"}`} />
@@ -146,7 +153,7 @@ export function NewsIntelligencePanel() {
                 {!!briefing?.coverage.rejectedDocuments && <p className="text-amber-300">Analysis is unavailable for {briefing.coverage.rejectedDocuments} evidence item(s): model output failed validation. <button type="button" disabled={busy} className="underline" onClick={() => { setBusy(true); void fetch('/api/news/analysis/retry', { method: 'POST' }).then(response => { if (!response.ok) throw new Error('Could not retry analysis'); return refresh(); }).catch(reason => setError(reason.message)).finally(() => setBusy(false)); }}>Retry analysis</button></p>}
             </div>
             {briefing?.signals.length === 0 && <div className="px-4 py-5 text-sm leading-relaxed text-slate-300">
-                <p>{briefing.status === "unavailable" ? "News intelligence is unavailable." : `No active stories for ${symbol}.`}</p>
+                <p>{briefing.status === "unavailable" ? "News intelligence is unavailable." : newsSymbol ? `No active stories for ${newsSymbol}.` : "No active stories."}</p>
             </div>}
             <ol className="space-y-2 px-4 py-3" aria-label="News event timeline">
                 {(briefing?.signals || []).map((signal, index) => <li key={`${signal.eventKey}-${index}`}>
@@ -200,7 +207,7 @@ export function NewsIntelligencePanel() {
                 <a className="ml-3 text-sm text-sky-300 underline" href="http://localhost:6089/vnc.html?autoconnect=1&resize=scale" target="_blank" rel="noopener noreferrer">Open remote browser</a>
                 <p className="text-xs text-slate-300">Use specific Discord/Telegram channels. Sign in through the remote browser, then resume the source. DMs are excluded.</p>
                 <ul className="space-y-2">{sources.map(source => <li key={source.id} className="space-y-1 text-sm">
-                    <p className="break-words">{source.name} · {source.enabled ? source.status : "disabled"} · every {source.intervalSeconds / 60} min{source.isPrivate ? " · private" : ""}</p>
+                    <p className="break-words">{source.name} · {source.enabled ? source.status : "disabled"} · {source.adapter === "tree-news" ? "WebSocket" : `every ${source.intervalSeconds / 60} min`}{source.isPrivate ? " · private" : ""}</p>
                     <div className="flex flex-wrap gap-3"><button type="button" disabled={busy} onClick={() => { setEditingId(source.id); setDraft({ name: source.name, adapter: source.adapter, url: source.url, isPrivate: source.isPrivate, enabled: source.enabled, priority: source.priority, intervalSeconds: source.intervalSeconds }); }} className="text-sky-300 underline">Edit</button><button type="button" disabled={busy} onClick={() => { void mutate("PUT", { ...source, enabled: true }); }} className="text-sky-300 underline">Resume</button><button type="button" disabled={busy} onClick={() => { void mutate("PUT", { ...source, enabled: false }); }} className="text-slate-300 underline">Pause</button><button type="button" disabled={busy} onClick={() => { if (window.confirm("Remove this source and its stored evidence? Derived briefings will be rebuilt.")) void mutate("DELETE", undefined, source.id); }} className="text-amber-300 underline">Remove</button></div>
                 </li>)}</ul>
                 <form className="grid gap-2" onSubmit={event => { event.preventDefault(); void mutate(editingId ? "PUT" : "POST", { ...draft, ...(editingId ? { id: editingId } : {}) }); }}>

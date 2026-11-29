@@ -140,6 +140,7 @@ describe("desk shifts", () => {
         expect(ledger).toEqual(result);
         expect(execute.mock.calls).toEqual([[{}, expect.objectContaining({ role: "lead", shiftId: "run-1" })]]);
         for (const [role, t] of views) {
+            expect(t.effort).toBe(role === "lead" ? "high" : "medium");
             expect(t.tools.some(x => x.access === "lead")).toBe(role === "lead");
             expect(t.tools.some(x => x.access === "execution")).toBe(role === "execution");
         }
@@ -306,7 +307,7 @@ it.each([false, true])("supplies current policy and reconciliation to each role 
             const opening = JSON.parse(turn.input).openingBrief;
             seen.push(opening.strategyProfile.bookVersion);
             expect(opening.protection.revision).toBe(revision);
-            expect(turn.instructions).toContain("Use it directly");
+            expect(turn.instructions).toMatch(/strategy_profile only when (?:that field is )?missing/);
             return JSON.stringify(note(turn.role));
         } });
     expect(seen).toEqual([1, 2]);

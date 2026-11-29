@@ -29,6 +29,10 @@ describe("news intelligence dashboard", () => {
     });
     it("requests fresh briefing and history on asset change and gives an asset-specific empty state", async () => {
         const view = render(<NewsIntelligencePanel />);
+        await screen.findByText("No active stories.");
+        expect(fetch).toHaveBeenCalledWith("/api/news/briefing", expect.anything());
+        expect(fetch).toHaveBeenCalledWith("/api/news/events", expect.anything());
+        fireEvent.click(screen.getByRole("button", { name: "BTC" }));
         await screen.findByText("No active stories for BTC.");
         state.pair = "HYPE-PERP";
         view.rerender(<NewsIntelligencePanel />);
@@ -37,6 +41,9 @@ describe("news intelligence dashboard", () => {
         expect(screen.queryByText(briefing.summary)).toBeNull();
         expect(fetch).toHaveBeenCalledWith("/api/news/briefing?symbol=HYPE", expect.anything());
         expect(fetch).toHaveBeenCalledWith("/api/news/events?symbol=HYPE", expect.anything());
+        fireEvent.click(screen.getByRole("button", { name: "All markets" }));
+        await screen.findByText("No active stories.");
+        expect(screen.queryByText("No active stories for HYPE.")).toBeNull();
     });
     it("shows the healthy-source policy immediately even with incomplete coverage", async () => {
         vi.mocked(fetch).mockImplementation(async url => {
@@ -73,7 +80,7 @@ describe("news intelligence dashboard", () => {
         expect(screen.getByLabelText("Source name")).toHaveValue("");
     });
     it("labels AI summaries and opens the collected original within the selected event", async () => {
-        const signal = { eventKey: "one", direction: "mixed", claimType: "reported_claim", horizon: "short_term", summary: "AI event summary", symbols: ["BTC"], category: "exchange_flows", confidence: 0.7, materiality: 0.4, corroboration: "One report", contradictions: [], evidenceIds: ["document"] };
+        const signal = { eventKey: "one", direction: "mixed", claimType: "reported_claim", horizon: "short_term", summary: "AI event summary", symbols: ["ETH"], category: "exchange_flows", confidence: 0.7, materiality: 0.4, corroboration: "One report", contradictions: [], evidenceIds: ["document"] };
         vi.mocked(fetch).mockImplementation(async url => {
             if (String(url).includes("/briefing")) return { ok: true, json: async () => ({ ...briefing, signals: [signal] }) } as Response;
             if (String(url).includes("/evidence")) return { ok: true, json: async () => ({ evidence: [{ id: "document", canonicalUrl: "https://example.com/story", source: { name: "Original publication" }, collectedAt: "2026-11-01T10:00:00Z", text: "The original collected wording." }] }) } as Response;

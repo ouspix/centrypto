@@ -1,7 +1,7 @@
 import "server-only";
 import OpenAI from "openai";
 import { CodexQueueService } from "@/services/CodexQueueService";
-import { CodexError, CodexModel } from "@/lib/llm/codex-runner";
+import { CODEX_TRADER_MODEL, LEGACY_CODEX_TRADER_MODEL, CodexError, type CodexModel } from "@/lib/llm/codex-runner";
 
 export type ModelRequest = {
     model: string;
@@ -19,9 +19,11 @@ export function resolveProvider(model: string, hasOpenRouter: boolean): ModelRes
 }
 
 function codexModel(request: ModelRequest): CodexModel {
-    const model = request.model.slice("codex:".length) as CodexModel;
-    if (!request.model.startsWith("codex:") || (request.purpose === "news" && model !== "gpt-6-luna") || (request.purpose === "trader" && model !== "gpt-6.1-sol")) throw new CodexError("model_unavailable");
-    return model;
+    if (!request.model.startsWith("codex:")) throw new CodexError("model_unavailable");
+    const model = request.model.slice("codex:".length);
+    if (request.purpose === "news" && model === "gpt-6-luna") return model;
+    if (request.purpose === "trader" && (model === CODEX_TRADER_MODEL || model === LEGACY_CODEX_TRADER_MODEL)) return CODEX_TRADER_MODEL;
+    throw new CodexError("model_unavailable");
 }
 
 // News prepares a durable request before claiming its remote evidence. Trading

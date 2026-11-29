@@ -3,7 +3,7 @@ set -euo pipefail
 if [ "$(id -u)" != 0 ]; then echo "Run this installer as root." >&2; exit 1; fi
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
-apt-get install -y -qq ca-certificates curl unzip postgresql postgresql-client python3 python3-psycopg2 xvfb x11vnc novnc websockify openbox fonts-liberation libnss3 libatk-bridge2.0-0 libdrm2 libxkbcommon0 libgbm1 libasound2t64 libgtk-3-0 libxshmfence1
+apt-get install -y -qq ca-certificates cron curl unzip postgresql postgresql-client python3 python3-psycopg2 xvfb x11vnc novnc websockify openbox fonts-liberation libnss3 libatk-bridge2.0-0 libdrm2 libxkbcommon0 libgbm1 libasound2t64 libgtk-3-0 libxshmfence1
 id centrypto >/dev/null 2>&1 || useradd --create-home --shell /bin/bash centrypto
 install -d -m 0755 /opt/centrypto-collectors /etc/centrypto-collectors
 install -d -o centrypto -g centrypto -m 0700 /var/lib/centrypto-collectors /var/lib/centrypto-collectors/profile

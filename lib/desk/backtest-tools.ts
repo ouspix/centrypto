@@ -1,3 +1,4 @@
+import { candleReviewSummary, evidenceSection } from "./research-evidence";
 import { prospectiveTools } from "./prospective";
 import { agentResearchStatus } from "./backtest/delivery";
 import { researchBacklogTools } from "./research-backlog";
@@ -36,20 +37,21 @@ export function deskBacktestTools(book:DeskBook,_instrument:(id:unknown)=>Promis
         {name:"retry_backtest",access:"read",description:"Recover a failed experiment without changing its saved dates, rules, costs or instrument metadata. Returns the existing retry if already queued/running/completed. Original failed evidence remains immutable. Use after a verified runtime repair; no market discovery or account lookup is needed.",inputSchema:runId,run:(a,c)=>retryFailedResearch(prisma,book,String(a.runId),c.shiftId)},
         {name:"backtest_strategy",access:"read",description:"Queue a historical desk experiment. Research trend_pullback, breakout, momentum or mean_reversion with a stated market mechanism, long/short/both as appropriate. Current entry absence does not prohibit research. mean_reversion REQUIRES meanReference=prior_sma (deviation from preceding closes arithmetic mean) or lookback_price (return reversal); stops/targets remain fixed, never an implicit mean exit. To test the optional continuation-1 multi-timeframe reference sequence use trend_pullback with entryFilter=stacked at intervalSeconds=300. setup_only/entry_only drop one gate for research; omission is a single-interval proxy. Use reuseDatasetRunId to compare corrected rules against an existing frozen candle dataset without refetching history/funding; preserve dates, interval and instruments. Read ruleDefinitions in results. Save the proposal before submitting its proposalKey. For directional swing ideas use engine=candles, source=venue_candles, intervalSeconds=3600 and 30-180 days (90 preferred), or 900 for finer recent history; trend_pullback shares continuation reference closed-bar features. Use variants only, no additionalWindows for candles. Data/funding retrieved automatically for any native perp. Actual historical resolution, coverage, purge, frozen holdout and stress results are explicit. For engine=depth: explicit recorded DeskOrders (an empty list means no trades) OR up to six named momentum/mean-reversion/breakout rules with your chosen parameters. State hypothesis and cost assumptions. For substantive evidence use additionalWindows: 3-8 distinct dates with fixed rules and costs, selected before viewing performance. Link proposalKey when testing a backlog idea. A single window is only a smoke test. The host fixes the book mandate. Rules use chronological development/validation/holdout partitions; unresolved exposed intervals prevent selection, while short gaps with independent price coverage are modeled conservatively and labeled. Compare dataQuality and the observed-only reference. Returns a run ID immediately; end the task without polling. Completion schedules one review, which can use backtest_status. No policy deployment or live order.",
             inputSchema:researchRequestSchema,run:(a,c)=>enqueueResearch(prisma,book,a,undefined,c.shiftId)},
-        {name:"backtest_status",access:"read",description:"Read a prior run once in its completion review. Observations are shared across roles for this shift. New submissions and pending runs defer to their completion event: no polling. Results include validation, holdout, stress and limitations; they never approve trading.",
-            inputSchema:runId,run:(a,c)=>status(c.shiftId,String(a.runId))},
+        {name:"backtest_status",access:"read",description:"Read once for validation, holdout, stress, coverage and limitations. Cite resultArtifactId for the disposition. For a specific missing fact use read_research_evidence with a field path. Pending runs wake upon completion.",
+            inputSchema:{...runId,properties:{...runId.properties,detail:{type:"boolean",description:"Include detailed run and variant metadata."}}},
+            run:async(a,c)=>{
+                const observation = await status(c.shiftId,String(a.runId));
+                return a.detail ? observation : candleReviewSummary(observation as Record<string, unknown>);
+            }},
         {name:"backtest_cancel",access:"read",description:"Cancel this book's queued or running historical research job; no effect on venue trading.",
             inputSchema:runId,run:(a)=>cancelResearch(prisma,book.id,String(a.runId))},
-        {name:"read_research_evidence",access:"read",description:"Read an owner-scoped evidence artifact in bounded JSON text chunks, including complete tool observations or a research dataset/result. Offset counts characters. Hash identifies the complete uncompressed JSON.",
-            inputSchema:{type:"object",additionalProperties:false,required:["artifactId","offset"],properties:{
-                artifactId:{type:"string",maxLength:100},offset:{type:"integer",minimum:0}}},
+        {name:"read_research_evidence",access:"read",description:"Read a specific fact from the evidence artifact. Supply a path such as ['holdout','metrics'] or ['variants','0','rule']. Offset defaults to zero within the selected JSON value. Use backtest_status for the overall assessment.",
+            inputSchema:{type:"object",additionalProperties:false,required:["artifactId"],properties:{
+                artifactId:{type:"string",maxLength:100},path:{type:"array",maxItems:12,items:{type:"string",minLength:1,maxLength:128}},offset:{type:"integer",minimum:0}}},
             run:async a=>{
-                if(!Number.isSafeInteger(a.offset)||Number(a.offset)<0)throw new Error("Invalid evidence offset.");
                 const row=await prisma.deskArtifact.findFirst({where:{id:String(a.artifactId),bookId:book.id}});
                 if(!row)throw new Error("Evidence not found for this book.");
-                const json=JSON.stringify(decodeDeskArtifact(row)),offset=Number(a.offset);
-                return {artifactId:row.id,sha256:row.sha256,offset,totalCharacters:json.length,
-                    text:json.slice(offset,offset+12000),nextOffset:offset+12000<json.length?offset+12000:null};
+                return {artifactId:row.id,sha256:row.sha256,...evidenceSection(decodeDeskArtifact(row),a.path as string[] | undefined,a.offset as number | undefined)};
             }},
     ];
 }

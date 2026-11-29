@@ -1,0 +1,340 @@
+{
+  "scope": [
+    "2026-03-01T00:00:00+00:00",
+    "2026-11-15T00:00:00+00:00"
+  ],
+  "checkpoint_sha256": "8d18a43bb288996ca03c384ce4638a210cd3b5af03fe324f0fc2daed1e394d01",
+  "candidates": 180,
+  "eligible": 180,
+  "exclusions": {},
+  "evidence": {
+    "raw_ndx_forward_correlation": -0.11159257053985812,
+    "forecast_rmse_bps": {
+      "A": 77.92576977461155,
+      "B": 86.45827297779671
+    }
+  },
+  "comparisons": {
+    "base": {
+      "A": {
+        "opportunities": 180,
+        "executed": 164,
+        "net_usd": -7.054611250349745,
+        "net_bps_per_opportunity": -7.83845694483305,
+        "net_bps_per_trade": -8.603184451646026,
+        "wins": 53,
+        "win_rate": 0.3231707317073171,
+        "statuses": {
+          "filled": 164,
+          "edge": 16
+        },
+        "drawdown_usd": 8.970876498224698,
+        "payoff_quantiles_bps": [
+          -362.6216525549875,
+          -52.78737190076728,
+          -11.578634569683407,
+          33.4713663880342,
+          734.8584711498918
+        ],
+        "mae_quantiles_bps": [
+          23.818663130112384,
+          68.67058590488453,
+          373.0974562563549
+        ]
+      },
+      "B": {
+        "opportunities": 180,
+        "executed": 145,
+        "net_usd": -10.050130353038984,
+        "net_bps_per_opportunity": -11.166811503376648,
+        "net_bps_per_trade": -13.862248762812394,
+        "wins": 44,
+        "win_rate": 0.30344827586206896,
+        "statuses": {
+          "filled": 145,
+          "edge": 35
+        },
+        "drawdown_usd": 12.091808318467429,
+        "payoff_quantiles_bps": [
+          -362.6216525549875,
+          -53.6563411266806,
+          -15.385086538179875,
+          31.956376012403094,
+          244.25902154162947
+        ],
+        "mae_quantiles_bps": [
+          25.0418352084425,
+          66.19442411608632,
+          373.0974562563549
+        ]
+      },
+      "paired": {
+        "delta_usd": -2.99551910268924,
+        "delta_bps_per_opportunity": -3.3283545585436003,
+        "interval_95_bps_per_opportunity": [
+          -13.439908058488484,
+          4.028149024275327
+        ],
+        "monthly": {
+          "2026-03": {
+            "opportunities": 22,
+            "baseline_fills": 20,
+            "addition_fills": 15,
+            "baseline_usd": 1.0046607830699392,
+            "addition_usd": 0.44216600247821974,
+            "delta_usd": -0.5624947805917196
+          },
+          "2026-04": {
+            "opportunities": 21,
+            "baseline_fills": 16,
+            "addition_fills": 18,
+            "baseline_usd": -0.9154892672316479,
+            "addition_usd": -1.054337179303107,
+            "delta_usd": -0.13884791207145927
+          },
+          "2026-05": {
+            "opportunities": 20,
+            "baseline_fills": 20,
+            "addition_fills": 20,
+            "baseline_usd": -1.6465567361768383,
+            "addition_usd": -1.6465567361768383,
+            "delta_usd": 0.0
+          },
+          "2026-06": {
+            "opportunities": 21,
+            "baseline_fills": 15,
+            "addition_fills": 16,
+            "baseline_usd": -3.0393270291064454,
+            "addition_usd": -4.103882748088856,
+            "delta_usd": -1.0645557189824104
+          },
+          "2026-07": {
+            "opportunities": 22,
+            "baseline_fills": 22,
+            "addition_fills": 16,
+            "baseline_usd": -0.9477490211454141,
+            "addition_usd": -0.48329132539354547,
+            "delta_usd": 0.46445769575186857
+          },
+          "2026-08": {
+            "opportunities": 21,
+            "baseline_fills": 21,
+            "addition_fills": 17,
+            "baseline_usd": 2.1550628538626575,
+            "addition_usd": -1.4726954924372189,
+            "delta_usd": -3.627758346299876
+          },
+          "2026-09": {
+            "opportunities": 21,
+            "baseline_fills": 20,
+            "addition_fills": 15,
+            "baseline_usd": -1.3111936934999622,
+            "addition_usd": -1.354986151003632,
+            "delta_usd": -0.043792457503669835
+          },
+          "2026-10": {
+            "opportunities": 22,
+            "baseline_fills": 20,
+            "addition_fills": 20,
+            "baseline_usd": -1.519990156967279,
+            "addition_usd": 0.11939355598648896,
+            "delta_usd": 1.6393837129537678
+          },
+          "2026-11": {
+            "opportunities": 10,
+            "baseline_fills": 10,
+            "addition_fills": 8,
+            "baseline_usd": -0.8340289831547532,
+            "addition_usd": -0.49594027910049476,
+            "delta_usd": 0.33808870405425834
+          }
+        },
+        "influential_dates": [
+          [
+            "2026-08-19",
+            -3.6742923557494587
+          ],
+          [
+            "2026-10-29",
+            1.2212951077081473
+          ],
+          [
+            "2026-03-26",
+            -0.6839368386400517
+          ],
+          [
+            "2026-07-13",
+            0.5758164347802488
+          ],
+          [
+            "2026-06-02",
+            -0.5598923403245568
+          ]
+        ],
+        "delta_without_most_influential_day": 0.6787732530602186
+      }
+    },
+    "stress": {
+      "A": {
+        "opportunities": 180,
+        "executed": 154,
+        "net_usd": -13.02278101694184,
+        "net_bps_per_opportunity": -14.469756685490934,
+        "net_bps_per_trade": -16.91270261940499,
+        "wins": 44,
+        "win_rate": 0.2857142857142857,
+        "statuses": {
+          "filled": 154,
+          "edge": 25,
+          "entry_slippage": 1
+        },
+        "drawdown_usd": 15.267640221398096,
+        "payoff_quantiles_bps": [
+          -320.36358880060317,
+          -54.066873598594015,
+          -16.457272420823728,
+          30.412159350807688,
+          145.90726357539444
+        ],
+        "mae_quantiles_bps": [
+          26.141579590725495,
+          71.04346824674997,
+          328.71273869366394
+        ]
+      },
+      "B": {
+        "opportunities": 180,
+        "executed": 127,
+        "net_usd": -10.877020704576067,
+        "net_bps_per_opportunity": -12.085578560640075,
+        "net_bps_per_trade": -17.129166463899324,
+        "wins": 34,
+        "win_rate": 0.2677165354330709,
+        "statuses": {
+          "filled": 127,
+          "edge": 52,
+          "entry_slippage": 1
+        },
+        "drawdown_usd": 13.215532015806957,
+        "payoff_quantiles_bps": [
+          -320.36358880060317,
+          -56.56988122804387,
+          -18.556970825257196,
+          30.283748560923033,
+          224.69602771380903
+        ],
+        "mae_quantiles_bps": [
+          25.30992846378477,
+          63.38098391069117,
+          328.71273869366394
+        ]
+      },
+      "paired": {
+        "delta_usd": 2.1457603123657742,
+        "delta_bps_per_opportunity": 2.3841781248508602,
+        "interval_95_bps_per_opportunity": [
+          -1.4400358573947833,
+          6.405706758929313
+        ],
+        "monthly": {
+          "2026-03": {
+            "opportunities": 22,
+            "baseline_fills": 18,
+            "addition_fills": 12,
+            "baseline_usd": 1.1860789818769775,
+            "addition_usd": 0.5749828952973663,
+            "delta_usd": -0.6110960865796112
+          },
+          "2026-04": {
+            "opportunities": 21,
+            "baseline_fills": 16,
+            "addition_fills": 17,
+            "baseline_usd": -1.2729160955449335,
+            "addition_usd": -1.0829032271328447,
+            "delta_usd": 0.19001286841208903
+          },
+          "2026-05": {
+            "opportunities": 20,
+            "baseline_fills": 19,
+            "addition_fills": 18,
+            "baseline_usd": -2.058589780271807,
+            "addition_usd": -1.9381654399563562,
+            "delta_usd": 0.12042434031545061
+          },
+          "2026-06": {
+            "opportunities": 21,
+            "baseline_fills": 12,
+            "addition_fills": 14,
+            "baseline_usd": -2.999606656708408,
+            "addition_usd": -3.4868135271117002,
+            "delta_usd": -0.48720687040329175
+          },
+          "2026-07": {
+            "opportunities": 22,
+            "baseline_fills": 22,
+            "addition_fills": 12,
+            "baseline_usd": -1.399023378324783,
+            "addition_usd": -0.92844336487016,
+            "delta_usd": 0.47058001345462297
+          },
+          "2026-08": {
+            "opportunities": 21,
+            "baseline_fills": 20,
+            "addition_fills": 14,
+            "baseline_usd": -1.9158402427584984,
+            "addition_usd": -1.7311461601921025,
+            "delta_usd": 0.1846940825663958
+          },
+          "2026-09": {
+            "opportunities": 21,
+            "baseline_fills": 18,
+            "addition_fills": 13,
+            "baseline_usd": -1.5250672602279318,
+            "addition_usd": -1.5506757307523635,
+            "delta_usd": -0.025608470524431513
+          },
+          "2026-10": {
+            "opportunities": 22,
+            "baseline_fills": 19,
+            "addition_fills": 20,
+            "baseline_usd": -1.9247486142228905,
+            "addition_usd": -0.25339788616730147,
+            "delta_usd": 1.6713507280555893
+          },
+          "2026-11": {
+            "opportunities": 10,
+            "baseline_fills": 10,
+            "addition_fills": 7,
+            "baseline_usd": -1.1130679707595652,
+            "addition_usd": -0.4804582636906046,
+            "delta_usd": 0.6326097070689607
+          }
+        },
+        "influential_dates": [
+          [
+            "2026-10-29",
+            1.1234801385690452
+          ],
+          [
+            "2026-03-26",
+            -0.7233353448851455
+          ],
+          [
+            "2026-10-14",
+            0.43504221247900915
+          ],
+          [
+            "2026-11-13",
+            0.3890671652230177
+          ],
+          [
+            "2026-07-29",
+            0.35250177171421393
+          ]
+        ],
+        "delta_without_most_influential_day": 1.022280173796729
+      }
+    }
+  },
+  "ledger_sha256": "ad94d1cf6fbec51dcbec2c325cc060d751eb241e8fc8dc80b0f9225237cd0d29"
+}

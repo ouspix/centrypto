@@ -2,7 +2,7 @@ import Ajv from "ajv";
 import { factsSchema } from "@/lib/llm/schemas";
 import crypto from "crypto";
 import { NEWS_ADAPTERS, CollectorSource, NewsCapture, NewsSignal } from "@/types/news";
-import { collectionPolicy } from "@/lib/news/source-catalog";
+import { collectionPolicy, TREE_NEWS_URL } from "@/lib/news/source-catalog";
 
 const validNewsFacts = new Ajv({ strict: true }).compile(factsSchema);
 
@@ -22,14 +22,20 @@ export function validateEmptyCaptureResult(adapter: string, result: { feedRead?:
     if (adapter !== "rss" || result.feedRead !== true) throw new Error("Successful capture requires evidence or a parsed feed");
 }
 
+export function isPublicNewsHost(host: string) {
+    return host.includes(".") && !/^(?:\d+\.){3}\d+$/.test(host) &&
+        !host.includes(":") && !/(?:^|\.)(?:localhost|local|internal|test|invalid)$/.test(host);
+}
+
 export function validateSource(input: unknown): Omit<CollectorSource, "id"> {
     const row = input as Record<string, unknown>;
     if (!row || !NEWS_ADAPTERS.includes(row.adapter as never)) throw new Error("Unsupported source adapter");
     const url = new URL(String(row.url));
     if (url.protocol !== "https:" || url.username || url.password || url.port) throw new Error("Source must use an HTTPS URL without credentials or a custom port");
     const host = url.hostname.toLowerCase();
-    if (!host.includes(".") || /^(?:\d+\.){3}\d+$/.test(host) || host.includes(":") || /(?:^|\.)(?:localhost|local|internal|test|invalid)$/.test(host)) throw new Error("Source must use a public hostname");
+    if (!isPublicNewsHost(host)) throw new Error("Source must use a public hostname");
     const adapter = row.adapter as CollectorSource["adapter"];
+    if (adapter === "tree-news" && url.toString() !== TREE_NEWS_URL) throw new Error("Use the Tree News adapter with its official source URL");
     const allowed: Record<string, string[]> = { x: ["x.com", "twitter.com"], reddit: ["reddit.com", "www.reddit.com", "old.reddit.com"], discord: ["discord.com"], telegram: ["web.telegram.org", "t.me"] };
     if (allowed[adapter] && !allowed[adapter].includes(host)) throw new Error("Source hostname does not match adapter");
     if (adapter === "discord" && !/^\/channels\/\d+\/\d+(?:\/\d+)?\/?$/.test(url.pathname)) throw new Error("Select a specific Discord server channel; DMs are excluded");
@@ -43,7 +49,7 @@ export function validateSource(input: unknown): Omit<CollectorSource, "id"> {
     const name = String(row.name || "").trim().slice(0, 120);
     if (!name) throw new Error("Source name is required");
     const priority = row.priority === 1 ? 1 : 0;
-    return { name, adapter, url: url.toString(), isPrivate: row.isPrivate === true || adapter === "discord" || (adapter === "telegram" && host === "web.telegram.org"), enabled: row.enabled !== false, priority, intervalSeconds: priority ? 60 : 300 };
+    return { name, adapter, url: url.toString(), isPrivate: row.isPrivate === true || adapter === "tree-news" || adapter === "discord" || (adapter === "telegram" && host === "web.telegram.org"), enabled: row.enabled !== false, priority, intervalSeconds: priority && adapter !== "tree-news" ? 60 : 300 };
 }
 
 export function validateCapture(input: unknown, source: Pick<CollectorSource, "id" | "url" | "adapter">, now = new Date()): NewsCapture {
@@ -51,7 +57,8 @@ export function validateCapture(input: unknown, source: Pick<CollectorSource, "i
     if (!row || row.sourceId !== source.id || typeof row.text !== "string" || !row.externalId || row.externalId.length > 512) throw new Error("Invalid capture");
     const url = new URL(row.canonicalUrl);
     const sourceUrl = new URL(source.url);
-    const allowedHost = url.hostname === sourceUrl.hostname || (source.adapter === "rss" && collectionPolicy(sourceUrl.toString()).evidenceHosts.includes(url.hostname));
+    const treeRelay = source.adapter === "tree-news" && sourceUrl.toString() === TREE_NEWS_URL && isPublicNewsHost(url.hostname);
+    const allowedHost = url.hostname === sourceUrl.hostname || treeRelay || (source.adapter === "rss" && collectionPolicy(sourceUrl.toString()).evidenceHosts.includes(url.hostname));
     if (url.protocol !== "https:" || url.username || url.password || url.port || !allowedHost) throw new Error("Evidence URL must belong to its source host");
     if (source.adapter === "discord" && !url.pathname.startsWith(sourceUrl.pathname.replace(/\/$/, "") + "/") && url.pathname !== sourceUrl.pathname) throw new Error("Evidence is outside the selected channel");
     if (source.adapter === "telegram" && sourceUrl.hostname === "web.telegram.org" && url.hash.split("_")[0] !== sourceUrl.hash.split("_")[0]) throw new Error("Evidence is outside the selected channel");

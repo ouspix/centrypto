@@ -1,5 +1,7 @@
 # Autonomous trading desk
 
+The discretionary desk implementation, November decision traces, replay measurements and rollout procedure are documented in [Discretionary desk decision history](desk-decision-replay.md).
+
 Open **Trading desk** from the workspace, authenticate the wallet, select the network and create a stopped book. The directional book can use the owner account or an owned Hyperliquid subaccount. A quoting book requires a dedicated owned subaccount. Instrument IDs distinguish native spot and standard perpetuals on each network, including listed meme tokens.
 
 ## Local setup

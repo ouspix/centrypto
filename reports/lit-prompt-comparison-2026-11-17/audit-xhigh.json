@@ -1,0 +1,49 @@
+{
+  "compared": [
+    "simplified-result.json",
+    "simplified-xhigh-result.json"
+  ],
+  "samePromptHash": "6dea0c8e77d452177e062e875b3c9874c2d5240e6b8505cbef1e93afccf04677",
+  "sameInputHash": "caaf8f9dfe96a836467bd2044153c625c84371a657ae723e700e5ac48c506680",
+  "medium": {
+    "decision": "pass",
+    "elapsedMs": 50725,
+    "toolCalls": 5,
+    "outputTokens": 1014,
+    "reasoningOutputTokens": 147
+  },
+  "xhigh": {
+    "decision": "pass",
+    "elapsedMs": 109286,
+    "toolCalls": 5,
+    "outputTokens": 2232,
+    "reasoningOutputTokens": 1100
+  },
+  "sameToolNames": true,
+  "unavailableTools": [
+    "transaction_cost",
+    "funding_and_basis",
+    "sentiment_snapshot"
+  ],
+  "sizing": {
+    "illustrativeQuantity": 100,
+    "notionalUsd": 303.16,
+    "riskIncludingConservativeAllowanceUsd": 5.84579999999999,
+    "hostAdjustedRiskBudgetUsd": 6.100499999999999,
+    "withinHostAdjustedRiskBudget": true,
+    "note": "Arithmetic comparison only. Venue rounding, fresh portfolio and execution checks were not run."
+  },
+  "findings": [
+    "Both recognize the fixed two-close price confirmation was met and the cheaper quote improves entry economics.",
+    "Extra-high clearly separates lower unsigned volume and a brief retreat from proof of thesis failure.",
+    "Both distinguish conservative risk allowances from estimated transaction costs.",
+    "Extra-high uses a smaller illustrative quantity that fits the 2% host headroom, although it does not explicitly discuss that headroom.",
+    "Extra-high does not repeat the medium claim that entryExpired conflicts with the clock, but it also does not explain the missing executable setup behind the flag.",
+    "Extra-high still rejects unsupported extension and proposes propagation through the previous high as a reconsideration trigger. This may incur a later, worse entry; no independent payoff model resolves the tradeoff."
+  ],
+  "limits": [
+    "One historical case and one sample per effort; conclusions are descriptive, not a measure of trading quality.",
+    "Original full opening context was reconstructed and archived tools cover only saved requests.",
+    "All experiment tools use frozen local evidence; production trading settings were not changed."
+  ]
+}

@@ -58,7 +58,7 @@ describe("market context and screening", () => {
         expect(selectDiscoveryBatch(first, end)).toEqual([]);
         expect(advanceDiscovery(first, scan(end), end)).toBeNull();
         const next = advanceDiscovery(first, scan(end + minute), end + minute)!;
-        expect(selectDiscoveryBatch(next, end + minute)).toMatchObject([{ symbol: "ALT", reason: "rotating_coverage" }]);
+        expect(selectDiscoveryBatch(next, end + minute)).toMatchObject([{ symbol: "ALT", reason: "unreviewed" }]);
     });
     it("treats setup changes as material while ignoring identical setup facts and timestamp churn", () => {
         const setup = { view: "breakout" as const, side: "long" as const, boundary: 105, beyond: false, displacement: -.2 };

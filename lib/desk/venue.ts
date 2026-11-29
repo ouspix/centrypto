@@ -126,12 +126,12 @@ export const hyperliquidDeskVenue: DeskVenue = {
     async status(b, oid) {
         const r = await post<{
             status: string;
-            order?: { order: { oid: number; cloid?: string | null; coin:string; side:"B"|"A";origSz:string;sz:string }; status: string;statusTimestamp:number };
+            order?: { order: { oid: number; cloid?: string | null; coin:string; side:"B"|"A";reduceOnly:boolean;origSz:string;sz:string }; status: string;statusTimestamp:number };
         }>(b, "info", { type: "orderStatus", user: b.accountAddress, oid });
         if (r.status === "unknownOid") return null;
         if (r.status !== "order" || !r.order?.order?.oid) throw new Error("Invalid exchange order status");
         const order=r.order.order;
-        return { oid: String(order.oid), status: r.order.status, cloid: order.cloid,coin:order.coin,side:order.side,
+        return { oid: String(order.oid), status: r.order.status, cloid: order.cloid,coin:order.coin,side:order.side,reduceOnly:order.reduceOnly,
             originalQuantity:finite(order.origSz,"order original quantity"),remainingQuantity:finite(order.sz,"order remaining quantity"),statusTimestamp:finite(r.order.statusTimestamp,"order status timestamp") };
     },
     async write(book, action, nonce, authorize, onDispatch) {

@@ -35,6 +35,16 @@ describe("discretionary allocation admission", () => {
         review.payoff.extensionEvidence = "Observed range expansion at this horizon supports extension, with unidentified future demand explicitly unresolved.";
         expect(() => validateAllocationReview(review)).not.toThrow();
     });
+    it("separates assessment validity and entry expiry from the fill-relative holding window", () => {
+        const p = reviewedProposal(order);
+        p.validUntil = new Date(now + 119 * 60000).toISOString();
+        expect(() => assertAllocationTicket(p, order, now)).not.toThrow();
+        expect(p.setup!.entryExpiresAt).toBe(order.entryExpiresAt);
+        // Entry permission still expires; this does not renew the old ticket.
+        expect(() => assertAllocationTicket(p, order, now + 60000)).toThrow(/current live/);
+        p.validUntil = new Date(now).toISOString();
+        expect(() => assertAllocationTicket(p, order, now)).toThrow(/current live/);
+    });
     it("makes event sizing, abstention and timing decisions constrain the actual ticket", () => {
         const p = reviewedProposal(order), event = p.decisionPlan!.allocation!.eventRisk;
         event.status = "identified"; event.events = [{ name: "PPI", at: new Date(now + 3 * 3600000).toISOString(), relevance: "Can reverse this and other recovery allocations together." }];

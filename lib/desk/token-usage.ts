@@ -3,6 +3,7 @@ import type { PrismaClient } from "@prisma/client";
 import { prisma } from "@/lib/db";
 
 export const deskModel = "gpt-6.1-sol";
+export const deskTriageModel = "gpt-6-luna";
 export type UsageKind = "role" | "consult" | "public-search" | "public-read" | "probe" | "triage";
 export const tokenFields = [
     "totalTokens",
@@ -151,7 +152,7 @@ function blank() {
 async function summarize(db: PrismaClient, bookId: string, from?: Date, to?: Date) {
     const groups = await db.deskTokenUsage.groupBy({
         by: ["kind", "role", "status"],
-        where: { bookId, model: deskModel, startedAt: { gte: from, lt: to } },
+        where: { bookId, OR: [{ model: { in: [deskModel, "gpt-6.2-sol"] } }, { kind: "triage", model: deskTriageModel }], startedAt: { gte: from, lt: to } },
         _count: { _all: true, totalTokens: true },
         _sum: sumFields,
     });
@@ -201,6 +202,7 @@ export async function readBookUsage(bookId: string, day?: string | null, db: Pri
         : null;
     return {
         model: deskModel,
+        triageModel: deskTriageModel,
         timezone: usageTimezone,
         day: selected,
         start: start.toISOString(),

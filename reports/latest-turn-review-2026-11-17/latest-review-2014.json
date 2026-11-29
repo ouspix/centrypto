@@ -1,0 +1,2695 @@
+{
+  "scope": {
+    "fromUTC": "2026-11-17T15:28:28.508271Z",
+    "asOfUTC": "2026-11-17T19:14:27.048662Z",
+    "timezone": "Europe/Paris",
+    "completedLiveTurns": 38,
+    "roleVersions": [
+      "desk-39-concise-lead-decisions"
+    ],
+    "researchCompleted": 9,
+    "researchRunning": 1,
+    "deferredLive": 107
+  },
+  "counts": {
+    "cashFinalNotes": 38,
+    "comparisons": 35,
+    "candidateAssessments": 74,
+    "investigated": 49,
+    "deferred": 25,
+    "distinctInstruments": 42,
+    "previews": 0,
+    "sizingCalls": 0,
+    "newIntents": 0,
+    "newCashFlows": 0,
+    "watchCalls": 42,
+    "materialNewsWatchCalls": 15
+  },
+  "verdict": "The revised prompt is active. Some reasoning is more explicit and several passes are defensible, but the sample still shows an incorrectly mandatory exit-depth threshold and apparent conflation of assessment expiry with a required position exit. All-cash outcomes do not establish that rejected trades would have been profitable.",
+  "findings": [
+    {
+      "id": "exit-depth",
+      "noteId": 249447,
+      "shiftId": "7fe766a4-1ec9-4554-b6d2-3d0de5d4d2c8",
+      "localTime": "19:19",
+      "assessment": "IOTA long entry ask depth was 2532.57 USD, sufficient for the 2500 USD minimum. Exit bid depth was 1233.17 USD. Agent labeled exit depth a confirmed mandatory blocker. Host applies minimum to entry side; exit liquidity is a separate judgment.",
+      "evidenceArtifact": "b2aaeff0d9707a1a70a59120575dd856e90376580bc4a4e4062b6ff2a9c53e79",
+      "code": [
+        "lib/desk/execution-risk.ts:123",
+        "lib/desk/execution-risk.ts:163",
+        "lib/desk/lead-instructions.ts:22"
+      ]
+    },
+    {
+      "id": "assessment-versus-exit",
+      "noteId": 247610,
+      "shiftId": "f7d87475-1f98-4814-9e56-d7311697e1ad",
+      "localTime": "17:56",
+      "assessment": "LIT resolved its prior rejection objection but treated its 19:55 Paris assessment endpoint as preventing a two-hour holding plan. The original rationale was a generic three-hour evaluation cycle, not a fixed event exit. Host requires a valid assessment and entry expiry at entry, while the timed position exit runs from fill. This appears to conflate assessment expiry with an economic exit deadline; it is not proof that a trade should be entered.",
+      "otherNoteIds": [
+        247501,
+        247832,
+        249150
+      ],
+      "code": [
+        "lib/desk/lead-instructions.ts:19",
+        "lib/desk/proposals.ts:241",
+        "lib/desk/allocation-review.ts:85",
+        "lib/desk/allocation-review.ts:104",
+        "lib/desk/execution-ledger.ts:189"
+      ]
+    },
+    {
+      "id": "latest-decision",
+      "noteId": 250538,
+      "shiftId": "9b58ec25-4b24-4939-ae24-f4251aaeed4f",
+      "localTime": "20:10",
+      "assessment": "kPEPE was explicitly recognized as strongest, with three rising hourly closes and retained recovery. Agent also explicitly said the brief pullback did not defeat the three-hour mechanism, an improvement in reasoning. It weighted an earlier large-volume breakdown more heavily and narrowly preferred cash. This is a contestable discretionary decision, not a demonstrated execution error or proven missed profitable trade. AAVE was passed for surrendered prior repair; BTC catalyst was a repeated already-reviewed relay."
+    },
+    {
+      "id": "defensible-passes",
+      "noteIds": [
+        245932,
+        246278,
+        248092,
+        250425,
+        249112
+      ],
+      "assessment": "Examples with concrete support: SOPH zero permitted-band depth, DYDX/GOAT insufficient entry depth, 2Z only 10.44 bps gross to observed low, and adverse complete-data ETH research for the specific tested rule. These reasons do not prove all possible trades in these instruments lack value."
+    },
+    {
+      "id": "watch-mismatch",
+      "assessment": "15 of 42 live watch calls used material_news. Some price-based reassessment conditions still rely on news triggers or outcome-only observation. Calls are not unique watches and not every news trigger is inappropriate."
+    }
+  ],
+  "operations": {
+    "book": {
+      "version": 16,
+      "enabled": true,
+      "heartbeatAt": "2026-11-17T19:14:23.794",
+      "lastError": null,
+      "nextReviewAt": "2026-11-17T19:40:48.786"
+    },
+    "execution": {
+      "lastSync": "2026-11-17T19:14:23.809",
+      "lastError": null,
+      "updatedAt": "2026-11-17T19:14:24.643",
+      "dailyPnlUsd": 0
+    },
+    "inventory": [],
+    "notes": "Service remained active from 16:01 Paris startup. Logs show intermittent database statement timeouts and three discovery snapshot timeouts; current heartbeat and execution sync are fresh with no saved lastError. Latest observed market context at 20:12 Paris had 179/179 fresh instruments, no candleError, incomplete news and unavailable BLS calendar. One malformed read_desk_work cursor caused a JSON parsing error and was followed by a successful read."
+  },
+  "limitations": [
+    "Review of recorded decisions and host contracts, not a backtest of rejected orders.",
+    "Not a controlled before/after experiment; market state and prior journals differ.",
+    "Prompt attribution uses recorded role version, service startup, and source timestamps; exact serialized historical instruction payload is not archived."
+  ],
+  "turns": [
+    {
+      "shiftId": "bb4e2829-6110-4c2a-85ca-fd5e1f4c795a",
+      "createdAtUTC": "2026-11-17T15:29:20.051Z",
+      "endedAtUTC": "2026-11-17T15:31:03.819Z",
+      "note": {
+        "id": 245589,
+        "shiftId": "bb4e2829-6110-4c2a-85ca-fd5e1f4c795a",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T15:31:03.809",
+        "data": {
+          "thesis": "CRV exceeded the old range and retained meaningful recovery, but renewed surrender from 0.21084 outweighs the latest partial repair. Sampled liquidity is sufficient; economic persistence determines the pass.",
+          "dissent": "The retreat may be ordinary consolidation before renewed expansion. I favor cash because repeated upper-range surrender contests that continuation despite the retained base.",
+          "summary": "Retain cash; pass CRV long. Saved proposal, watch and comparison. Closed three expired assessments. No orders.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:CRV@1794929404073:0.20853:0.20865",
+            "opportunity-scan:16:1794929352877"
+          ],
+          "invalidation": "Loss of 0.20664 weakens recovery. Material attributable demand or supply changes could reverse the cash decision."
+        }
+      },
+      "comparison": {
+        "id": 245586,
+        "shiftId": "bb4e2829-6110-4c2a-85ca-fd5e1f4c795a",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T15:30:58.354",
+        "data": {
+          "at": "2026-11-17T15:30:58.354Z",
+          "mode": "live",
+          "review": {
+            "coverage": "limited_with_reason",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 1,
+            "screenedOnly": 2
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "Actual range exit and latest completed repair retain substantial morning expansion; sampled liquidity sufficient.",
+              "nextStep": "Observe pass; reassess material attributable supply/demand change.",
+              "mechanism": "Retained range expansion permits recovery continuation.",
+              "objection": "Renewed upper surrender outweighs assuming high restoration at executable0.20865 ask.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:CRV@1794929404073:0.20853:0.20865",
+                "opportunity-scan:16:1794929352877"
+              ],
+              "instrumentId": "mainnet:perp:CRV"
+            },
+            {
+              "stage": "screen_only",
+              "support": "Supplied pullback label nominates review.",
+              "nextStep": "Retain existing condition; no fresh investigation.",
+              "mechanism": "Failed recovery could propagate selling.",
+              "objection": "Admission says recovery persists without changed economic evidence.",
+              "disposition": "defer",
+              "evidenceIds": [
+                "opportunity-scan:16:1794929352877"
+              ],
+              "instrumentId": "mainnet:perp:PUMP"
+            },
+            {
+              "stage": "screen_only",
+              "support": "Known unlock exposure.",
+              "nextStep": "Retain existing material-fact dependency.",
+              "mechanism": "Unlock supply may transmit into selling.",
+              "objection": "No verified revision or attributable recipient sales supplied.",
+              "disposition": "defer",
+              "evidenceIds": [
+                "opportunity-scan:16:1794929352877"
+              ],
+              "instrumentId": "mainnet:perp:ARB"
+            }
+          ],
+          "coverageReason": "One-name admitted slate; unchanged monitored names deferred without refilling discovery.",
+          "relativeReason": "Cash preferred over investigated CRV recovery; PUMP and ARB lack admitted material changes. Flat supplied portfolio needs no holding comparison.",
+          "preferredInstrumentId": null
+        }
+      }
+    },
+    {
+      "shiftId": "50f38fdf-2385-452d-8e1e-eed005373713",
+      "createdAtUTC": "2026-11-17T15:34:21.116Z",
+      "endedAtUTC": "2026-11-17T15:35:36.645Z",
+      "note": {
+        "id": 245692,
+        "shiftId": "50f38fdf-2385-452d-8e1e-eed005373713",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T15:35:36.636",
+        "data": {
+          "thesis": "DASH retains its morning recovery, but multi-hour upper-range surrender and erasure of the latest rebound outweigh that support. Sampled depth passes; recent returns do not substantiate relative resilience.",
+          "dissent": "The retained base could support immediate renewed expansion. I favor cash because repeated surrendered progress contests continuation despite feasible liquidity.",
+          "summary": "Retain cash; pass DASH long. Saved proposal, watch and comparison; closed expired ZK assessment. No orders.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:DASH@1794929684401:37.921:37.979",
+            "opportunity-scan:16:1794929656776",
+            "cf374d4c-7602-4188-be5a-a6c52301ac47"
+          ],
+          "invalidation": "Loss of 37.5 weakens recovery; 37.419 undermines the morning base. Material attributable demand or supply changes could reverse the pass."
+        }
+      },
+      "comparison": {
+        "id": 245689,
+        "shiftId": "50f38fdf-2385-452d-8e1e-eed005373713",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T15:35:30.16",
+        "data": {
+          "at": "2026-11-17T15:35:30.159Z",
+          "mode": "live",
+          "review": {
+            "coverage": "limited_with_reason",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 1,
+            "screenedOnly": 0
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "Morning37.419 base remains retained; conditional38.802 retest offers216.70bps gross from observed ask.",
+              "nextStep": "Material attributable economic change warrants fresh assessment; pass outcome observation registered.",
+              "mechanism": "Retained morning recovery sustains range expansion.",
+              "objection": "Multi-hour upper surrender and latest rebound erasure; hourly BTC lag56.99bps undermines resilience. Economics independently favors cash despite sufficient depth.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:DASH@1794929684401:37.921:37.979",
+                "opportunity-scan:16:1794929656776"
+              ],
+              "instrumentId": "mainnet:perp:DASH"
+            }
+          ],
+          "coverageReason": "One-name admitted review slate; SOPH and LIT monitor-only. Reused supplied full-universe scan. Closed due expired ZK assessment, retaining original research history.",
+          "relativeReason": "Cash preferred over DASH recovery long and alternative short: upper surrender opposes long while retained morning base contests extrapolated downside. SOPH/LIT admission conditions unchanged, so not reinvestigated.",
+          "preferredInstrumentId": null
+        }
+      }
+    },
+    {
+      "shiftId": "6895ba7d-e1e7-488c-9b54-f0bbe6f7fe59",
+      "createdAtUTC": "2026-11-17T15:39:23.934Z",
+      "endedAtUTC": "2026-11-17T15:40:46.998Z",
+      "note": {
+        "id": 245813,
+        "shiftId": "6895ba7d-e1e7-488c-9b54-f0bbe6f7fe59",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T15:40:46.988",
+        "data": {
+          "thesis": "Cheaper entries and retained morning bases support recovery, but repeated upper-range surrender and erasure of the latest rebounds outweigh that support. Sampled liquidity passes; economics determines both passes.",
+          "dissent": "Ordinary retracement could precede immediate recovery. I favor cash because repeated surrendered progress contests buying, while retained bases also contest chasing shorts.",
+          "summary": "Retain cash; pass SOL and DOGE recovery longs. Saved proposals, watches and comparison; closed expired WCT assessment. No orders.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:SOL@1794929987711:72.885:72.887",
+            "mainnet:perp:DOGE@1794929988250:0.05884:0.058841",
+            "opportunity-scan:16:1794929964953"
+          ],
+          "invalidation": "Loss of SOL 72.022 or DOGE 0.058285 undermines recovery. Material attributable demand or supply changes could reverse the cash decision."
+        }
+      },
+      "comparison": {
+        "id": 245810,
+        "shiftId": "6895ba7d-e1e7-488c-9b54-f0bbe6f7fe59",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T15:40:40.812",
+        "data": {
+          "at": "2026-11-17T15:40:40.811Z",
+          "mode": "live",
+          "review": {
+            "coverage": "limited_with_reason",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 2,
+            "screenedOnly": 0
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "Cheaper entry; retained72.022 base; sufficient sampled two-sided depth.",
+              "nextStep": "Observe registered long pass; material attributable economic change warrants fresh assessment.",
+              "mechanism": "Retained morning recovery could sustain range repair.",
+              "objection": "Cash preferred despite cheaper entry. Recovery from72.022 to74.303 remains partly retained, but expansion repeatedly surrendered:73.973 to73.406, subsequent73.943/73.748 to73.155. Latest completed recovery73.523 on187571units is erased by live72.885/72.887 and provisional72.852. This spans multiple recovery failures, not a brief hesitation. Latest close exceeded73.502 but executable price is now below it. Hourly BTC lag84bps supplies no leadership. Retained lower recovery contests an immediate short.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:SOL@1794929987711:72.885:72.887",
+                "opportunity-scan:16:1794929964953"
+              ],
+              "instrumentId": "mainnet:perp:SOL"
+            },
+            {
+              "stage": "investigated",
+              "support": "Cheaper entry; retained0.058285 base; sufficient sampled two-sided depth.",
+              "nextStep": "Observe registered long pass; material attributable economic change warrants fresh assessment.",
+              "mechanism": "Retained morning recovery could sustain range repair.",
+              "objection": "Cash preferred. Morning0.058285 recovery to0.059736 remains partly retained, but upper expansion repeatedly surrendered through0.059365 and0.058902. Latest completed0.059166 rebound on1.502million units is erased by live0.05884/0.058841 and provisional0.058841 on3.185million units. Volume identifies activity, not seller intent. The renewed loss after multi-hour upper failures outweighs cheaper recovery entry; retained morning base contests chasing a short. BTC-relative lag42.62bps supplies no distinctive leadership.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:DOGE@1794929988250:0.05884:0.058841",
+                "opportunity-scan:16:1794929964953"
+              ],
+              "instrumentId": "mainnet:perp:DOGE"
+            }
+          ],
+          "coverageReason": "Two-name admitted slate investigated. ARB unchanged supply-transmission objection remains monitored; no unrelated discovery added. Flat book requires no holding comparison.",
+          "relativeReason": "Cash preferred to both correlated recovery expressions. SOL offers larger fixed high-retest sensitivity but greater hourly relative weakness; DOGE has similar surrendered repair. Retained bases contest shorts, repeated upper surrender contests buying. Costs modest and liquidity sufficient; economic judgment determines passes.",
+          "preferredInstrumentId": null
+        }
+      }
+    },
+    {
+      "shiftId": "272186be-dc67-4ca2-95a5-7e0e5f31cd43",
+      "createdAtUTC": "2026-11-17T15:44:28.517Z",
+      "endedAtUTC": "2026-11-17T15:46:04.964Z",
+      "note": {
+        "id": 245932,
+        "shiftId": "272186be-dc67-4ca2-95a5-7e0e5f31cd43",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T15:46:04.954",
+        "data": {
+          "thesis": "SOPH’s multi-hour decline supports shorts, while persistent negative funding and a completed rebound support recovery. The saved liquidity test remains unmet: measured depth is zero on both sides within 15 bps.",
+          "dissent": "Continuation or funded recovery could proceed immediately. Neither outweighs the confirmed execution blocker; smaller sizing cannot repair absent permitted-band quotes.",
+          "summary": "Retain cash; pass SOPH both directions. Saved assessment, depth monitor and comparison; closed expired WIF assessment. No orders.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:SOPH@1794930291136:0.000877:0.00088",
+            "opportunity-scan:16:1794930273550"
+          ],
+          "invalidation": "Restoration above 0.000928 weakens downside continuation; loss of 0.000864 undermines rebound. Both-sided depth recovery to $2,500 warrants fresh economic assessment."
+        }
+      },
+      "comparison": {
+        "id": 245928,
+        "shiftId": "272186be-dc67-4ca2-95a5-7e0e5f31cd43",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T15:45:57.127",
+        "data": {
+          "at": "2026-11-17T15:45:57.126Z",
+          "mode": "live",
+          "review": {
+            "coverage": "limited_with_reason",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 1,
+            "screenedOnly": 0
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "Multi-hour descending prices support short; eight negative settlements and latest completed rebound support recovery alternative.",
+              "nextStep": "Confirmed both-depth pass monitor; reassess economics upon liquidity recovery.",
+              "mechanism": "Downside continuation versus funded inventory recovery",
+              "objection": "Complete zero depth both sides inside15bps independently blocks either direction; short carry significant.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:SOPH@1794930291136:0.000877:0.00088",
+                "opportunity-scan:16:1794930273550"
+              ],
+              "instrumentId": "mainnet:perp:SOPH"
+            }
+          ],
+          "coverageReason": "Single decision-sensitive admitted SOPH candidate; unchanged LIT/BOME deferred per admission. Closed due expired WIF assessment.",
+          "relativeReason": "Cash avoids infeasible execution and contested directional payoff. LIT/BOME admitted monitor-only with no reopening change; no forced replacement.",
+          "preferredInstrumentId": null
+        }
+      }
+    },
+    {
+      "shiftId": "737d3ad4-3126-4ad5-8c0b-671ad152018c",
+      "createdAtUTC": "2026-11-17T15:49:29.302Z",
+      "endedAtUTC": "2026-11-17T15:51:13.356Z",
+      "note": {
+        "id": 246066,
+        "shiftId": "737d3ad4-3126-4ad5-8c0b-671ad152018c",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T15:51:13.323",
+        "data": {
+          "thesis": "PUMP’s retained-pullback objection is defeated; both assets show completed recovery failures and further live declines. Liquidity passes, but sharp repricing leaves small observed low-retest rewards against material rebound exposure.",
+          "dissent": "Further downside can proceed immediately beyond observed lows. I favor cash because entering after abrupt displacement requires extension while accepting substantial recovery exposure; unknown probabilities alone do not determine the pass.",
+          "summary": "Retain cash; pass PUMP and DOT shorts. Saved assessments, watches and comparison; closed expired WLD, SAND and prior PUMP assessments. No orders.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:PUMP@1794930598232:0.002656:0.002657",
+            "mainnet:perp:DOT@1794930598802:0.71463:0.71528",
+            "opportunity-scan:16:1794930580338"
+          ],
+          "invalidation": "PUMP restoration above 0.002856 and DOT above 0.7335 undermine shorts. Material attributable continuing supply or demand contraction could reverse the cash preference."
+        }
+      },
+      "comparison": {
+        "id": 246063,
+        "shiftId": "737d3ad4-3126-4ad5-8c0b-671ad152018c",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T15:51:07.094",
+        "data": {
+          "at": "2026-11-17T15:51:07.093Z",
+          "mode": "live",
+          "review": {
+            "coverage": "limited_with_reason",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 2,
+            "screenedOnly": 0
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "Completed recovery failure and live lower prices.",
+              "nextStep": "Material attributable economic change; saved3h pass observation.",
+              "mechanism": "Failed recovery propagation",
+              "objection": "Sharp repricing consumes observed downside; material recovery exposure versus small low-retest payoff.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:PUMP@1794930598232:0.002656:0.002657",
+                "opportunity-scan:16:1794930580338"
+              ],
+              "instrumentId": "mainnet:perp:PUMP"
+            },
+            {
+              "stage": "investigated",
+              "support": "Completed recovery failure and live lower prices.",
+              "nextStep": "Material attributable economic change; saved3h pass observation.",
+              "mechanism": "Failed recovery propagation",
+              "objection": "Sharp repricing consumes observed downside; material recovery exposure versus small low-retest payoff.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:DOT@1794930598802:0.71463:0.71528",
+                "opportunity-scan:16:1794930580338"
+              ],
+              "instrumentId": "mainnet:perp:DOT"
+            }
+          ],
+          "coverageReason": "Two admitted investigations; ARB monitor unchanged, no refill discovery.",
+          "relativeReason": "Cash preferred; PUMP has greater relative weakness but greater abrupt displacement. Both adequate sampled liquidity; economic weighting determines passes. ARB unchanged supply-transmission objection retained.",
+          "preferredInstrumentId": null
+        }
+      }
+    },
+    {
+      "shiftId": "32c06051-ae4c-4ebd-be7f-3bb1b096d597",
+      "createdAtUTC": "2026-11-17T15:54:33.06Z",
+      "endedAtUTC": "2026-11-17T15:56:12.531Z",
+      "note": {
+        "id": 246177,
+        "shiftId": "32c06051-ae4c-4ebd-be7f-3bb1b096d597",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T15:56:12.197",
+        "data": {
+          "thesis": "LIT’s completed base failure and CFX’s live stabilization loss favor downside continuation. Liquidity passes, but observed-low retest rewards are only 65.74 and 12.08 bps gross, with material recovery exposure.",
+          "dissent": "Further downside can proceed immediately beyond observed lows. I favor cash because abrupt broad repricing and demonstrated recoveries contest chasing that extension; unknown probabilities alone do not determine the pass.",
+          "summary": "Retain cash; pass LIT and CFX shorts. Closed failed LIT recovery and expired VVV assessment. Saved comparisons and pass monitors. No orders.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:LIT@1794930907590:2.8749:2.875",
+            "mainnet:perp:CFX@1794930906483:0.033102:0.033132",
+            "opportunity-scan:16:1794930889071"
+          ],
+          "invalidation": "Sustained restoration of LIT 2.9336 or CFX 0.033538 contests downside acceptance. Material continuing supply or demand contraction could reverse the cash preference."
+        }
+      },
+      "comparison": {
+        "id": 246173,
+        "shiftId": "32c06051-ae4c-4ebd-be7f-3bb1b096d597",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T15:56:04.148",
+        "data": {
+          "at": "2026-11-17T15:56:04.148Z",
+          "mode": "live",
+          "review": {
+            "coverage": "limited_with_reason",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 2,
+            "screenedOnly": 0
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "Completed loss2.9336 and live extension; sufficient two-sided depth. Short direction stronger than recovery.",
+              "nextStep": "Saved material-news pass monitor; failed recovery proposal closed.",
+              "mechanism": "Failed base may propagate exposure reduction.",
+              "objection": "Observed-low retest65.74bps gross versus204.18bps adverse restoration; broad abrupt decline can repair. Beyond-low extension possible but persistence contested.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:LIT@1794930907590:2.8749:2.875"
+              ],
+              "instrumentId": "mainnet:perp:LIT"
+            },
+            {
+              "stage": "investigated",
+              "support": "Completed sharp decline and live below0.033538; sufficient depth.",
+              "nextStep": "Saved material-news pass monitor; no price confirmation wait or entry permission.",
+              "mechanism": "Lost stabilization may propagate exposure reduction.",
+              "objection": "Last completed close retained stabilization; low retest12.08bps gross before9bps illustrative fees and variable costs, restoration131.71bps adverse.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:CFX@1794930906483:0.033102:0.033132"
+              ],
+              "instrumentId": "mainnet:perp:CFX"
+            }
+          ],
+          "coverageReason": "Investigated two admitted changed candidates; UNI explicitly unchanged and deferred. Reused supplied179-perp scan; closed due expired VVV. No holding comparison required for verified flat book.",
+          "relativeReason": "Cash preferred. LIT offers more observed short retest room than CFX, but both require persistence against demonstrated recoveries after abrupt marketwide displacement. Recovery longs have lost their stabilizing premises. Neither sample liquidity nor free capacity establishes allocation advantage.",
+          "preferredInstrumentId": null
+        }
+      }
+    },
+    {
+      "shiftId": "bd91a978-c9e6-4866-892a-7c85db64902a",
+      "createdAtUTC": "2026-11-17T15:59:35.569Z",
+      "endedAtUTC": "2026-11-17T16:00:45.561Z",
+      "note": {
+        "id": 246278,
+        "shiftId": "bd91a978-c9e6-4866-892a-7c85db64902a",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T16:00:45.552",
+        "data": {
+          "thesis": "DYDX’s completed decline supports shorts, but measured depth of $959 bid/$1,221 ask fails the $2,500 minimum. Captured news establishes no fresh economic deterioration.",
+          "dissent": "Downside may continue immediately, while the provisional rebound supports temporary deleveraging. Neither resolves the confirmed execution blocker.",
+          "summary": "Retain cash; pass DYDX. Saved depth monitor and comparison; closed expired PUMP assessment. No orders.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:DYDX@1794931196786:0.08074:0.08081",
+            "opportunity-scan:16:1794931141685",
+            "032ea6e1-1b3d-4249-9370-68676201b887",
+            "f87f1941-d0dc-4dfc-8fda-e24370268fca"
+          ],
+          "invalidation": "Sustained recovery above 0.08239 contests the short thesis. Both-sided depth recovery warrants fresh economic assessment."
+        }
+      },
+      "comparison": {
+        "id": 246275,
+        "shiftId": "bd91a978-c9e6-4866-892a-7c85db64902a",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T16:00:38.657",
+        "data": {
+          "at": "2026-11-17T16:00:38.657Z",
+          "mode": "live",
+          "review": {
+            "coverage": "limited_with_reason",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 1,
+            "screenedOnly": 0
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "Completed sharp decline and live below recent closes favor short.",
+              "nextStep": "Both-sided depth recovery prompts fresh economics review via saved monitor.",
+              "mechanism": "Failed expansion versus temporary marketwide dislocation.",
+              "objection": "Measured depth958.61bid/1220.86askUSD fails2500 both sides; provisional rebound contests continuation.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:DYDX@1794931196786:0.08074:0.08081",
+                "opportunity-scan:16:1794931141685"
+              ],
+              "instrumentId": "mainnet:perp:DYDX"
+            }
+          ],
+          "coverageReason": "Admission supplied one new candidate; ARB/JUP monitor only. Investigated DYDX price, positioning snapshot, captured news and complete executable depth; no unrelated discovery.",
+          "relativeReason": "Cash preferred on confirmed DYDX execution blocker with contested direction. ARB and JUP unchanged economic dependencies remain untriggered; no new allocation.",
+          "preferredInstrumentId": null
+        }
+      }
+    },
+    {
+      "shiftId": "a7f49bdf-93ff-43a1-85f1-f381c1c3ed44",
+      "createdAtUTC": "2026-11-17T16:03:15.356Z",
+      "endedAtUTC": "2026-11-17T16:03:52.396Z",
+      "note": {
+        "id": 246397,
+        "shiftId": "a7f49bdf-93ff-43a1-85f1-f381c1c3ed44",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T16:03:52.37",
+        "data": {
+          "thesis": "Substantive recovery supported the original long case, but completed breakout research lost $22.98 in validation, $38.36 in holdout and $53.06 under stress after modeled costs. This replaces pending research with adverse measured economics.",
+          "dissent": "The proxy omits relative strength and news, so it cannot reject every XLM recovery trade. Its consistent losses nevertheless outweigh using it as allocation support. Reconsider on distinct causal evidence.",
+          "summary": "Retain cash; closed the expired XLM proposal and incorporated the research rejection. No orders.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "f8af7ed3-6a10-4fc2-8ecf-f3f57ebfe568",
+            "2e8ffea3a601a68cfd67aa1a919b48518fcba32987ec113583eb216d712fc842"
+          ],
+          "invalidation": "Original 0.13651 base invalidation preserved; no current breach assessed. The 16:00 UTC deadline remains expired."
+        }
+      },
+      "comparison": null
+    },
+    {
+      "shiftId": "16af246f-9ae5-40e5-b64f-6c6e2c7444d3",
+      "createdAtUTC": "2026-11-17T16:04:35.96Z",
+      "endedAtUTC": "2026-11-17T16:06:18.124Z",
+      "note": {
+        "id": 246480,
+        "shiftId": "16af246f-9ae5-40e5-b64f-6c6e2c7444d3",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T16:06:18.114",
+        "data": {
+          "thesis": "ZEC’s relative strength, substantive low rejection and cheaper entry support recovery. Repeated afternoon expansion failures outweigh that support for immediate allocation; sampled liquidity is sufficient.",
+          "dissent": "The strong rejection of 914.67 could precede immediate recovery. I acknowledge the missed-upside risk but favor cash on contested persistence. UNI and BSV remain deferred.",
+          "summary": "Retain cash; no orders. Reviewed ZEC and closed expired VVV, 2Z and XMR assessments.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:ZEC@1794931516455:945.53:945.93",
+            "opportunity-scan:16:1794931452415"
+          ],
+          "invalidation": "Loss of 908.23 undermines recovery. Material supply or demand changes warrant fresh assessment; original entry permission remains expired."
+        }
+      },
+      "comparison": {
+        "id": 246476,
+        "shiftId": "16af246f-9ae5-40e5-b64f-6c6e2c7444d3",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T16:06:12.531",
+        "data": {
+          "at": "2026-11-17T16:06:12.530Z",
+          "mode": "live",
+          "review": {
+            "coverage": "limited_with_reason",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 1,
+            "screenedOnly": 2
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "Positive hourly relative performance; completed low rejection and live repair; sufficient depth.",
+              "nextStep": "Material economic change reopens assessment; pass observation through19:05UTC.",
+              "mechanism": "Relative recovery after broad deleveraging",
+              "objection": "Repeated afternoon expansion erasure contests persistence despite cheaper entry.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:ZEC@1794931516455:945.53:945.93",
+                "opportunity-scan:16:1794931452415"
+              ],
+              "instrumentId": "mainnet:perp:ZEC"
+            },
+            {
+              "stage": "screen_only",
+              "support": "Hourly weakness in supplied triage.",
+              "nextStep": "Retain existing monitoring; no repeat investigation.",
+              "mechanism": "Relative supply persistence short",
+              "objection": "Recovered contested area; no changed distinct supply evidence.",
+              "disposition": "defer",
+              "evidenceIds": [
+                "opportunity-scan:16:1794931452415"
+              ],
+              "instrumentId": "mainnet:perp:UNI"
+            },
+            {
+              "stage": "screen_only",
+              "support": "Weaker hourly return in supplied triage.",
+              "nextStep": "New participation/depth or sustained new lows needed for fresh review.",
+              "mechanism": "Continuation versus exhaustion",
+              "objection": "No material structural change; depth now unknown, not confirmed deficient.",
+              "disposition": "defer",
+              "evidenceIds": [
+                "opportunity-scan:16:1794931452415"
+              ],
+              "instrumentId": "mainnet:perp:BSV"
+            }
+          ],
+          "coverageReason": "Supplied admission nominates only ZEC for full review; unchanged UNI/BSV deferred. Three expired attention proposals closed without renewal.",
+          "relativeReason": "Cash preferred over investigated ZEC recovery on contested economic persistence, not execution. UNI/BSV lack admitted material changes.",
+          "preferredInstrumentId": null
+        }
+      }
+    },
+    {
+      "shiftId": "41ab2d2d-347a-462c-95cb-00b138c9529a",
+      "createdAtUTC": "2026-11-17T16:09:38.937Z",
+      "endedAtUTC": "2026-11-17T16:11:11.058Z",
+      "note": {
+        "id": 246604,
+        "shiftId": "41ab2d2d-347a-462c-95cb-00b138c9529a",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T16:11:11.048",
+        "data": {
+          "thesis": "PUMP’s higher entry repairs downside payoff, but substantive low rejection and restored range outweigh the short case. DYM’s hourly failure supports shorts, but both-sided depth fails the $2,500 minimum.",
+          "dissent": "Broad weakness could resume immediately, making PUMP’s repaired payoff attractive. I favor cash because the completed rejection materially contests continuation. DYM depth recovery triggers fresh assessment.",
+          "summary": "Retain cash; no orders. Reassessed PUMP and DYM; closed expired AAVE, SOL and XTEN assessments.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:PUMP@1794931803154:0.002751:0.002752",
+            "mainnet:perp:DYM@1794931802626:0.01219:0.01222"
+          ],
+          "invalidation": "PUMP: sustained 0.002856 restoration undermines the broad short. DYM: sustained 0.01245 restoration undermines expansion failure. Original deadlines preserved."
+        }
+      },
+      "comparison": {
+        "id": 246601,
+        "shiftId": "41ab2d2d-347a-462c-95cb-00b138c9529a",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T16:11:04.558",
+        "data": {
+          "at": "2026-11-17T16:11:04.558Z",
+          "mode": "live",
+          "review": {
+            "coverage": "limited_with_reason",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 2,
+            "screenedOnly": 0
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "Higher bid repairs unchanged0.002647 retest to378bps gross; broad weakness supports short.",
+              "nextStep": "Existing original18:50 pass observation; material economic change permits reassessment.",
+              "mechanism": "Failed recovery propagates broad exposure reduction.",
+              "objection": "Substantive completed low rejection and restored0.002716 contest persistent lower acceptance.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:PUMP@1794931803154:0.002751:0.002752"
+              ],
+              "instrumentId": "mainnet:perp:PUMP"
+            },
+            {
+              "stage": "investigated",
+              "support": "Multi-hour recovery failed through0.01237/0.01231 to0.01201.",
+              "nextStep": "Both-sided depth recovery then fresh economics review.",
+              "mechanism": "Hourly expansion failure propagates exposure reduction.",
+              "objection": "Complete365.70/400USD depth fails2500; latest low rejection also contests direction.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:DYM@1794931802626:0.01219:0.01222"
+              ],
+              "instrumentId": "mainnet:perp:DYM"
+            }
+          ],
+          "coverageReason": "Two admitted decision-sensitive names investigated. ARB unchanged catalyst dependency remains monitored; three due expired assessments closed. No unrelated scan.",
+          "relativeReason": "Cash preferred: PUMP is executable but rebound weakens short persistence despite repaired payoff; DYM has a confirmed execution blocker and contested direction. No owned holdings require rotation comparison.",
+          "preferredInstrumentId": null
+        }
+      }
+    },
+    {
+      "shiftId": "fa314ed6-1991-46cd-aa47-51dfcf076393",
+      "createdAtUTC": "2026-11-17T16:14:42.993Z",
+      "endedAtUTC": "2026-11-17T16:16:12.244Z",
+      "note": {
+        "id": 246739,
+        "shiftId": "fa314ed6-1991-46cd-aa47-51dfcf076393",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T16:16:12.235",
+        "data": {
+          "thesis": "ETH closed below 1785.3 but reclaimed it after substantial low rejection, contesting immediate shorts. EIGEN’s discount and rebound support recovery, but erased multi-hour rebuilding outweighs buying. Sampled liquidity meets mandate for both.",
+          "dissent": "Broad weakness could resume in ETH, while EIGEN’s rejection could precede immediate recovery. Both are credible; current persistence evidence narrowly favors cash.",
+          "summary": "Retain cash; no orders. Saved ETH reassessment and EIGEN recovery pass; recorded comparison.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:ETH@1794932111858:1786.7:1786.8",
+            "mainnet:perp:EIGEN@1794932114623:0.1269:0.127",
+            "opportunity-scan:16:1794932068085"
+          ],
+          "invalidation": "ETH: sustained 1832.1 restoration undermines short; original 18:05 UTC deadline preserved. EIGEN: loss of 0.1229 undermines recovery. Material supply/demand changes permit reassessment."
+        }
+      },
+      "comparison": {
+        "id": 246734,
+        "shiftId": "fa314ed6-1991-46cd-aa47-51dfcf076393",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T16:16:06.129",
+        "data": {
+          "at": "2026-11-17T16:16:06.128Z",
+          "mode": "live",
+          "review": {
+            "coverage": "limited_with_reason",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 2,
+            "screenedOnly": 0
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "Completed hourly close1784.5 below1785.3; broad decline.",
+              "nextStep": "Retain original18:05 observation; reassess material economic change.",
+              "mechanism": "Failed recovery propagation",
+              "objection": "90845ETH hour rejected1750.1 and live1786.7 reclaimed boundary; continuation persistence contested.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:ETH@1794932111858:1786.7:1786.8"
+              ],
+              "instrumentId": "mainnet:perp:ETH"
+            },
+            {
+              "stage": "investigated",
+              "support": "Low0.1229 rejected to0.1257; live0.1269/0.127 extends repair and improves recovery arithmetic.",
+              "nextStep": "Passed long observation through19:15; material economic change permits review.",
+              "mechanism": "Dislocation recovery",
+              "objection": "Multi-hour recovery erased below prior0.1276 base; negative funding and OI decline do not establish exhaustion.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:EIGEN@1794932114623:0.1269:0.127"
+              ],
+              "instrumentId": "mainnet:perp:EIGEN"
+            }
+          ],
+          "coverageReason": "Two-name admitted review slate; UNI monitor unchanged and not reinvestigated. Supplied179-perp scan reused.",
+          "relativeReason": "Cash wins narrowly over ETH continuation and EIGEN recovery: substantive low rejection contests the former, repeated recovery erasure contests the latter. Both sufficient sampled depth; independent economics decide. No holdings require rotation comparison.",
+          "preferredInstrumentId": null
+        }
+      }
+    },
+    {
+      "shiftId": "86cc3aaa-0a80-44e6-9df3-e8282158fe72",
+      "createdAtUTC": "2026-11-17T16:19:47.842Z",
+      "endedAtUTC": "2026-11-17T16:20:57.196Z",
+      "note": {
+        "id": 246835,
+        "shiftId": "86cc3aaa-0a80-44e6-9df3-e8282158fe72",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T16:20:57.186",
+        "data": {
+          "thesis": "XMR’s completed and live loss of 504.23 strengthens shorts. However, substantial rejection from 492.86 and reduced downside to unchanged 490.1 outweigh immediate continuation allocation. Sampled liquidity is sufficient.",
+          "dissent": "Broad weakness could overwhelm the rebound immediately. I favor cash because observed low rejection contests persistence despite the confirmed base failure.",
+          "summary": "Retain cash; no orders. Updated XMR assessment, closed expired BERA, and recorded comparison.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:XMR@1794932411599:499.68:499.76",
+            "opportunity-scan:16:1794932377719"
+          ],
+          "invalidation": "Sustained restoration above 518.28 weakens XMR short. Preserve original 17:10 UTC assessment endpoint; material supply/demand changes warrant reassessment."
+        }
+      },
+      "comparison": {
+        "id": 246831,
+        "shiftId": "86cc3aaa-0a80-44e6-9df3-e8282158fe72",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T16:20:51.294",
+        "data": {
+          "at": "2026-11-17T16:20:51.294Z",
+          "mode": "live",
+          "review": {
+            "coverage": "limited_with_reason",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 1,
+            "screenedOnly": 0
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "Completed close and live quote below504.23 resolve prior retained-base objection; broad weakness supports short.",
+              "nextStep": "Retain original17:10UTC pass observation; reassess on material attributable changed supply/demand and fresh economics.",
+              "mechanism": "Failed expansion may propagate exposure reduction.",
+              "objection": "Substantial492.86-to501.48 rejection contests persistence; fixed490.1 payoff shrank to191.72bps gross versus372.24bps sensitivity to unchanged518.28. Depth sufficient.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:XMR@1794932411599:499.68:499.76",
+                "opportunity-scan:16:1794932377719"
+              ],
+              "instrumentId": "mainnet:perp:XMR"
+            }
+          ],
+          "coverageReason": "One-name admitted review slate; ARB/ENA dependencies unchanged. BERA expired assessment closed; no unrelated discovery.",
+          "relativeReason": "Cash preferred over XMR short or recovery long: base failure supports short, but low rejection contests continuation while erased expansion opposes buying. ARB and ENA remain unchanged admitted monitors.",
+          "preferredInstrumentId": null
+        }
+      }
+    },
+    {
+      "shiftId": "35f1d9af-a97f-4a3b-a727-52972c77c06e",
+      "createdAtUTC": "2026-11-17T16:29:56.504Z",
+      "endedAtUTC": "2026-11-17T16:32:04.473Z",
+      "note": {
+        "id": 247086,
+        "shiftId": "35f1d9af-a97f-4a3b-a727-52972c77c06e",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T16:32:04.465",
+        "data": {
+          "thesis": "BTC’s discount improves recovery payoff, but live loss of 64,040 and unestablished collateral uptake oppose buying. ETHFI’s Revolut listing expands access, but repeated recovery surrender outweighs unmeasured customer demand. Sampled liquidity suffices for both.",
+          "dissent": "Substantive low rejection and utility expectations could support immediate recovery before uptake is measured. I favor cash because surrendered progress weakens persistence; unknown upside alone does not establish negative expectancy.",
+          "summary": "Retain cash; no orders. Recorded BTC/ETHFI passes and comparison; closed CASHCAT, BANANA and RUNE assessments.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:BTC@1794933023998:63859:63860",
+            "mainnet:perp:ETHFI@1794933022974:0.47713:0.47751",
+            "1ad90235-5662-4bb5-89be-9a94b5bbdb7b",
+            "4358fe7f-5b4f-481e-ac59-aaee2abe7627"
+          ],
+          "invalidation": "Material attributable uptake or committed demand warrants reassessment. BTC exclusion or an ETHFI listing correction defeats the respective catalyst premise."
+        }
+      },
+      "comparison": {
+        "id": 247081,
+        "shiftId": "35f1d9af-a97f-4a3b-a727-52972c77c06e",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T16:31:55.319",
+        "data": {
+          "at": "2026-11-17T16:31:55.318Z",
+          "mode": "live",
+          "review": {
+            "coverage": "limited_with_reason",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 2,
+            "screenedOnly": 0
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "Discount improves recovery arithmetic; substantial completed low rejection.",
+              "nextStep": "Unexpected attributable material BTC-specific uptake, committed demand or quantified avoided sales can change residual utility economics.",
+              "mechanism": "Collateral utility may reduce BTC sales needed to fund margin and reprice retention expectations.",
+              "objection": "Cash preferred despite improved discount. Completed64100 retained64040 after63320 rejection, but live63859/63860 and provisional63860 lose that boundary and part of the rebound. Prior64994/65131 recovery has been erased. Anchorage–Kalshi report permits existing BTC or stablecoin collateral; no material BTC uptake or avoided sales established. Improved recovery sensitivity is real, but recovered-base failure plus substitution outweigh allocating on residual utility expectations.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:BTC@1794933023998:63859:63860",
+                "1ad90235-5662-4bb5-89be-9a94b5bbdb7b"
+              ],
+              "instrumentId": "mainnet:perp:BTC"
+            },
+            {
+              "stage": "investigated",
+              "support": "New distribution channel and substantive low rejection; hourly BTC outperformance78bps.",
+              "nextStep": "Attributable unexpected material Revolut uptake or committed purchases changing remaining demand economics warrants reassessment.",
+              "mechanism": "Expanded Revolut trading access may generate incremental ETHFI demand and adoption repricing.",
+              "objection": "Cash preferred.10:45UTC listing relay resolves prior absence of a named access catalyst but is nearly6h old, with no primary confirmation or uptake. Completed0.46937 rejection to0.47717 supports recovery; live0.47713/0.47751 straddles that close and provisional0.47736 retains rebound. Yet morning recovery0.46999 to0.48223 and afternoon0.4843 progress have surrendered. Potential80million users is addressable reach, not purchases; recurrent recovery surrender outweighs assuming new listing demand will restore upper range.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:ETHFI@1794933022974:0.47713:0.47751",
+                "4358fe7f-5b4f-481e-ac59-aaee2abe7627"
+              ],
+              "instrumentId": "mainnet:perp:ETHFI"
+            }
+          ],
+          "coverageReason": "Two-name admitted slate investigated; ARB deferred per admission because no material new unlock or selling evidence. No unrelated discovery.",
+          "relativeReason": "Cash preferred. ETHFI offers a more direct access-demand channel; BTC offers improved fixed-reference recovery sensitivity. Neither outweighs observed surrendered recovery and unestablished incremental demand. Sufficient sampled liquidity removes an execution explanation for passing; these are independent economic judgments, with no price-only timing dependency.",
+          "preferredInstrumentId": null
+        }
+      }
+    },
+    {
+      "shiftId": "7f4b1549-252a-4773-acae-18b4a4e22fc7",
+      "createdAtUTC": "2026-11-17T16:35:00.858Z",
+      "endedAtUTC": "2026-11-17T16:36:32.975Z",
+      "note": {
+        "id": 247191,
+        "shiftId": "7f4b1549-252a-4773-acae-18b4a4e22fc7",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T16:36:32.966",
+        "data": {
+          "thesis": "FARTCOIN’s high-volume range breakdown resolves the prior range-churn objection. However, its substantial rebound from 0.08721 remains retained near the hourly close, narrowly favoring cash. Sampled liquidity is sufficient; funding modestly favors shorts.",
+          "dissent": "Broad selling could overwhelm the rebound immediately. I favor cash because substantial low rejection contests persistence; OI contraction establishes neither forced selling nor exhaustion.",
+          "summary": "Retain cash; no orders. Saved FARTCOIN pass and comparison; closed expired ASTER assessment.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:FARTCOIN@1794933327064:0.08936:0.08945",
+            "opportunity-scan:16:1794933307014"
+          ],
+          "invalidation": "Sustained restoration above 0.09247 weakens the short thesis. Material attributable continuing supply or demand contraction warrants reassessment."
+        }
+      },
+      "comparison": {
+        "id": 247187,
+        "shiftId": "7f4b1549-252a-4773-acae-18b4a4e22fc7",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T16:36:25.856",
+        "data": {
+          "at": "2026-11-17T16:36:25.855Z",
+          "mode": "live",
+          "review": {
+            "coverage": "limited_with_reason",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 1,
+            "screenedOnly": 0
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "Completed range loss on21.064million units resolves old churn objection; sufficient both-sided depth.",
+              "nextStep": "Observe pass; material attributable supply/demand change permits fresh assessment.",
+              "mechanism": "Range failure propagates broad exposure reduction.",
+              "objection": "Substantial246.53bps low rejection retained near completed close contests immediate persistence.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:FARTCOIN@1794933327064:0.08936:0.08945",
+                "opportunity-scan:16:1794933307014"
+              ],
+              "instrumentId": "mainnet:perp:FARTCOIN"
+            }
+          ],
+          "coverageReason": "Single admitted material-change candidate; JUP and UNI deferred unchanged by supplied triage. No unrelated discovery.",
+          "relativeReason": "Cash preferred over continuation short or recovery long: rejection contests selling while erased range contests buying. Funding credit is modest and does not resolve persistence.",
+          "preferredInstrumentId": null
+        }
+      }
+    },
+    {
+      "shiftId": "e3efc5a8-0f12-4937-9d3b-e9eb65b95445",
+      "createdAtUTC": "2026-11-17T16:40:03.154Z",
+      "endedAtUTC": "2026-11-17T16:41:10.799Z",
+      "note": {
+        "id": 247291,
+        "shiftId": "e3efc5a8-0f12-4937-9d3b-e9eb65b95445",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T16:41:10.788",
+        "data": {
+          "thesis": "PUMP’s lower entry improves recovery payoff, but the surrendered 0.002759 rebound opposes buying. Substantial rejection from 0.002647 remains retained, contesting shorts. Sampled liquidity is sufficient; the screening reversal does not meet the saved economic reopening test.",
+          "dissent": "Recovery could resume immediately from the retained low rejection. I favor cash because renewed repair surrendered after multi-hour expansion failure; this economic objection outweighs the improved entry price.",
+          "summary": "Retain cash; no orders. Updated PUMP pass and comparison; closed expired BCH assessment.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:PUMP@1794933630233:0.002717:0.002718",
+            "opportunity-scan:16:1794933615179"
+          ],
+          "invalidation": "Sustained restoration above 0.002856 weakens the short thesis; loss of 0.002647 undermines recovery. Preserve the original 18:50 UTC observation endpoint."
+        }
+      },
+      "comparison": {
+        "id": 247285,
+        "shiftId": "e3efc5a8-0f12-4937-9d3b-e9eb65b95445",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T16:41:04.39",
+        "data": {
+          "at": "2026-11-17T16:41:04.389Z",
+          "mode": "live",
+          "review": {
+            "coverage": "limited_with_reason",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 1,
+            "screenedOnly": 0
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "Completed0.002647 rejection retained above0.002716; lower ask improves recovery sensitivities.",
+              "nextStep": "Original18:50UTC observation retained; material attributable supply/demand can reverse weighting.",
+              "mechanism": "Retained low rejection may support recovery; failed expansion may propagate lower.",
+              "objection": "0.002759 repair surrendered; live below latest three hourly closes. Retained rejection independently contests short.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:PUMP@1794933630233:0.002717:0.002718",
+                "opportunity-scan:16:1794933615179"
+              ],
+              "instrumentId": "mainnet:perp:PUMP"
+            }
+          ],
+          "coverageReason": "One-name admitted slate. ARB/FET remain deferred under supplied triage because changed returns/setup labels do not resolve their prior economic objections. BCH expired assessment closed.",
+          "relativeReason": "Cash preferred to both PUMP directions: failed repair contests long persistence and retained low rejection contests short continuation. Sufficient measured liquidity; independent economic pass.",
+          "preferredInstrumentId": null
+        }
+      }
+    },
+    {
+      "shiftId": "f845daab-6b5f-4550-b1d6-f842ab9c8c67",
+      "createdAtUTC": "2026-11-17T16:45:08.172Z",
+      "endedAtUTC": "2026-11-17T16:46:35.213Z",
+      "note": {
+        "id": 247408,
+        "shiftId": "f845daab-6b5f-4550-b1d6-f842ab9c8c67",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T16:46:35.201",
+        "data": {
+          "thesis": "FIL’s cheaper entry improves recovery payoff, supported by substantial rejection of 0.57502. However, erased morning recovery and surrender of the 0.59396 rebound outweigh buying. Sampled liquidity is sufficient.",
+          "dissent": "Recovery could resume immediately from the retained low rejection. I favor cash because repeated recovery surrender contests persistence; that same rejection also opposes chasing a short.",
+          "summary": "Retain cash; no orders. Saved FIL pass and candidate comparison; outcome tracking confirmed.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:FIL@1794933931895:0.58588:0.58636",
+            "opportunity-scan:16:1794933863300"
+          ],
+          "invalidation": "Loss of 0.57502 undermines recovery. Material attributable FIL demand or supply changes warrant fresh assessment. Old recovery thesis failed below 0.59941; its deadline remains expired."
+        }
+      },
+      "comparison": {
+        "id": 247405,
+        "shiftId": "f845daab-6b5f-4550-b1d6-f842ab9c8c67",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T16:46:28.544",
+        "data": {
+          "at": "2026-11-17T16:46:28.543Z",
+          "mode": "live",
+          "review": {
+            "coverage": "limited_with_reason",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 1,
+            "screenedOnly": 2
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "Cheaper ask offers222.56bps gross to old0.59941; substantial completed low rejection retained.",
+              "nextStep": "Closed assessment; three-hour outcome observation. Material attributable supply/demand can reverse weighting.",
+              "mechanism": "Dislocation exhaustion may permit range repair.",
+              "objection": "Morning repair erased and provisional0.59396 rebound surrendered. Short also contested by low rejection.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:FIL@1794933931895:0.58588:0.58636"
+              ],
+              "instrumentId": "mainnet:perp:FIL"
+            },
+            {
+              "stage": "screen_only",
+              "support": "Supplied monitor retains potential selling dependency.",
+              "nextStep": "Retain existing monitor; no repeat investigation.",
+              "mechanism": "Renewed selling could propagate reduction.",
+              "objection": "No new distinct supply evidence; prior recovery zone still retained in supplied observation.",
+              "disposition": "defer",
+              "evidenceIds": [
+                "opportunity-scan:16:1794933863300"
+              ],
+              "instrumentId": "mainnet:perp:UNI"
+            },
+            {
+              "stage": "screen_only",
+              "support": "Unchanged platform adoption catalyst.",
+              "nextStep": "Retain existing monitor for token demand or material payoff change.",
+              "mechanism": "Lending adoption might create token value.",
+              "objection": "No new link to JUP demand; supplied quote above prior review.",
+              "disposition": "defer",
+              "evidenceIds": [
+                "opportunity-scan:16:1794933863300"
+              ],
+              "instrumentId": "mainnet:perp:JUP"
+            }
+          ],
+          "coverageReason": "Admission nominated FIL alone for substantive review; UNI/JUP monitor-only. No additional discovery.",
+          "relativeReason": "Cash preferred: FIL discount repairs upside arithmetic but repeated recovery surrender outweighs it. UNI/JUP unchanged and deferred. Flat book requires no holding comparison.",
+          "preferredInstrumentId": null
+        }
+      }
+    },
+    {
+      "shiftId": "3ddec657-9959-4d2e-82c8-dad730f67d2a",
+      "createdAtUTC": "2026-11-17T16:50:09.375Z",
+      "endedAtUTC": "2026-11-17T16:51:06.733Z",
+      "note": {
+        "id": 247501,
+        "shiftId": "3ddec657-9959-4d2e-82c8-dad730f67d2a",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T16:51:06.723",
+        "data": {
+          "thesis": "ETH’s renewed loss of 1785.3 strengthens shorts, but substantial retained rejection from 1750.1 contests continuation. Failed recovery also opposes buying. Depth is sufficient; funding does not change the judgment.",
+          "dissent": "Selling could overwhelm the rebound immediately. I favor cash because retained rejection contests persistence and low-retest payoff has compressed. The remaining original window also cannot accommodate a two-hour entry.",
+          "summary": "Retain cash; no orders. Updated ETH pass and recorded comparison.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:ETH@1794934233126:1778.9:1779",
+            "opportunity-scan:16:1794934175389"
+          ],
+          "invalidation": "Sustained 1832.1 restoration undermines the short thesis. Material supply/demand changes warrant reassessment; preserve the original 18:05 UTC endpoint."
+        }
+      },
+      "comparison": {
+        "id": 247498,
+        "shiftId": "3ddec657-9959-4d2e-82c8-dad730f67d2a",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T16:51:00.873",
+        "data": {
+          "at": "2026-11-17T16:51:00.872Z",
+          "mode": "live",
+          "review": {
+            "coverage": "limited_with_reason",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 1,
+            "screenedOnly": 0
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "Live loss1785.3 strengthens short; substantive1750.1 rejection supports competing recovery.",
+              "nextStep": "Retain original18:05 pass observation; material supply/demand change warrants fresh assessment.",
+              "mechanism": "Failed recovery continuation versus low-rejection recovery.",
+              "objection": "Retained rejection contests shorts; failed repair contests longs. Original endpoint leaves under2h.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:ETH@1794934233126:1778.9:1779",
+                "opportunity-scan:16:1794934175389"
+              ],
+              "instrumentId": "mainnet:perp:ETH"
+            }
+          ],
+          "coverageReason": "One-name admitted review; ARB and FOGO unchanged dependencies explicitly deferred. No unrelated discovery.",
+          "relativeReason": "Cash preferred over both ETH expressions: boundary loss strengthens continuation but does not erase substantial rejection; improved long entry does not outweigh recovery surrender. No execution blocker.",
+          "preferredInstrumentId": null
+        }
+      }
+    },
+    {
+      "shiftId": "f7d87475-1f98-4814-9e56-d7311697e1ad",
+      "createdAtUTC": "2026-11-17T16:55:10.385Z",
+      "endedAtUTC": "2026-11-17T16:56:28.761Z",
+      "note": {
+        "id": 247610,
+        "shiftId": "f7d87475-1f98-4814-9e56-d7311697e1ad",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T16:56:28.423",
+        "data": {
+          "thesis": "LIT’s weakness during broad recovery and live loss of 2.856 strengthen shorts, erasing the prior low-rejection objection. Liquidity is sufficient; funding cost is modest. The original 18:55 UTC endpoint cannot accommodate the minimum two-hour hold.",
+          "dissent": "Continuation may begin immediately, and relative weakness supports it. That stronger case does not justify extending the original horizon to permit entry.",
+          "summary": "Retain cash; no orders. Updated LIT pass, closed expired PURR assessment and recorded comparison.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:LIT@1794934540263:2.8524:2.8533",
+            "opportunity-scan:16:1794934485907"
+          ],
+          "invalidation": "Sustained restoration above 2.9336 undermines the short thesis. Preserve the original deadline; distinct material economic evidence warrants fresh assessment."
+        }
+      },
+      "comparison": {
+        "id": 247607,
+        "shiftId": "f7d87475-1f98-4814-9e56-d7311697e1ad",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T16:56:22.299",
+        "data": {
+          "at": "2026-11-17T16:56:22.298Z",
+          "mode": "live",
+          "review": {
+            "coverage": "limited_with_reason",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 1,
+            "screenedOnly": 2
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "Live loss2.856 erases prior completed low rejection; weakness diverges from155/179 rebound.",
+              "nextStep": "Retain existing18:55 observation; distinct material economic change requires fresh assessment.",
+              "mechanism": "Relative weakness after failed recovery may propagate selling.",
+              "objection": "Original18:55 endpoint cannot accommodate minimum2h hold; remaining reward requires further extension. Adequate liquidity and modest funding do not resolve horizon.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:LIT@1794934540263:2.8524:2.8533",
+                "opportunity-scan:16:1794934485907"
+              ],
+              "instrumentId": "mainnet:perp:LIT"
+            },
+            {
+              "stage": "screen_only",
+              "support": "Supplied slate retains monitoring.",
+              "nextStep": "Existing monitoring; no fresh investigation.",
+              "mechanism": "Previously considered failed recovery short.",
+              "objection": "Short setup disappeared; no new supply evidence or repaired downside economics.",
+              "disposition": "defer",
+              "evidenceIds": [
+                "opportunity-scan:16:1794934485907"
+              ],
+              "instrumentId": "mainnet:perp:UNI"
+            },
+            {
+              "stage": "screen_only",
+              "support": "Supplied slate notes changed4h return.",
+              "nextStep": "Existing monitoring for material liquidity or economic improvement.",
+              "mechanism": "Recovery expansion.",
+              "objection": "Return change does not resolve durability; current liquidity unknown, old shortfall not current proof.",
+              "disposition": "defer",
+              "evidenceIds": [
+                "opportunity-scan:16:1794934485907"
+              ],
+              "instrumentId": "mainnet:perp:GALA"
+            }
+          ],
+          "coverageReason": "Admitted one-name investigation; UNI/GALA monitor-only. Closed expired PURR assessment. Verified-flat supplied; no holding comparison required.",
+          "relativeReason": "Cash: LIT short support strengthened but original horizon no longer admits entry; UNI/GALA lack decision-sensitive new evidence.",
+          "preferredInstrumentId": null
+        }
+      }
+    },
+    {
+      "shiftId": "35539d16-b454-43f8-bc40-d0e81e138cc5",
+      "createdAtUTC": "2026-11-17T17:00:14.856Z",
+      "endedAtUTC": "2026-11-17T17:01:36.91Z",
+      "note": {
+        "id": 247732,
+        "shiftId": "35539d16-b454-43f8-bc40-d0e81e138cc5",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T17:01:36.899",
+        "data": {
+          "thesis": "ZEC’s completed repair failure and relative weakness strengthen shorts. However, retained rejection from 914.67 contests continuation; failed upper recovery also opposes buying. Sampled liquidity is sufficient and funding modest.",
+          "dissent": "Selling may continue immediately. I favor cash because retained lower recovery still contests persistence, while further extension requires stronger economic support.",
+          "summary": "Retain cash; no orders. Updated ZEC pass, recorded comparison and closed three expired assessments.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:ZEC@1794934842144:923.88:923.99",
+            "opportunity-scan:16:1794934799731"
+          ],
+          "invalidation": "Loss of 908.23 undermines recovery; sustained restoration above 949 contests the short case. Preserve the original 19:05 UTC endpoint."
+        }
+      },
+      "comparison": {
+        "id": 247728,
+        "shiftId": "35539d16-b454-43f8-bc40-d0e81e138cc5",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T17:01:30.996",
+        "data": {
+          "at": "2026-11-17T17:01:30.995Z",
+          "mode": "live",
+          "review": {
+            "coverage": "limited_with_reason",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 1,
+            "screenedOnly": 0
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "Completed repair surrender and relative weakness strengthen short; discount improves long recovery payoff.",
+              "nextStep": "Preserve19:05UTC observation; material supply/demand change permits fresh assessment.",
+              "mechanism": "Failed repair versus retained overnight recovery.",
+              "objection": "Retained914.67 rejection contests short; failed947.98 repair contests long. Liquidity sufficient.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:ZEC@1794934842144:923.88:923.99",
+                "opportunity-scan:16:1794934799731"
+              ],
+              "instrumentId": "mainnet:perp:ZEC"
+            }
+          ],
+          "coverageReason": "Only ZEC admitted for investigation. ARB and GAS remain unchanged monitor dependencies; no unrelated discovery added. Three expired assessments closed.",
+          "relativeReason": "Cash preferred over both ZEC expressions: substantive repair failure opposes buying, retained lower recovery contests continued short extension. ARB/GAS supply-transmission and failed-recovery dependencies unchanged.",
+          "preferredInstrumentId": null
+        }
+      }
+    },
+    {
+      "shiftId": "f6a68979-6961-451c-915f-97830d9f8b72",
+      "createdAtUTC": "2026-11-17T17:05:19.423Z",
+      "endedAtUTC": "2026-11-17T17:06:32.111Z",
+      "note": {
+        "id": 247832,
+        "shiftId": "f6a68979-6961-451c-915f-97830d9f8b72",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T17:06:32.099",
+        "data": {
+          "thesis": "XMR’s completed stabilization and live recovery above two recent closes strengthen buying. However, failed multi-hour expansion and price below 504.23 contest recovery persistence. The saved reopening test remains unmet; the original 17:10 UTC endpoint also cannot fit the minimum two-hour hold. Sampled depth is sufficient.",
+          "dissent": "Recovery may begin immediately. Stabilization improves its case, but I favor cash given surrendered upper progress and the remaining original window.",
+          "summary": "Retain cash; no orders. Updated XMR pass and recorded candidate comparison.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:XMR@1794935146375:502.04:502.47",
+            "opportunity-scan:16:1794935109122"
+          ],
+          "invalidation": "Sustained restoration above 518.28 contests the short thesis; loss of 492.86 contests recovery. Preserve the original deadline."
+        }
+      },
+      "comparison": {
+        "id": 247827,
+        "shiftId": "f6a68979-6961-451c-915f-97830d9f8b72",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T17:06:24.898",
+        "data": {
+          "at": "2026-11-17T17:06:24.897Z",
+          "mode": "live",
+          "review": {
+            "coverage": "limited_with_reason",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 1,
+            "screenedOnly": 2
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "Completed stabilization and live502.04/47 above501.36/501.48 strengthen recovery; relativeBTC+96bps.",
+              "nextStep": "Original pass observation stands; distinct material economic change required for fresh assessment.",
+              "mechanism": "Retained low rejection may repair failed expansion.",
+              "objection": "Below504.23 failed base after multi-hour expansion surrender. Original17:10 endpoint cannot fit2h minimum hold.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:XMR@1794935146375:502.04:502.47",
+                "opportunity-scan:16:1794935109122"
+              ],
+              "instrumentId": "mainnet:perp:XMR"
+            },
+            {
+              "stage": "screen_only",
+              "support": "Supplied triage notes weaker rolling returns.",
+              "nextStep": "Retain existing condition; no fresh investigation.",
+              "mechanism": "Failed recovery could propagate selling.",
+              "objection": "No admitted material supply evidence resolving repeated recovery objection.",
+              "disposition": "defer",
+              "evidenceIds": [
+                "opportunity-scan:16:1794935109122"
+              ],
+              "instrumentId": "mainnet:perp:UNI"
+            },
+            {
+              "stage": "screen_only",
+              "support": "Supplied triage notes return reversal.",
+              "nextStep": "Retain existing depth and economic conditions.",
+              "mechanism": "Changed returns could indicate repricing.",
+              "objection": "No changed depth or differentiated mechanism established.",
+              "disposition": "defer",
+              "evidenceIds": [
+                "opportunity-scan:16:1794935109122"
+              ],
+              "instrumentId": "mainnet:perp:GMT"
+            }
+          ],
+          "coverageReason": "One-name admitted review; UNI/GMT monitor-only per supplied admission. No unrelated discovery or repeat holdings review; supplied portfolio flat.",
+          "relativeReason": "Cash preferred. XMR stabilization improves long case but surrendered upper expansion contests persistence; short contested by retained rejection. Original window independently prevents entry. UNI/GMT lack admitted changes warranting reopening.",
+          "preferredInstrumentId": null
+        }
+      }
+    },
+    {
+      "shiftId": "757c5be3-dde3-4faa-b64f-8a43ab99c250",
+      "createdAtUTC": "2026-11-17T17:10:22.999Z",
+      "endedAtUTC": "2026-11-17T17:11:47.533Z",
+      "note": {
+        "id": 247976,
+        "shiftId": "757c5be3-dde3-4faa-b64f-8a43ab99c250",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T17:11:47.522",
+        "data": {
+          "thesis": "GMX’s cheaper entry improves recovery payoff, and its completed hourly rebound supports buying. However, failed intervening recovery outweighs assuming restoration to 7.49–7.502. Sampled depth is sufficient; the pass is economic.",
+          "dissent": "Recovery may continue immediately. The discount and rebound are meaningful support, but I give greater weight to erased multi-hour rebuilding; uncertain upside does not imply negative expectancy.",
+          "summary": "Retain cash; no orders. Saved GMX pass and outcome observation; closed expired AVNT and XMR assessments.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:GMX@1794935453496:7.2551:7.2644",
+            "opportunity-scan:16:1794935418796"
+          ],
+          "invalidation": "Loss of 7.1113 undermines fresh recovery. Material demand evidence or substantive retained rebuilding could reverse the cash preference."
+        }
+      },
+      "comparison": {
+        "id": 247972,
+        "shiftId": "757c5be3-dde3-4faa-b64f-8a43ab99c250",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T17:11:40.501",
+        "data": {
+          "at": "2026-11-17T17:11:40.500Z",
+          "mode": "live",
+          "review": {
+            "coverage": "limited_with_reason",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 1,
+            "screenedOnly": 2
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "Completed rebound and discount improve recovery economics.",
+              "nextStep": "Passed recovery outcome observation through20:10UTC; fresh material economic evidence may reopen.",
+              "mechanism": "Low-rejection recovery after broad dislocation",
+              "objection": "Intervening multi-hour recovery erased; old upper range is not an established destination.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:GMX@1794935453496:7.2551:7.2644"
+              ],
+              "instrumentId": "mainnet:perp:GMX"
+            },
+            {
+              "stage": "screen_only",
+              "support": "Known unlock can affect supply.",
+              "nextStep": "Existing material-event dependency retained.",
+              "mechanism": "Unlock supply transmission",
+              "objection": "No changed unlock facts or recipient sales supplied.",
+              "disposition": "defer",
+              "evidenceIds": [
+                "opportunity-scan:16:1794935418796"
+              ],
+              "instrumentId": "mainnet:perp:ARB"
+            },
+            {
+              "stage": "screen_only",
+              "support": "Higher price may improve short payoff.",
+              "nextStep": "Distinct material thesis evidence required; no renewal.",
+              "mechanism": "Failed recovery propagation",
+              "objection": "Original18:55 endpoint cannot fit2h minimum hold.",
+              "disposition": "defer",
+              "evidenceIds": [
+                "opportunity-scan:16:1794935418796"
+              ],
+              "instrumentId": "mainnet:perp:LIT"
+            }
+          ],
+          "coverageReason": "One admitted decision-sensitive candidate deepened; ARB and LIT remain monitor-only under supplied triage. No slate refill.",
+          "relativeReason": "Cash preferred to GMX failed-repair recovery; ARB lacks changed supply transmission and LIT original window cannot fit minimum hold.",
+          "preferredInstrumentId": null
+        }
+      }
+    },
+    {
+      "shiftId": "c45c39e0-68ec-4860-9ab2-92713563fa6d",
+      "createdAtUTC": "2026-11-17T17:15:28.575Z",
+      "endedAtUTC": "2026-11-17T17:16:57.794Z",
+      "note": {
+        "id": 248092,
+        "shiftId": "c45c39e0-68ec-4860-9ab2-92713563fa6d",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T17:16:57.771",
+        "data": {
+          "thesis": "BTC’s substantial recovery failure supports shorts, but retained low rejection and a live quote above the latest hourly close outweigh continuation extrapolation. GOAT’s rebound supports resilience, but measured bid/ask depth of $187/$936 fails the $2,500 minimum.",
+          "dissent": "BTC selling may resume immediately and GOAT may recover. These possibilities remain credible; BTC’s competing recovery evidence and GOAT’s execution blocker decide cash today.",
+          "summary": "Retain cash; no orders. Recorded BTC/GOAT passes and comparison; closed GMX’s completed assessment.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:BTC@1794935752832:63897:63898",
+            "mainnet:perp:GOAT@1794935753369:0.010761:0.010789",
+            "opportunity-scan:16:1794935728144"
+          ],
+          "invalidation": "BTC restoration above 64,463 contests the short thesis; material continuing supply could reverse the cash preference. GOAT loss of 0.010606 undermines recovery; both-sided depth recovery triggers fresh economic review."
+        }
+      },
+      "comparison": {
+        "id": 248088,
+        "shiftId": "c45c39e0-68ec-4860-9ab2-92713563fa6d",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T17:16:49.648",
+        "data": {
+          "at": "2026-11-17T17:16:49.647Z",
+          "mode": "live",
+          "review": {
+            "coverage": "limited_with_reason",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 2,
+            "screenedOnly": 0
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "Substantial completed hourly decline and broad weakness.",
+              "nextStep": "Material continuing supply/demand change warrants fresh assessment.",
+              "mechanism": "Failed recovery propagates broad exposure reduction.",
+              "objection": "Retained63320/63440 rejection and live above63728 contest persistence.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:BTC@1794935752832:63897:63898"
+              ],
+              "instrumentId": "mainnet:perp:BTC"
+            },
+            {
+              "stage": "investigated",
+              "support": "Live above latest two hourly closes.",
+              "nextStep": "Both-sided depth recovery then fresh economics review.",
+              "mechanism": "Relative recovery after broad dislocation.",
+              "objection": "Complete depth187/936USD fails2500 both sides; upper expansion surrendered.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:GOAT@1794935753369:0.010761:0.010789"
+              ],
+              "instrumentId": "mainnet:perp:GOAT"
+            }
+          ],
+          "coverageReason": "Investigated admitted BTC and GOAT only; UNI monitor unchanged. GMX assessment closed without market reread.",
+          "relativeReason": "Cash preferred: BTC economically contested by retained low rejection; GOAT fails measured depth and resilience does not establish independent demand.",
+          "preferredInstrumentId": null
+        }
+      }
+    },
+    {
+      "shiftId": "4a205c94-e172-4a27-b630-cf814288d770",
+      "createdAtUTC": "2026-11-17T17:20:28.618Z",
+      "endedAtUTC": "2026-11-17T17:21:58.743Z",
+      "note": {
+        "id": 248221,
+        "shiftId": "4a205c94-e172-4a27-b630-cf814288d770",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T17:21:58.734",
+        "data": {
+          "thesis": "ETC’s cheaper entry and live reclaim above 5.8219 improve recovery payoff. However, two completed hours erased midday rebuilding, outweighing the latest rebound. Depth is sufficient; the pass is economic. The saved 5.8796 repair test is currently unmet.",
+          "dissent": "Recovery could continue immediately. The discount and reclaim matter, but repeated recovery surrender carries greater weight; uncertain upside does not establish negative expectancy.",
+          "summary": "Retain cash; no orders. Recorded ETC pass and outcome observation; closed expired HYPE assessment.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:ETC@1794936055244:5.8495:5.8562",
+            "opportunity-scan:16:1794935978485"
+          ],
+          "invalidation": "Loss of 5.7523 undermines recovery. Substantive retained rebuilding or attributable new demand could reverse the cash preference."
+        }
+      },
+      "comparison": {
+        "id": 248218,
+        "shiftId": "4a205c94-e172-4a27-b630-cf814288d770",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T17:21:52.237",
+        "data": {
+          "at": "2026-11-17T17:21:52.236Z",
+          "mode": "live",
+          "review": {
+            "coverage": "limited_with_reason",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 1,
+            "screenedOnly": 2
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "Cheaper ask5.8562 and live reclaim above5.8219/latest two closes improve recovery case.",
+              "nextStep": "Closed fresh pass; observe outcome through20:20UTC. Material retained rebuilding or attributable demand permits fresh assessment.",
+              "mechanism": "Low-rejection recovery after broad exposure reduction",
+              "objection": "Two completed hours erased midday rebuilding; meaningful reclaim does not outweigh this persistence objection.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:ETC@1794936055244:5.8495:5.8562",
+                "opportunity-scan:16:1794935978485"
+              ],
+              "instrumentId": "mainnet:perp:ETC"
+            },
+            {
+              "stage": "screen_only",
+              "support": "Supplied higher price may improve short payoff.",
+              "nextStep": "Retain existing observation; no renewal.",
+              "mechanism": "Failed recovery propagation",
+              "objection": "Original18:55 endpoint cannot accommodate minimum2h hold; no distinct material thesis admitted.",
+              "disposition": "defer",
+              "evidenceIds": [
+                "opportunity-scan:16:1794935978485"
+              ],
+              "instrumentId": "mainnet:perp:LIT"
+            },
+            {
+              "stage": "screen_only",
+              "support": "Known unlock supplies possible channel.",
+              "nextStep": "Await material revision or selling evidence under existing conditions.",
+              "mechanism": "Unlock supply repricing",
+              "objection": "No revised event or attributable recipient selling; supplied assessment unchanged.",
+              "disposition": "defer",
+              "evidenceIds": [
+                "opportunity-scan:16:1794935978485"
+              ],
+              "instrumentId": "mainnet:perp:ARB"
+            }
+          ],
+          "coverageReason": "Admission singled out ETC; other two names explicitly monitor-only. No additional discovery needed.",
+          "relativeReason": "Cash preferred to ETC's contested recovery persistence; LIT and ARB unchanged deferred conditions. Flat book requires no holding comparison.",
+          "preferredInstrumentId": null
+        }
+      }
+    },
+    {
+      "shiftId": "fc19a156-b9d8-443f-83bb-1e666eb02649",
+      "createdAtUTC": "2026-11-17T17:25:31.045Z",
+      "endedAtUTC": "2026-11-17T17:27:00.457Z",
+      "note": {
+        "id": 248335,
+        "shiftId": "fc19a156-b9d8-443f-83bb-1e666eb02649",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T17:27:00.448",
+        "data": {
+          "thesis": "GRAM’s completed breakout and relative strength support continuation. However, the preceding expansion fully reversed and the latest advance surrendered roughly 2%, narrowly favoring cash. Liquidity is sufficient; the pass is economic.",
+          "dissent": "The retreat may be ordinary clearing before immediate continuation. Strong breakout retention matters, but rapid reversal evidence carries greater weight at this entry; uncertain upside does not imply negative expectancy.",
+          "summary": "Retain cash; no orders. Saved GRAM pass and outcome observation; recorded candidate comparison.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:GRAM@1794936355515:1.0723:1.0727",
+            "opportunity-scan:16:1794936290914"
+          ],
+          "invalidation": "Loss of 1.0212 undermines expansion. Material retained rebuilding or attributable unexpected demand could reverse the cash preference."
+        }
+      },
+      "comparison": {
+        "id": 248330,
+        "shiftId": "fc19a156-b9d8-443f-83bb-1e666eb02649",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T17:26:53.131",
+        "data": {
+          "at": "2026-11-17T17:26:53.131Z",
+          "mode": "live",
+          "review": {
+            "coverage": "limited_with_reason",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 1,
+            "screenedOnly": 2
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "Completed4.3% advance and live quote above latest three closes despite broad weakness; sufficient depth.",
+              "nextStep": "Closed pass with three-hour outcome observation; material changed demand or retention economics warrants fresh assessment.",
+              "mechanism": "Relative-strength range escape may propagate asset-specific repricing.",
+              "objection": "Prior expansion fully reversed and current provisional advance surrendered about2%; persistence at current entry contested.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:GRAM@1794936355515:1.0723:1.0727"
+              ],
+              "instrumentId": "mainnet:perp:GRAM"
+            },
+            {
+              "stage": "screen_only",
+              "support": "Supplied scan locates price within retained recovery and failed upper repair.",
+              "nextStep": "Retain existing conditions; no duplicate investigation.",
+              "mechanism": "Failed repair versus retained lower recovery.",
+              "objection": "No admitted material change resolves previous two-sided assessment.",
+              "disposition": "defer",
+              "evidenceIds": [
+                "opportunity-scan:16:1794936290914"
+              ],
+              "instrumentId": "mainnet:perp:ZEC"
+            },
+            {
+              "stage": "screen_only",
+              "support": "Supplied scan retains recovered5.2258–5.2278 area.",
+              "nextStep": "Retain existing material-change conditions.",
+              "mechanism": "Supply propagation versus recovered range.",
+              "objection": "Label disappearance and weaker returns add no distinct supply evidence.",
+              "disposition": "defer",
+              "evidenceIds": [
+                "opportunity-scan:16:1794936290914"
+              ],
+              "instrumentId": "mainnet:perp:UNI"
+            }
+          ],
+          "coverageReason": "Admission nominated only GRAM for investigation; ZEC and UNI explicitly monitor. Reused supplied179-perp scan and flat portfolio; no slate refill.",
+          "relativeReason": "Cash preferred narrowly to GRAM reversal exposure. GRAM strongest new distinct idea; short fade opposed by actual completed escape. ZEC/UNI unchanged and not reinvestigated.",
+          "preferredInstrumentId": null
+        }
+      }
+    },
+    {
+      "shiftId": "b5e692ab-107a-426d-949e-e26f7afc9325",
+      "createdAtUTC": "2026-11-17T17:30:36.121Z",
+      "endedAtUTC": "2026-11-17T17:31:43.979Z",
+      "note": {
+        "id": 248437,
+        "shiftId": "b5e692ab-107a-426d-949e-e26f7afc9325",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T17:31:43.969",
+        "data": {
+          "thesis": "GRASS’s two completed hourly declines support a short, but higher lows and executable recovery above the latest close narrowly favor cash. Liquidity is sufficient; the pass is economic. ARB and LIT monitors remain unchanged.",
+          "dissent": "Weakness may continue immediately. I give retained lower-range recovery greater weight than extrapolating persistent selling; uncertain extension does not establish negative expectancy.",
+          "summary": "Retain cash; no orders. Saved GRASS pass, outcome observation and candidate comparison.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:GRASS@1794936658296:0.39201:0.3924",
+            "opportunity-scan:16:1794936600993"
+          ],
+          "invalidation": "Sustained 0.40084 restoration contests the short thesis; loss of 0.38653 contests recovery. Material rebuilding or attributable supply/demand changes warrant reassessment."
+        }
+      },
+      "comparison": {
+        "id": 248432,
+        "shiftId": "b5e692ab-107a-426d-949e-e26f7afc9325",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T17:31:38.015",
+        "data": {
+          "at": "2026-11-17T17:31:38.015Z",
+          "mode": "live",
+          "review": {
+            "coverage": "limited_with_reason",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 1,
+            "screenedOnly": 0
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "Two completed declines and hourly BTC lag support short.",
+              "nextStep": "Closed pass assessment; outcome observation through20:30UTC.",
+              "mechanism": "Failed multi-hour recovery may propagate broad exposure reduction.",
+              "objection": "Higher hourly lows and live repair contest persistence; recovery long opposed by erased upper progress.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:GRASS@1794936658296:0.39201:0.3924",
+                "opportunity-scan:16:1794936600993"
+              ],
+              "instrumentId": "mainnet:perp:GRASS"
+            }
+          ],
+          "coverageReason": "Admission supplied only GRASS for new investigation; ARB/LIT explicitly unchanged monitors. No additional discovery needed.",
+          "relativeReason": "Cash narrowly preferred over either GRASS direction; sufficient liquidity does not resolve contested persistence. ARB and LIT have no material admitted change and retain existing monitors.",
+          "preferredInstrumentId": null
+        }
+      }
+    },
+    {
+      "shiftId": "1175a57e-d5cb-4e1e-99a2-ca09b26a1b46",
+      "createdAtUTC": "2026-11-17T17:45:41.446Z",
+      "endedAtUTC": "2026-11-17T17:47:18.615Z",
+      "note": {
+        "id": 248722,
+        "shiftId": "1175a57e-d5cb-4e1e-99a2-ca09b26a1b46",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T17:47:18.605",
+        "data": {
+          "thesis": "HBAR’s completed recovery failure and live weakness support shorts, but retained lower-range rebounds and compressed retest payoff narrowly favor cash. Liquidity is sufficient; the pass is economic. ZEC and UNI conditions remain unchanged.",
+          "dissent": "Selling may continue immediately beyond observed lows. I give demonstrated lower-range rebounds greater weight than extrapolated persistent supply; uncertain extension does not establish negative expectancy.",
+          "summary": "Retain cash; no orders. Saved HBAR pass, outcome observation and candidate comparison.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:HBAR@1794937568348:0.056355:0.056371",
+            "opportunity-scan:16:1794937532381",
+            "515060a3-b1a1-4c69-bec1-6a3de6dd14ed"
+          ],
+          "invalidation": "Sustained restoration above 0.057234 contests the short thesis. Material retained rebuilding or attributable supply/demand changes warrant reassessment."
+        }
+      },
+      "comparison": {
+        "id": 248719,
+        "shiftId": "1175a57e-d5cb-4e1e-99a2-ca09b26a1b46",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T17:47:12.77",
+        "data": {
+          "at": "2026-11-17T17:47:12.770Z",
+          "mode": "live",
+          "review": {
+            "coverage": "limited_with_reason",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 1,
+            "screenedOnly": 2
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "Completed recovery erasure, failed hourly repair and live below latest three closes.",
+              "nextStep": "Saved three-hour pass observation; reassess on material economic change.",
+              "mechanism": "Failed recovery may propagate broad reduction.",
+              "objection": "Retained rebounds above0.056032 contest persistence; low retest57.31bps gross versus155.98bps repair exposure.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:HBAR@1794937568348:0.056355:0.056371",
+                "515060a3-b1a1-4c69-bec1-6a3de6dd14ed"
+              ],
+              "instrumentId": "mainnet:perp:HBAR"
+            },
+            {
+              "stage": "screen_only",
+              "support": "Scan side flipped long.",
+              "nextStep": "Retain19:05UTC observation.",
+              "mechanism": "Existing recovery versus failed repair.",
+              "objection": "No material change between retained support and failed repair; existing assessment retained.",
+              "disposition": "defer",
+              "evidenceIds": [
+                "opportunity-scan:16:1794937532381"
+              ],
+              "instrumentId": "mainnet:perp:ZEC"
+            },
+            {
+              "stage": "screen_only",
+              "support": "Rolling weakness.",
+              "nextStep": "Retain existing material-change condition.",
+              "mechanism": "Existing recovery versus supply propagation.",
+              "objection": "No fresh specific supply evidence or failed recovery established by admission.",
+              "disposition": "defer",
+              "evidenceIds": [
+                "opportunity-scan:16:1794937532381"
+              ],
+              "instrumentId": "mainnet:perp:UNI"
+            }
+          ],
+          "coverageReason": "Admission supplies one fresh decision-sensitive candidate; unchanged monitors do not justify expanded discovery.",
+          "relativeReason": "Cash preferred to investigated HBAR; ZEC/UNI unchanged and not reinvestigated. HBAR liquidity is sufficient; economic rebound exposure decides pass.",
+          "preferredInstrumentId": null
+        }
+      }
+    },
+    {
+      "shiftId": "42b83838-0cd3-481b-aaee-a577cf386b8d",
+      "createdAtUTC": "2026-11-17T17:50:41.86Z",
+      "endedAtUTC": "2026-11-17T17:52:05.707Z",
+      "note": {
+        "id": 248837,
+        "shiftId": "42b83838-0cd3-481b-aaee-a577cf386b8d",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T17:52:05.698",
+        "data": {
+          "thesis": "HYPE’s substantial rebound recovered two hourly closes, but two heavily traded declines broke the old 68.256 base. Remaining below 69.525 favors cash despite improved recovery payoff. Depth is sufficient; the pass is economic.",
+          "dissent": "Recovery may continue immediately. I weight completed base failure over provisional repair; uncertain upside does not establish negative expectancy.",
+          "summary": "Retain cash; no orders. Saved HYPE pass and outcome observation, recorded comparison, and closed completed HBAR assessment.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:HYPE@1794937864872:68.788:68.799",
+            "opportunity-scan:16:1794937842835"
+          ],
+          "invalidation": "Loss of 67.2 undermines rebound recovery. Sustained rebuilding above 69.525 or material changed supply/demand warrants fresh assessment. Original assessment expired at 17:20 UTC."
+        }
+      },
+      "comparison": {
+        "id": 248832,
+        "shiftId": "42b83838-0cd3-481b-aaee-a577cf386b8d",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T17:52:00.624",
+        "data": {
+          "at": "2026-11-17T17:52:00.623Z",
+          "mode": "live",
+          "review": {
+            "coverage": "limited_with_reason",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 1,
+            "screenedOnly": 2
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "Live recovered two completed closes; relative strength and substantial repair.",
+              "nextStep": "Outcome observation; material retained rebuilding or economic change warrants fresh assessment.",
+              "mechanism": "Low-rejection recovery after intraday base failure.",
+              "objection": "Two heavily traded declines erased old base; live below pre-breakdown69.525. Economic persistence contested.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:HYPE@1794937864872:68.788:68.799",
+                "opportunity-scan:16:1794937842835"
+              ],
+              "instrumentId": "mainnet:perp:HYPE"
+            },
+            {
+              "stage": "screen_only",
+              "support": "Supplied screening reviewed.",
+              "nextStep": "Retain existing material-fact condition.",
+              "mechanism": "Unlock supply transmission.",
+              "objection": "No verified revised unlock or recipient sales changes prior decision.",
+              "disposition": "defer",
+              "evidenceIds": [
+                "opportunity-scan:16:1794937842835"
+              ],
+              "instrumentId": "mainnet:perp:ARB"
+            },
+            {
+              "stage": "screen_only",
+              "support": "Supplied screening reviewed.",
+              "nextStep": "Fresh demand evidence and executable exit depth before reassessment.",
+              "mechanism": "Catch-up recovery.",
+              "objection": "No distinct demand change; present depth unknown, old shortfall is not current proof.",
+              "disposition": "defer",
+              "evidenceIds": [
+                "opportunity-scan:16:1794937842835"
+              ],
+              "instrumentId": "mainnet:perp:HEMI"
+            }
+          ],
+          "coverageReason": "Only HYPE admitted for deeper review; ARB/HEMI monitor conditions unchanged. HBAR completed assessment closed to resolve unmonitored dependency; original outcome horizon preserved.",
+          "relativeReason": "Cash preferred over HYPE's contested repair. ARB/HEMI unchanged admission dependencies provide no superior fresh allocation case. Flat book; no holding comparison required.",
+          "preferredInstrumentId": null
+        }
+      }
+    },
+    {
+      "shiftId": "6a0064b7-1f70-404c-92f4-82eaffc074ff",
+      "createdAtUTC": "2026-11-17T17:55:44.624Z",
+      "endedAtUTC": "2026-11-17T17:57:26.378Z",
+      "note": {
+        "id": 248952,
+        "shiftId": "6a0064b7-1f70-404c-92f4-82eaffc074ff",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T17:57:26.365",
+        "data": {
+          "thesis": "ICP met the old support-break reopening test with multiple hourly losses and increased activity. However, its current rebound contests immediate short continuation. Sufficient sampled depth makes this an economic pass.",
+          "dissent": "Downside may resume immediately. I weight the demonstrated rebound above extrapolated persistent supply; uncertain extension does not establish negative expectancy.",
+          "summary": "Retain cash; no orders. Saved ICP pass and comparison; closed expired SKR assessment.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:ICP@1794938174419:2.2575:2.2589",
+            "opportunity-scan:16:1794938155894"
+          ],
+          "invalidation": "Sustained restoration above 2.2868 contests the latest decline; loss of 2.224 undermines recovery. Material supply/demand changes warrant reassessment."
+        }
+      },
+      "comparison": {
+        "id": 248949,
+        "shiftId": "6a0064b7-1f70-404c-92f4-82eaffc074ff",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T17:57:21.33",
+        "data": {
+          "at": "2026-11-17T17:57:21.329Z",
+          "mode": "live",
+          "review": {
+            "coverage": "limited_with_reason",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 1,
+            "screenedOnly": 2
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "Multiple hourly losses and increased decline activity resolve old retention objection.",
+              "nextStep": "Saved three-hour pass observation; material economics permits reassessment.",
+              "mechanism": "Failed former support may propagate exposure reduction.",
+              "objection": "Current rebound retains about99bps above latest close against115–148bps low-retest sensitivities; multi-hour failure also opposes recovery long.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:ICP@1794938174419:2.2575:2.2589",
+                "opportunity-scan:16:1794938155894"
+              ],
+              "instrumentId": "mainnet:perp:ICP"
+            },
+            {
+              "stage": "screen_only",
+              "support": "Rolling weakness remains observable.",
+              "nextStep": "Retain existing condition.",
+              "mechanism": "Potential failed recovery.",
+              "objection": "Supplied admission remains above contested5.2258–5.2278; saved reopening evidence unchanged.",
+              "disposition": "defer",
+              "evidenceIds": [
+                "opportunity-scan:16:1794938155894"
+              ],
+              "instrumentId": "mainnet:perp:UNI"
+            },
+            {
+              "stage": "screen_only",
+              "support": "Relative weakness previously investigated.",
+              "nextStep": "Retain original18:55 outcome observation.",
+              "mechanism": "Failed recovery propagation.",
+              "objection": "Admitted price unchanged near2.8524–33; original18:55 endpoint cannot fit new2h hold.",
+              "disposition": "defer",
+              "evidenceIds": [
+                "opportunity-scan:16:1794938155894"
+              ],
+              "instrumentId": "mainnet:perp:LIT"
+            }
+          ],
+          "coverageReason": "Supplied admitted slate has one changed actionable investigation; no refill with unrelated candidates.",
+          "relativeReason": "Cash preferred over ICP's contested immediate continuation and unchanged deferred alternatives. SKR expired assessment closed; research obligation preserved.",
+          "preferredInstrumentId": null
+        }
+      }
+    },
+    {
+      "shiftId": "7e500a25-6c62-4eb1-a8c2-89afe6f2a81c",
+      "createdAtUTC": "2026-11-17T18:02:39.982Z",
+      "endedAtUTC": "2026-11-17T18:03:35.777Z",
+      "note": {
+        "id": 249112,
+        "shiftId": "7e500a25-6c62-4eb1-a8c2-89afe6f2a81c",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T18:03:35.769",
+        "data": {
+          "thesis": "ETH’s rebound supported investigation, but the frozen six-hour rule lost $32.43 in validation, $37.53 in holdout and $48.49 under stress, with complete candle and funding coverage.",
+          "dissent": "Regime dependence limits generalization to discretionary rebounds. Consistent costed losses nevertheless outweigh rebound support for this specific rule.",
+          "summary": "Retain cash. Recorded the ETH rule’s rejection and closure on the live proposal board. No orders.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "b97f925a-a634-4714-adc0-9ebbc96f7f36",
+            "ffab9f235abdedea6af365c9f045689db7bc66118848d6baedd1802c1ca1c676"
+          ],
+          "invalidation": "Persistent repricing defeats temporary overshoot. Reconsider only distinct, causally justified research or independent evidence; preserve original criteria without holdout tuning."
+        }
+      },
+      "comparison": null
+    },
+    {
+      "shiftId": "c71ee0c5-e445-4ecb-8ce1-405c593b98b7",
+      "createdAtUTC": "2026-11-17T18:03:39.847Z",
+      "endedAtUTC": "2026-11-17T18:04:54.67Z",
+      "note": {
+        "id": 249150,
+        "shiftId": "c71ee0c5-e445-4ecb-8ce1-405c593b98b7",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T18:04:54.639",
+        "data": {
+          "thesis": "ZEC’s completed recovery retained lower support, but surrendered the 940.87 advance. The saved economic reopening test remains unmet; the original 19:05 UTC endpoint also cannot accommodate a new two-hour hold. Depth is sufficient.",
+          "dissent": "Recovery and relative resilience could precede immediate expansion. Repeated upper surrender outweighs that support for allocation now; ARB and IMX monitoring conditions remain unchanged.",
+          "summary": "Retain cash. Saved ZEC revision 3 and candidate comparison. No orders.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:ZEC@1794938641932:927.13:927.16",
+            "opportunity-scan:16:1794938594700"
+          ],
+          "invalidation": "Loss of 908.23 undermines recovery; sustained 949 restoration contests the short alternative. Material changed economics could justify a fresh assessment."
+        }
+      },
+      "comparison": {
+        "id": 249147,
+        "shiftId": "c71ee0c5-e445-4ecb-8ce1-405c593b98b7",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T18:04:48.973",
+        "data": {
+          "at": "2026-11-17T18:04:48.973Z",
+          "mode": "live",
+          "review": {
+            "coverage": "limited_with_reason",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 1,
+            "screenedOnly": 2
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "Completed recovery to929.95 retains919.34 rejection and relative hourly resilience.",
+              "nextStep": "Preserve original pass horizon; fresh material economics or substantive retained rebuilding warrants distinct assessment.",
+              "mechanism": "Retained lower recovery versus failed upper repair.",
+              "objection": "940.87 advance surrendered; live927.13/16 below latest close. Original19:05 endpoint cannot fit2h holding.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:ZEC@1794938641932:927.13:927.16",
+                "opportunity-scan:16:1794938594700"
+              ],
+              "instrumentId": "mainnet:perp:ZEC"
+            },
+            {
+              "stage": "screen_only",
+              "support": "Existing catalyst hypothesis remains observable.",
+              "nextStep": "Existing material revision/recipient-sale condition; no reopening.",
+              "mechanism": "Unlock supply repricing.",
+              "objection": "Supplied admission adds no verified recipient selling or event revision.",
+              "disposition": "defer",
+              "evidenceIds": [
+                "opportunity-scan:16:1794938594700"
+              ],
+              "instrumentId": "mainnet:perp:ARB"
+            },
+            {
+              "stage": "screen_only",
+              "support": "Supplied funding remains negative.",
+              "nextStep": "Retain existing monitoring; fresh liquidity recovery or material payoff change.",
+              "mechanism": "Funding dislocation recovery.",
+              "objection": "Return change does not resolve prior spread/exit-depth economics; no fresh liquidity claim.",
+              "disposition": "defer",
+              "evidenceIds": [
+                "opportunity-scan:16:1794938594700"
+              ],
+              "instrumentId": "mainnet:perp:IMX"
+            }
+          ],
+          "coverageReason": "Admission nominates only ZEC for investigation; ARB/IMX monitor-only. Supplied179-perp scan reused; flat book needs no holding comparison.",
+          "relativeReason": "Cash preferred to ZEC's contested repair and ineligible remaining original window; unchanged ARB/IMX conditions do not warrant fresh allocation.",
+          "preferredInstrumentId": null
+        }
+      }
+    },
+    {
+      "shiftId": "7fe766a4-1ec9-4554-b6d2-3d0de5d4d2c8",
+      "createdAtUTC": "2026-11-17T18:18:01.021Z",
+      "endedAtUTC": "2026-11-17T18:19:23.911Z",
+      "note": {
+        "id": 249447,
+        "shiftId": "7fe766a4-1ec9-4554-b6d2-3d0de5d4d2c8",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T18:19:23.901",
+        "data": {
+          "thesis": "IOTA’s cheaper entry improves recovery sensitivity to 85bps gross, but sampled exit depth was $1,233 versus $2,500 required. Surrendered hourly recovery also contests buying.",
+          "dissent": "Retained overnight support could enable immediate repair. That support does not overcome the confirmed exit-depth blocker; recovery persistence also remains contested.",
+          "summary": "Retain cash. Saved IOTA pass and depth monitor; closed expired CC/ETH assessments. No orders.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:IOTA@1794939509539:0.031701:0.031759",
+            "opportunity-scan:16:1794939464875"
+          ],
+          "invalidation": "Loss of 0.031496 weakens recovery. Compliant bid depth permits fresh economic reassessment, without granting entry permission."
+        }
+      },
+      "comparison": {
+        "id": 249444,
+        "shiftId": "7fe766a4-1ec9-4554-b6d2-3d0de5d4d2c8",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T18:19:18.232",
+        "data": {
+          "at": "2026-11-17T18:19:18.232Z",
+          "mode": "live",
+          "review": {
+            "coverage": "limited_with_reason",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 1,
+            "screenedOnly": 0
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "Cheaper ask improves fixed0.032029 repair to85bps gross; lower range retained.",
+              "nextStep": "Bid-depth recovery then fresh economics review; saved pass observation through21:18UTC.",
+              "mechanism": "Local inventory repair within retained overnight range after midday failure.",
+              "objection": "Complete exit bid depth1233USD fails2500; live below last three hourly closes contests repair persistence.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:IOTA@1794939509539:0.031701:0.031759",
+                "opportunity-scan:16:1794939464875"
+              ],
+              "instrumentId": "mainnet:perp:IOTA"
+            }
+          ],
+          "coverageReason": "Admitted one-name review; PUMP and UNI unchanged monitoring conditions deferred as instructed. Flat portfolio; expired CC/ETH assessments closed.",
+          "relativeReason": "Cash preferred to IOTA repair on confirmed exit-depth blocker and contested recovery persistence; no distinct changed evidence admits PUMP or UNI.",
+          "preferredInstrumentId": null
+        }
+      }
+    },
+    {
+      "shiftId": "a13070a7-fec3-4da2-a9e6-40798c5830fc",
+      "createdAtUTC": "2026-11-17T18:23:02.689Z",
+      "endedAtUTC": "2026-11-17T18:24:21.395Z",
+      "note": {
+        "id": 249551,
+        "shiftId": "a13070a7-fec3-4da2-a9e6-40798c5830fc",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T18:24:21.384",
+        "data": {
+          "thesis": "Cheaper entries improve recovery payoff, but both executable quotes sit below their last three hourly closes after repeated failed repairs. Sampled depth is sufficient; recovery persistence decides the pass.",
+          "dissent": "JTO’s substantial low rejection and LIT’s retained overnight appreciation could support immediate recovery. Repeated repair surrender outweighs those supports for allocation now.",
+          "summary": "Retain cash. Saved LIT/JTO passes, comparison and outcome observations. No orders.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:LIT@1794939808679:2.84:2.8409",
+            "mainnet:perp:JTO@1794939809207:0.25156:0.25177",
+            "opportunity-scan:16:1794939778639"
+          ],
+          "invalidation": "Material retained rebuilding or attributable changed demand/supply warrants reassessment. Loss of LIT 2.8279 or JTO 0.24706 weakens recovery."
+        }
+      },
+      "comparison": {
+        "id": 249548,
+        "shiftId": "a13070a7-fec3-4da2-a9e6-40798c5830fc",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T18:24:15.817",
+        "data": {
+          "at": "2026-11-17T18:24:15.816Z",
+          "mode": "live",
+          "review": {
+            "coverage": "limited_with_reason",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 2,
+            "screenedOnly": 0
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "Retained overnight appreciation, slower latest decline and cheaper repair sensitivity.",
+              "nextStep": "Three-hour pass outcome observation; reassess only on material retained rebuilding or changed attributable economics.",
+              "mechanism": "Local inventory repair following broad decline",
+              "objection": "Repeated completed repair surrender and current executable quote below last three hourly closes.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:LIT@1794939808679:2.84:2.8409",
+                "opportunity-scan:16:1794939778639"
+              ],
+              "instrumentId": "mainnet:perp:LIT"
+            },
+            {
+              "stage": "investigated",
+              "support": "Substantive0.24706 rejection and cheaper recovery sensitivity.",
+              "nextStep": "Three-hour pass outcome observation; reassess only on material retained rebuilding or changed attributable economics.",
+              "mechanism": "Local inventory repair following broad decline",
+              "objection": "Repeated completed repair surrender and current executable quote below last three hourly closes.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:JTO@1794939809207:0.25156:0.25177",
+                "opportunity-scan:16:1794939778639"
+              ],
+              "instrumentId": "mainnet:perp:JTO"
+            }
+          ],
+          "coverageReason": "Two-name admitted slate; ARB lacks material reopening evidence and IOTA retains existing depth monitor. No unrelated discovery required.",
+          "relativeReason": "Cash preferred. JTO has clearer substantive low rejection, LIT retains overnight appreciation; neither outweighs repeated failed hourly rebuilding. Sufficient measured depth removes execution as the objection. Short alternatives face retained lower recovery; prior actual outcomes do not validate either new long.",
+          "preferredInstrumentId": null
+        }
+      }
+    },
+    {
+      "shiftId": "38910ab5-add1-4665-985f-e6f522bbe8d1",
+      "createdAtUTC": "2026-11-17T18:25:03.542Z",
+      "endedAtUTC": "2026-11-17T18:25:45.841Z",
+      "note": {
+        "id": 249591,
+        "shiftId": "38910ab5-add1-4665-985f-e6f522bbe8d1",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T18:25:45.829",
+        "data": {
+          "thesis": "CHIP’s saved reopening test lacks fresh confirmation. LIT/JTO’s repeated hourly repair failures continue to favor cash using the existing dated evidence.",
+          "dissent": "Cheaper recovery entries and retained lower-range rejection support immediate repair. Repeated recovery surrender outweighs that support; CHIP’s historical cover-depth deficiency was an additional blocker, not freshly verified.",
+          "summary": "Retain cash. Closed expired CHIP assessment and completed LIT/JTO passes; original deadlines preserved. No orders or new reminders.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:CHIP@1794929083222:0.027909:0.027941",
+            "mainnet:perp:LIT@1794939808679:2.84:2.8409",
+            "mainnet:perp:JTO@1794939809207:0.25156:0.25177"
+          ],
+          "invalidation": "Material retained rebuilding or attributable changed supply/demand warrants fresh assessment. Closure does not establish market-thesis invalidation."
+        }
+      },
+      "comparison": null
+    },
+    {
+      "shiftId": "53e19950-1007-43be-bda4-49985266951e",
+      "createdAtUTC": "2026-11-17T18:49:01.649Z",
+      "endedAtUTC": "2026-11-17T18:51:26.196Z",
+      "note": {
+        "id": 250070,
+        "shiftId": "53e19950-1007-43be-bda4-49985266951e",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T18:51:26.185",
+        "data": {
+          "thesis": "HYPE’s hourly base failure and surrendered rebounds support shorts. However, retained rejection above 67.2 contests continuation, leaving roughly 72 bps gross low-retest reward. Liquidity is sufficient; economic weighting determines the pass. PUMP retains its low rejection at its expired deadline.",
+          "dissent": "Repeated failed repairs and relative weakness could precede immediate downside extension. I narrowly favor cash because retained lower rejection contests persistence; unknown extension alone does not establish unfavorable expectancy.",
+          "summary": "Retain cash; no orders. Saved HYPE pass and comparison; closed seven expired assessments without extending deadlines.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:HYPE@1794941368633:67.688:67.689",
+            "mainnet:perp:PUMP@1794941383860:0.002691:0.002692",
+            "opportunity-scan:16:1794941337489"
+          ],
+          "invalidation": "Sustained HYPE recovery above 68.805 contests the latest failure; 69.525 restoration undermines broader breakdown. Material changed supply/demand warrants reassessment."
+        }
+      },
+      "comparison": {
+        "id": 250061,
+        "shiftId": "53e19950-1007-43be-bda4-49985266951e",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T18:51:09.55",
+        "data": {
+          "at": "2026-11-17T18:51:09.549Z",
+          "mode": "live",
+          "review": {
+            "coverage": "limited_with_reason",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 2,
+            "screenedOnly": 1
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "Three completed base losses and surrendered repairs; relative weakness.",
+              "nextStep": "Observe pass; reassess material changed economics.",
+              "mechanism": "Failed recovery propagation",
+              "objection": "Retained67.2 rejection contests continuation;72bps low retest versus165bps repair sensitivity.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:HYPE@1794941368633:67.688:67.689"
+              ],
+              "instrumentId": "mainnet:perp:HYPE"
+            },
+            {
+              "stage": "investigated",
+              "support": "Live below three hourly closes and surrendered0.002759 repair.",
+              "nextStep": "Close expired assessment retaining original findings.",
+              "mechanism": "Failed repair versus retained low rejection",
+              "objection": "0.002647 rejection retained; original18:50 deadline elapsed, no renewed permission.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:PUMP@1794941383860:0.002691:0.002692"
+              ],
+              "instrumentId": "mainnet:perp:PUMP"
+            },
+            {
+              "stage": "screen_only",
+              "support": "Four-hour weakness in scan.",
+              "nextStep": "Existing reopening condition only.",
+              "mechanism": "Previously assessed continuation",
+              "objection": "No distinct changed mechanism supplied.",
+              "disposition": "defer",
+              "evidenceIds": [
+                "opportunity-scan:16:1794941337489"
+              ],
+              "instrumentId": "mainnet:perp:kBONK"
+            }
+          ],
+          "coverageReason": "Admission nominates only HYPE for fresh investigation; PUMP endpoint reviewed, kBONK deferred without refilling slate.",
+          "relativeReason": "Cash over contested HYPE continuation and expired PUMP assessment; kBONK unchanged.",
+          "preferredInstrumentId": null
+        }
+      }
+    },
+    {
+      "shiftId": "468909c5-74cd-455d-9371-0058113e07b2",
+      "createdAtUTC": "2026-11-17T18:54:01.916Z",
+      "endedAtUTC": "2026-11-17T18:56:02.799Z",
+      "note": {
+        "id": 250177,
+        "shiftId": "468909c5-74cd-455d-9371-0058113e07b2",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T18:56:02.57",
+        "data": {
+          "thesis": "SOL is the stronger recovery candidate, retaining gains above three hourly closes. BTC also retains lower rejection. However, repeated failed upper repairs narrowly outweigh the recovery evidence after costs. Liquidity is sufficient; economic judgment determines both passes.",
+          "dissent": "Higher lows and SOL’s relative improvement could precede immediate restoration. I narrowly prefer cash because upper repairs remain surrendered; OI changes cannot establish exhaustion. Pass watches observe outcomes only.",
+          "summary": "Retain cash; no orders. Saved BTC/SOL passes and comparison; closed expired DOT assessment.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:BTC@1794941679205:63879:63880",
+            "mainnet:perp:SOL@1794941700474:72.476:72.477",
+            "opportunity-scan:16:1794941648029"
+          ],
+          "invalidation": "Retained rebuilding through SOL72.984 or BTC64121–64463, or material changed supply/demand, warrants reassessment. Losses of SOL71.037 or BTC63320 undermine recovery."
+        }
+      },
+      "comparison": {
+        "id": 250172,
+        "shiftId": "468909c5-74cd-455d-9371-0058113e07b2",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T18:55:53.301",
+        "data": {
+          "at": "2026-11-17T18:55:53.301Z",
+          "mode": "live",
+          "review": {
+            "coverage": "limited_with_reason",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 2,
+            "screenedOnly": 0
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "18:54:39UTC63879/63880 above63728 and63805 closes, below64100. Completed2699BTC hour rejected63511 but surrendered64121; forming63879 retains63637 rejection. Prior9804BTC decline rejected63320, next6565BTC decline surrendered64463.",
+              "nextStep": "Material retained rebuilding across failed64121–64463 repair area, or attributable changed supply/demand, warrants fresh economic assessment.",
+              "mechanism": "Dislocation exhaustion and inventory repair",
+              "objection": "Cash narrowly preferred. Higher lows and retained rejection support clearing exhaustion, but rebound has restored only11.6bps above latest close after successive failed64121/64463 repairs and erasure of64994 balance. OI contraction is consistent with exposure reduction, not proof residual supply ended. Meaningful recovery toward64463 remains plausible; the demonstrated inability to retain upper repairs weighs against assuming it within3h. Current lower rejection also contests chasing a short.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:BTC@1794941679205:63879:63880",
+                "opportunity-scan:16:1794941648029"
+              ],
+              "instrumentId": "mainnet:perp:BTC"
+            },
+            {
+              "stage": "investigated",
+              "support": "18:55UTC72.476/72.477 above72.426/71.986/72.344 closes. Completed134432SOL recovery rejected71.711 but surrendered72.831; forming72.477 after72.929 high/72 low retains recovery. Prior896480SOL decline erased73.748 balance; next331330SOL hour surrendered72.984 repair.",
+              "nextStep": "Substantive retained rebuilding through72.984 failed repair, or attributable changed supply/demand, warrants fresh assessment of restoration economics.",
+              "mechanism": "Dislocation exhaustion and inventory repair",
+              "objection": "SOL strongest long but cash narrowly preferred. Retention above three closes and higher lows materially improves recovery case;7bps retreat from first quote does not erase it. Yet two-hour recovery remains inside prior failed72.984 repair and well below surrendered73.748 balance. Current evidence supports local recoil more strongly than persistent restoration through these areas: substantial upside exists if restoration occurs, but multi-hour erasure and repeated upper surrender outweigh relative improvement of only16bps in admitted scan. Neither modest OI growth nor negative funding identifies new demand. Short alternative opposed by retained recovery.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:SOL@1794941700474:72.476:72.477",
+                "opportunity-scan:16:1794941648029"
+              ],
+              "instrumentId": "mainnet:perp:SOL"
+            }
+          ],
+          "coverageReason": "Two-name admitted slate investigated; kFLOKI monitor lacks material reopening evidence and was not refreshed. Verified-flat book needs no holding comparison.",
+          "relativeReason": "Cash narrowly preferred. SOL stronger than BTC through retention above three closes and relative improvement, but both remain in failed upper-repair structures. Economic weighting decides; observed liquidity sufficient, no execution blocker. Both would share broad crypto recovery exposure; no diversification inferred. Unknown upside does not establish negative expectancy.",
+          "preferredInstrumentId": null
+        }
+      }
+    },
+    {
+      "shiftId": "5efdfa7d-1fa8-4561-8a0b-7b0f85ec80ac",
+      "createdAtUTC": "2026-11-17T18:59:05.858Z",
+      "endedAtUTC": "2026-11-17T19:01:52.036Z",
+      "note": {
+        "id": 250324,
+        "shiftId": "5efdfa7d-1fa8-4561-8a0b-7b0f85ec80ac",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T19:01:52.027",
+        "data": {
+          "thesis": "XMR’s failed expansion supports shorts, but retained recovery and relative resilience outweigh continuation evidence. APT’s Foundation confirms confidential transfers are live; surrendered price repair and unestablished incremental demand favor cash. Sampled liquidity was sufficient for both.",
+          "dissent": "XMR selling could resume immediately, and APT utility expectations could reprice before usage appears. I favor cash because current recovery evidence contests XMR shorts while APT has surrendered its local repair. These are economic passes, not execution blockers.",
+          "summary": "Retain cash; no orders. Saved XMR/APT passes and comparison; resolved four proposal obligations without renewing entries.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:XMR@1794941977179:504.69:504.73",
+            "mainnet:perp:APT@1794941984363:0.4391:0.4393",
+            "web-e896615e846a44d5bbd28bf8",
+            "opportunity-scan:16:1794941899550"
+          ],
+          "invalidation": "XMR: substantive loss of retained recovery could reopen short assessment; sustained 518.28 restoration undermines it. APT: unexpected adoption or token demand could reverse the pass; implementation failure undermines utility."
+        }
+      },
+      "comparison": {
+        "id": 250321,
+        "shiftId": "5efdfa7d-1fa8-4561-8a0b-7b0f85ec80ac",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T19:01:45.159",
+        "data": {
+          "at": "2026-11-17T19:01:45.158Z",
+          "mode": "live",
+          "review": {
+            "coverage": "limited_with_reason",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 2,
+            "screenedOnly": 0
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "Expansion erased through successive hourly closes.",
+              "nextStep": "Material loss of retained499.77–501.36 recovery with sustained substantive selling, or attributable changed supply/demand, warrants fresh continuation-payoff assessment.",
+              "mechanism": "Failed expansion propagation",
+              "objection": "Retained recovery and positive relative performance contest persistence.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:XMR@1794941977179:504.69:504.73"
+              ],
+              "instrumentId": "mainnet:perp:XMR"
+            },
+            {
+              "stage": "investigated",
+              "support": "Primary Foundation states Confidential Assets live with APT.",
+              "nextStep": "Unexpected attributable adoption, fee/token demand or materially retained rebuilding supported by changed demand would warrant fresh assessment.",
+              "mechanism": "Confidential transfer utility expectations",
+              "objection": "Live below three closes; no demonstrated unexpected adoption or incremental demand.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:APT@1794941984363:0.4391:0.4393",
+                "web-e896615e846a44d5bbd28bf8"
+              ],
+              "instrumentId": "mainnet:perp:APT"
+            }
+          ],
+          "coverageReason": "Two-name admitted slate investigated; HMSTR unchanged execution objection remains monitored. Reused recent BTC/SOL assessments without fresh market review; no holdings.",
+          "relativeReason": "Cash preferred to both. XMR has clearer price mechanism but retained recovery contests short; APT has verified utility claim but weaker retained price response and unestablished incremental demand. Sufficient sampled liquidity does not resolve either economic objection.",
+          "preferredInstrumentId": null
+        }
+      }
+    },
+    {
+      "shiftId": "0d989955-862b-4087-ba27-e4a054b43692",
+      "createdAtUTC": "2026-11-17T19:04:07.48Z",
+      "endedAtUTC": "2026-11-17T19:06:11.598Z",
+      "note": {
+        "id": 250425,
+        "shiftId": "0d989955-862b-4087-ba27-e4a054b43692",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T19:06:11.584",
+        "data": {
+          "thesis": "Failed repairs strengthen shorts, but ZEC retains lower recovery and 2Z retains its prior dislocation low. 2Z’s nearby low retest offers only 10.44 bps gross, largely consumed by costs. Sampled liquidity is sufficient; economic judgment favors cash.",
+          "dissent": "Repeated failures and weak breadth could drive immediate downside extension. I narrowly favor cash because lower-range containment still contests persistence; unknown extension alone does not establish unfavorable expectancy.",
+          "summary": "Retain cash; no orders. Closed expired DYDX and ZEC assessments; saved 2Z pass and candidate comparison.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:ZEC@1794942277121:919.26:919.29",
+            "mainnet:perp:2Z@1794942277668:0.016279:0.016288",
+            "opportunity-scan:16:1794942213113"
+          ],
+          "invalidation": "Substantive retained loss of ZEC’s 908.23 recovery or 2Z’s 0.016262 low warrants reassessment. Sustained 2Z restoration above 0.016594 contests its short thesis."
+        }
+      },
+      "comparison": {
+        "id": 250421,
+        "shiftId": "0d989955-862b-4087-ba27-e4a054b43692",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T19:06:03.967",
+        "data": {
+          "at": "2026-11-17T19:06:03.966Z",
+          "mode": "live",
+          "review": {
+            "coverage": "limited_with_reason",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 2,
+            "screenedOnly": 0
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "Latest21844-unit hour surrendered929.95 repair.",
+              "nextStep": "Old recovery closed; material lower-range loss permits distinct assessment.",
+              "mechanism": "Failed recovery versus retained lower range",
+              "objection": "914.67/908.23 retained; original19:05 window exhausted.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:ZEC@1794942277121:919.26:919.29"
+              ],
+              "instrumentId": "mainnet:perp:ZEC"
+            },
+            {
+              "stage": "investigated",
+              "support": "Live below three closes and old0.016286 base.",
+              "nextStep": "Pass outcome observation; retained lower trading changes weighting.",
+              "mechanism": "Recovery erasure and marginal base failure",
+              "objection": "Prior0.016262 rejection retained;10.44bps retest largely consumed by costs.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:2Z@1794942277668:0.016279:0.016288"
+              ],
+              "instrumentId": "mainnet:perp:2Z"
+            }
+          ],
+          "coverageReason": "Two-name admitted review slate; kNEIRO monitor unchanged, no new substantive structure or confirmed depth recovery supplied.",
+          "relativeReason": "Cash preferred. ZEC has stronger renewed decline participation but retains lower recovery and old horizon ended. 2Z more fully erased recovery but only marginally breached base; profitable broader erosion remains contested. Both sampled books sufficient.",
+          "preferredInstrumentId": null
+        }
+      }
+    },
+    {
+      "shiftId": "9b58ec25-4b24-4939-ae24-f4251aaeed4f",
+      "createdAtUTC": "2026-11-17T19:09:12.412Z",
+      "endedAtUTC": "2026-11-17T19:10:48.786Z",
+      "note": {
+        "id": 250538,
+        "shiftId": "9b58ec25-4b24-4939-ae24-f4251aaeed4f",
+        "kind": "note",
+        "role": "lead",
+        "createdAt": "2026-11-17T19:10:48.779",
+        "data": {
+          "thesis": "kPEPE has the strongest recovery evidence, retaining rising hourly closes. However, its erased multi-hour repair narrowly outweighs current rebuilding. AAVE likewise surrendered restoration. BTC’s catalyst is the already-reviewed Coinbase Borrow expansion. Sampled liquidity is sufficient; these are economic passes.",
+          "dissent": "kPEPE’s retained rebound could restore prior balance immediately; its brief pullback does not invalidate the three-hour mechanism. I narrowly favor cash because substantial prior recovery erasure remains stronger counterevidence. Unknown upside alone does not justify passing.",
+          "summary": "Retain cash; no orders. Saved AAVE/kPEPE passes and three-candidate comparison; closed completed 2Z assessment.",
+          "followUpAt": null,
+          "evidenceIds": [
+            "mainnet:perp:kPEPE@1794942578708:0.003752:0.003753",
+            "mainnet:perp:AAVE@1794942578174:110.35:110.38",
+            "mainnet:perp:BTC@1794942576558:63774:63775",
+            "94ca383a-4f96-4020-b326-d37e6cac3076"
+          ],
+          "invalidation": "Retained restoration into kPEPE’s 0.003828 balance, AAVE rebuilding its surrendered range, or unexpected attributable demand warrants reassessment. Losses of 0.003688 and 109.43 respectively weaken recovery."
+        }
+      },
+      "comparison": {
+        "id": 250530,
+        "shiftId": "9b58ec25-4b24-4939-ae24-f4251aaeed4f",
+        "kind": "candidate_comparison",
+        "role": "lead",
+        "createdAt": "2026-11-17T19:10:34.307",
+        "data": {
+          "at": "2026-11-17T19:10:34.306Z",
+          "mode": "live",
+          "review": {
+            "coverage": "compared",
+            "instruction": "Recorded model assessment, not verified alpha or entry permission. Repeated passes can be correct; compare the specific evidence and assumptions, not wording diversity. Persist any concrete research or watch commitment through its own tool.",
+            "investigated": 3,
+            "screenedOnly": 0
+          },
+          "candidates": [
+            {
+              "stage": "investigated",
+              "support": "Coinbase Borrow New York expansion offers plausible retention channel; current quote retains lower rejection.",
+              "nextStep": "Retain prior cash assessment; revisit material unexpected uptake or changed demand, not repeated relay.",
+              "mechanism": "Collateral utility could reduce selling and support retention.",
+              "objection": "Event revision is already assessed18:28 relay, no fresh terms or uptake. Live63774/75 remains below failed repair64077 and prior64121–64463 area.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "94ca383a-4f96-4020-b326-d37e6cac3076",
+                "mainnet:perp:BTC@1794942576558:63774:63775"
+              ],
+              "instrumentId": "mainnet:perp:BTC"
+            },
+            {
+              "stage": "investigated",
+              "support": "19:09:38UTC live below110.58 close but above110.23/110.25; latest2466-unit hour repaired after12328-unit breakdown and3008-unit stabilization.",
+              "nextStep": "Substantive retained restoration of lost balance or attributable changed demand warrants reassessment.",
+              "mechanism": "Retained lower range may support repair after broad exposure reduction.",
+              "objection": "Cash narrowly preferred. Completed110.58 recovery and live110.35/38 retain110.25/110.23 closes and109.43 low. Yet live surrendered part of latest recovery and remains below112.92/113.52 after113.59-to113.91 restoration failed. This completed erasure outweighs assuming return to former balance; brief20.8bps retreat alone is not decisive. Short alternative opposed by retained lower rejection.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:AAVE@1794942578174:110.35:110.38"
+              ],
+              "instrumentId": "mainnet:perp:AAVE"
+            },
+            {
+              "stage": "investigated",
+              "support": "19:09:38UTC quote above three hourly closes. 18h138315330units versus99919838 prior.19:09:50 finer quote0.003751/53 retains two latest15m closes; forming0.003754 provisional.",
+              "nextStep": "Retained rebuilding into surrendered balance or attributable changed supply/demand reverses failure weighting.",
+              "mechanism": "Relative recovery after broad dislocation may restore prior trading balance.",
+              "objection": "Cash narrowly preferred despite improving recovery. Closes0.003709/0.003713/0.003739 and live0.003751/53 show retained rebuilding. 15m72518855-unit rise to0.003759 surrendered half on45315333units, then retained0.003729 and partly recovered; this brief pullback does not defeat three-hour mechanism. Stronger objection is prior0.003876/0.003857 restoration erased through0.003828 on686660524-unit decline, followed by382326518-unit lower close. Present rebuilding remains inside that lower distribution; broad repricing narrowly outweighs temporary-clearing explanation. OI expansion cannot identify new buyers or intent. Short alternative opposed by substantive retained rebound.",
+              "disposition": "pass",
+              "evidenceIds": [
+                "mainnet:perp:kPEPE@1794942578708:0.003752:0.003753"
+              ],
+              "instrumentId": "mainnet:perp:kPEPE"
+            }
+          ],
+          "coverageReason": "Investigated all three admitted candidates; no unrelated discovery. Supplied flat portfolio reused, no holding comparison needed.",
+          "relativeReason": "Cash narrowly preferred. kPEPE strongest recovery with retained rising closes, but multi-hour repair erasure remains stronger marginal evidence. AAVE surrendered restoration; BTC new scan label is old collateral-service event. Liquidity sufficient; independent economic passes, not execution/data blockers or mandatory candle gates.",
+          "preferredInstrumentId": null
+        }
+      }
+    }
+  ]
+}

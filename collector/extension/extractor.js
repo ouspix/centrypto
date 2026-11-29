@@ -4,9 +4,10 @@ globalThis.CentryptoExtract = async function (source) {
     const text = node => clean(node?.textContent);
     const iso = value => { const date = new Date(value || ""); return Number.isFinite(date.getTime()) ? date.toISOString() : null; };
     const fetchedFeed = source.adapter === "rss" && typeof source.feedXml === "string";
+    const fetchedTelegram = source.adapter === "telegram" && typeof source.telegramHtml === "string";
     const feedDocument = fetchedFeed ? new DOMParser().parseFromString(source.feedXml, "application/xml") : document;
     if (fetchedFeed && (feedDocument.querySelector("parsererror") || !["rss", "feed"].includes(feedDocument.documentElement?.localName))) return { status: "parser_failed", captures: [] };
-    const current = new URL(fetchedFeed ? source.url : location.href);
+    const current = new URL(fetchedFeed || fetchedTelegram ? source.url : location.href);
     const selected = new URL(source.url);
     const base = { sourceId: source.id, author: null, publishedAt: null, collectedAt: new Date().toISOString(), completeness: "complete", mediaLinks: [] };
     if (document.querySelector('#challenge-form,[id^="cf-chl-"],iframe[src*="captcha"]') || /^(?:just a moment|access denied|attention required)/i.test(document.title)) return { status: "challenge", captures: [] };
@@ -64,6 +65,35 @@ globalThis.CentryptoExtract = async function (source) {
             return true;
         } catch { /* Ignore malformed evidence links. */ }
     };
+    if (fetchedTelegram) {
+        const channel = selected.pathname.match(/^\/s\/(\w+)(?:\/|$)/)?.[1]?.toLowerCase();
+        if (selected.origin !== "https://t.me" || !channel) return { status: "parser_failed", captures: [] };
+        const preview = document.createElement("template");
+        preview.innerHTML = source.telegramHtml;
+        let dateExclusions = 0;
+        for (const node of preview.content.querySelectorAll(".tgme_widget_message[data-post]")) {
+            const id = node.getAttribute("data-post");
+            const post = id.match(/^(\w+)\/(\d+)$/);
+            if (post?.[1].toLowerCase() !== channel) continue;
+            const content = text(node.querySelector(".tgme_widget_message_text"));
+            if (content.length < 10) continue;
+            const publishedAt = iso(node.querySelector("time[datetime]")?.dateTime);
+            if (!publishedAt || Date.parse(publishedAt) > Date.parse(base.collectedAt) + 60_000) {
+                dateExclusions++;
+                continue;
+            }
+            const mediaLinks = [...node.querySelectorAll('a[href*="video"],a[href*="photo"]')].map(a => a.getAttribute("href"));
+            add({ externalId: id, canonicalUrl: selected.origin + "/" + id, author: text(node.querySelector(".tgme_widget_message_author")), publishedAt, text: content, mediaLinks });
+        }
+        if (!captures.size) return { status: "parser_failed", captures: [] };
+        const seenIds = source.seenIds || [];
+        const partial = dateExclusions > 0 || captures.size > 200 || (seenIds.length > 0 && !seenIds.some(id => captures.has(id)));
+        return {
+            status: partial ? "partial" : "healthy",
+            captures: [...captures.values()].slice(0, 200).map(item => ({ ...item, completeness: partial ? "partial" : item.completeness })),
+            ...(dateExclusions ? { dateExclusions } : {})
+        };
+    }
     const read = () => {
         if (source.adapter === "x") {
             for (const node of document.querySelectorAll('[data-testid="tweet"]')) {

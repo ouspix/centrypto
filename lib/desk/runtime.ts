@@ -7,14 +7,16 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import Ajv from "ajv";
 import { codexEnvironment } from "@/lib/llm/codex-runner";
+import { deliverOverview } from "./market-overview";
+import type { PacketEvent } from "./decision-packet";
+import { ROLE_VERSION } from "./roles";
 import type { DeskRole } from "./roles";
-import { beginTokenMeter, deskModel, type UsageKind } from "./token-usage";
+import { beginTokenMeter, deskModel, deskTriageModel, type UsageKind } from "./token-usage";
 import { turnDeadline } from "./turn-deadline";
 
 export const DESK_CODEX_VERSION = "0.166.0";
-const defaultModel = deskModel;
 const exec = promisify(execFile);
-const schemaValidator = new Ajv({ strict: false, addUsedSchema: false });
+const schemaValidator = new Ajv({ strict: false, addUsedSchema: false, allErrors: true });
 type JsonObject = Record<string, unknown>;
 export type ToolContext = { role: DeskRole; shiftId: string; callId: string; signal: AbortSignal; bookId?: string; invocationId?: string };
 export type DeskTool = {
@@ -26,7 +28,10 @@ export type DeskTool = {
     onValidationError?: (args:unknown,context:ToolContext,error:string)=>Promise<void>;
 };
 export type DeskTurn = {
-    effort?: "low" | "medium";
+    invocationId?: string;
+    synthesis?: number;
+    capture?: (event: PacketEvent) => Promise<void>;
+    effort?: "low" | "medium" | "high";
     budget?: { inputCharacters: number; outputTokens: number; wallMs: number };
     meter?: { kind: UsageKind; bookId?: string };
     role: DeskRole;
@@ -80,6 +85,7 @@ export function assertDeskProtocolVersion() {
 
 const privateField =
     /^(privateKey|apiKey|walletKey|apiWalletAddress|walletAddress|ownerAddress|accountAddress|vaultAddress|subAccountAddress|secret|signature|cookie|authorization|accessToken|refreshToken|credential)$/i;
+const maxToolCalls = 32;
 function redact(text: string) {
     return text
         .replace(/\b0x[a-f\d]{40,}\b/gi, "[private identifier]")
@@ -93,6 +99,33 @@ export function deskModelJson(value: unknown) {
             return typeof item === "bigint" ? String(item) : item;
         }) ?? "null"
     );
+}
+
+/** Reduce whole recoverable sections. Keep the selected historical sources,
+ * dissent, current holdings, mandate and receipts intact in the wire payload. */
+export function assembleDeskInput(packet: Record<string, any>, max = 195000) {
+    let serialized = deskModelJson(packet);
+    if (serialized.length <= max) return serialized;
+    const brief = { ...packet.openingBrief }, omissions: string[] = [];
+    const compact: Record<string, any> = { ...packet, openingBrief: brief, contextOmissions: omissions };
+    for (const key of ["researchBacklog", "theses", "watches", "workLedger"]) {
+        if (!(key in brief)) continue;
+        delete brief[key];
+        omissions.push("openingBrief." + key + " omitted for size. Read the work ledger or source records.");
+        serialized = deskModelJson(compact);
+        if (serialized.length <= max) return serialized;
+    }
+    compact.sharedProposals = (packet.sharedProposals ?? []).map((p: Record<string, unknown>) =>
+        ({ key: p.key, revision: p.revision, status: p.status, thesis: p.thesis, horizon: p.horizon, legs: p.legs }));
+    omissions.push("Shared proposal details compacted. Use trade_plan for the full revision.");
+    for (const key of ["previousSpecialistJournals", "previousJournal", "decisionContext", "historicalProposalReviews"]) {
+        serialized = deskModelJson(compact);
+        if (serialized.length <= max) return serialized;
+        if (key in compact) { delete (compact as Record<string, unknown>)[key]; omissions.push(key + " omitted for size"); }
+    }
+    serialized = deskModelJson(compact);
+    if (serialized.length > max) throw new Error("Required desk context exceeds the model-input limit after bounded compression");
+    return serialized;
 }
 
 function record(value: unknown): value is JsonObject {
@@ -210,8 +243,9 @@ class AppServerRpc {
 }
 
 export function toolSchemaError(errors: import("ajv").ErrorObject[] | null | undefined) {
-    const details=errors?.slice(0,3).map(e=>`${e.instancePath || "/"}: ${e.message} (${JSON.stringify(e.params)})`).join("; ") || "expected an object";
-    return "Arguments do not match tool schema: "+details.slice(0,420)+". Correct these fields and retry.";
+    const details = errors?.filter(e => e.keyword !== "if").slice(0, 8)
+        .map(e => `${e.instancePath || "/"}: ${e.message} (${JSON.stringify(e.params)})`).join("; ") || "expected an object";
+    return "Arguments do not match tool schema: " + details.slice(0, 900) + ". Correct these fields and retry.";
 }
 
 function checkedToolRegistry(tools: DeskTool[]) {
@@ -253,7 +287,13 @@ async function callAppServer(turn: DeskTurn, web?: { seen: (item: JsonObject) =>
         let threadId: string | undefined,
             final = "",
             count = 0;
+        const deliveries: Promise<void>[] = [];
         const seenCalls = new Set<string>();
+        let sequence = 0;
+        const capture = (kind: PacketEvent["kind"], value: Record<string, unknown>) => turn.capture?.({ threadId: threadId!, sequence: sequence++, role: turn.role, kind, value });
+        const seenArguments = new Set<string>();
+        let repeatedCalls = 0, restoreEvidence = false;
+        const modelStart = Date.now();
         rpc = new AppServerRpc(
             child,
             async (msg) => {
@@ -267,20 +307,31 @@ async function callAppServer(turn: DeskTurn, web?: { seen: (item: JsonObject) =>
                         p.namespace != null ||
                         typeof p.callId !== "string" ||
                         !p.callId ||
-                        seenCalls.has(p.callId) ||
-                        ++count > 32
+                        seenCalls.has(p.callId)
                     )
                         throw new Error("Unexpected Codex tool request");
                     const entry = registry.get(p.tool);
                     if (!entry) throw new Error("Unregistered desk capability");
                     seenCalls.add(p.callId);
+                    if (count >= maxToolCalls) {
+                        const contentItems = [{ type: "inputText", text: "Tool budget exhausted. This call did not run. Return the final response now using existing evidence and identify unfinished work." }];
+                        await capture("tool", { callId: p.callId, name: p.tool, args: JSON.parse(deskModelJson(p.arguments)), contentItems, success: false });
+                        rpc!.write({ id: msg.id, result: { success: false, contentItems } });
+                        return;
+                    }
+                    count++;
+                    const startedAt = Date.now();
+                    const signature = p.tool + deskModelJson(p.arguments);
+                    if (seenArguments.has(signature)) repeatedCalls++;
+                    seenArguments.add(signature);
                     let text: string,
                         success = false;
                     try {
                         if (!record(p.arguments) || !entry.validate(p.arguments)) {
-                            const error = toolSchemaError(entry.validate.errors);
+                            const error = toolSchemaError(record(p.arguments) ? entry.validate.errors : null);
                             await entry.tool.onValidationError?.(p.arguments,{role:turn.role,shiftId:turn.shiftId,
-                                callId:turnId+":"+p.callId,signal:controller.signal},error);
+                                callId:turnId+":"+p.callId,signal:controller.signal},error).catch(() =>
+                                console.warn("[Trading desk] Could not record tool validation error"));
                             throw new Error(error);
                         }
                         const resume = deadline!.pause();
@@ -293,7 +344,7 @@ async function callAppServer(turn: DeskTurn, web?: { seen: (item: JsonObject) =>
                                 signal: controller.signal,
                             });
                         } finally { resume(); }
-                        text = deskModelJson(result);
+                        text = deskModelJson(p.tool === "market_overview" ? deliverOverview(result) : result);
                         if (text.length > 48000)
                             text = JSON.stringify({
                                 truncated: true,
@@ -302,10 +353,23 @@ async function callAppServer(turn: DeskTurn, web?: { seen: (item: JsonObject) =>
                             });
                         success = true;
                     } catch (error) {
-                        text = redact(error instanceof Error ? error.message : "Desk tool failed").slice(0, 500);
+                        text = redact(error instanceof Error ? error.message : "Desk tool failed").slice(0, 1000);
                     }
-                    if (!controller.signal.aborted)
-                        rpc!.write({ id: msg.id, result: { contentItems: [{ type: "inputText", text }], success } });
+                    if (!controller.signal.aborted) {
+                        const contentItems = [{ type: "inputText", text }];
+                        if (restoreEvidence) {
+                            restoreEvidence = false;
+                            const opening = JSON.parse(turn.input);
+                            const retained = opening.candidateHistory?.map((p: { instrumentId: string; sources: Array<{sourceId:number; basis:string; limit:string}> }) =>
+                                ({ instrumentId:p.instrumentId, sources:p.sources.map(({sourceId,basis,limit}) => ({sourceId,basis,limit})) }));
+                            if (retained?.length) contentItems.push({ type:"inputText", text:deskModelJson({ historicalEvidenceAfterCompaction: retained }) });
+                        }
+                        if (count >= maxToolCalls - 8) contentItems.push({ type: "inputText", text:
+                            `Tool calls remaining in this turn: ${maxToolCalls - count}. Finish from the evidence already gathered. Prioritize any required decision record and return the final response.` });
+                        rpc!.write({ id: msg.id, result: { contentItems, success } });
+                        const saved = capture("tool", { callId: p.callId, name: p.tool, args: JSON.parse(deskModelJson(p.arguments)), contentItems, success, latencyMs: Date.now() - startedAt });
+                        if (saved) { deliveries.push(saved); await saved; }
+                    }
                     return;
                 }
                 if (!threadId || p.threadId !== threadId) return;
@@ -348,6 +412,10 @@ async function callAppServer(turn: DeskTurn, web?: { seen: (item: JsonObject) =>
                     ].includes(item?.type)
                 )
                     throw new Error(`Unexpected Codex item: ${String(item?.type).slice(0, 60)}`);
+                if (item.type === "contextCompaction" && msg.method === "item/completed") {
+                    restoreEvidence = !!turn.capture && turn.input.startsWith("{");
+                    await capture("compaction", { status: "provider_compacted", summaryAvailable: false });
+                }
                 if (item.type === "agentMessage" && msg.method === "item/completed" && item.phase !== "commentary") {
                     if (typeof item.text !== "string" || item.text.length > 64000)
                         throw new Error("Invalid desk response");
@@ -377,8 +445,9 @@ async function callAppServer(turn: DeskTurn, web?: { seen: (item: JsonObject) =>
             throw new Error(
                 "Desk Codex home has active external MCP servers; configure an isolated CENTRYPT_DESK_CODEX_HOME",
             );
+        const model = turn.meter?.kind === "triage" ? deskTriageModel : deskModel;
         const started = await rpc.request("thread/start", {
-            model: defaultModel,
+            model,
             modelProvider: "openai",
             allowProviderModelFallback: false,
             cwd: directory,
@@ -395,7 +464,7 @@ async function callAppServer(turn: DeskTurn, web?: { seen: (item: JsonObject) =>
                 deferLoading: false,
             })),
         });
-        if (!started?.thread?.id || started.model !== defaultModel || started.modelProvider !== "openai")
+        if (!started?.thread?.id || started.model !== model || started.modelProvider !== "openai")
             throw new Error("Codex desk model mismatch");
         threadId = started.thread.id;
         // Register each actual inference attempt before turn/start. A crash leaves a visible,
@@ -408,6 +477,9 @@ async function callAppServer(turn: DeskTurn, web?: { seen: (item: JsonObject) =>
             role: turn.role,
             model: started.model,
         });
+        await capture("opening", { invocationId: turn.invocationId, synthesis: turn.synthesis, protocol: DESK_CODEX_VERSION, promptVersion: ROLE_VERSION, model: started.model, effort: turn.effort ?? "medium",
+            instructions: turn.instructions, input: turn.input, outputSchema: turn.schema, inputCharacters: turn.input.length,
+            tools: turn.tools.map(({ name, description, inputSchema }) => ({ name, description, inputSchema })), wallMs: turn.budget?.wallMs ?? (web ? 90000 : 600000) });
         const response = await rpc.request("turn/start", {
             threadId,
             effort: turn.effort ?? "medium",
@@ -417,6 +489,8 @@ async function callAppServer(turn: DeskTurn, web?: { seen: (item: JsonObject) =>
         if (!response?.turn?.id || (turnId && turnId !== response.turn.id)) throw new Error("Codex desk turn mismatch");
         turnId = response.turn.id;
         const result = await completed.promise;
+        await Promise.all(deliveries);
+        await capture("decision", { result, toolCalls: count, repeatedCalls, wallMs: Date.now() - modelStart });
         status = "completed";
         return result;
     } finally {

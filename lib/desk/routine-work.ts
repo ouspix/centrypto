@@ -1,8 +1,13 @@
+import { observationKey } from "./pass-tracking";
 import { fingerprint, watchCondition, watchOutcome, watchAudit, watchView, type WatchLedger } from "./watch-state";
 import type { DeskBook, DeskShift, DeskWatch, Prisma } from "@prisma/client";
 import { deskRoles, type DeskRole } from "./roles";
+import { assertAllocationTicket } from "./allocation-review";
+import { decodeDeskArtifact } from "./artifacts";
+import type { TradeProposal } from "./proposals";
+import type { DeskOrder } from "./execution-types";
 
-type Trigger = { kind: string; payload?: { role?: unknown; passReview?: boolean } };
+type Trigger = { kind: string; payload?: { role?: unknown; passReview?: boolean; watchId?: string } };
 type StoredBrief = { triggers?: Trigger[] };
 
 function roleName(value: unknown): DeskRole | undefined {
@@ -54,14 +59,88 @@ export type WatchRequest = Pick<DeskWatch, "kind" | "thesis" | "deadline"> &
     Partial<Pick<DeskWatch, "eventKey" | "instrumentId" | "side" | "referencePrice" | "outcomeJson" | "threshold">> &
     {proposalKey?:string; subjectKey?:string; keepAfterClosure?:boolean};
 
-export async function requestWatch(tx:Prisma.TransactionClient,book:DeskBook,shift:DeskShift,role:DeskRole,input:WatchRequest) {
-    if (input.kind !== "pass" && input.kind !== "technical" && !canScheduleRoutine(shift))
+type WatchReceipt = {
+    watchId: string | null; status: string; purpose?: string; followUpEligible?: boolean;
+    revision?: string; deadline?: string; subjectCount?: number; comparisonKey?: string;
+    reason?: string; proposalKey?: string; mode?: string;
+};
+/** A routine wake may continue its own entry alert after the exact live preview
+ * found no liquidity at that price. The new row is still only a review request. */
+async function entryContinuation(tx: Prisma.TransactionClient, book: DeskBook, shift: DeskShift,
+    input: WatchRequest, proposal: TradeProposal | null) {
+    if (!proposal || input.keepAfterClosure || !input.proposalKey || !input.threshold ||
+        !(+input.deadline > Date.now()) || Date.parse(proposal.setup?.entryExpiresAt ?? "") !== +input.deadline)
+        return null;
+    const brief: StoredBrief = JSON.parse(shift.briefJson);
+    const ids = (brief.triggers ?? []).flatMap(t => t.kind === "watch" && t.payload?.role === "lead" && t.payload.watchId ? [t.payload.watchId] : []);
+    const parents = await tx.deskWatch.findMany({where: {bookId: book.id, mode: "live", status: "triggered",
+        key: {startsWith: `routine:lead:${book.version}:live:`}, id: {in: ids}, kind: input.kind,
+        instrumentId: input.instrumentId, side: input.side, threshold: input.threshold, deadline: input.deadline}});
+    const parent = parents.find(w => watchOutcome(w).priceReference === "entry_quote" &&
+        !watchOutcome(w).monitoringDisabled && watchView(w).proposalKeys.includes(input.proposalKey!));
+    if (!parent) return null;
+
+    // Check the latest attempt for this setup, including failures and pending
+    // previews. An older blocked preview cannot supersede a newer tradable one.
+    const calls = await tx.deskRecord.findMany({where: {bookId: book.id, shiftId: shift.id, kind: "tool", role: "lead",
+        dataJson: {contains: '"name":"preview_order"'}}, orderBy: {id: "desc"}, select: {key: true, dataJson: true}});
+    for (const call of calls) {
+        const {name, args} = JSON.parse(call.dataJson) as {name: string; args: DeskOrder};
+        if (name !== "preview_order" || args.proposalKey !== input.proposalKey || args.instrumentId !== input.instrumentId || args.side !== input.side) continue;
+        if (args.reduceOnly || args.limitPrice !== input.threshold) return null;
+        try { assertAllocationTicket(proposal, {...args, strategyVersion: args.strategyVersion ?? proposal.setup?.strategyVersion}); }
+        catch { return null; }
+        const row = await tx.deskRecord.findUnique({where: {bookId_key: {bookId: book.id, key: call.key + ":result"}}});
+        if (row?.kind !== "tool_result") return null;
+        const result = JSON.parse(row.dataJson);
+        if (result.name !== name || result.error || !result.result) return null;
+        const preview = result.resultStoredAsArtifact
+            ? decodeDeskArtifact(await tx.deskArtifact.findFirstOrThrow({where: {bookId: book.id, id: result.artifactId}}))
+            : JSON.parse(result.result);
+        if (preview.reducing !== false || preview.limitDepth?.status !== "price_blocked" ||
+            preview.limitDepth.fillableQuantity !== 0 || preview.limitPrice !== input.threshold || !(preview.quantity > 0) ||
+            !Number.isFinite(preview.depthTime)) return null;
+        return {parentWatchId: parent.id, previewKey: call.key, depthTime: preview.depthTime};
+    }
+    return null;
+}
+
+export async function requestWatch(tx:Prisma.TransactionClient,book:DeskBook,shift:DeskShift,role:DeskRole,input:WatchRequest): Promise<WatchReceipt> {
+    const routine = input.kind !== "pass" && input.kind !== "technical" && !canScheduleRoutine(shift);
+    if (routine && !(role === "lead" && shift.mode === "live" && watchOutcome({outcomeJson: input.outcomeJson ?? null}).priceReference === "entry_quote" &&
+        ((input.kind === "below" && input.side === "buy") || (input.kind === "above" && input.side === "sell"))))
         return {watchId:null,status:"not_scheduled",reason:"A fresh desk event or operator instruction is required to schedule another review."};
     // Serialize metadata unions, including concurrent calls and journal follow-up delivery.
     if(!(await tx.deskBook.updateMany({where:{id:book.id,version:book.version},data:{updatedAt:new Date()}})).count)
         throw new Error("Book changed; watch write revoked");
+    const linked = input.proposalKey ? await tx.deskRecord.findUnique({
+        where: { bookId_key: { bookId: book.id, key: `proposal:${book.version}:${shift.mode}:${input.proposalKey}` } },
+    }) : null;
+    if (routine) {
+        const continuation = await entryContinuation(tx, book, shift, input, linked && JSON.parse(linked.dataJson));
+        if (!continuation) return {watchId:null,status:"not_scheduled",reason:"A continuation requires this callback's linked entry alert, its original side, limit and expiry, a current entry decision and a price-blocked preview of that ticket in this shift."};
+        input = {...input, outcomeJson: JSON.stringify({priceReference: "entry_quote", continuation})};
+    }
+    let comparisonKey: string | undefined;
+    if (!linked && input.kind === "pass" && role === "lead" && !watchOutcome({outcomeJson: input.outcomeJson ?? null}).revisitWhen && !input.keepAfterClosure) {
+        const receipt = await tx.deskRecord.findFirst({ where: { bookId: book.id, shiftId: shift.id, role, kind: "candidate_comparison",
+            key: `candidate-comparison:${shift.id}:${role}` }, select: { key: true, dataJson: true } });
+        if (receipt) {
+            const comparison = JSON.parse(receipt.dataJson) as { mode: string; candidates?: { instrumentId: string; disposition: string }[] };
+            if (comparison.mode === shift.mode && comparison.candidates?.some(c => c.instrumentId === input.instrumentId && c.disposition === "pass")) {
+                comparisonKey = receipt.key;
+                const measured = await tx.deskWatch.findUnique({ where: { bookId_key: {
+                    bookId: book.id, key: observationKey(shift.id, input.instrumentId!)
+                } } });
+                if (measured && measured.side === input.side && !input.eventKey && watchOutcome({outcomeJson:input.outcomeJson ?? null}).passBasis !== "after_preview")
+                    return { watchId: measured.id, status: "coalesced", comparisonKey, purpose: "outcome_observation_only",
+                        followUpEligible: false, subjectCount: 1, deadline: measured.deadline.toISOString() };
+
+                input = { ...input, proposalKey: undefined, subjectKey: fingerprint([comparisonKey, input.instrumentId, input.side]) };
+            }
+        }
+    }
     if(input.proposalKey){
-        const linked=await tx.deskRecord.findUnique({where:{bookId_key:{bookId:book.id,key:`proposal:${book.version}:${shift.mode}:${input.proposalKey}`}}});
         if(!linked)return {watchId:null,status:"not_scheduled",followUpEligible:false,purpose:"proposal_required",
             proposalKey:input.proposalKey,mode:shift.mode,
             reason:"Save this proposal with update_trade_proposal in the current mode and await its receipt before set_watch. Do not retry unchanged or claim a watch exists."};
@@ -83,22 +162,23 @@ export async function requestWatch(tx:Prisma.TransactionClient,book:DeskBook,shi
     const existing=candidates.find(w=>!watchOutcome(w).monitoringDisabled&&fingerprint(watchCondition(w))===condition);
     const old=existing?watchOutcome(existing):{};
     const previous=old.ledger as WatchLedger|undefined;
-    const subject={id:subjectKey??fingerprint([input.thesis,input.eventKey??null,proposalKey??null]),thesis:input.thesis,eventKey:input.eventKey??null,...(proposalKey?{proposalKey}:{}),sourceShiftId:shift.id};
+    const subject={id:subjectKey??fingerprint([input.thesis,input.eventKey??null,proposalKey??null]),thesis:input.thesis,eventKey:input.eventKey??null,...(proposalKey?{proposalKey}:{}),...(comparisonKey?{comparisonKey}:{}),sourceShiftId:shift.id};
     const subjects=new Map((previous?.subjects??(existing?[{id:existing.id,thesis:existing.thesis,eventKey:existing.eventKey}]:[])).map(x=>[x.id,x]));
     subjects.set(subject.id,subject);
     const ledger:WatchLedger={owner:role,version:book.version,proposalKeys:[...new Set([...(previous?.proposalKeys??[]),...(proposalKey?[proposalKey]:[])])],subjects:[...subjects.values()],
         keepAfterClosure:!!(keepAfterClosure||previous?.keepAfterClosure)};
     if(existing){
-        const outcomeJson=JSON.stringify({...old,ledger});
+        const continuation = watchOutcome(shape).continuation;
+        const outcomeJson=JSON.stringify({...old,...(continuation && !(old.continuation?.depthTime >= continuation.depthTime) ? {continuation} : {}),ledger});
         if(outcomeJson!==existing.outcomeJson){
             await tx.deskWatch.update({where:{id:existing.id},data:{outcomeJson}});
             await watchAudit(tx,book.id,shift.id,role,"coalesced",existing,{ledger},"Same condition; retained distinct subjects and original observation.");
         }
-        return {watchId:existing.id,status:"coalesced",deadline:existing.deadline.toISOString(),revision:watchView({...existing,outcomeJson}).revision,followUpEligible:watchView({...existing,outcomeJson}).followUpEligible,purpose:watchView({...existing,outcomeJson}).purpose,subjectCount:subjects.size};
+        return {watchId:existing.id,...(comparisonKey?{comparisonKey}:{}),status:"coalesced",deadline:existing.deadline.toISOString(),revision:watchView({...existing,outcomeJson}).revision,followUpEligible:watchView({...existing,outcomeJson}).followUpEligible,purpose:watchView({...existing,outcomeJson}).purpose,subjectCount:subjects.size};
     }
     const key=rolePrefix+condition.slice(0,32)+":"+shift.id;
     const row=await tx.deskWatch.upsert({where:{bookId_key:{bookId:book.id,key}},create:{...fields,bookId:book.id,key,mode:shift.mode,outcomeJson:JSON.stringify({...watchOutcome(shape),ledger})},update:{}});
-    return {watchId:row.id,status:row.status,deadline:row.deadline.toISOString(),revision:watchView(row).revision,followUpEligible:watchView(row).followUpEligible,purpose:watchView(row).purpose,subjectCount:ledger.subjects.length};
+    return {watchId:row.id,...(comparisonKey?{comparisonKey}:{}),status:row.status,deadline:row.deadline.toISOString(),revision:watchView(row).revision,followUpEligible:watchView(row).followUpEligible,purpose:watchView(row).purpose,subjectCount:ledger.subjects.length};
 }
 
 /** Scope attribution is authoritative host metadata, never parsed from thesis text. */

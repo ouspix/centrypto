@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgres:17-bookworm
+    container_name: centrypto-shadow-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ordered_shadow
+      POSTGRES_USER: ordered_owner
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    ports:
+      - "127.0.0.1:5544:5432"
+    volumes:
+      - ordered-pgdata:/var/lib/postgresql/data
+      - /var/lib/centrypto-postgres/owner-password:/run/secrets/postgres_password:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "ordered_owner", "-d", "ordered_shadow"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+volumes:
+  ordered-pgdata:
+    name: centrypto-ordered-shadow-pgdata

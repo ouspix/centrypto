@@ -86,4 +86,7 @@ unit('centrypto-market', f'{node} {root}/market.js', environment_file='market.en
 subprocess.run(['systemctl', 'daemon-reload'], check=True)
 units = ['centrypto-display', 'centrypto-desktop', 'centrypto-vnc', 'centrypto-desktop-web', 'centrypto-news-bridge', 'centrypto-news-browser', 'centrypto-market']
 subprocess.run(['systemctl', 'enable', '--now', *units], check=True)
+subprocess.run(['systemctl', 'enable', '--now', 'cron.service'], check=True)
+subprocess.run(['runuser', '-u', 'centrypto', '--', '/usr/bin/python3',
+                str(root / 'deploy' / 'news_watchdog.py'), '--install'], check=True)
 print('Supervised market/news collectors and SSH-only remote desktop activated.')

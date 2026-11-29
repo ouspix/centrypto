@@ -1,12 +1,14 @@
 import "server-only";
+import { proposalQuery, type HistoryLoader, type HistoryPacket, type CaseQuery } from "./case-memory";
 import { randomUUID } from "node:crypto";
 import type { RoleActivityEvent } from "./activity-types";
+import { filledReviewTools, type FilledReview } from "./filled-review";
 import { routineOpening } from "./routine-work";
 import { entryDecisionReview, recentDecisionContext } from "./entry-decision";
 import Ajv from "ajv";
 import {
     codexDeskTransport,
-    deskModelJson,
+    assembleDeskInput,
     type DeskTool,
     type DeskTransport,
 } from "./runtime";
@@ -40,12 +42,15 @@ export type DeskConsultation = {
     proposalKey?: string;
     proposalRevision?: number;
     toolsUsed?: string[];
+    independent?: boolean;
 };
 
 export type RoundtableInput = {
     shiftId: string;
     bookId?: string;
     /** Bounded, still-fresh public observations gathered by earlier roles in this shift. */
+    history?: HistoryLoader;
+    capture?: import("./runtime").DeskTurn["capture"];
     sharedObservations?: () => unknown;
     /** Refresh local policy/reconciliation before each role without model tool reads. */
     refreshContext?: () => Promise<Record<string, unknown>>;
@@ -98,9 +103,12 @@ function toolsForRole(
     signal: AbortSignal,
     invocationId: string,
 ) {
-    const opening = input.brief as { admission?: { requiredWorkOnly?: boolean }; triggers?: { kind: string }[] } | null;
+    const opening = input.brief as { admission?: { requiredWorkOnly?: boolean }; triggers?: { kind: string }[];
+        zeroFillReview?: FilledReview; filledReview?: FilledReview; portfolio?: { holdings: { instrumentId: string; quantity: number }[] } } | null;
     const requiredOnly = opening?.admission?.requiredWorkOnly && !opening.triggers?.some(t => t.kind === "operator");
-    return input.tools
+    const available = (opening?.filledReview || opening?.zeroFillReview) ? filledReviewTools(input.tools,
+        (opening.portfolio?.holdings ?? []).filter(h => h.quantity !== 0).map(h => h.instrumentId)) : input.tools;
+    return available
         .filter(tool => !requiredOnly || tool.name !== "screen_markets")
         .filter(
             (tool) =>
@@ -153,6 +161,9 @@ export async function runRoundtable(
     const pendingConsults = new Map<string, Promise<RoleNote>>();
     for (const note of Object.values(notes)) decodeNote(JSON.stringify(note));
     const transport = input.transport ?? codexDeskTransport;
+    type SavedReview = FilledReview & { recordedHoldings: string[] };
+    const openingReview = input.brief as { filledReview?: SavedReview; zeroFillReview?: SavedReview } | null;
+    const executionReview = openingReview?.zeroFillReview ?? openingReview?.filledReview;
     const controller = new AbortController();
     const abort = () => controller.abort();
     input.signal?.addEventListener("abort", abort, { once: true });
@@ -172,6 +183,7 @@ export async function runRoundtable(
         requester: DeskRole | null = null,
         parentInvocationId: string | null = null,
         assignedProposal?: TradeProposal,
+        independent = false,
     ): Promise<RoleNote> => {
         if (controller.signal.aborted) throw new Error("Desk shift cancelled");
         const event: RoleActivityEvent = {
@@ -194,7 +206,7 @@ export async function runRoundtable(
                 controller.signal,
                 event.invocationId,
             );
-            tools.push({
+            if (!independent) tools.push({
                 name: "read_trade_proposals",
                 access: "read",
                 description:
@@ -225,13 +237,21 @@ export async function runRoundtable(
                             if (controller.signal.aborted)
                                 throw new Error("Desk shift cancelled");
                             validateProposal(args, role);
+                            if (input.history && input.mode === "live" && args.decisionPlan?.action === "enter" && args.status === "candidate") {
+                                for (const leg of args.legs) {
+                                    const packet = await input.history(proposalQuery(args, leg.instrumentId));
+                                    const research = packet.sources.filter(s => s.completedResearch && s.match === "instrument");
+                                    if (research.length && !args.decisionPlan.historyReview?.some(r => research.some(s => s.sourceId === r.sourceId)))
+                                        return { recorded: false, candidateHistory: packet, instruction: "Reconcile the prior research in decisionPlan.historyReview. Cite its sourceId and explain applicability or evidence for a difference. Choose your own action." };
+                                }
+                            }
                             const fresh = args.expectedRevision===0 && !proposals.has(args.key);
                             if (
                                 fresh &&
                                 newProposals >= 4
                             )
                                 throw new Error(
-                                    "Four new ideas already saved this turn. Revise existing ideas or defer additional discovery to the next turn; carried-over ideas do not consume this budget.",
+                                    "Four new ideas already saved this turn. Track recorded passes with set_watch and omit proposalKey. Existing proposals can still be revised.",
                                 );
                             const stored = await input.saveProposal!(
                                 args,
@@ -266,6 +286,7 @@ export async function runRoundtable(
                                 type: "string",
                                 enum: deskRoles.filter((r) => r !== role),
                             },
+                            independent: { type: "boolean", description: "Request a facts-first initial view. Ask a neutral question naming the instrument and uncertainty. The initial packet omits the current proposal and colleagues’ verdicts." },
                             question: {
                                 type: "string",
                                 minLength: 1,
@@ -308,6 +329,7 @@ export async function runRoundtable(
                         const match = (c: DeskConsultation) =>
                             c.requester === role &&
                             c.colleague === colleague &&
+                            !!c.independent === (args.independent === true) &&
                             c.question === question &&
                             c.proposalKey === proposal?.key &&
                             c.proposalRevision === proposal?.revision;
@@ -328,6 +350,7 @@ export async function runRoundtable(
                             question,
                             proposal?.key,
                             proposal?.revision,
+                            args.independent === true,
                         ]);
                         const pending = pendingConsults.get(key);
                         if (pending)
@@ -354,6 +377,7 @@ export async function runRoundtable(
                             role,
                             event.invocationId,
                             proposal,
+                            args.independent === true,
                         );
                         pendingConsults.set(key, work);
                         try {
@@ -396,9 +420,10 @@ export async function runRoundtable(
                         description: t.description,
                     })),
             });
+            const historyDelivered = new Set<string>();
             const completedResearchTools = new Set<string>();
             let comparisonRecorded = false;
-            const portfolioComparisons = new Set<string>();
+            const portfolioComparisons = new Set<string>(executionReview?.recordedHoldings);
             const presentedTools = tools.map((t) => ({
                 ...t,
                 run: async (
@@ -410,7 +435,18 @@ export async function runRoundtable(
                         throw new Error("Scheduled hypothesis research requires a campaign: supply at least two additionalWindows on distinct dates, with fixed rules/costs. A single short window is only a smoke test. Inspect backtest_catalog for supported dates.");
                     // A batched save-and-test call must await the already pending draft commit.
                     if(["backtest_strategy", "set_watch", "manage_watch", "trade_plan"].includes(t.name)&&typeof a.proposalKey==="string")await proposalWrite;
+                    if (t.name === "record_candidate_comparison" && input.history && Array.isArray(a.candidates)) {
+                        const missing = a.candidates.filter(candidate => candidate.stage === "investigated" && typeof candidate.instrumentId === "string" && !historyDelivered.has(candidate.instrumentId));
+                        for (let i = 0; i < missing.length; i += 3) {
+                            const candidateHistory = await Promise.all(missing.slice(i, i + 3).map(candidate => input.history!({ instrumentId: candidate.instrumentId, mechanism: candidate.mechanism })));
+                            for (const packet of candidateHistory) historyDelivered.add(packet.instrumentId);
+                            if (candidateHistory.some(p => p.sources.length || p.status === "retrieval_failed")) return { recorded: false, candidateHistory,
+                                instruction: "Review these dated findings or retrieval gaps for the newly investigated instrument. Cite relevant source IDs and applicability in the case, then record your own choice." };
+                        }
+                    }
                     const result = await t.run(a, c);
+                    if (typeof a.instrumentId === "string" && (t.name === "candidate_history" ||
+                        (t.name === "market_history" && (result as {candidateHistory?: unknown})?.candidateHistory))) historyDelivered.add(a.instrumentId);
                     if (t.name === "record_candidate_comparison" && (result as { recorded?: boolean })?.recorded) comparisonRecorded = true;
                     if (["record_candidate_comparison", "record_portfolio_comparison"].includes(t.name) && (result as { portfolioRecorded?: boolean })?.portfolioRecorded) {
                         const id = (result as { holdingInstrumentId?: string }).holdingInstrumentId;
@@ -434,7 +470,7 @@ export async function runRoundtable(
                 if (
                     role !== "lead" ||
                     question ||
-                    input.activeRoles ||
+                    input.activeRoles || executionReview ||
                     !consult ||
                     !update
                 )
@@ -515,7 +551,11 @@ export async function runRoundtable(
             } | null;
             const discovery = opening?.triggers?.find(t => t.kind === "opportunity_scan");
             const screening = tools.find((t) => t.name === "screen_markets");
-            if (role === "lead" && !question && discovery) opportunityScan = discovery.payload;
+            const leadDiscovery = role === "lead" && !question && discovery;
+            if (leadDiscovery && discovery.payload) {
+                const { triage, ...scan } = discovery.payload as Record<string, unknown>;
+                opportunityScan = opening?.admission ? scan : discovery.payload;
+            }
             if (
                 role === "lead" &&
                 !question &&
@@ -547,9 +587,13 @@ export async function runRoundtable(
                 opening?.routineOnly !== true && !!opening?.triggers?.some(t => t.kind === "scheduled" || t.kind === "opportunity_scan") &&
                 tools.some(t => t.name === "record_candidate_comparison");
             const requiresReplay = role === "lead" && !question && opening?.triggers?.some(t => t.kind === "hypothesis_research");
-            const scheduledPortfolio = opening?.triggers?.some(t => t.kind === "scheduled");
+            const scheduledPortfolio = executionReview?.scheduled || opening?.triggers?.some(t => t.kind === "scheduled");
             const nominatedIds = new Set((discovery?.payload as { comparisonBrief?: { candidates?: Array<{ instrumentId: string }> } })
                 ?.comparisonBrief?.candidates?.map(c => c.instrumentId) ?? []);
+            if (executionReview) {
+                for (const id of [...executionReview.investigated, ...executionReview.screened]) nominatedIds.add(id);
+                for (const fill of executionReview.fills) nominatedIds.add(fill.instrumentId);
+            }
             // Discovery of an unrelated candidate does not require another journal
             // for every incumbent. Scheduled reviews still cover the whole book.
             const portfolioTargets = (opening?.portfolio?.holdings ?? []).filter(p => p.quantity !== 0 &&
@@ -560,13 +604,47 @@ export async function runRoundtable(
                 !opening?.triggers?.some(t => (t.priority ?? 0) >= 10 || ["risk", "correction", "fill", "missed_fill"].includes(t.kind)) &&
                 tools.some(t => t.name === "record_portfolio_comparison");
             const missingPortfolio = () => portfolioTargets.filter(p => !portfolioComparisons.has(p.instrumentId)).map(p => p.instrumentId);
+            const scan = (opportunityScan ?? discovery?.payload) as { comparisonBrief?: { candidates?: Array<CaseQuery & { nominatedFrom?: string }> } } | undefined;
+            const candidates = new Map<string, CaseQuery>();
+            const add = (q: CaseQuery) => { if (q.instrumentId && !candidates.has(q.instrumentId)) candidates.set(q.instrumentId, q); };
+            for (const leg of assignedProposal?.legs ?? []) add(independent ? { instrumentId: leg.instrumentId } : proposalQuery(assignedProposal!, leg.instrumentId));
+            for (const t of opening?.triggers ?? []) {
+                const p = t.payload as { instrumentId?: string; instrumentIds?: string[] } | undefined;
+                for (const id of [...(p?.instrumentIds ?? []), p?.instrumentId]) if (id) add({ instrumentId: id });
+            }
+            for (const c of scan?.comparisonBrief?.candidates ?? []) add({ instrumentId: c.instrumentId, mechanism: c.mechanism ?? c.nominatedFrom });
+            for (const p of opening?.portfolio?.holdings ?? []) add({ instrumentId: p.instrumentId });
+            if (!independent) for (const p of proposals.values()) for (const leg of p.legs ?? []) add(proposalQuery(p, leg.instrumentId));
+            const queries = [...candidates.values()];
+            const history: HistoryPacket[] = [];
+            if (input.history && !executionReview && !opening?.triggers?.some(t => (t.priority ?? 0) >= 10)) {
+                for (let i = 0; i < Math.min(queries.length, 8); i += 2)
+                    history.push(...await Promise.all(queries.slice(i, i + 2).map(q => input.history!(q))));
+            }
             let note: RoleNote | undefined;
             for (let synthesis = 0; synthesis < 2; synthesis++) {
                 const observations = await input.sharedObservations?.();
                 const brief = input.activeRoles ? routineOpening(input.brief, role) : input.brief;
                 const refreshed = await input.refreshContext?.();
+                let modelBrief = refreshed ? { ...(brief as Record<string, unknown>), ...refreshed } : brief;
+                if (leadDiscovery && modelBrief && typeof modelBrief === "object" && "triggers" in modelBrief) {
+                    const b = modelBrief as { triggers: NonNullable<NonNullable<typeof opening>["triggers"]>; admission?: Record<string, unknown> };
+                    const { entryDepthChecks, ...admission } = b.admission ?? {};
+                    const primary = b.triggers.find(t => t.kind === "opportunity_scan");
+                    modelBrief = { ...b, ...(b.admission ? { admission } : {}),
+                        triggers: b.triggers.map(t => t === primary ? { ...t, payload: { source: "opportunityScan" } } : t) };
+                }
+                if (independent) {
+                    const b = modelBrief as Record<string, any>;
+                    modelBrief = { asOf: b.asOf, strategyProfile: b.strategyProfile, protection: b.protection, mandate: b.mandate,
+                        marketContext: b.marketContext, holdings: b.portfolio?.holdings?.map(({instrumentId, quantity, stopPrice, originalExitDeadline}: any) => ({instrumentId, quantity, stopPrice, originalExitDeadline})),
+                        focus: assignedProposal?.legs.map(l => l.instrumentId) };
+                }
+                for (const p of history) historyDelivered.add(p.instrumentId);
                 const result = await transport({
+                    capture: input.capture, invocationId: event.invocationId, synthesis,
                     role,
+                    effort: role === "lead" ? "high" : "medium",
                     meter: {
                         kind: question ? "consult" : "role",
                         bookId: input.bookId,
@@ -579,20 +657,25 @@ export async function runRoundtable(
                         consult: !!question,
                     }),
                     tools: presentedTools,
-                    input: deskModelJson({
-                        openingBrief: refreshed ? { ...(brief as Record<string, unknown>), ...refreshed } : brief,
-                        ...(observations &&
+                    input: assembleDeskInput({
+                        openingBrief: modelBrief,
+                        ...(!independent && observations &&
                         (!Array.isArray(observations) || observations.length)
                             ? { sharedObservations: observations }
                             : {}),
-                        previousJournal: input.memory?.[role] ?? [],
-                        decisionContext: recentDecisionContext([...proposals.values()]),
+                        candidateHistory: history, omittedHistoryInstruments: queries.filter(q => !history.some(p => p.instrumentId === q.instrumentId)).map(q => q.instrumentId),
+                        previousJournal: independent ? [] : input.memory?.[role] ?? [],
+                        decisionContext: independent ? undefined : recentDecisionContext([...proposals.values()]),
+                        ...(independent ? { assessmentMode: "independent_initial", instruction: "Identify your own case and strongest countercase from shared facts. The lead will reconcile the assessments." } : {}),
                         ...(requiresComparison ? { comparisonWork: {
                             recorded: comparisonRecorded,
                             previousDecision: note ?? null,
-                            instruction: "Compare the strongest distinct candidates and cash using the supplied slate or justified replacements. If openingBrief.admission is present, focus on its decision-sensitive questions; a one- or two-name admitted slate is sufficient. Do not refill it with unchanged deferred names just to reach three. Record actual investigation coverage before the final journal, explaining narrower coverage. On a second synthesis finish using already observed evidence; do not repeat orders, scans or unchanged tool reads. No trade quota and no requirement to find positive expectancy. Admission is permission to investigate, never an entry signal or renewed trade authority.",
+                            ...(leadDiscovery && !synthesis && tools.some(t => t.name === "market_overview") ? {
+                                firstRead: "Batch admitted candidates in market_overview. Use its quotes view for price refreshes and market_history for a specific missing detail. Reuse supplied proposals. Record your comparison before routine follow-up writes. Distinguish planned actions from confirmed receipts.",
+                            } : {}),
+                            instruction: "Consider every admitted candidate against cash. Focus additional investigation on questions that could change the decision. Record actual investigation coverage before the final journal, explaining narrower coverage. On a second synthesis finish using already observed evidence; do not repeat orders, scans or unchanged tool reads. No trade quota and no requirement to find positive expectancy. Admission is permission to investigate, never an entry signal or renewed trade authority.",
                         } } : {}),
-                        ...(role === "lead"
+                        ...(role === "lead" && !independent
                             ? {
                                   previousSpecialistJournals:
                                       Object.fromEntries(
@@ -613,8 +696,8 @@ export async function runRoundtable(
                                       ),
                               }
                             : {}),
-                        roundtable: input.activeRoles ? {} : prior,
-                        consultations: consultations
+                        roundtable: independent || input.activeRoles ? {} : prior,
+                        consultations: independent ? [] : consultations
                             .filter(
                                 (c) =>
                                     role === "lead" ||
@@ -622,8 +705,8 @@ export async function runRoundtable(
                                     c.requester === role,
                             )
                             .slice(-6),
-                        sharedProposals: [...proposals.values()],
-                        ...(opportunityScan ? { opportunityScan } : {}),
+                        sharedProposals: independent ? [] : [...proposals.values()],
+                        ...(!independent && opportunityScan ? { opportunityScan } : {}),
                         ...(requiresPortfolio ? { portfolioWork: {
                             recorded: missingPortfolio().length === 0,
                             missingHoldingInstrumentIds: missingPortfolio(),
@@ -634,7 +717,7 @@ export async function runRoundtable(
                             instruction: "If an evidence-followup trigger nominates an instrument and question, resolve that specific gap first using its source-shift evidence; do not substitute unrelated discovery. Otherwise use research_landscape, research_backlog and backtest_catalog. Choose a defensible under-tested family/direction from researchLanes; a failed current entry is not grounds to stop historical research. Then test a shortlist mechanism with backtest_strategy engine=candles, source=venue_candles, 30-90 days at 1h (or finer recent 15m), fixed rules/costs and proposalKey. Depth replay requires at least two additionalWindows. A backtest_status read alone is not new research progress; resolve the finding or submit a materially expanded experiment. Or resolve a genuinely changed applicable result; do not use an unchanged administrative disposition to consume every research review. For promising sparse evidence, start_prospective_test registers real frozen-rule forward observation. Do not demand future trade outcomes from the price-only setup_outcomes tool. Queue and return; completion reviews it. Scenario calculations alone do not meet this task. If coverage is unusable, cite the observed catalog and exact gap. No live action is authorized.",
                             replayUsed: completedResearchTools.has("backtest_strategy") || completedResearchTools.has("resolve_research_idea"),
                         } : undefined,
-                        researchWork: {
+                        researchWork: executionReview ? undefined : {
                             remainingAutomaticAssignments: Math.max(
                                 0,
                                 2 - automaticResearchCalls,
@@ -645,8 +728,8 @@ export async function runRoundtable(
                                 : "Ready proposal tasks may trigger up to two targeted assignments and one further lead synthesis.",
                         },
                         historicalProposalReviews:
-                            input.historicalReviews ?? [],
-                        ...(assignedProposal ? { assignedProposal } : {}),
+                            independent ? [] : input.historicalReviews ?? [],
+                        ...(assignedProposal && !independent ? { assignedProposal } : {}),
                         workflow: "selective_collaboration",
                         ...(question ? { researchQuestion: question } : {}),
                         role,
@@ -673,6 +756,7 @@ export async function runRoundtable(
             if (question && requester) {
                 const entry: DeskConsultation = {
                     requester,
+                    ...(independent && { independent }),
                     colleague: role,
                     question,
                     note,
