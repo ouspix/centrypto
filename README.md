@@ -142,6 +142,8 @@ Experiments replay exact desk orders or compare explicit trading rules using the
 
 Archive preparation remains available through `backtest:features`, `backtest:candles`, `backtest:download:l2` and `backtest:parquet`. Historical data and reports are preserved. Paper trading requires an approved **testnet** API wallet and an explicitly enabled testnet book; mainnet authorization does not carry over.
 
+The [five-minute forecast study conclusions](reports/dsp-five-minute-2026-12-01/README.md) compare the models on corrected history and document which risk forecasts merit a fresh test.
+
 ## Throttling
 
 Hyperliquid REST calls use keyed buckets and short caches:
