@@ -1,0 +1,42 @@
+{
+  "trades": 141,
+  "mean_net_signed_log_bps": -3.366496303940393,
+  "linear_interpretation_of_log_mean_dollars": -4.746759788555954,
+  "old_exp_net_signed_log_dollars": 0.11066543603438961,
+  "gross_linear_usd": 34.42198437926335,
+  "flat_entry_notional_cost_net_usd": -5.05801562073665,
+  "fees_usd": 12.705547372742128,
+  "slippage_usd": 26.822822231344496,
+  "funding_usd": 0,
+  "net_usd": -5.106385224823266,
+  "net_arithmetic_bps": -3.6215498048391903,
+  "by_side": {
+    "-1": {
+      "trades": 67,
+      "gross": -0.0638664127,
+      "net": -18.8239558257
+    },
+    "1": {
+      "trades": 74,
+      "gross": 34.485850792,
+      "net": 13.7175706009
+    }
+  },
+  "all_ledger_rows": 45739260,
+  "bad_funding_rows": 0,
+  "archive_sources": {
+    "register.py": "ccad3b12c779b5d0bf4fbb8918ab1ac1390ed9a27900e8784561a8dc3806852c",
+    "recurrent.py": "f88a335f0bb44dd907eb8b6e5ba30df87c57b091fe0b4c5eeff09a55ad315682",
+    "features.py": "f613e39b5016381fb2eeaba29181bc6c342672d5195e084f73605a81b98c95fb",
+    "stack.py": "976fa445d2253f5effa43452d11b9aeb073dd02f458307a8401e2b11b3e35c53",
+    "paths.py": "6fa8b393cd2b568a457de0ac26f6eacbb249df1700ec860763463602c230d4db",
+    "economic.py": "0cbac25a7b9c31231c680e5d31ac2c9b94c09d1e26a45dc54a7afac2696342b8",
+    "calibrate.py": "71187351d433b66a0201052aed324efc7ef1ed2f76d89b39e06157274edc7063",
+    "score.py": "eb14f3fc22fed7d7ab500441b15e4a516c167da574fe165b36ad25cf84f5f64e",
+    "check_scores.py": "e771fb1139f8ef2d9dcdb42c232f56bba0aaf4c48ca1b48f88e703c283d8f7b5",
+    "neural_null.py": "7ed657e6cec9086a36aab9fd07d7f001d7e90e38b94b393acf4f4455afa3f846",
+    "null_power.py": "948c053da6ab85532f8350d147b58ee09d1603d9d2e1b636f29369b269f1a7cb",
+    "search_controls.py": "93115bc721aa990a8db568cd9b122b19eb057ae573fd48bfbd23458d0aca2e07",
+    "seal.py": "396e239328d212d2c303581bf79d66b31c6ecd33ba548fc53d30d42b58d0d82b"
+  }
+}

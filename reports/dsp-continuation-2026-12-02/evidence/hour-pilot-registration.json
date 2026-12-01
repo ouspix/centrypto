@@ -1,0 +1,25 @@
+{
+  "sequence": 43,
+  "created_at": "2026-12-01T23:45:10.149582+00:00",
+  "kind": "registered_trial",
+  "payload": {
+    "hypothesis": "hour-pilot",
+    "configuration": {
+      "objective": "Does one signed-input conditional tree add side-specific information to activity-only competing barriers? One look at two exposed historical periods, no prospective status.",
+      "budget": "One 60-minute horizon, one 4-class probability decomposition, one activity tree and one binary side tree with fixed depth/iterations. No recurrent challenger or tuning.",
+      "entry": "Historical signal available by assumption boundary+1s, enter first subsequent full minute open at boundary+60s; close horizon exactly 60 minutes later. Fractional bookless price proxy.",
+      "threshold": "Symmetric arithmetic distance from executable open: max(28 bp,1.5*sqrt(12)*trailing 5min vol in bp). 28bp = 14bp roundtrip scenario plus 14bp gross-to-net target beyond cost; no optimization.",
+      "classes": "Upper first, lower first, neither, first-touch order unresolved (both in same native minute). Long favorable=upper, short favorable=lower. Gap before first known touch is separately missing, later missing minutes after a proved touch cannot change its order. Record decision and missing entry independently. Exclude horizons/receipts crossing stage boundary.",
+      "controls": "Volatility/activity-only three-outcome tree with symmetric split of resolved directional probability; same tree with smoothed fit-only per-coin upper-first base rate. Signed-input binary tree changes only conditional side probability. All controls share the same eligibility, features available to the experiment and activity probabilities; signed challenger adds signed feature channels.",
+      "metrics": "Primary four-class sum of squared probability errors, equal UTC days. Conditional side Brier and nonflat side accuracy given resolved first touch to isolate side information. Pair on same contracts and dates. Descriptive 7-UTC-day circular blocks with 19999 draws. Sharing long/short symmetry gives one underlying observation, no doubled sample. Previously inspected periods, economic edge requires later execution evidence."
+    },
+    "configuration_sha256": "849b292fccef4eeb80dd7e1b47b5ee93fd388983195b645f69cd23f00e675f07",
+    "data_fingerprint": "c21b173c0892bf8b8e0c80050c861f2272316446ea6883cb62af6829c6860f67",
+    "overall_alpha": 0.05,
+    "interpretation": "Alpha spending does not repair invalid p-values or unrecorded/adaptive experiments.",
+    "trial_index": 21,
+    "family_alpha": 0.00010822510822510823
+  },
+  "previous_hash": "c8533a59a3b2e916a7bfabc0a83a61a890462a67fa228a1a4db276cb631999ac",
+  "hash": "c4b36197905d5ec8ebd4e0e11b3bd90e02957f519cfeba58d2c763424a480a61"
+}

@@ -1,0 +1,182 @@
+{
+  "original_commitment": {
+    "path": ".runtime/dsp-v3/forward-60d/protocol.json",
+    "bytes": 9929,
+    "sha256": "646d6b8f991a9ff1bd34a76b46d62801dd8139569e3c32570bed2d9e14fa19cf"
+  },
+  "original_run_registration": {
+    "path": ".runtime/dsp-v3/forward-60d/registration.json",
+    "bytes": 1501,
+    "sha256": "1e31b6aaf84ad10a117434a14b6186bd277a9a13de05a0bbb064a11cb54e4e05"
+  },
+  "original_economic_table": {
+    "path": ".runtime/dsp-v3/zip-extension/results/execution-diagnostic.csv",
+    "bytes": 10733,
+    "sha256": "5256c4aa57ee4a14131a798d051a0687e6b4aa861a4f31094e3c00ef24f86d04"
+  },
+  "signed_and_size_daily": {
+    "path": ".runtime/dsp-v3/zip-extension/results/daily.csv",
+    "bytes": 2285083,
+    "sha256": "61361310401d20df1f2649103b022c95540bddd7a64ee333f8e8e3b5a323f10f"
+  },
+  "barrier_daily": {
+    "path": ".runtime/dsp-v3/zip-extension/path-risk/daily.csv",
+    "bytes": 82031,
+    "sha256": "6684d3c8362ce99546581c5b43eed5d50146cc181ed7a80ff605df249bba15b1"
+  },
+  "barrier_labels": {
+    "path": ".runtime/dsp-v3/zip-extension/path-risk/outcomes.npz",
+    "bytes": 19274273,
+    "sha256": "31e223abc50389e6b6c71b9a8df205b081a746a68d4ce82de49482dd395b8b00"
+  },
+  "conditional_null": {
+    "path": ".runtime/dsp-v3/zip-extension/results/full-family-reselection.csv",
+    "bytes": 564,
+    "sha256": "bc6bb155fea16979c92c015957da9558cd3f6c27e2ac86ca7387b136b062d1e8"
+  },
+  "neural_null": {
+    "path": ".runtime/dsp-v3/zip-extension/results/neural-null.csv",
+    "bytes": 4095,
+    "sha256": "1281e8baaa637f6ffb21f715df1342f628d353e4ca28c593e539cffd25cd3601"
+  },
+  "linear_null": {
+    "path": ".runtime/dsp-v3/zip-extension/results/null-power.csv",
+    "bytes": 3958,
+    "sha256": "acecbc5f8194eae88d023aca3bedd3c72976ee372643c60de3ecf8bf04f45c59"
+  },
+  "histogram_null": {
+    "path": ".runtime/dsp-v3/zip-extension/shift-null.csv",
+    "bytes": 1732,
+    "sha256": "9d53e924a61b68baf287d246f96e960b80f56b48884f9ba0ab0fbac6246facbc"
+  },
+  "fit_dates": {
+    "path": ".runtime/dsp-v3/five-minute-14/splits.json",
+    "bytes": 1767,
+    "sha256": "904a234a8c0f0da7adfe6a0bf04dfc86e8beed3872db594fb374ed346784d52d"
+  },
+  "index": {
+    "path": ".runtime/dsp-v3/five-minute-14/indices.npz",
+    "bytes": 165347,
+    "sha256": "2253663c4e7602e84c1ccbafa611968127ab67cc14f4eb3c075ad54cfde87109"
+  },
+  "previous_manifest": {
+    "path": ".runtime/dsp-v3/zip-extension/manifest.json",
+    "bytes": 162567,
+    "sha256": "c21b173c0892bf8b8e0c80050c861f2272316446ea6883cb62af6829c6860f67"
+  },
+  "book_clock": {
+    "path": ".runtime/dsp-v3/zip-extension/books/protocol.json",
+    "bytes": 527,
+    "sha256": "bd848534b51d4d30b362c7f8142511ce71fd4816621e49664c425b47c180bbf2"
+  },
+  "news_clock": {
+    "path": ".runtime/dsp-v3/zip-extension/news/protocol.json",
+    "bytes": 603,
+    "sha256": "067b313239ce5fbf20e8abadc68bb0867a49e638580c02181480159c62d5042c"
+  },
+  "corrected_candles": {
+    "path": ".runtime/dsp-v3/november-gap/boundary/dataset/bars.parquet",
+    "bytes": 46857243,
+    "sha256": "466f637662072146f1fce0bf7cfd1ad28d665053dfe217b35bf5386a427e2d1c"
+  },
+  "strict_archive_forecasts": {
+    "path": ".runtime/dsp-v3/november-gap/strict/forecasts.npz",
+    "bytes": 28732010,
+    "sha256": "099f694a68d52e3c644108579862dd7a24d7a2a729d5f54dd9d4825aedfffb37"
+  },
+  "corrected_original_forecasts": {
+    "path": ".runtime/dsp-v3/november-gap/boundary/forecasts.npz",
+    "bytes": 28809742,
+    "sha256": "0f4ee4f0aa4c041fd116b19d84d9e7c6238c1628219a2e316d29ddd348bc7a98"
+  },
+  "research_ledger_at_addendum": {
+    "path": ".runtime/dsp-v3/full-history/research-ledger.jsonl",
+    "bytes": 128185,
+    "sha256": "d8f1dc84d22bdfe0be37d0a5a02533e579e7caa1c38e10ad074cf7eedbc43d7d"
+  },
+  "new_frozen_barrier.joblib": {
+    "path": ".runtime/dsp-v3/continuation-20261202/frozen/barrier.joblib",
+    "bytes": 567504,
+    "sha256": "047c13af1b814e81ba06e66a825f4a66a41286f7c5c40beeaac8fde426323007"
+  },
+  "new_frozen_calibration.npz": {
+    "path": ".runtime/dsp-v3/continuation-20261202/frozen/calibration.npz",
+    "bytes": 3876,
+    "sha256": "cc7ec948cc3a4ebe9a21d37c9745c80742eada0a7f5b484bc41d22ed184452f7"
+  },
+  "new_frozen_gru.pt": {
+    "path": ".runtime/dsp-v3/continuation-20261202/frozen/gru.pt",
+    "bytes": 54865,
+    "sha256": "8fff1be2f038d86a21fda234ba241c1b113ae0c3567af6377a847170ec7f5bc9"
+  },
+  "new_frozen_preprocessing.npz": {
+    "path": ".runtime/dsp-v3/continuation-20261202/frozen/preprocessing.npz",
+    "bytes": 1032,
+    "sha256": "711c4187d8a72556cc28f655437af56ddd8bfe306190a762313c206890d8bd6a"
+  },
+  "reconciled_account-v2.duckdb": {
+    "path": ".runtime/dsp-v3/continuation-20261202/execution/account-v2.duckdb",
+    "bytes": 79179776,
+    "sha256": "90ee6b80343cb527eeced2ee3577a26ecc50f1048be84373ebcc2a87034f7bf2"
+  },
+  "reconciled_minutes.parquet": {
+    "path": ".runtime/dsp-v3/continuation-20261202/execution/minutes.parquet",
+    "bytes": 133261915,
+    "sha256": "956ddc2a8e12217229dcf218ae060901b5d0c276bc50d2df48fd1309fdea4824"
+  },
+  "pilot_confirmation-events.parquet": {
+    "path": ".runtime/dsp-v3/continuation-20261202/pilot/confirmation-events.parquet",
+    "bytes": 3664090,
+    "sha256": "12e482ab501232317e815f747f16bbd7530d6ec93388cc84d8da3f2a7a3b8aec"
+  },
+  "pilot_confirmation-probabilities.npz": {
+    "path": ".runtime/dsp-v3/continuation-20261202/pilot/confirmation-probabilities.npz",
+    "bytes": 2472044,
+    "sha256": "2552e767ef222f42a4b9088c83e2c7d0d8b645bf40fab6aab924ab96a47dcc4a"
+  },
+  "pilot_daily.csv": {
+    "path": ".runtime/dsp-v3/continuation-20261202/pilot/daily.csv",
+    "bytes": 39342,
+    "sha256": "e174078ba441f6577f53b31ad2fe5a87f6b321af58dd03b9903f437c3e45edb6"
+  },
+  "pilot_discovery-events.parquet": {
+    "path": ".runtime/dsp-v3/continuation-20261202/pilot/discovery-events.parquet",
+    "bytes": 2011433,
+    "sha256": "5dbb08d7ab74b4f5905ce299fabe019d331598368dfc973d8bdcc22fa7dc9d32"
+  },
+  "pilot_discovery-probabilities.npz": {
+    "path": ".runtime/dsp-v3/continuation-20261202/pilot/discovery-probabilities.npz",
+    "bytes": 1247120,
+    "sha256": "2877c3eb9dc3bef2978bf9ed30e1721db1cd63c4718e0d558c1cf480bd655a15"
+  },
+  "pilot_fit.joblib": {
+    "path": ".runtime/dsp-v3/continuation-20261202/pilot/fit.joblib",
+    "bytes": 476451,
+    "sha256": "fa0756e2af49495ce86996d1890738dd8016b3019c30d07638a0fa6d7bbccb53"
+  },
+  "pilot_reserve-events.parquet": {
+    "path": ".runtime/dsp-v3/continuation-20261202/pilot/reserve-events.parquet",
+    "bytes": 7325627,
+    "sha256": "15e422a8ff8c933fc538a31bc4c1af346d76fa009894b42715861177a2878be0"
+  },
+  "pilot_reserve-probabilities.npz": {
+    "path": ".runtime/dsp-v3/continuation-20261202/pilot/reserve-probabilities.npz",
+    "bytes": 5489123,
+    "sha256": "d62b3273114d70f33b65d9e78a2d068812930f06ed662e97d42d8158055625d3"
+  },
+  "pilot_train-events.parquet": {
+    "path": ".runtime/dsp-v3/continuation-20261202/pilot/train-events.parquet",
+    "bytes": 7205740,
+    "sha256": "be68aea80a4504ae62666707c165027f684c85bfe27063668b6235c5c298b2c4"
+  },
+  "barrier-replay-confirmation": {
+    "path": ".runtime/dsp-v3/continuation-20261202/barrier-replay-confirmation.npz",
+    "bytes": 3878042,
+    "sha256": "b58091eacdd41a2728ffddfee5405c2597bd4098846b3402628688caad26957b"
+  },
+  "barrier-replay-reserve": {
+    "path": ".runtime/dsp-v3/continuation-20261202/barrier-replay-reserve.npz",
+    "bytes": 8214595,
+    "sha256": "c9a35fbc20e6400c122e4088a9ced6c23ba8d5d75e8bb62e3cf7193fe3893673"
+  }
+}

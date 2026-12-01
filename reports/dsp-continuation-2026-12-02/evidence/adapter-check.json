@@ -1,0 +1,16 @@
+{
+  "type": "retrospective adapter replay with a simulated issuance clock; excluded from prospective ledger",
+  "actual_origin": 1796167800000,
+  "verified_input_hashes": {
+    "bars.parquet": "890adc817f411aa4bbf6a55fd7bb58d88ab6c1e6bf38d912a6a1079cf646dd94",
+    "observations.parquet": "b10d18f9286168eb69703b0aafbff7c45c7d0dab5fcd9adb6397f02d3fa4ccf2",
+    "instruments.json": "c1202773a2a932f995b46a4c0b87dab59710fc6fbb2bae7f8b2c33f47b72c2aa",
+    "dataset.json": "1822a092037387ccf2838576bc74b5828ccc76a0f32e519f6361f5b96b2290ea"
+  },
+  "forecast_rows": 14,
+  "eligible": 14,
+  "path_symbol": "hyperliquid:mainnet:perp:BTC",
+  "minute_count": 5,
+  "restart_duplicate": false,
+  "expired_fixture_accounted": true
+}

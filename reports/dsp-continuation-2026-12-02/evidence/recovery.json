@@ -1,0 +1,43 @@
+{
+  "utc_ms": 1796168271145,
+  "sealed_files": 1120,
+  "adjacent_sha256": {
+    "forecast-comparisons.csv": "25eb86afde4f00a052fe219416b1b2614b4ac63327a5fc0738f5dcb701a179f2",
+    "intrabar-intervals.csv": "1a9d969d9b585f09cf791efc4810c206a34b2204da13e6f1b04a8bd67fa28e60",
+    "november-repair.csv": "d2b3c714894317335100b1a68fc988eaa2db37f9d796182d81c5d25cf5f04eb7",
+    "execution-scenarios.csv": "5256c4aa57ee4a14131a798d051a0687e6b4aa861a4f31094e3c00ef24f86d04",
+    "volatility-regimes.csv": "c8ae2d9e63d3f869ffe6cc80975213e836cddd229ca28e91ac4a0afb66720597"
+  },
+  "manifest_sha256": "c21b173c0892bf8b8e0c80050c861f2272316446ea6883cb62af6829c6860f67",
+  "original_protocol_sha256": "646d6b8f991a9ff1bd34a76b46d62801dd8139569e3c32570bed2d9e14fa19cf",
+  "checkpoint_max_absolute_difference_bps": 3.814697265625e-06,
+  "comparisons": [
+    {
+      "stage": "confirmation",
+      "contract_times": 216974,
+      "size_gain": 0.011712017184289316,
+      "relative_percent": 0.22994363107554583,
+      "candidate_coverage": [
+        0.49588429950132273,
+        0.7918275922460756,
+        0.9440209426014177
+      ],
+      "path_n": 205575,
+      "barrier_gain": 0.002348456636828133
+    },
+    {
+      "stage": "reserve",
+      "contract_times": 454133,
+      "size_gain": 0.01217350778227296,
+      "relative_percent": 0.24661838185295393,
+      "candidate_coverage": [
+        0.4984332783567809,
+        0.7948904836248412,
+        0.9458066249314628
+      ],
+      "path_n": 436054,
+      "barrier_gain": 0.0028962198664725805
+    }
+  ],
+  "barrier_source": "Original classifier and individual CDFs were not serialized. Refit exact class and train mask, re-created April controls, reproduced daily scores before freezing replacement."
+}

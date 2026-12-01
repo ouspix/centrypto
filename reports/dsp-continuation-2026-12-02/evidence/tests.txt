@@ -1,0 +1,4 @@
+12 continuation regression and integration tests passed.
+The full local log is .runtime/dsp-v3/continuation-20261202/regression-tests-full.log.
+The frozen SHA-256 helper triggers Python ResourceWarning diagnostics during unittest because it relies on file-object finalization; checksums matched, and no test failed.
+The upstream DSP suite also passed all 127 tests in the continuation environment.

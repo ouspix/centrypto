@@ -1,0 +1,260 @@
+{
+  "discovery": {
+    "signals": 187,
+    "submitted": 165,
+    "missing_entry": 0,
+    "missing_exit": 0,
+    "arms": {
+      "candidate": {
+        "scored_entries": 165,
+        "opportunities": 165,
+        "net_usd": -2.242468246550324,
+        "entry_exposure": 8250.0,
+        "turnover": 16495.561561714047,
+        "peak_concurrent_notional": 100.0,
+        "max_drawdown_usd": 8.073679808025526,
+        "daily_downside_rms_usd": 0.7010765777289496,
+        "forecast_risk_budget_usd": 106.50292346954345,
+        "net_at_candidate_exposure": -2.242468246550324,
+        "turnover_at_candidate_exposure": 16495.561561714047
+      },
+      "cash": {
+        "scored_entries": 0,
+        "opportunities": 165,
+        "net_usd": 0.0,
+        "entry_exposure": 0.0,
+        "turnover": 0.0,
+        "peak_concurrent_notional": 0.0,
+        "max_drawdown_usd": 0.0,
+        "daily_downside_rms_usd": 0.0,
+        "forecast_risk_budget_usd": 0.0,
+        "net_at_candidate_exposure": 0.0,
+        "turnover_at_candidate_exposure": 0.0
+      },
+      "constant": {
+        "scored_entries": 165,
+        "opportunities": 165,
+        "net_usd": -2.242468246550324,
+        "entry_exposure": 8250.0,
+        "turnover": 16495.561561714047,
+        "peak_concurrent_notional": 100.0,
+        "max_drawdown_usd": 8.073679808025526,
+        "daily_downside_rms_usd": 0.7010765777289496,
+        "forecast_risk_budget_usd": 106.50292346954345,
+        "net_at_candidate_exposure": -2.242468246550324,
+        "turnover_at_candidate_exposure": 16495.561561714047
+      },
+      "existing": {
+        "scored_entries": 165,
+        "opportunities": 165,
+        "net_usd": -2.242468246550324,
+        "entry_exposure": 8250.0,
+        "turnover": 16495.561561714047,
+        "peak_concurrent_notional": 100.0,
+        "max_drawdown_usd": 8.073679808025526,
+        "daily_downside_rms_usd": 0.7010765777289496,
+        "forecast_risk_budget_usd": 106.50292346954345,
+        "net_at_candidate_exposure": -2.242468246550324,
+        "turnover_at_candidate_exposure": 16495.561561714047
+      },
+      "original": {
+        "scored_entries": 165,
+        "opportunities": 165,
+        "net_usd": -4.484936493100648,
+        "entry_exposure": 16500.0,
+        "turnover": 32991.12312342809,
+        "peak_concurrent_notional": 200.0,
+        "max_drawdown_usd": 16.14735961605105,
+        "daily_downside_rms_usd": 1.4021531554578992,
+        "forecast_risk_budget_usd": 213.0058469390869,
+        "net_at_candidate_exposure": -2.242468246550324,
+        "turnover_at_candidate_exposure": 16495.561561714047
+      },
+      "vol": {
+        "scored_entries": 165,
+        "opportunities": 165,
+        "net_usd": -2.242468246550324,
+        "entry_exposure": 8250.0,
+        "turnover": 16495.561561714047,
+        "peak_concurrent_notional": 100.0,
+        "max_drawdown_usd": 8.073679808025526,
+        "daily_downside_rms_usd": 0.7010765777289496,
+        "forecast_risk_budget_usd": 106.50292346954345,
+        "net_at_candidate_exposure": -2.242468246550324,
+        "turnover_at_candidate_exposure": 16495.561561714047
+      }
+    }
+  },
+  "confirmation": {
+    "signals": 685,
+    "submitted": 549,
+    "missing_entry": 0,
+    "missing_exit": 0,
+    "arms": {
+      "candidate": {
+        "scored_entries": 549,
+        "opportunities": 549,
+        "net_usd": -51.78883296016646,
+        "entry_exposure": 27450.0,
+        "turnover": 54890.25809672907,
+        "peak_concurrent_notional": 550.0,
+        "max_drawdown_usd": 52.48489425136229,
+        "daily_downside_rms_usd": 3.5464821625406593,
+        "forecast_risk_budget_usd": 433.80123573303223,
+        "net_at_candidate_exposure": -51.78883296016646,
+        "turnover_at_candidate_exposure": 54890.25809672907
+      },
+      "cash": {
+        "scored_entries": 0,
+        "opportunities": 549,
+        "net_usd": 0.0,
+        "entry_exposure": 0.0,
+        "turnover": 0.0,
+        "peak_concurrent_notional": 0.0,
+        "max_drawdown_usd": 0.0,
+        "daily_downside_rms_usd": 0.0,
+        "forecast_risk_budget_usd": 0.0,
+        "net_at_candidate_exposure": 0.0,
+        "turnover_at_candidate_exposure": 0.0
+      },
+      "constant": {
+        "scored_entries": 549,
+        "opportunities": 549,
+        "net_usd": -51.78883296016646,
+        "entry_exposure": 27450.0,
+        "turnover": 54890.25809672907,
+        "peak_concurrent_notional": 550.0,
+        "max_drawdown_usd": 52.48489425136229,
+        "daily_downside_rms_usd": 3.5464821625406593,
+        "forecast_risk_budget_usd": 433.80123573303223,
+        "net_at_candidate_exposure": -51.78883296016646,
+        "turnover_at_candidate_exposure": 54890.25809672907
+      },
+      "existing": {
+        "scored_entries": 549,
+        "opportunities": 549,
+        "net_usd": -51.78883296016646,
+        "entry_exposure": 27450.0,
+        "turnover": 54890.25809672907,
+        "peak_concurrent_notional": 550.0,
+        "max_drawdown_usd": 52.48489425136229,
+        "daily_downside_rms_usd": 3.5464821625406593,
+        "forecast_risk_budget_usd": 433.80123573303223,
+        "net_at_candidate_exposure": -51.78883296016646,
+        "turnover_at_candidate_exposure": 54890.25809672907
+      },
+      "original": {
+        "scored_entries": 549,
+        "opportunities": 549,
+        "net_usd": -103.57766592033292,
+        "entry_exposure": 54900.0,
+        "turnover": 109780.51619345814,
+        "peak_concurrent_notional": 1100.0,
+        "max_drawdown_usd": 104.96978850272458,
+        "daily_downside_rms_usd": 7.092964325081319,
+        "forecast_risk_budget_usd": 867.6024714660645,
+        "net_at_candidate_exposure": -51.78883296016646,
+        "turnover_at_candidate_exposure": 54890.25809672907
+      },
+      "vol": {
+        "scored_entries": 549,
+        "opportunities": 549,
+        "net_usd": -51.78883296016646,
+        "entry_exposure": 27450.0,
+        "turnover": 54890.25809672907,
+        "peak_concurrent_notional": 550.0,
+        "max_drawdown_usd": 52.48489425136229,
+        "daily_downside_rms_usd": 3.5464821625406593,
+        "forecast_risk_budget_usd": 433.80123573303223,
+        "net_at_candidate_exposure": -51.78883296016646,
+        "turnover_at_candidate_exposure": 54890.25809672907
+      }
+    }
+  },
+  "reserve": {
+    "signals": 1179,
+    "submitted": 1025,
+    "missing_entry": 7,
+    "missing_exit": 1,
+    "arms": {
+      "candidate": {
+        "scored_entries": 1017,
+        "opportunities": 1017,
+        "net_usd": -49.41339710847623,
+        "entry_exposure": 50850.0,
+        "turnover": 101720.82511556239,
+        "peak_concurrent_notional": 450.0,
+        "max_drawdown_usd": 74.47886510606418,
+        "daily_downside_rms_usd": 2.4090833166700785,
+        "forecast_risk_budget_usd": 784.0540120697021,
+        "net_at_candidate_exposure": -49.41339710847623,
+        "turnover_at_candidate_exposure": 101720.82511556239
+      },
+      "cash": {
+        "scored_entries": 0,
+        "opportunities": 1017,
+        "net_usd": 0.0,
+        "entry_exposure": 0.0,
+        "turnover": 0.0,
+        "peak_concurrent_notional": 0.0,
+        "max_drawdown_usd": 0.0,
+        "daily_downside_rms_usd": 0.0,
+        "forecast_risk_budget_usd": 0.0,
+        "net_at_candidate_exposure": 0.0,
+        "turnover_at_candidate_exposure": 0.0
+      },
+      "constant": {
+        "scored_entries": 1017,
+        "opportunities": 1017,
+        "net_usd": -49.41339710847623,
+        "entry_exposure": 50850.0,
+        "turnover": 101720.82511556239,
+        "peak_concurrent_notional": 450.0,
+        "max_drawdown_usd": 74.47886510606418,
+        "daily_downside_rms_usd": 2.4090833166700785,
+        "forecast_risk_budget_usd": 784.0540120697021,
+        "net_at_candidate_exposure": -49.41339710847623,
+        "turnover_at_candidate_exposure": 101720.82511556239
+      },
+      "existing": {
+        "scored_entries": 1017,
+        "opportunities": 1017,
+        "net_usd": -49.41339710847623,
+        "entry_exposure": 50850.0,
+        "turnover": 101720.82511556239,
+        "peak_concurrent_notional": 450.0,
+        "max_drawdown_usd": 74.47886510606418,
+        "daily_downside_rms_usd": 2.4090833166700785,
+        "forecast_risk_budget_usd": 784.0540120697021,
+        "net_at_candidate_exposure": -49.41339710847623,
+        "turnover_at_candidate_exposure": 101720.82511556239
+      },
+      "original": {
+        "scored_entries": 1017,
+        "opportunities": 1017,
+        "net_usd": -98.82679421695246,
+        "entry_exposure": 101700.0,
+        "turnover": 203441.65023112478,
+        "peak_concurrent_notional": 900.0,
+        "max_drawdown_usd": 148.95773021212835,
+        "daily_downside_rms_usd": 4.818166633340157,
+        "forecast_risk_budget_usd": 1568.1080241394043,
+        "net_at_candidate_exposure": -49.41339710847623,
+        "turnover_at_candidate_exposure": 101720.82511556239
+      },
+      "vol": {
+        "scored_entries": 1017,
+        "opportunities": 1017,
+        "net_usd": -49.9062897218378,
+        "entry_exposure": 51050.0,
+        "turnover": 102122.10681188089,
+        "peak_concurrent_notional": 450.0,
+        "max_drawdown_usd": 74.97175771942575,
+        "daily_downside_rms_usd": 2.4122959962137074,
+        "forecast_risk_budget_usd": 786.2147045516967,
+        "net_at_candidate_exposure": -49.71077046729583,
+        "turnover_at_candidate_exposure": 101722.02020341123
+      }
+    }
+  }
+}

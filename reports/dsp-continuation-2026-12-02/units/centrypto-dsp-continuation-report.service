@@ -1,0 +1,12 @@
+[Unit]
+Description=Centrypto isolated research status and fixed-endpoint assessment
+ConditionPathExists=!/srv/centrypto-checkpoint/.runtime/dsp-v3/continuation-20261202/FINAL.json
+
+[Service]
+Type=oneshot
+WorkingDirectory=/srv/centrypto-checkpoint
+Environment=PYTHONPATH=/srv/centrypto-checkpoint/.runtime/dsp-v3/forward-60d/software/src:/srv/centrypto-checkpoint/.runtime/dsp-v3/forward-60d/software/examples
+Environment=OPENBLAS_NUM_THREADS=2
+Environment=OMP_NUM_THREADS=2
+ExecStart=/srv/centrypto-checkpoint/.runtime/dsp-v3/full-history/cuda-venv/bin/python /srv/centrypto-checkpoint/reports/dsp-continuation-2026-12-02/src/ops.py status
+NoNewPrivileges=true

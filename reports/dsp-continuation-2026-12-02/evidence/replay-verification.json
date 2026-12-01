@@ -1,0 +1,6 @@
+{
+  "context": "independent scratch run, fresh classifier fit, quantile rescoring, regenerated economic ledger, pilot, sizing",
+  "six_tables": "Independent replay reproduced six compact tables in /srv/centrypto-checkpoint/.runtime/dsp-v3/continuation-20261202/independent-replay",
+  "absolute_tolerance": 1e-08,
+  "relative_tolerance": 1e-08
+}

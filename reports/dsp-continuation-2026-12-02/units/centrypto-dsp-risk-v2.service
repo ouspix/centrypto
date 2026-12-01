@@ -1,0 +1,19 @@
+[Unit]
+Description=Centrypto isolated risk-use v2 shadow intentions
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/srv/centrypto-checkpoint
+Environment=PYTHONPATH=/srv/centrypto-checkpoint/.runtime/dsp-v3/forward-60d/software/src:/srv/centrypto-checkpoint/.runtime/dsp-v3/forward-60d/software/examples
+Environment=OMP_NUM_THREADS=2
+Environment=OPENBLAS_NUM_THREADS=2
+Environment=PYTHONUNBUFFERED=1
+ExecStartPre=/srv/centrypto-checkpoint/.runtime/dsp-v3/full-history/cuda-venv/bin/python /srv/centrypto-checkpoint/reports/dsp-continuation-2026-12-02/src/ops.py verify
+ExecStart=/srv/centrypto-checkpoint/.runtime/dsp-v3/full-history/cuda-venv/bin/python /srv/centrypto-checkpoint/reports/dsp-continuation-2026-12-02/src/risk_v2.py watch
+Restart=on-failure
+RestartSec=6
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,18 @@
+{
+  "statistic": "57-day mean / sample daily standard deviation",
+  "critical": 6.799057970164869,
+  "calibration_worlds_per_generator": 1000000,
+  "validation_worlds_per_generator": 400000,
+  "min_alpha": 3.289473684210526e-05,
+  "per_generator_critical": {
+    "iid": 0.6403727972677307,
+    "ar60": 1.4034248400107894,
+    "ar85": 3.096671058598775,
+    "ar95": 6.799057970164869,
+    "heavy-week": 1.3647056740498948,
+    "negative-skew": 2.8806808312583883,
+    "positive-skew": 2.732865456258449
+  },
+  "validated": true,
+  "scope": "Only the explicitly simulated dependence class. Constant nonzero series or incomplete calendars ineligible. Upper and lower descriptive effects use mean plus/minus critical times daily SD."
+}

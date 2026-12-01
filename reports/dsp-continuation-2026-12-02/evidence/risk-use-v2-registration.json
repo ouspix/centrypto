@@ -1,0 +1,35 @@
+{
+  "sequence": 44,
+  "created_at": "2026-12-01T23:46:58.302138+00:00",
+  "kind": "registered_trial",
+  "payload": {
+    "hypothesis": "risk-use-v2",
+    "configuration": {
+      "takes_effect": 1796256000000,
+      "end": 1801180800000,
+      "reason": "v1 applied the half-cap on every scored May submission. Same use, v2 cut calibrated on May admitted directional opportunities. Later periods already exposed, no fresh outcomes reviewed.",
+      "arms": [
+        "original",
+        "existing",
+        "vol",
+        "candidate",
+        "constant",
+        "cash"
+      ],
+      "rule": "q80 divided by per-coin May active median; global 75th percentile of this ratio over May submissions, independently for each forecast arm. Halve above or at threshold. Other methods, cap, direction, exit, funding, risk budget, matched-exposure and turnover accounting inherited from v1.",
+      "primary": "Economic descriptive only, no promotion or alpha. Compare candidate vs constant and vs recent-volatility and existing at equivalent entry exposure. Report realized downside, drawdown, turnover and pending exits. v1 stays separately recorded.",
+      "cal_hash": "d02f0f55e63f80c61c0206b2611c6fa7fc3945d51710a368d346043fbf43595c",
+      "software_sha": "b598d0e603f7dca3887775307cb66ddf07cbf257075486cc7c5d7b1470390010",
+      "parent_sha": "ea87ab14c2a20a2deb333532214f1d437c704aa2be89b07065ee9e248196cb03",
+      "freeze_utc_ms": 1796168818297
+    },
+    "configuration_sha256": "5a862d2dd970a11ea5355c1b713f94841e2bedca1ae8b835c012b429e1fadef8",
+    "data_fingerprint": "c21b173c0892bf8b8e0c80050c861f2272316446ea6883cb62af6829c6860f67",
+    "overall_alpha": 0.05,
+    "interpretation": "Alpha spending does not repair invalid p-values or unrecorded/adaptive experiments.",
+    "trial_index": 22,
+    "family_alpha": 9.881422924901186e-05
+  },
+  "previous_hash": "c4b36197905d5ec8ebd4e0e11b3bd90e02957f519cfeba58d2c763424a480a61",
+  "hash": "14952e844c75818a0d027841b96fcafd96991da826c4b7ab36b012d2ccd05800"
+}

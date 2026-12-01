@@ -1,0 +1,13 @@
+{
+  "sequence": 45,
+  "created_at": "2026-12-01T23:55:58.126431+00:00",
+  "kind": "completed_trial",
+  "payload": {
+    "registration_hash": "c4b36197905d5ec8ebd4e0e11b3bd90e02957f519cfeba58d2c763424a480a61",
+    "run": "/srv/centrypto-checkpoint/.runtime/dsp-v3/continuation-20261202/pilot",
+    "results_sha256": "a8a26c43b044c8ffbb9cb8326e541df2e011f3f873842495c27bc962d7d5509e",
+    "status": "completed retrospective exploratory one-hour pilot"
+  },
+  "previous_hash": "14952e844c75818a0d027841b96fcafd96991da826c4b7ab36b012d2ccd05800",
+  "hash": "3387d036a11ca7bc1a4a732bac51d5ef919db0cd1b55a91d208f65bb4dcc7320"
+}

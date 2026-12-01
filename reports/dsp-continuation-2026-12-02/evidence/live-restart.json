@@ -1,0 +1,93 @@
+{
+  "before": {
+    "asof_ms": 1796169034503,
+    "units": {
+      "centrypto-dsp-continuation": [
+        "MainPID=479215",
+        "NRestarts=0",
+        "ActiveState=active"
+      ],
+      "centrypto-dsp-risk-v2": [
+        "MainPID=482553",
+        "NRestarts=0",
+        "ActiveState=active"
+      ],
+      "centrypto-dsp-forward-feed": [
+        "MainPID=319265",
+        "NRestarts=4",
+        "ActiveState=active"
+      ]
+    },
+    "commitment": "ea87ab14c2a20a2deb333532214f1d437c704aa2be89b07065ee9e248196cb03",
+    "original_protocol": "646d6b8f991a9ff1bd34a76b46d62801dd8139569e3c32570bed2d9e14fa19cf",
+    "forecast_batches": [
+      {
+        "origin": 1796169000000,
+        "status": "computed",
+        "completed": 1796169008666,
+        "available": 1796169008704,
+        "contracts": 14
+      }
+    ],
+    "labels": 0,
+    "size_endpoints_pending_path": 0,
+    "actual_eligible_forecasts": 14,
+    "risk_batches": [
+      {
+        "origin": 1796169000000,
+        "state": "issued",
+        "issued": 1796169008857,
+        "available": 1796169008904
+      }
+    ],
+    "scheduled_origins": 16416,
+    "study_forecasts_to_date": 0,
+    "issue_errors": []
+  },
+  "after": {
+    "asof_ms": 1796169035215,
+    "units": {
+      "centrypto-dsp-continuation": [
+        "MainPID=484812",
+        "NRestarts=0",
+        "ActiveState=active"
+      ],
+      "centrypto-dsp-risk-v2": [
+        "MainPID=484810",
+        "NRestarts=0",
+        "ActiveState=active"
+      ],
+      "centrypto-dsp-forward-feed": [
+        "MainPID=319265",
+        "NRestarts=4",
+        "ActiveState=active"
+      ]
+    },
+    "commitment": "ea87ab14c2a20a2deb333532214f1d437c704aa2be89b07065ee9e248196cb03",
+    "original_protocol": "646d6b8f991a9ff1bd34a76b46d62801dd8139569e3c32570bed2d9e14fa19cf",
+    "forecast_batches": [
+      {
+        "origin": 1796169000000,
+        "status": "computed",
+        "completed": 1796169008666,
+        "available": 1796169008704,
+        "contracts": 14
+      }
+    ],
+    "labels": 0,
+    "size_endpoints_pending_path": 0,
+    "actual_eligible_forecasts": 14,
+    "risk_batches": [
+      {
+        "origin": 1796169000000,
+        "state": "issued",
+        "issued": 1796169008857,
+        "available": 1796169008904
+      }
+    ],
+    "scheduled_origins": 16416,
+    "study_forecasts_to_date": 0,
+    "issue_errors": []
+  },
+  "same_forecasts_and_intentions": true
+}
