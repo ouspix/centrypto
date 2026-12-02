@@ -1,0 +1,97 @@
+{
+  "as_of_utc": "2026-12-02T21:48:00.000Z",
+  "unit": "five-minute origin across the instrument roster",
+  "sources": [
+    ".runtime/dsp-v3/continuation-20261202/shadow.sqlite3",
+    ".runtime/dsp-v3/forward-60d/ledger.sqlite3"
+  ],
+  "read_only_query": "SELECT s.origin,b.status,b.completed,a.available,p.state\nFROM main.schedule s LEFT JOIN main.batches b USING(origin)\nLEFT JOIN main.availability a USING(origin) LEFT JOIN upstream.batches p USING(origin)\nWHERE s.phase='run-in' AND s.origin+55000<=? ORDER BY s.origin",
+  "definition": "An on-time origin has a computed batch and recorded completion no later than its durable availability acknowledgment, strictly before origin plus 55 seconds. Denominators include all origins whose deadline elapsed by the cutoff.",
+  "run_in": {
+    "first_origin_utc": "2026-12-01T23:50:00.000Z",
+    "last_origin_utc": "2026-12-02T21:45:00.000Z",
+    "scheduled": 264,
+    "outcomes": {
+      "on_time": 108,
+      "missed": 156
+    },
+    "latest_on_time": {
+      "origin_utc": "2026-12-02T21:45:00.000Z",
+      "available_utc": "2026-12-02T21:45:11.978Z",
+      "delay_seconds": 11.978
+    }
+  },
+  "from_first_recovered_on_time_batch": {
+    "first_origin_utc": "2026-12-02T18:15:00.000Z",
+    "last_origin_utc": "2026-12-02T21:45:00.000Z",
+    "scheduled": 43,
+    "outcomes": {
+      "on_time": 29,
+      "missed": 14
+    },
+    "latest_on_time": {
+      "origin_utc": "2026-12-02T21:45:00.000Z",
+      "available_utc": "2026-12-02T21:45:11.978Z",
+      "delay_seconds": 11.978
+    },
+    "missed_origins_utc_and_upstream_status": [
+      {
+        "origin_utc": "2026-12-02T19:10:00.000Z",
+        "upstream": "missed"
+      },
+      {
+        "origin_utc": "2026-12-02T19:25:00.000Z",
+        "upstream": "missed"
+      },
+      {
+        "origin_utc": "2026-12-02T19:30:00.000Z",
+        "upstream": "missed"
+      },
+      {
+        "origin_utc": "2026-12-02T19:35:00.000Z",
+        "upstream": "missed"
+      },
+      {
+        "origin_utc": "2026-12-02T19:40:00.000Z",
+        "upstream": "missed"
+      },
+      {
+        "origin_utc": "2026-12-02T19:45:00.000Z",
+        "upstream": "missed"
+      },
+      {
+        "origin_utc": "2026-12-02T19:55:00.000Z",
+        "upstream": "missed"
+      },
+      {
+        "origin_utc": "2026-12-02T20:00:00.000Z",
+        "upstream": "missed"
+      },
+      {
+        "origin_utc": "2026-12-02T20:05:00.000Z",
+        "upstream": "missed"
+      },
+      {
+        "origin_utc": "2026-12-02T20:10:00.000Z",
+        "upstream": "missed"
+      },
+      {
+        "origin_utc": "2026-12-02T20:15:00.000Z",
+        "upstream": "missed"
+      },
+      {
+        "origin_utc": "2026-12-02T20:25:00.000Z",
+        "upstream": "missed"
+      },
+      {
+        "origin_utc": "2026-12-02T20:45:00.000Z",
+        "upstream": "missed"
+      },
+      {
+        "origin_utc": "2026-12-02T20:50:00.000Z",
+        "upstream": "missed"
+      }
+    ]
+  },
+  "elapsed_scored_study_origins": 0
+}
