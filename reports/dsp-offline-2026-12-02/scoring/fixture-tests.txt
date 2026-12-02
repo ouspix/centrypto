@@ -1,0 +1,11 @@
+test_administrative_and_pre_entry_missing_are_not_equivalent (__main__.HistoricalScore.test_administrative_and_pre_entry_missing_are_not_equivalent) ... ok
+test_bounds_sharp_over_membership_and_missing_calendar_days (__main__.HistoricalScore.test_bounds_sharp_over_membership_and_missing_calendar_days) ... ok
+test_calendar_coverage_only_has_observed_fold_date_pairs (__main__.HistoricalScore.test_calendar_coverage_only_has_observed_fold_date_pairs) ... ok
+test_exact_complete_scores_and_time_weights (__main__.HistoricalScore.test_exact_complete_scores_and_time_weights) ... ok
+test_fixed_bin_edges_constant_prior_and_absent_classes (__main__.HistoricalScore.test_fixed_bin_edges_constant_prior_and_absent_classes) ... ok
+test_validation_rejects_duplicate_tapes_or_differing_opportunity_sets (__main__.HistoricalScore.test_validation_rejects_duplicate_tapes_or_differing_opportunity_sets) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.137s
+
+OK

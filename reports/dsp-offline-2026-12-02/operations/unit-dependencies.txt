@@ -1,0 +1,50 @@
+ExecStart={ path=/srv/centrypto-checkpoint/.runtime/dsp-v3/full-history/cuda-venv/bin/python ; argv[]=/srv/centrypto-checkpoint/.runtime/dsp-v3/full-history/cuda-venv/bin/python /srv/centrypto-checkpoint/.runtime/dsp-v3/forward-60d/software/examples/forward_study.py issue /srv/centrypto-checkpoint/.runtime/dsp-v3/forward-60d ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+Id=centrypto-dsp-forward-issue.service
+Requires=basic.target app.slice
+Wants=
+TriggeredBy=
+centrypto-dsp-forward-issue.service
+ExecStart={ path=/srv/centrypto-checkpoint/.runtime/dsp-v3/full-history/cuda-venv/bin/python ; argv[]=/srv/centrypto-checkpoint/.runtime/dsp-v3/full-history/cuda-venv/bin/python /srv/centrypto-checkpoint/.runtime/dsp-v3/forward-60d/software/examples/forward_study.py settle /srv/centrypto-checkpoint/.runtime/dsp-v3/forward-60d ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+Id=centrypto-dsp-forward-settle.service
+Requires=basic.target app.slice
+Wants=
+TriggeredBy=
+centrypto-dsp-forward-settle.service
+ExecStart={ path=/srv/centrypto-checkpoint/.runtime/dsp-v3/full-history/cuda-venv/bin/python ; argv[]=/srv/centrypto-checkpoint/.runtime/dsp-v3/full-history/cuda-venv/bin/python /srv/centrypto-checkpoint/.runtime/dsp-v3/forward-60d/software/examples/forward_study.py daily /srv/centrypto-checkpoint/.runtime/dsp-v3/forward-60d ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+Id=centrypto-dsp-forward-daily.service
+Requires=basic.target app.slice
+Wants=
+TriggeredBy=
+centrypto-dsp-forward-daily.service
+ExecStart={ path=/usr/local/bin/node ; argv[]=/usr/local/bin/node /srv/centrypto-checkpoint/.runtime/dsp-v3/forward-60d/software/examples/forward_capture.cjs /srv/centrypto-checkpoint/.runtime/dsp-v3/forward-60d /srv/centrypto-checkpoint/.runtime/dsp-v3/five-minute-14/dataset/instruments.json 1801353660000 ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+Id=centrypto-dsp-forward-feed.service
+Requires=basic.target app.slice
+Wants=
+TriggeredBy=
+centrypto-dsp-forward-feed.service
+  default.target
+ExecStart={ path=/srv/centrypto-checkpoint/.runtime/dsp-v3/full-history/cuda-venv/bin/python ; argv[]=/srv/centrypto-checkpoint/.runtime/dsp-v3/full-history/cuda-venv/bin/python /srv/centrypto-checkpoint/reports/dsp-continuation-2026-12-02/src/shadow.py ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+Id=centrypto-dsp-continuation.service
+Requires=basic.target app.slice
+Wants=
+TriggeredBy=
+centrypto-dsp-continuation.service
+ExecStart={ path=/srv/centrypto-checkpoint/.runtime/dsp-v3/full-history/cuda-venv/bin/python ; argv[]=/srv/centrypto-checkpoint/.runtime/dsp-v3/full-history/cuda-venv/bin/python /srv/centrypto-checkpoint/reports/dsp-continuation-2026-12-02/src/ops.py status ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+Id=centrypto-dsp-continuation-report.service
+Requires=basic.target app.slice
+Wants=
+TriggeredBy=
+centrypto-dsp-continuation-report.service
+ExecStart={ path=/srv/centrypto-checkpoint/.runtime/dsp-v3/full-history/cuda-venv/bin/python ; argv[]=/srv/centrypto-checkpoint/.runtime/dsp-v3/full-history/cuda-venv/bin/python /srv/centrypto-checkpoint/reports/dsp-continuation-2026-12-02/src/risk_v2.py watch ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+Id=centrypto-dsp-risk-v2.service
+Requires=basic.target app.slice
+Wants=
+TriggeredBy=
+centrypto-dsp-risk-v2.service
+ExecStart={ path=/srv/centrypto-checkpoint/.runtime/dsp-v3/full-history/cuda-venv/bin/python ; argv[]=/srv/centrypto-checkpoint/.runtime/dsp-v3/full-history/cuda-venv/bin/python -B reports/dsp-measurement-2026-12-02/economics/prospective_report.py --require-final --output .runtime/dsp-v3/measurement-20261202/endpoint/economics-final ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+ExecStart={ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 -B reports/dsp-measurement-2026-12-02/endpoint/report.py --output .runtime/dsp-v3/measurement-20261202/endpoint/final.json ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+Id=centrypto-dsp-measurement-endpoint.service
+Requires=basic.target app.slice
+Wants=
+TriggeredBy=
+centrypto-dsp-measurement-endpoint.service

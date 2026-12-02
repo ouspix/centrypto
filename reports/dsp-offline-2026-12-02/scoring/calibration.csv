@@ -1,0 +1,7 @@
+group,value,subset,arm,n,days,mean_predicted_minus_realized,intercept,slope,status
+all,all,available,neutral,283125,214,-0.0047591132271,,,constant_probability
+all,all,available,prior,283125,214,-0.00145574792526,0.010876158462,0.615023058826,estimated
+all,all,available,adjusted,283125,214,-0.0014421022165,0.0103587486138,0.65158895445,estimated
+all,all,full_hour,neutral,272651,214,-0.00569051351075,,,constant_probability
+all,all,full_hour,prior,272651,214,-0.00249050470207,0.0150464188249,0.600412289463,estimated
+all,all,full_hour,adjusted,272651,214,-0.00247049788672,0.0144860425991,0.64031877894,estimated

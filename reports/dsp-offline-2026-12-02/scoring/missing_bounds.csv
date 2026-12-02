@@ -1,0 +1,13 @@
+population,score,challenger,control,eligible_in_scope,mandatory_days,optional_days,impossible_days,known,unknown,lower,upper
+mature_eligible,conditional,adjusted,prior,703198,214,0,0,283125,83915,-0.000387048312269,0.000453049584197
+mature_eligible,conditional,adjusted,neutral,703198,214,0,0,283125,83915,-0.00412683688861,0.0041527230681
+mature_eligible,conditional,prior,neutral,703198,214,0,0,283125,83915,-0.00413655799697,0.00409762446083
+mature_eligible,four_class,adjusted,prior,703198,214,0,0,619283,83915,-0.000196749658739,0.000237410768842
+mature_eligible,four_class,adjusted,neutral,703198,214,0,0,619283,83915,-0.0022669451981,0.00230018939358
+mature_eligible,four_class,prior,neutral,703198,214,0,0,619283,83915,-0.00228559252435,0.00227817560973
+eligible_including_immature,conditional,adjusted,prior,704098,214,0,0,283125,84815,-0.00039055414999,0.00045687227862
+eligible_including_immature,conditional,adjusted,neutral,704098,214,0,0,283125,84815,-0.00416130336329,0.00418450275305
+eligible_including_immature,conditional,prior,neutral,704098,214,0,0,283125,84815,-0.00417084315696,0.0041286134686
+eligible_including_immature,four_class,adjusted,prior,704098,214,0,0,619283,84815,-0.000198513297435,0.000239289178254
+eligible_including_immature,four_class,adjusted,neutral,704098,214,0,0,619283,84815,-0.00228497901368,0.00231759133761
+eligible_including_immature,four_class,prior,neutral,704098,214,0,0,619283,84815,-0.00230344212689,0.00229527856999

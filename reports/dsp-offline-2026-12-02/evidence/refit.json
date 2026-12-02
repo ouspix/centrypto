@@ -1,0 +1,16 @@
+{
+  "independent_destination": "/tmp/centrypto-offline-refit-Ot8qhdYy",
+  "identical_sha256": {
+    "predictions.parquet": "308a2312e71b45d01574ecb7ffe9c0e1e515fed558f6449033f0fb719732af41",
+    "opportunities.parquet": "d6b424ac12c9c9d51821fde4578f023447beabe90ca01dd2bb4015b8f9ca487d",
+    "folds.csv": "a1bf9f7ff01c03b1b5b3f9e86be0014a3c0c8a666fe1577ff0f8748035453542",
+    "label-clock-audit.json": "0461c4346a0e083f1b2e0eb0a9a74dead48f7bea068a049df070b15dd393d687",
+    "fit-2026-05.joblib": "d9493a7d216749c59c4be4164266abd35528668de365ccd45e6c7a60005e027d",
+    "fit-2026-06.joblib": "2c88d9c2050cff4c87ebdf23d79330e9a8be70362b25552dde6aaeabbfa418d6",
+    "fit-2026-07.joblib": "ef8c210d269a5857e9790e0aa3bef543e76495883d3ade10a9f838f375fee026",
+    "fit-2026-08.joblib": "045db4d61f028a0d9d87d238005b18a5a22dfdbab53f69a9be3b85ab40d63623",
+    "fit-2026-09.joblib": "e0d7297a678f0ef278b78f2ac72816b501676d64f20d2080a2c131002d149387",
+    "fit-2026-10.joblib": "89fd4327f69adba33e944576eab1fbbbb8c603a5eb8640f0d46a1595fed80c13",
+    "fit-2026-11.joblib": "90e487e577a80ce7f67d2c2368634aa9f5788ce53c601e14e215e50fffee65a1"
+  }
+}

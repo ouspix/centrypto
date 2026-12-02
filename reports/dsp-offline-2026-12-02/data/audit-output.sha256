@@ -1,0 +1,14 @@
+6c333a41c68166872f419941538d38b39db0e6c408340d51bf352c6582a586b6  reports/dsp-offline-2026-12-02/data/channel-availability.csv
+bafe83b81118955d9e93a1476c7cbd2c1db5497b67f8b5359b3d971087449615  reports/dsp-offline-2026-12-02/data/context-revisions.csv
+4883358d8850da5c4c5b0c9cfcd39ae0fd07704ed95ec7cff0f466ab698fd188  reports/dsp-offline-2026-12-02/data/instrument-availability.csv
+63997bea5ba48a4b0ddf4afadc84aff1aa05b21d5351a7ec7ba1614f9ce60fbd  reports/dsp-offline-2026-12-02/data/legacy-split-counts.csv
+97fe52bfb1eff665af81669039dacf0adbbdfbddecbe70aa9e08f78cb1d74a22  reports/dsp-offline-2026-12-02/data/minute-availability.csv
+71e81bee968d6b737059ad2cf9078043b6efa5d662e11a99f1b87315239baa57  reports/dsp-offline-2026-12-02/data/monthly-calendar.csv
+42960f53979def570447dad9e968d99fdf0aa5ce17b49ef0c15b30e1927a5001  reports/dsp-offline-2026-12-02/data/raw-event-coverage.csv
+28be6fe6e4673603e9f437f35b1f49f30a1f311573071377346bd416918b6670  reports/dsp-offline-2026-12-02/data/source-disagreements.csv
+283b44bd228a99d2ac0faa901a1d55498bb11ad039d82da5d3177bedf3e24893  reports/dsp-offline-2026-12-02/data/source-inventory.csv
+48a8b75500b7ea7c949eda7efb0b02a73c02e7ec68d1a43d30634d5c78ae5a7a  .runtime/dsp-v3/offline-20261202/data/legacy-daily-calendar.csv
+cbda584115fc294370427931bb8ac2c8321f5d4ffd98936ab37e66a12f223160  .runtime/dsp-v3/offline-20261202/data/legacy-origins.csv.gz
+14d7c20ca65ff6b89808bc92a75bf504d38c7575c78d78a4d8b4b0265f00a40c  .runtime/dsp-v3/offline-20261202/data/missing-spans.csv.gz
+8a2d022c71b491f00f1950ee29a8d9b38aa967a0117c5b2d669dfc7b621f02d1  .runtime/dsp-v3/offline-20261202/data/monthly-channel-availability.csv.gz
+7b7caf0470b46839dafeeb5902442658d941f9056c9526a1840211cf23129f3b  .runtime/dsp-v3/offline-20261202/data/raw-event-gaps.csv.gz

@@ -1,0 +1,13 @@
+origin,coin,side,entry,exit,mark1,mark2,mark3,notional,entry_cash,unknown_entry,unknown_exit,scope,version,period,normalization,arm
+1787472900000,hyperliquid:mainnet:perp:TRUMP,-1.0,2.5339,,2.5195,2.5173,,100.0,-0.06999999999999999,False,True,historical_offline_adjudicated,v1,reserve,frozen,original
+1787472900000,hyperliquid:mainnet:perp:TRUMP,-1.0,2.5339,,2.5195,2.5173,,50.0,-0.034999999999999996,False,True,historical_offline_adjudicated,v1,reserve,frozen,existing
+1787472900000,hyperliquid:mainnet:perp:TRUMP,-1.0,2.5339,,2.5195,2.5173,,50.0,-0.034999999999999996,False,True,historical_offline_adjudicated,v1,reserve,frozen,vol
+1787472900000,hyperliquid:mainnet:perp:TRUMP,-1.0,2.5339,,2.5195,2.5173,,50.0,-0.034999999999999996,False,True,historical_offline_adjudicated,v1,reserve,frozen,candidate
+1787472900000,hyperliquid:mainnet:perp:TRUMP,-1.0,2.5339,,2.5195,2.5173,,50.0,-0.034999999999999996,False,True,historical_offline_adjudicated,v1,reserve,frozen,constant
+1787472900000,hyperliquid:mainnet:perp:TRUMP,-1.0,2.5339,,2.5195,2.5173,,50.0,-0.034999999999999996,False,True,historical_offline_adjudicated,v1,reserve,descriptive_fixed_half,fixed_half_reference
+1787472900000,hyperliquid:mainnet:perp:TRUMP,-1.0,2.5339,,2.5195,2.5173,,100.0,-0.06999999999999999,False,True,historical_offline_adjudicated,v2,reserve,frozen,original
+1787472900000,hyperliquid:mainnet:perp:TRUMP,-1.0,2.5339,,2.5195,2.5173,,50.0,-0.034999999999999996,False,True,historical_offline_adjudicated,v2,reserve,frozen,existing
+1787472900000,hyperliquid:mainnet:perp:TRUMP,-1.0,2.5339,,2.5195,2.5173,,50.0,-0.034999999999999996,False,True,historical_offline_adjudicated,v2,reserve,frozen,vol
+1787472900000,hyperliquid:mainnet:perp:TRUMP,-1.0,2.5339,,2.5195,2.5173,,50.0,-0.034999999999999996,False,True,historical_offline_adjudicated,v2,reserve,frozen,candidate
+1787472900000,hyperliquid:mainnet:perp:TRUMP,-1.0,2.5339,,2.5195,2.5173,,87.27272727272727,-0.061090909090909085,False,True,historical_offline_adjudicated,v2,reserve,frozen,constant
+1787472900000,hyperliquid:mainnet:perp:TRUMP,-1.0,2.5339,,2.5195,2.5173,,50.0,-0.034999999999999996,False,True,historical_offline_adjudicated,v2,reserve,descriptive_fixed_half,fixed_half_reference

@@ -1,0 +1,29 @@
+2026-12-02T22:49:47,678664712+00:00
+Id=centrypto-dsp-forward-feed.service
+ActiveState=active
+UnitFileState=enabled
+
+Id=centrypto-ordered-short-capture.service
+ActiveState=active
+UnitFileState=enabled
+
+Id=centrypto-ordered-short-funding-mirror.service
+ActiveState=active
+UnitFileState=enabled
+
+Id=centrypto-ordered-short-marks.service
+ActiveState=active
+UnitFileState=enabled
+
+Id=centrypto-research-feeds.service
+ActiveState=active
+UnitFileState=enabled
+
+Id=centrypto-tree-news.service
+ActiveState=active
+UnitFileState=enabled
+/var/run/postgresql:5432 - accepting connections
+/var/run/postgresql:5544 - no response
+.runtime/dsp-v3/full-history/research-ledger.jsonl: OK
+127.0.0.1:5544 - accepting connections
+127.0.0.1:5432 - accepting connections

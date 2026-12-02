@@ -1,0 +1,25 @@
+{
+  "input_clock": {
+    "permanent_contracts": 14,
+    "panel_steps": 108956,
+    "verified_signed_returns": 1257446,
+    "reconstructed_bars_sha_required": true,
+    "eligible_volatility_checks": 1161172,
+    "largest_volatility_difference_bp": 2.0990508573959232e-05
+  },
+  "funding_arithmetic": {
+    "checked_rate_events": 124887,
+    "max_observed_hour_offset_ms": 261,
+    "coin": "hyperliquid:mainnet:perp:BTC",
+    "nominal_hour_ms": 1788220800000,
+    "event_ms": 1788220800019,
+    "settled_rate": 1.25e-05,
+    "nominal_hour_oracle_proxy": 78608.0,
+    "signed_contracts": 0.01,
+    "long_funding_cash": -0.009826000000000001,
+    "short_funding_cash": 0.009826000000000001,
+    "rate_source": "crypto-roster-14/dataset/funding.parquet",
+    "oracle_proxy_source": "crypto-roster-14/raw/interest-extension/2026-09.parquet",
+    "description": "Accounting identity using historical rate and hourly oracle snapshot, independent of directional performance."
+  }
+}

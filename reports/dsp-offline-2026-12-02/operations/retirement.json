@@ -1,0 +1,79 @@
+{
+  "ledger": {
+    "sha256": "b2a76c9fbfdc8ec5cf2d0c3875b78cbbfb62cee55bcee25ed4be364bad7b1f45",
+    "path": ".runtime/dsp-v3/offline-20261202/operations/retired/ledger.sqlite3",
+    "by_phase": [
+      {
+        "phase": "run-in",
+        "issued_origins": 78,
+        "missed_origins": 16
+      },
+      {
+        "phase": "study",
+        "issued_origins": 129,
+        "missed_origins": 144
+      }
+    ],
+    "counts": {
+      "schedule": 17374,
+      "batches": 367,
+      "predictions": 2898,
+      "outcomes": 2863,
+      "attempts": 38,
+      "daily": 49,
+      "configuration": 1
+    },
+    "latest_origin_ms": 1796251200000
+  },
+  "shadow": {
+    "sha256": "3b3adce619f960a54410f9c34354bd5196be44db6ac7a0e016985cc85f266534",
+    "path": ".runtime/dsp-v3/offline-20261202/operations/retired/shadow.sqlite3",
+    "by_phase": [
+      {
+        "phase": "run-in",
+        "issued_origins": 119,
+        "missed_origins": 156,
+        "acknowledged_on_time": 119
+      }
+    ],
+    "counts": {
+      "schedule": 16706,
+      "batches": 275,
+      "forecasts": 1666,
+      "availability": 119,
+      "labels": 1629,
+      "attempts": 133,
+      "retries": 5364,
+      "evidence": 4
+    },
+    "latest_origin_ms": 1796251200000
+  },
+  "risk-v2": {
+    "sha256": "38921960323840cf56631c1e38346114f7d8b0035db047130ab5a7cf2ff040a3",
+    "path": ".runtime/dsp-v3/offline-20261202/operations/retired/risk-v2.sqlite3",
+    "by_phase": [
+      {
+        "phase": "run-in",
+        "state": "issued",
+        "origins": 119
+      },
+      {
+        "phase": "run-in",
+        "state": "missed",
+        "origins": 156
+      }
+    ],
+    "counts": {
+      "schedule": 16706,
+      "intentions": 275,
+      "acknowledgments": 119
+    },
+    "latest_origin_ms": 1796251200000
+  },
+  "disposition": "Stopped by user scope change to historical-only. Registrations and allocations preserved.",
+  "pre_stop_ledger_sha256": "41ab32f1c30ae68cfcd3c58add6ec9597d0768effe60264f9474c205510aa2e7",
+  "recovery_bundle": {
+    "path": ".runtime/dsp-v3/offline-20261202/operations/registered-inference-recovery.tar.gz",
+    "sha256": "a401b77deb643171c21586a7ffbd274fd318680cd9e615e2adc70963ca927c1d"
+  }
+}

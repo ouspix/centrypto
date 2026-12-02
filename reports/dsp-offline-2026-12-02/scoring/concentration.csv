@@ -1,0 +1,13 @@
+group,value,subset,score,challenger,control,positive_days,negative_days,zero_days,largest_abs_day,top5_share_abs,gain_without_top5_abs
+all,all,available,conditional,adjusted,prior,126,88,0,2026-10-29,0.0897848117177,3.74644078272e-05
+all,all,available,conditional,adjusted,neutral,118,96,0,2026-05-06,0.0752486372611,0.000112057810452
+all,all,available,conditional,prior,neutral,114,100,0,2026-05-06,0.0743540439748,7.18591412331e-05
+all,all,available,four_class,adjusted,prior,130,84,0,2026-08-19,0.0992714297113,1.81883546851e-05
+all,all,available,four_class,adjusted,neutral,112,102,0,2026-11-27,0.0771033643013,2.59328626069e-05
+all,all,available,four_class,prior,neutral,110,104,0,2026-11-27,0.0755020468045,3.36877114047e-06
+all,all,full_hour,conditional,adjusted,prior,127,87,0,2026-10-29,0.0914030758313,4.04999446883e-05
+all,all,full_hour,conditional,adjusted,neutral,117,97,0,2026-05-06,0.0752693497129,6.23841680312e-05
+all,all,full_hour,conditional,prior,neutral,117,97,0,2026-05-11,0.0737780508089,1.89302629693e-05
+all,all,full_hour,four_class,adjusted,prior,128,86,0,2026-08-19,0.102388261623,1.88742423844e-05
+all,all,full_hour,four_class,adjusted,neutral,112,102,0,2026-11-27,0.077939323005,-2.65653433503e-06
+all,all,full_hour,four_class,prior,neutral,109,105,0,2026-11-27,0.0759956923176,-2.62087359306e-05

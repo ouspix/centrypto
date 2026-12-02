@@ -1,0 +1,14 @@
+test_holding_funding_timeout_and_fee_symmetry (__main__.CashTests.test_holding_funding_timeout_and_fee_symmetry) ... ok
+test_prior_capacity_common_decision (__main__.CashTests.test_prior_capacity_common_decision) ... ok
+test_unknowns_and_marks (__main__.CashTests.test_unknowns_and_marks) ... ok
+test_causal_features_and_missing_history (__main__.TargetTests.test_causal_features_and_missing_history) ... ok
+test_gap_order_and_delayed_delivery (__main__.TargetTests.test_gap_order_and_delayed_delivery) ... ok
+test_partition_maturity (__main__.TargetTests.test_partition_maturity) ... ok
+test_reject_duplicate_and_unavailable_ohlc (__main__.TargetTests.test_reject_duplicate_and_unavailable_ohlc) ... ok
+test_sides_dual_and_neither (__main__.TargetTests.test_sides_dual_and_neither) ... ok
+test_split_fit_scaling_and_zero_nesting (__main__.TargetTests.test_split_fit_scaling_and_zero_nesting) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.012s
+
+OK

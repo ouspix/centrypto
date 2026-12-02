@@ -1,0 +1,41 @@
+origin,coin,field,price,evidence,receipt_ms
+1787472900000,hyperliquid:mainnet:perp:TRUMP,entry,2.5339,frozen original historical minute,
+1787472900000,hyperliquid:mainnet:perp:TRUMP,mark1,2.5195,frozen original historical minute,
+1787472900000,hyperliquid:mainnet:perp:TRUMP,mark2,2.5173,frozen original historical minute,
+1787472900000,hyperliquid:mainnet:perp:TRUMP,mark3,,unresolved,
+1787472900000,hyperliquid:mainnet:perp:TRUMP,exit,,unresolved,
+1795188000000,hyperliquid:mainnet:perp:PUMP,entry,0.002398,SQD native fills reconciled to official five-minute OHLCV and count,1796251973560.0
+1795188000000,hyperliquid:mainnet:perp:PUMP,mark1,0.002386,SQD native fills reconciled to official five-minute OHLCV and count,1796251973560.0
+1795188000000,hyperliquid:mainnet:perp:PUMP,mark2,0.002383,SQD native fills reconciled to official five-minute OHLCV and count,1796251973560.0
+1795188000000,hyperliquid:mainnet:perp:PUMP,mark3,0.00237,SQD native fills reconciled to official five-minute OHLCV and count,1796251973560.0
+1795188000000,hyperliquid:mainnet:perp:PUMP,exit,0.002373,SQD native fills reconciled to official five-minute OHLCV and count,1796251973560.0
+1795443600000,hyperliquid:mainnet:perp:VVV,entry,26.462,SQD native fills reconciled to official five-minute OHLCV and count,1796251682178.0
+1795443600000,hyperliquid:mainnet:perp:VVV,mark1,26.489,SQD native fills reconciled to official five-minute OHLCV and count,1796251682178.0
+1795443600000,hyperliquid:mainnet:perp:VVV,mark2,26.497,SQD native fills reconciled to official five-minute OHLCV and count,1796251682178.0
+1795443600000,hyperliquid:mainnet:perp:VVV,mark3,26.375,SQD native fills reconciled to official five-minute OHLCV and count,1796251682178.0
+1795443600000,hyperliquid:mainnet:perp:VVV,exit,26.409,SQD native fills reconciled to official five-minute OHLCV and count,1796251682178.0
+1795444500000,hyperliquid:mainnet:perp:ZEC,entry,876.23,SQD native fills reconciled to official five-minute OHLCV and count,1796252057820.0
+1795444500000,hyperliquid:mainnet:perp:ZEC,mark1,874.23,SQD native fills reconciled to official five-minute OHLCV and count,1796252057820.0
+1795444500000,hyperliquid:mainnet:perp:ZEC,mark2,886.47,SQD native fills reconciled to official five-minute OHLCV and count,1796252057820.0
+1795444500000,hyperliquid:mainnet:perp:ZEC,mark3,881.8,SQD native fills reconciled to official five-minute OHLCV and count,1796252057820.0
+1795444500000,hyperliquid:mainnet:perp:ZEC,exit,876.19,SQD native fills reconciled to official five-minute OHLCV and count,1796252057820.0
+1795444500000,hyperliquid:mainnet:perp:PUMP,entry,0.002733,SQD native fills reconciled to official five-minute OHLCV and count,1796252057820.0
+1795444500000,hyperliquid:mainnet:perp:PUMP,mark1,0.002745,SQD native fills reconciled to official five-minute OHLCV and count,1796252057820.0
+1795444500000,hyperliquid:mainnet:perp:PUMP,mark2,0.002746,SQD native fills reconciled to official five-minute OHLCV and count,1796252057820.0
+1795444500000,hyperliquid:mainnet:perp:PUMP,mark3,0.002735,SQD native fills reconciled to official five-minute OHLCV and count,1796252057820.0
+1795444500000,hyperliquid:mainnet:perp:PUMP,exit,0.00272,SQD native fills reconciled to official five-minute OHLCV and count,1796252057820.0
+1795444800000,hyperliquid:mainnet:perp:LIT,entry,2.7055,SQD native fills reconciled to official five-minute OHLCV and count,1796252166445.0
+1795444800000,hyperliquid:mainnet:perp:LIT,mark1,2.7104,SQD native fills reconciled to official five-minute OHLCV and count,1796252166445.0
+1795444800000,hyperliquid:mainnet:perp:LIT,mark2,2.7109,SQD native fills reconciled to official five-minute OHLCV and count,1796252166445.0
+1795444800000,hyperliquid:mainnet:perp:LIT,mark3,2.7417,SQD native fills reconciled to official five-minute OHLCV and count,1796252166445.0
+1795444800000,hyperliquid:mainnet:perp:LIT,exit,2.742,SQD native fills reconciled to official five-minute OHLCV and count,1796252166445.0
+1795446300000,hyperliquid:mainnet:perp:LIT,entry,2.7315,SQD native fills reconciled to official five-minute OHLCV and count,1796252177891.0
+1795446300000,hyperliquid:mainnet:perp:LIT,mark1,2.7405,SQD native fills reconciled to official five-minute OHLCV and count,1796252177891.0
+1795446300000,hyperliquid:mainnet:perp:LIT,mark2,2.7241,SQD native fills reconciled to official five-minute OHLCV and count,1796252177891.0
+1795446300000,hyperliquid:mainnet:perp:LIT,mark3,2.7047,SQD native fills reconciled to official five-minute OHLCV and count,1796252177891.0
+1795446300000,hyperliquid:mainnet:perp:LIT,exit,2.6919,SQD native fills reconciled to official five-minute OHLCV and count,1796252177891.0
+1795723800000,hyperliquid:mainnet:perp:XMR,entry,455.84,SQD native fills reconciled to official five-minute OHLCV and count,1796252254497.0
+1795723800000,hyperliquid:mainnet:perp:XMR,mark1,461.69,SQD native fills reconciled to official five-minute OHLCV and count,1796252254497.0
+1795723800000,hyperliquid:mainnet:perp:XMR,mark2,463.26,SQD native fills reconciled to official five-minute OHLCV and count,1796252254497.0
+1795723800000,hyperliquid:mainnet:perp:XMR,mark3,456.54,SQD native fills reconciled to official five-minute OHLCV and count,1796252254497.0
+1795723800000,hyperliquid:mainnet:perp:XMR,exit,451.81,SQD native fills reconciled to official five-minute OHLCV and count,1796252254497.0

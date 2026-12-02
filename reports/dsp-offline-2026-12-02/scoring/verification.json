@@ -1,0 +1,19 @@
+{
+  "rows": 862848,
+  "instrument_days": 2996,
+  "row_level_loss_cells_verified": 5177088,
+  "latest_label_fold": "2026-11",
+  "daily_candidate_pairs_checked": 12,
+  "max_abs_published_daily_gain_error": 5.000774100372141e-15,
+  "sha256": "308a2312e71b45d01574ecb7ffe9c0e1e515fed558f6449033f0fb719732af41",
+  "outcomes": {
+    "neither": 336114,
+    "ineligible": 158750,
+    "upper": 142131,
+    "lower": 140994,
+    "gap": 76744,
+    "missing_entry": 7171,
+    "immature": 900,
+    "ambiguous": 44
+  }
+}

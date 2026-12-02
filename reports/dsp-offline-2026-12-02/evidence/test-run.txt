@@ -1,0 +1,58 @@
+test_holding_funding_timeout_and_fee_symmetry (__main__.CashTests.test_holding_funding_timeout_and_fee_symmetry) ... ok
+test_prior_capacity_common_decision (__main__.CashTests.test_prior_capacity_common_decision) ... ok
+test_unknowns_and_marks (__main__.CashTests.test_unknowns_and_marks) ... ok
+test_causal_features_and_missing_history (__main__.TargetTests.test_causal_features_and_missing_history) ... ok
+test_gap_order_and_delayed_delivery (__main__.TargetTests.test_gap_order_and_delayed_delivery) ... ok
+test_partition_maturity (__main__.TargetTests.test_partition_maturity) ... ok
+test_reject_duplicate_and_unavailable_ohlc (__main__.TargetTests.test_reject_duplicate_and_unavailable_ohlc) ... ok
+test_sides_dual_and_neither (__main__.TargetTests.test_sides_dual_and_neither) ... ok
+test_split_fit_scaling_and_zero_nesting (__main__.TargetTests.test_split_fit_scaling_and_zero_nesting) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.011s
+
+OK
+{
+  "input_clock": {
+    "permanent_contracts": 14,
+    "panel_steps": 108956,
+    "verified_signed_returns": 1257446,
+    "reconstructed_bars_sha_required": true,
+    "eligible_volatility_checks": 1161172,
+    "largest_volatility_difference_bp": 2.0990508573959232e-05
+  },
+  "funding_arithmetic": {
+    "checked_rate_events": 124887,
+    "max_observed_hour_offset_ms": 261,
+    "coin": "hyperliquid:mainnet:perp:BTC",
+    "nominal_hour_ms": 1788220800000,
+    "event_ms": 1788220800019,
+    "settled_rate": 1.25e-05,
+    "nominal_hour_oracle_proxy": 78608.0,
+    "signed_contracts": 0.01,
+    "long_funding_cash": -0.009826000000000001,
+    "short_funding_cash": 0.009826000000000001,
+    "rate_source": "crypto-roster-14/dataset/funding.parquet",
+    "oracle_proxy_source": "crypto-roster-14/raw/interest-extension/2026-09.parquet",
+    "description": "Accounting identity using historical rate and hourly oracle snapshot, independent of directional performance."
+  }
+}
+test_conflicting_trade_count_volume_and_price_do_not_validate (__main__.HistoricalCorrection.test_conflicting_trade_count_volume_and_price_do_not_validate) ... ok
+test_patch_preserves_originals_order_and_unrelated_legs (__main__.HistoricalCorrection.test_patch_preserves_originals_order_and_unrelated_legs) ... ok
+test_real_adjudication_reconciles_every_published_minute (__main__.HistoricalCorrection.test_real_adjudication_reconciles_every_published_minute) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.264s
+
+OK
+test_administrative_and_pre_entry_missing_are_not_equivalent (test_scoring.HistoricalScore.test_administrative_and_pre_entry_missing_are_not_equivalent) ... ok
+test_bounds_sharp_over_membership_and_missing_calendar_days (test_scoring.HistoricalScore.test_bounds_sharp_over_membership_and_missing_calendar_days) ... ok
+test_calendar_coverage_only_has_observed_fold_date_pairs (test_scoring.HistoricalScore.test_calendar_coverage_only_has_observed_fold_date_pairs) ... ok
+test_exact_complete_scores_and_time_weights (test_scoring.HistoricalScore.test_exact_complete_scores_and_time_weights) ... ok
+test_fixed_bin_edges_constant_prior_and_absent_classes (test_scoring.HistoricalScore.test_fixed_bin_edges_constant_prior_and_absent_classes) ... ok
+test_validation_rejects_duplicate_tapes_or_differing_opportunity_sets (test_scoring.HistoricalScore.test_validation_rejects_duplicate_tapes_or_differing_opportunity_sets) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.147s
+
+OK

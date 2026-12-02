@@ -1,0 +1,4 @@
+volatility_group,scheduled,eligible,upper,lower,neither,ambiguous,missing_entry,gap,immature,ineligible,complete_hour,resolved_any,known_any,resolved_complete,known_complete
+feature_ineligible,158750,0,0,0,0,0,0,0,0,158750,16701,0,0,0,0
+high,145365,145365,25357,24220,81740,1,1828,12106,113,0,130264,49577,131318,48523,130264
+lower,558733,558733,116774,116774,254374,43,5343,64638,787,0,478545,233548,487965,224128,478545

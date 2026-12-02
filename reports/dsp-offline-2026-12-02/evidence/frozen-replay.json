@@ -1,0 +1,37 @@
+[
+  {
+    "fold": "2026-05",
+    "rows": 96248,
+    "max_abs_probability_error": 0.0
+  },
+  {
+    "fold": "2026-06",
+    "rows": 98339,
+    "max_abs_probability_error": 0.0
+  },
+  {
+    "fold": "2026-07",
+    "rows": 91535,
+    "max_abs_probability_error": 0.0
+  },
+  {
+    "fold": "2026-08",
+    "rows": 100886,
+    "max_abs_probability_error": 0.0
+  },
+  {
+    "fold": "2026-09",
+    "rows": 103525,
+    "max_abs_probability_error": 0.0
+  },
+  {
+    "fold": "2026-10",
+    "rows": 104948,
+    "max_abs_probability_error": 0.0
+  },
+  {
+    "fold": "2026-11",
+    "rows": 108617,
+    "max_abs_probability_error": 0.0
+  }
+]

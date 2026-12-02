@@ -1,0 +1,13 @@
+group,value,subset,score,challenger,control,scored,days,challenger_loss,control_loss,gain,wins,ties
+all,all,available,conditional,adjusted,prior,283125,214,0.249820505683,0.249860883984,4.03783014182e-05,126,0
+all,all,available,conditional,adjusted,neutral,283125,214,0.249820505683,0.25,0.000179494317035,118,0
+all,all,available,conditional,prior,neutral,283125,214,0.249860883984,0.25,0.000139116015617,114,0
+all,all,available,four_class,adjusted,prior,619283,214,0.58199219546,0.582015325127,2.31296667315e-05,130,0
+all,all,available,four_class,adjusted,neutral,619283,214,0.58199219546,0.582052888434,6.06929733482e-05,112,0
+all,all,available,four_class,prior,neutral,619283,214,0.582015325127,0.582052888434,3.75633066167e-05,110,0
+all,all,full_hour,conditional,adjusted,prior,272651,214,0.249827508255,0.249870861838,4.33535838461e-05,127,0
+all,all,full_hour,conditional,adjusted,neutral,272651,214,0.249827508255,0.25,0.000172491745437,117,0
+all,all,full_hour,conditional,prior,neutral,272651,214,0.249870861838,0.25,0.000129138161591,117,0
+all,all,full_hour,four_class,adjusted,prior,608809,214,0.577345113507,0.577369011901,2.38983937302e-05,128,0
+all,all,full_hour,four_class,adjusted,neutral,608809,214,0.577345113507,0.577398946699,5.38331923039e-05,112,0
+all,all,full_hour,four_class,prior,neutral,608809,214,0.577369011901,0.577398946699,2.99347985736e-05,109,0

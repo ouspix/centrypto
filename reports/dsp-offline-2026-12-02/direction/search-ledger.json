@@ -1,0 +1,181 @@
+{
+  "preexisting_registrations": [
+    {
+      "sequence": 1,
+      "kind": "registered_trial",
+      "trial": 1,
+      "hypothesis": "Coverage-defined exploratory forecast comparison of the V3 model against train-only baselines and a matched no-DSP variant. Variant: full",
+      "fingerprint": "2b0d17cc346bac53dfb2fa109d443b1737086dc2b703c045b4e7f106f333312a"
+    },
+    {
+      "sequence": 3,
+      "kind": "registered_trial",
+      "trial": 2,
+      "hypothesis": "Coverage-defined exploratory forecast comparison on training-supported modalities against train-only baselines and a matched no-DSP variant. Variant: full",
+      "fingerprint": "a5afa3d81df7f058c97734eb2496072f666ec99d6fd0993d99a0ed48909ea76b"
+    },
+    {
+      "sequence": 5,
+      "kind": "registered_trial",
+      "trial": 3,
+      "hypothesis": "Coverage-defined exploratory forecast comparison on training-supported modalities against train-only baselines and a matched no-DSP variant. Variant: no_dsp",
+      "fingerprint": "ed78b297be81fc5201d7c468a2ff90d5a83b3b51751b52a99ac70e00cda75c58"
+    },
+    {
+      "sequence": 7,
+      "kind": "registered_trial",
+      "trial": 4,
+      "hypothesis": "At 60 minutes the broad-history candle-only DSP model reduces paired equal-day pinball loss versus ridge. Variant: full",
+      "fingerprint": "24cd81fcd6d988b754cebae4fbfc7c0ceabaa62fca6a307bf406ca6c8976ed30"
+    },
+    {
+      "sequence": 9,
+      "kind": "registered_trial",
+      "trial": 5,
+      "hypothesis": "At 60 minutes the broad-history candle-only DSP model reduces paired equal-day pinball loss versus ridge. Variant: no_dsp",
+      "fingerprint": "8eca863ad20831e2ce4567d96d00460450d148cb4ddca6f86a95ac021c70eb1e"
+    },
+    {
+      "sequence": 11,
+      "kind": "registered_trial",
+      "trial": 6,
+      "hypothesis": "At 60 minutes V3 reduces UTC-day pinball loss versus matched fit-only ridge on archive Hyperliquid perps. Variant: full",
+      "fingerprint": "c3c879a79caf5abaf685ddd9e022830efddc231965cf6ec25bebdbca0a74e2ae"
+    },
+    {
+      "sequence": 13,
+      "kind": "registered_trial",
+      "trial": 7,
+      "hypothesis": "At 60 minutes V3 reduces UTC-day pinball loss versus matched fit-only ridge on archive Hyperliquid perps. Variant: no_dsp",
+      "fingerprint": "ecb8fa58cfd34ed650a003c445aa367524180a274a4d67a0d89d4f6c0f4f8b32"
+    },
+    {
+      "sequence": 15,
+      "kind": "registered_trial",
+      "trial": 8,
+      "hypothesis": "At 60 minutes V3 reduces UTC-day pinball loss versus matched fit-only ridge on archive Hyperliquid perps. Variant: full",
+      "fingerprint": "46340ebe486bf0131ba31e095840706e4273ac919d0bde937ce6bd66378cb389"
+    },
+    {
+      "sequence": 17,
+      "kind": "registered_trial",
+      "trial": 9,
+      "hypothesis": "At 60 minutes V3 reduces UTC-day pinball loss versus matched fit-only ridge on archive Hyperliquid perps. Variant: no_dsp",
+      "fingerprint": "fbee6848fc9a5f1884b0c6e76d8c762ba57fd94626073a4b43379b7b57a71d1d"
+    },
+    {
+      "sequence": 19,
+      "kind": "registered_trial",
+      "trial": 10,
+      "hypothesis": "At a five-minute decision cadence, stock, FX and commodity context improves 60-minute pinball loss versus the matched no-context predictor.",
+      "fingerprint": "af5e80f6169c04ff52ff9e62c25dbc810fa75adc6e0f861405c9b155a9b5ce2d"
+    },
+    {
+      "sequence": 21,
+      "kind": "registered_trial",
+      "trial": 11,
+      "hypothesis": "At a five-minute decision cadence, stock, FX and commodity context improves 60-minute pinball loss versus the matched no-context predictor.",
+      "fingerprint": "b16c2495a29028f353a64c0cc127d2f34c1fbf05bfb38625c2f0699cfece83b7"
+    },
+    {
+      "sequence": 23,
+      "kind": "registered_trial",
+      "trial": 12,
+      "hypothesis": "Retrospective five-minute benchmark for the 14 requested crypto instruments with existing cross-market inputs.",
+      "fingerprint": "b46ca2a68df8d3a4ab4f09118552b618f90ed5a8c180e43b296dfd98b51a478d"
+    },
+    {
+      "sequence": 25,
+      "kind": "registered_trial",
+      "trial": 13,
+      "hypothesis": "One-period five-minute close-to-close distribution with all roster inputs; primary comparator is each coin's fixed fit-period quantiles.",
+      "fingerprint": "9dd4e9554d7ae0deb6f1304ceb85e409d2cd5d1f24497fd06b292093aeb4bee0"
+    },
+    {
+      "sequence": 27,
+      "kind": "registered_trial",
+      "trial": 14,
+      "hypothesis": "A development-selected specialist combination improves five-minute return quantiles on the same roster and observations.",
+      "fingerprint": "5fe51af834ceeac3115b8af659af88ab8d950d459ac0bc89b6426f5b20dbaf7a"
+    },
+    {
+      "sequence": 29,
+      "kind": "registered_trial",
+      "trial": 15,
+      "hypothesis": "Can specialist models forecast the absolute next five-minute close change better than a fit-calibrated recent-volatility rule?",
+      "fingerprint": "ea27f5f3ca726b5a9ee04579e6a5ffeb352f6062b4fc8ffe670d2ed2e13985c4"
+    },
+    {
+      "sequence": 31,
+      "kind": "registered_trial",
+      "trial": 16,
+      "hypothesis": "Prospective five-minute move-size distribution versus frozen recent-volatility rule over 60 complete UTC dates, with signed-return secondary.",
+      "fingerprint": "320d9ef505d6d209041d42b6aec8253a6719229cf30f8ff5063e034b45a3f8c5"
+    },
+    {
+      "sequence": 38,
+      "kind": "registered_trial",
+      "trial": 17,
+      "hypothesis": "Which remaining ZIP forecast ideas improve upon the frozen five-minute models and rolling volatility on the corrected tape?",
+      "fingerprint": "29ae7904895e1bbc56fafec6697a706bedb7f84798743e2ef985ab3269d6e0ec"
+    },
+    {
+      "sequence": 40,
+      "kind": "registered_trial",
+      "trial": 18,
+      "hypothesis": "size",
+      "fingerprint": "234b2a70e518ade4c9e3710f0fe465da14beab8643932a586f55db51dcc5569f"
+    },
+    {
+      "sequence": 41,
+      "kind": "registered_trial",
+      "trial": 19,
+      "hypothesis": "timing",
+      "fingerprint": "d107e1bf2ed548261c6961f951d777bf3bc8dee3c004b1c4447a8b69aea77fc1"
+    },
+    {
+      "sequence": 42,
+      "kind": "registered_trial",
+      "trial": 20,
+      "hypothesis": "risk-use",
+      "fingerprint": "c8533a59a3b2e916a7bfabc0a83a61a890462a67fa228a1a4db276cb631999ac"
+    },
+    {
+      "sequence": 43,
+      "kind": "registered_trial",
+      "trial": 21,
+      "hypothesis": "hour-pilot",
+      "fingerprint": "c4b36197905d5ec8ebd4e0e11b3bd90e02957f519cfeba58d2c763424a480a61"
+    },
+    {
+      "sequence": 44,
+      "kind": "registered_trial",
+      "trial": 22,
+      "hypothesis": "risk-use-v2",
+      "fingerprint": "14952e844c75818a0d027841b96fcafd96991da826c4b7ab36b012d2ccd05800"
+    }
+  ],
+  "original_last_sequence": 45,
+  "original_last_record_hash": "3387d036a11ca7bc1a4a732bac51d5ef919db0cd1b55a91d208f65bb4dcc7320",
+  "current_exploration": {
+    "protocol_sha256": "3c4db3226cfb4e01243c360db44094026cb64477b856cd28e0652fa048331898",
+    "historical_only": true,
+    "previously_exposed": true,
+    "new_error_allocation": 0,
+    "experiment_count": 1,
+    "arms": [
+      "neutral",
+      "instrument prior",
+      "instrument prior plus two prescribed signed returns"
+    ],
+    "seven_outer_folds": 7,
+    "inner_choices": [
+      0,
+      0.5,
+      1.0
+    ],
+    "alternative_models_tried": [],
+    "null_experiments": [],
+    "outer_adaptation": false
+  }
+}
