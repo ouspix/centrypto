@@ -1,0 +1,20 @@
+{
+  "bridge": {
+    "compared_scenarios": 124,
+    "trades": 141,
+    "old_signed_log": 0.11066543603439138,
+    "gross": 34.421984379263364,
+    "fees": 12.705547372742128,
+    "slippage": 26.822822231344496,
+    "funding": 0.0,
+    "net": -5.106385224823266
+  },
+  "as_of_utc": "2026-12-02T16:55:41Z",
+  "snapshot": ".runtime/dsp-v3/measurement-20261202/snapshots/20261202T165541Z",
+  "histories_reconciled": 2,
+  "versions": [
+    "v1",
+    "v2"
+  ],
+  "registration_snapshot": "14e4d1af7c870079e6a66d3b4c75abc592a57088"
+}

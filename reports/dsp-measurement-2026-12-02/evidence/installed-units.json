@@ -1,0 +1,79 @@
+{
+  "system_probe_started_utc": "2026-12-02T17:16:39.630000+00:00",
+  "units": {
+    "centrypto-dsp-continuation.service": {
+      "code": 0,
+      "output": "MainPID=0\nResult=success\nNRestarts=113\nExecMainStartTimestamp=\nActiveState=activating\nSubState=start-pre\nFragmentPath=/home/centrypto/.config/systemd/user/centrypto-dsp-continuation.service\nDropInPaths=",
+      "installed_sha256": "878ff3d6941a165dbceb1fd4306f14ec1c37b4b6f5078b8a6c4ca7d38ad60bfb",
+      "matches_registered_file": true
+    },
+    "centrypto-dsp-risk-v2.service": {
+      "code": 0,
+      "output": "MainPID=484810\nResult=success\nNRestarts=0\nExecMainStartTimestamp=Wed 2026-12-02 00:50:34 CET\nActiveState=active\nSubState=running\nFragmentPath=/home/centrypto/.config/systemd/user/centrypto-dsp-risk-v2.service\nDropInPaths=",
+      "installed_sha256": "6525c982e2ed879d1c535f3939e98335f711145cc5983a0b073d41ef74d790ca",
+      "matches_registered_file": true
+    },
+    "centrypto-dsp-forward-feed.service": {
+      "code": 0,
+      "output": "MainPID=319265\nResult=success\nNRestarts=4\nExecMainStartTimestamp=Tue 2026-12-01 17:03:47 CET\nActiveState=active\nSubState=running\nFragmentPath=/home/centrypto/.config/systemd/user/centrypto-dsp-forward-feed.service\nDropInPaths=",
+      "installed_sha256": "b497c8500d559a39316115b8565093a2057caf706d8db558489d6d17fd4ca550",
+      "matches_registered_file": true
+    },
+    "centrypto-dsp-forward-issue.service": {
+      "code": 0,
+      "output": "MainPID=0\nResult=success\nNRestarts=4\nExecMainStartTimestamp=Wed 2026-12-02 18:16:27 CET\nActiveState=inactive\nSubState=dead\nFragmentPath=/home/centrypto/.config/systemd/user/centrypto-dsp-forward-issue.service\nDropInPaths=",
+      "installed_sha256": "9325c178a55b0db37808bde6df03ced5961f9cf761b101be98341f0656902bd1",
+      "matches_registered_file": true
+    },
+    "centrypto-dsp-continuation-report.service": {
+      "code": 0,
+      "output": "MainPID=0\nResult=success\nNRestarts=0\nExecMainStartTimestamp=Wed 2026-12-02 01:07:49 CET\nActiveState=inactive\nSubState=dead\nFragmentPath=/home/centrypto/.config/systemd/user/centrypto-dsp-continuation-report.service\nDropInPaths=",
+      "installed_sha256": "34943f4552c72b6c4d215d59ceca78cd6b6885ee8a1be0bbce7524610c99d5aa",
+      "matches_registered_file": true
+    },
+    "centrypto-dsp-forward-daily.service": {
+      "code": 0,
+      "output": "MainPID=0\nResult=success\nNRestarts=0\nExecMainStartTimestamp=Wed 2026-12-02 18:08:00 CET\nActiveState=inactive\nSubState=dead\nFragmentPath=/home/centrypto/.config/systemd/user/centrypto-dsp-forward-daily.service\nDropInPaths=",
+      "installed_sha256": "5eac86e6a15c794b04e404391cb15a3f776492de19b3fae864bab4b367e775c8",
+      "matches_registered_file": true
+    },
+    "centrypto-dsp-forward-settle.service": {
+      "code": 0,
+      "output": "MainPID=0\nResult=success\nNRestarts=0\nExecMainStartTimestamp=Wed 2026-12-02 18:15:35 CET\nActiveState=inactive\nSubState=dead\nFragmentPath=/home/centrypto/.config/systemd/user/centrypto-dsp-forward-settle.service\nDropInPaths=",
+      "installed_sha256": "f58fbc6bc2f96460f0dd2ff002c65cacc05a6e1dcbc26d2b702b8a2e6529e620",
+      "matches_registered_file": true
+    },
+    "centrypto-dsp-continuation-report.timer": {
+      "code": 0,
+      "output": "NextElapseUSecRealtime=Thu 2026-12-03 01:07:45 CET\nResult=success\nActiveState=active\nSubState=waiting\nFragmentPath=/home/centrypto/.config/systemd/user/centrypto-dsp-continuation-report.timer\nDropInPaths=",
+      "installed_sha256": "512941d4dbb3e634800852363edc6870d5a3b9aa5d844eeb032fb79b365821ef",
+      "matches_registered_file": true
+    },
+    "centrypto-dsp-forward-issue.timer": {
+      "code": 0,
+      "output": "NextElapseUSecRealtime=Wed 2026-12-02 18:20:03 CET\nResult=success\nActiveState=active\nSubState=waiting\nFragmentPath=/home/centrypto/.config/systemd/user/centrypto-dsp-forward-issue.timer\nDropInPaths=",
+      "installed_sha256": "8cdd45a527e3dd61950eb629a26db18ccd0dc6d35401d387fbab4d95a5011b88",
+      "matches_registered_file": true
+    },
+    "centrypto-dsp-forward-daily.timer": {
+      "code": 0,
+      "output": "NextElapseUSecRealtime=Wed 2026-12-02 19:08:00 CET\nResult=success\nActiveState=active\nSubState=waiting\nFragmentPath=/home/centrypto/.config/systemd/user/centrypto-dsp-forward-daily.timer\nDropInPaths=",
+      "installed_sha256": "5456f7a247986a476d6ff1fd4dfc52b80bc591c32ef74b737a88086ba0684f47",
+      "matches_registered_file": true
+    },
+    "centrypto-dsp-forward-settle.timer": {
+      "code": 0,
+      "output": "NextElapseUSecRealtime=Wed 2026-12-02 18:20:35 CET\nResult=success\nActiveState=active\nSubState=waiting\nFragmentPath=/home/centrypto/.config/systemd/user/centrypto-dsp-forward-settle.timer\nDropInPaths=",
+      "installed_sha256": "d25f6ed91f5da6eed4acfc052aade1fd86882a4980d78b4b01510ed1a34e37c3",
+      "matches_registered_file": true
+    }
+  },
+  "windows_gpu_projection": {
+    "code": 127,
+    "output": "Inconsistency detected by ld.so: dl-setup_hash.c: 36: _dl_setup_hash: Assertion `(bitmask_nwords & (bitmask_nwords - 1)) == 0' failed!"
+  },
+  "venue_public_info": {
+    "status": 200,
+    "contracts": 235
+  }
+}

@@ -1,0 +1,1209 @@
+{
+  "asof_ms": 1796230541517,
+  "asof_utc": "2026-12-02T16:55:41.517000+00:00",
+  "start_utc": "2026-12-03T00:00:00+00:00",
+  "end_utc": "2027-01-29T00:00:00+00:00",
+  "active_calendar_hours": 17.094865833333333,
+  "latest_issued": {
+    "shadow": {
+      "origin": 1796199000000,
+      "parent": "issued_precommit_only",
+      "parent_done_ms": 1796199008163,
+      "parent_ack_ms": null,
+      "phase": "run-in",
+      "shadow": "on_time",
+      "shadow_done_ms": 1796199009557,
+      "shadow_ack_ms": 1796199009694,
+      "risk": "on_time",
+      "risk_done_ms": 1796199010009,
+      "risk_ack_ms": 1796199010089,
+      "eligible": 14,
+      "size": 14,
+      "path": 14,
+      "due_eligible": 14,
+      "due_path": 14,
+      "due_size": 14,
+      "expired_path": 0,
+      "expired_size": 0,
+      "pending_path": 0,
+      "pending_size": 0,
+      "abstained": 0,
+      "forecast_rows": 14,
+      "cutoff_ms": 1796199001000
+    },
+    "risk": {
+      "origin": 1796199000000,
+      "parent": "issued_precommit_only",
+      "parent_done_ms": 1796199008163,
+      "parent_ack_ms": null,
+      "phase": "run-in",
+      "shadow": "on_time",
+      "shadow_done_ms": 1796199009557,
+      "shadow_ack_ms": 1796199009694,
+      "risk": "on_time",
+      "risk_done_ms": 1796199010009,
+      "risk_ack_ms": 1796199010089,
+      "eligible": 14,
+      "size": 14,
+      "path": 14,
+      "due_eligible": 14,
+      "due_path": 14,
+      "due_size": 14,
+      "expired_path": 0,
+      "expired_size": 0,
+      "pending_path": 0,
+      "pending_size": 0,
+      "abstained": 0,
+      "forecast_rows": 14,
+      "cutoff_ms": 1796199001000
+    },
+    "parent": {
+      "origin": 1796201700000,
+      "parent": "issued_precommit_only",
+      "parent_done_ms": 1796201708030,
+      "parent_ack_ms": null,
+      "phase": "run-in",
+      "shadow": "missed",
+      "shadow_done_ms": 1796201756898,
+      "shadow_ack_ms": null,
+      "risk": "missed",
+      "risk_done_ms": 1796201758139,
+      "risk_ack_ms": null,
+      "eligible": 0,
+      "size": 0,
+      "path": 0,
+      "due_eligible": 0,
+      "due_path": 0,
+      "due_size": 0,
+      "expired_path": 0,
+      "expired_size": 0,
+      "pending_path": 0,
+      "pending_size": 0,
+      "abstained": 0,
+      "forecast_rows": 0,
+      "cutoff_ms": null
+    }
+  },
+  "latest_on_time_forecast": {
+    "origin": 1796199000000,
+    "parent": "issued_precommit_only",
+    "parent_done_ms": 1796199008163,
+    "parent_ack_ms": null,
+    "phase": "run-in",
+    "shadow": "on_time",
+    "shadow_done_ms": 1796199009557,
+    "shadow_ack_ms": 1796199009694,
+    "risk": "on_time",
+    "risk_done_ms": 1796199010009,
+    "risk_ack_ms": 1796199010089,
+    "eligible": 14,
+    "size": 14,
+    "path": 14,
+    "due_eligible": 14,
+    "due_path": 14,
+    "due_size": 14,
+    "expired_path": 0,
+    "expired_size": 0,
+    "pending_path": 0,
+    "pending_size": 0,
+    "abstained": 0,
+    "forecast_rows": 14,
+    "cutoff_ms": 1796199001000
+  },
+  "windows": {
+    "last_1h": {
+      "shadow": {
+        "missed": 11,
+        "awaiting_deadline": 1,
+        "issued": 0,
+        "scheduled": 12,
+        "done_ms_after_origin": {
+          "n": 0
+        },
+        "ack_ms_after_origin": {
+          "n": 0
+        }
+      },
+      "risk": {
+        "missed": 11,
+        "awaiting_deadline": 1,
+        "issued": 0,
+        "scheduled": 12,
+        "done_ms_after_origin": {
+          "n": 0
+        },
+        "ack_ms_after_origin": {
+          "n": 0
+        }
+      },
+      "parent": {
+        "missed": 11,
+        "awaiting_deadline": 1,
+        "issued": 0,
+        "scheduled": 12,
+        "done_ms_after_origin": {
+          "n": 0
+        },
+        "ack_ms_after_origin": {
+          "n": 0
+        }
+      },
+      "contracts": {
+        "eligible": 0,
+        "path": 0,
+        "size": 0,
+        "due_eligible": 0,
+        "due_path": 0,
+        "due_size": 0,
+        "expired_path": 0,
+        "expired_size": 0,
+        "pending_path": 0,
+        "pending_size": 0,
+        "abstained": 0
+      }
+    },
+    "last_6h": {
+      "shadow": {
+        "missed": 71,
+        "awaiting_deadline": 1,
+        "issued": 0,
+        "scheduled": 72,
+        "done_ms_after_origin": {
+          "n": 0
+        },
+        "ack_ms_after_origin": {
+          "n": 0
+        }
+      },
+      "risk": {
+        "missed": 71,
+        "awaiting_deadline": 1,
+        "issued": 0,
+        "scheduled": 72,
+        "done_ms_after_origin": {
+          "n": 0
+        },
+        "ack_ms_after_origin": {
+          "n": 0
+        }
+      },
+      "parent": {
+        "missed": 71,
+        "awaiting_deadline": 1,
+        "issued": 0,
+        "scheduled": 72,
+        "done_ms_after_origin": {
+          "n": 0
+        },
+        "ack_ms_after_origin": {
+          "n": 0
+        }
+      },
+      "contracts": {
+        "eligible": 0,
+        "path": 0,
+        "size": 0,
+        "due_eligible": 0,
+        "due_path": 0,
+        "due_size": 0,
+        "expired_path": 0,
+        "expired_size": 0,
+        "pending_path": 0,
+        "pending_size": 0,
+        "abstained": 0
+      }
+    },
+    "last_24h": {
+      "shadow": {
+        "on_time": 79,
+        "missed": 126,
+        "awaiting_deadline": 1,
+        "issued": 79,
+        "scheduled": 206,
+        "done_ms_after_origin": {
+          "n": 79,
+          "min": 8170,
+          "median": 9395,
+          "p95": 44676,
+          "max": 53307
+        },
+        "ack_ms_after_origin": {
+          "n": 79,
+          "min": 8210,
+          "median": 9540,
+          "p95": 44766,
+          "max": 53518
+        }
+      },
+      "risk": {
+        "on_time": 79,
+        "missed": 126,
+        "awaiting_deadline": 1,
+        "issued": 79,
+        "scheduled": 206,
+        "done_ms_after_origin": {
+          "n": 79,
+          "min": 8359,
+          "median": 9930,
+          "p95": 44833,
+          "max": 53872
+        },
+        "ack_ms_after_origin": {
+          "n": 79,
+          "min": 8517,
+          "median": 10108,
+          "p95": 45042,
+          "max": 54075
+        }
+      },
+      "parent": {
+        "issued_precommit_only": 90,
+        "missed": 115,
+        "awaiting_deadline": 1,
+        "issued": 90,
+        "scheduled": 206,
+        "done_ms_after_origin": {
+          "n": 90,
+          "min": 7648,
+          "median": 8044.5,
+          "p95": 51053,
+          "max": 56103
+        },
+        "ack_ms_after_origin": {
+          "n": 0
+        }
+      },
+      "contracts": {
+        "eligible": 1103,
+        "path": 1102,
+        "size": 1103,
+        "due_eligible": 1103,
+        "due_path": 1102,
+        "due_size": 1103,
+        "expired_path": 0,
+        "expired_size": 0,
+        "pending_path": 1,
+        "pending_size": 0,
+        "abstained": 3
+      }
+    },
+    "all": {
+      "shadow": {
+        "on_time": 79,
+        "missed": 126,
+        "awaiting_deadline": 1,
+        "issued": 79,
+        "scheduled": 206,
+        "done_ms_after_origin": {
+          "n": 79,
+          "min": 8170,
+          "median": 9395,
+          "p95": 44676,
+          "max": 53307
+        },
+        "ack_ms_after_origin": {
+          "n": 79,
+          "min": 8210,
+          "median": 9540,
+          "p95": 44766,
+          "max": 53518
+        }
+      },
+      "risk": {
+        "on_time": 79,
+        "missed": 126,
+        "awaiting_deadline": 1,
+        "issued": 79,
+        "scheduled": 206,
+        "done_ms_after_origin": {
+          "n": 79,
+          "min": 8359,
+          "median": 9930,
+          "p95": 44833,
+          "max": 53872
+        },
+        "ack_ms_after_origin": {
+          "n": 79,
+          "min": 8517,
+          "median": 10108,
+          "p95": 45042,
+          "max": 54075
+        }
+      },
+      "parent": {
+        "issued_precommit_only": 90,
+        "missed": 115,
+        "awaiting_deadline": 1,
+        "issued": 90,
+        "scheduled": 206,
+        "done_ms_after_origin": {
+          "n": 90,
+          "min": 7648,
+          "median": 8044.5,
+          "p95": 51053,
+          "max": 56103
+        },
+        "ack_ms_after_origin": {
+          "n": 0
+        }
+      },
+      "contracts": {
+        "eligible": 1103,
+        "path": 1102,
+        "size": 1103,
+        "due_eligible": 1103,
+        "due_path": 1102,
+        "due_size": 1103,
+        "expired_path": 0,
+        "expired_size": 0,
+        "pending_path": 1,
+        "pending_size": 0,
+        "abstained": 3
+      }
+    },
+    "study": {
+      "shadow": {
+        "issued": 0,
+        "scheduled": 0,
+        "done_ms_after_origin": {
+          "n": 0
+        },
+        "ack_ms_after_origin": {
+          "n": 0
+        }
+      },
+      "risk": {
+        "issued": 0,
+        "scheduled": 0,
+        "done_ms_after_origin": {
+          "n": 0
+        },
+        "ack_ms_after_origin": {
+          "n": 0
+        }
+      },
+      "parent": {
+        "issued": 0,
+        "scheduled": 0,
+        "done_ms_after_origin": {
+          "n": 0
+        },
+        "ack_ms_after_origin": {
+          "n": 0
+        }
+      },
+      "contracts": {
+        "eligible": 0,
+        "path": 0,
+        "size": 0,
+        "due_eligible": 0,
+        "due_path": 0,
+        "due_size": 0,
+        "expired_path": 0,
+        "expired_size": 0,
+        "pending_path": 0,
+        "pending_size": 0,
+        "abstained": 0
+      }
+    },
+    "run-in": {
+      "shadow": {
+        "on_time": 79,
+        "missed": 126,
+        "awaiting_deadline": 1,
+        "issued": 79,
+        "scheduled": 206,
+        "done_ms_after_origin": {
+          "n": 79,
+          "min": 8170,
+          "median": 9395,
+          "p95": 44676,
+          "max": 53307
+        },
+        "ack_ms_after_origin": {
+          "n": 79,
+          "min": 8210,
+          "median": 9540,
+          "p95": 44766,
+          "max": 53518
+        }
+      },
+      "risk": {
+        "on_time": 79,
+        "missed": 126,
+        "awaiting_deadline": 1,
+        "issued": 79,
+        "scheduled": 206,
+        "done_ms_after_origin": {
+          "n": 79,
+          "min": 8359,
+          "median": 9930,
+          "p95": 44833,
+          "max": 53872
+        },
+        "ack_ms_after_origin": {
+          "n": 79,
+          "min": 8517,
+          "median": 10108,
+          "p95": 45042,
+          "max": 54075
+        }
+      },
+      "parent": {
+        "issued_precommit_only": 90,
+        "missed": 115,
+        "awaiting_deadline": 1,
+        "issued": 90,
+        "scheduled": 206,
+        "done_ms_after_origin": {
+          "n": 90,
+          "min": 7648,
+          "median": 8044.5,
+          "p95": 51053,
+          "max": 56103
+        },
+        "ack_ms_after_origin": {
+          "n": 0
+        }
+      },
+      "contracts": {
+        "eligible": 1103,
+        "path": 1102,
+        "size": 1103,
+        "due_eligible": 1103,
+        "due_path": 1102,
+        "due_size": 1103,
+        "expired_path": 0,
+        "expired_size": 0,
+        "pending_path": 1,
+        "pending_size": 0,
+        "abstained": 3
+      }
+    }
+  },
+  "last_on_time_ack_utc": "2026-12-02T08:10:09.694000+00:00",
+  "elapsed_parent_calendar": {
+    "issued_precommit_only": 166,
+    "missed": 131,
+    "awaiting_deadline": 1
+  },
+  "per_coin": {
+    "hyperliquid:mainnet:perp:BTC": {
+      "issued": 79,
+      "reason_issued": 79,
+      "eligible": 79,
+      "path": 79,
+      "size": 79,
+      "due_eligible": 79,
+      "retry_attempts": 79,
+      "retried_contract_origins": 79
+    },
+    "hyperliquid:mainnet:perp:ETH": {
+      "issued": 79,
+      "reason_issued": 79,
+      "eligible": 79,
+      "path": 79,
+      "size": 79,
+      "due_eligible": 79,
+      "retry_attempts": 79,
+      "retried_contract_origins": 79
+    },
+    "hyperliquid:mainnet:perp:HYPE": {
+      "issued": 79,
+      "reason_issued": 79,
+      "eligible": 79,
+      "path": 79,
+      "size": 79,
+      "due_eligible": 79,
+      "retry_attempts": 79,
+      "retried_contract_origins": 79
+    },
+    "hyperliquid:mainnet:perp:ZEC": {
+      "issued": 79,
+      "reason_issued": 79,
+      "eligible": 79,
+      "path": 79,
+      "size": 79,
+      "due_eligible": 79,
+      "retry_attempts": 79,
+      "retried_contract_origins": 79
+    },
+    "hyperliquid:mainnet:perp:SOL": {
+      "issued": 79,
+      "reason_issued": 79,
+      "eligible": 79,
+      "path": 79,
+      "size": 79,
+      "due_eligible": 79,
+      "retry_attempts": 79,
+      "retried_contract_origins": 79
+    },
+    "hyperliquid:mainnet:perp:XMR": {
+      "issued": 79,
+      "reason_issued": 79,
+      "eligible": 79,
+      "path": 79,
+      "size": 79,
+      "due_eligible": 79,
+      "retry_attempts": 79,
+      "retried_contract_origins": 79
+    },
+    "hyperliquid:mainnet:perp:NEAR": {
+      "issued": 79,
+      "reason_issued": 79,
+      "eligible": 79,
+      "path": 79,
+      "size": 79,
+      "due_eligible": 79,
+      "retry_attempts": 79,
+      "retried_contract_origins": 79
+    },
+    "hyperliquid:mainnet:perp:LIT": {
+      "issued": 79,
+      "reason_issued": 79,
+      "eligible": 79,
+      "path": 79,
+      "size": 79,
+      "due_eligible": 79,
+      "retry_attempts": 79,
+      "retried_contract_origins": 79
+    },
+    "hyperliquid:mainnet:perp:XRP": {
+      "issued": 79,
+      "reason_issued": 79,
+      "eligible": 79,
+      "path": 79,
+      "size": 79,
+      "due_eligible": 79,
+      "retry_attempts": 79,
+      "retried_contract_origins": 79
+    },
+    "hyperliquid:mainnet:perp:WLFI": {
+      "issued": 79,
+      "reason_issued": 79,
+      "eligible": 79,
+      "path": 79,
+      "size": 79,
+      "due_eligible": 79,
+      "retry_attempts": 79,
+      "retried_contract_origins": 79
+    },
+    "hyperliquid:mainnet:perp:VVV": {
+      "issued": 79,
+      "reason_issued": 79,
+      "eligible": 79,
+      "path": 79,
+      "size": 79,
+      "due_eligible": 79,
+      "retry_attempts": 79,
+      "retried_contract_origins": 79
+    },
+    "hyperliquid:mainnet:perp:TRUMP": {
+      "issued": 79,
+      "reason_issued": 79,
+      "eligible": 79,
+      "path": 79,
+      "size": 79,
+      "due_eligible": 79,
+      "retry_attempts": 79,
+      "retried_contract_origins": 79
+    },
+    "hyperliquid:mainnet:perp:PUMP": {
+      "issued": 79,
+      "reason_issued": 79,
+      "eligible": 79,
+      "path": 79,
+      "size": 79,
+      "due_eligible": 79,
+      "retry_attempts": 79,
+      "retried_contract_origins": 79
+    },
+    "hyperliquid:mainnet:perp:kPEPE": {
+      "issued": 79,
+      "reason_issued": 76,
+      "eligible": 76,
+      "path": 75,
+      "size": 76,
+      "due_eligible": 76,
+      "retry_attempts": 2190,
+      "retried_contract_origins": 76,
+      "pending_path": 1,
+      "reason_missing_current_complete_bar": 3,
+      "abstained": 3
+    }
+  },
+  "per_coin_recent": {
+    "last_1h": {
+      "hyperliquid:mainnet:perp:BTC": {},
+      "hyperliquid:mainnet:perp:ETH": {},
+      "hyperliquid:mainnet:perp:HYPE": {},
+      "hyperliquid:mainnet:perp:ZEC": {},
+      "hyperliquid:mainnet:perp:SOL": {},
+      "hyperliquid:mainnet:perp:XMR": {},
+      "hyperliquid:mainnet:perp:NEAR": {},
+      "hyperliquid:mainnet:perp:LIT": {},
+      "hyperliquid:mainnet:perp:XRP": {},
+      "hyperliquid:mainnet:perp:WLFI": {},
+      "hyperliquid:mainnet:perp:VVV": {},
+      "hyperliquid:mainnet:perp:TRUMP": {},
+      "hyperliquid:mainnet:perp:PUMP": {},
+      "hyperliquid:mainnet:perp:kPEPE": {}
+    },
+    "last_6h": {
+      "hyperliquid:mainnet:perp:BTC": {},
+      "hyperliquid:mainnet:perp:ETH": {},
+      "hyperliquid:mainnet:perp:HYPE": {},
+      "hyperliquid:mainnet:perp:ZEC": {},
+      "hyperliquid:mainnet:perp:SOL": {},
+      "hyperliquid:mainnet:perp:XMR": {},
+      "hyperliquid:mainnet:perp:NEAR": {},
+      "hyperliquid:mainnet:perp:LIT": {},
+      "hyperliquid:mainnet:perp:XRP": {},
+      "hyperliquid:mainnet:perp:WLFI": {},
+      "hyperliquid:mainnet:perp:VVV": {},
+      "hyperliquid:mainnet:perp:TRUMP": {},
+      "hyperliquid:mainnet:perp:PUMP": {},
+      "hyperliquid:mainnet:perp:kPEPE": {}
+    },
+    "last_24h": {
+      "hyperliquid:mainnet:perp:BTC": {
+        "acknowledged": 79,
+        "eligible": 79,
+        "reason_issued": 79
+      },
+      "hyperliquid:mainnet:perp:ETH": {
+        "acknowledged": 79,
+        "eligible": 79,
+        "reason_issued": 79
+      },
+      "hyperliquid:mainnet:perp:HYPE": {
+        "acknowledged": 79,
+        "eligible": 79,
+        "reason_issued": 79
+      },
+      "hyperliquid:mainnet:perp:ZEC": {
+        "acknowledged": 79,
+        "eligible": 79,
+        "reason_issued": 79
+      },
+      "hyperliquid:mainnet:perp:SOL": {
+        "acknowledged": 79,
+        "eligible": 79,
+        "reason_issued": 79
+      },
+      "hyperliquid:mainnet:perp:XMR": {
+        "acknowledged": 79,
+        "eligible": 79,
+        "reason_issued": 79
+      },
+      "hyperliquid:mainnet:perp:NEAR": {
+        "acknowledged": 79,
+        "eligible": 79,
+        "reason_issued": 79
+      },
+      "hyperliquid:mainnet:perp:LIT": {
+        "acknowledged": 79,
+        "eligible": 79,
+        "reason_issued": 79
+      },
+      "hyperliquid:mainnet:perp:XRP": {
+        "acknowledged": 79,
+        "eligible": 79,
+        "reason_issued": 79
+      },
+      "hyperliquid:mainnet:perp:WLFI": {
+        "acknowledged": 79,
+        "eligible": 79,
+        "reason_issued": 79
+      },
+      "hyperliquid:mainnet:perp:VVV": {
+        "acknowledged": 79,
+        "eligible": 79,
+        "reason_issued": 79
+      },
+      "hyperliquid:mainnet:perp:TRUMP": {
+        "acknowledged": 79,
+        "eligible": 79,
+        "reason_issued": 79
+      },
+      "hyperliquid:mainnet:perp:PUMP": {
+        "acknowledged": 79,
+        "eligible": 79,
+        "reason_issued": 79
+      },
+      "hyperliquid:mainnet:perp:kPEPE": {
+        "acknowledged": 79,
+        "eligible": 76,
+        "reason_issued": 76,
+        "reason_missing_current_complete_bar": 3
+      }
+    }
+  },
+  "features": {
+    "log_return": {
+      "rows": 1106,
+      "observed": 1103,
+      "max_age_minutes": 0.01666666753590107,
+      "missing": 3,
+      "mean_observed_age_minutes": 0.01666666753590107,
+      "configured_max_age_minutes": null
+    },
+    "absolute_log_return": {
+      "rows": 1106,
+      "observed": 1103,
+      "max_age_minutes": 0.01666666753590107,
+      "missing": 3,
+      "mean_observed_age_minutes": 0.01666666753590107,
+      "configured_max_age_minutes": null
+    },
+    "log_high_low": {
+      "rows": 1106,
+      "observed": 1103,
+      "max_age_minutes": 0.01666666753590107,
+      "missing": 3,
+      "mean_observed_age_minutes": 0.01666666753590107,
+      "configured_max_age_minutes": null
+    },
+    "log_close_open": {
+      "rows": 1106,
+      "observed": 1103,
+      "max_age_minutes": 0.01666666753590107,
+      "missing": 3,
+      "mean_observed_age_minutes": 0.01666666753590107,
+      "configured_max_age_minutes": null
+    },
+    "close_location": {
+      "rows": 1106,
+      "observed": 1103,
+      "max_age_minutes": 0.01666666753590107,
+      "missing": 3,
+      "mean_observed_age_minutes": 0.01666666753590107,
+      "configured_max_age_minutes": null
+    },
+    "log_volume": {
+      "rows": 1106,
+      "observed": 1103,
+      "max_age_minutes": 0.01666666753590107,
+      "missing": 3,
+      "mean_observed_age_minutes": 0.01666666753590107,
+      "configured_max_age_minutes": null
+    },
+    "log_notional": {
+      "rows": 1106,
+      "observed": 1103,
+      "max_age_minutes": 0.01666666753590107,
+      "missing": 3,
+      "mean_observed_age_minutes": 0.01666666753590107,
+      "configured_max_age_minutes": null
+    },
+    "log_volume_change": {
+      "rows": 1106,
+      "observed": 1103,
+      "max_age_minutes": 0.01666666753590107,
+      "missing": 3,
+      "mean_observed_age_minutes": 0.01666666753590107,
+      "configured_max_age_minutes": null
+    },
+    "executed_trade_imbalance": {
+      "rows": 1106,
+      "observed": 1075,
+      "max_age_minutes": 0.01666666753590107,
+      "missing": 31,
+      "mean_observed_age_minutes": 0.01666666753590107,
+      "configured_max_age_minutes": null
+    },
+    "log_trade_count": {
+      "rows": 1106,
+      "observed": 1103,
+      "max_age_minutes": 0.01666666753590107,
+      "missing": 3,
+      "mean_observed_age_minutes": 0.01666666753590107,
+      "configured_max_age_minutes": null
+    },
+    "time_sin": {
+      "rows": 1106,
+      "observed": 1103,
+      "max_age_minutes": 0.01666666753590107,
+      "missing": 3,
+      "mean_observed_age_minutes": 0.01666666753590107,
+      "configured_max_age_minutes": null
+    },
+    "time_cos": {
+      "rows": 1106,
+      "observed": 1103,
+      "max_age_minutes": 0.01666666753590107,
+      "missing": 3,
+      "mean_observed_age_minutes": 0.01666666753590107,
+      "configured_max_age_minutes": null
+    },
+    "open_interest_usd": {
+      "rows": 1106,
+      "observed": 1106,
+      "max_age_minutes": 0.027016665786504745,
+      "mean_observed_age_minutes": 0.009618339363399158,
+      "configured_max_age_minutes": 125
+    },
+    "mark_index_basis_bps": {
+      "rows": 1106,
+      "observed": 1106,
+      "max_age_minutes": 0.027016665786504745,
+      "mean_observed_age_minutes": 0.009618339363399158,
+      "configured_max_age_minutes": 125
+    },
+    "known_funding_rate": {
+      "rows": 1106,
+      "observed": 1106,
+      "max_age_minutes": 60.016448974609375,
+      "mean_observed_age_minutes": 31.914612094058267,
+      "configured_max_age_minutes": 125
+    },
+    "eurcny_fixing_return_bps": {
+      "rows": 1106,
+      "observed": 1106,
+      "max_age_minutes": 1030.0167236328125,
+      "mean_observed_age_minutes": 773.1812211048754,
+      "configured_max_age_minutes": 5760
+    },
+    "eurusd_fixing_return_bps": {
+      "rows": 1106,
+      "observed": 1106,
+      "max_age_minutes": 1030.0167236328125,
+      "mean_observed_age_minutes": 773.1812211048754,
+      "configured_max_age_minutes": 5760
+    },
+    "gld_session_return_bps": {
+      "rows": 1106,
+      "missing": 1106,
+      "mean_observed_age_minutes": null,
+      "configured_max_age_minutes": 5760
+    },
+    "spy_session_return_bps": {
+      "rows": 1106,
+      "missing": 1106,
+      "mean_observed_age_minutes": null,
+      "configured_max_age_minutes": 5760
+    },
+    "uso_session_return_bps": {
+      "rows": 1106,
+      "missing": 1106,
+      "mean_observed_age_minutes": null,
+      "configured_max_age_minutes": 5760
+    },
+    "xyz_aapl_5m_return_bps": {
+      "rows": 1106,
+      "observed": 1106,
+      "max_age_minutes": 5.016666889190674,
+      "mean_observed_age_minutes": 5.016666889190674,
+      "configured_max_age_minutes": 15
+    },
+    "xyz_coin_5m_return_bps": {
+      "rows": 1106,
+      "observed": 1022,
+      "max_age_minutes": 10.016666412353516,
+      "missing": 84,
+      "mean_observed_age_minutes": 5.633105186566914,
+      "configured_max_age_minutes": 15
+    },
+    "xyz_gold_5m_return_bps": {
+      "rows": 1106,
+      "observed": 1106,
+      "max_age_minutes": 5.016666889190674,
+      "mean_observed_age_minutes": 5.016666889190674,
+      "configured_max_age_minutes": 15
+    },
+    "xyz_nvda_5m_return_bps": {
+      "rows": 1106,
+      "observed": 1106,
+      "max_age_minutes": 5.016666889190674,
+      "mean_observed_age_minutes": 5.016666889190674,
+      "configured_max_age_minutes": 15
+    },
+    "xyz_tsla_5m_return_bps": {
+      "rows": 1106,
+      "observed": 1106,
+      "max_age_minutes": 10.016666412353516,
+      "mean_observed_age_minutes": 5.0799580223952665,
+      "configured_max_age_minutes": 15
+    },
+    "xyz_us500_5m_return_bps": {
+      "rows": 1106,
+      "observed": 1106,
+      "max_age_minutes": 5.016666889190674,
+      "mean_observed_age_minutes": 5.016666889190674,
+      "configured_max_age_minutes": 15
+    },
+    "xyz_wti_5m_return_bps": {
+      "rows": 1106,
+      "observed": 1106,
+      "max_age_minutes": 5.016666889190674,
+      "mean_observed_age_minutes": 5.016666889190674,
+      "configured_max_age_minutes": 15
+    }
+  },
+  "fully_missing_features": [
+    "gld_session_return_bps",
+    "spy_session_return_bps",
+    "uso_session_return_bps"
+  ],
+  "frozen_files_checked": 139,
+  "input_hashes": {
+    "verified": 316
+  },
+  "integrity_violations": {},
+  "issue_and_settlement_errors": [
+    {
+      "operation": "issue",
+      "error_prefix": "CUDA error: unknown error\nCUDA kernel errors might be asynchronously reported at some other API call",
+      "n": 133,
+      "first_ms": 1796199310110,
+      "last_ms": 1796201753870
+    }
+  ],
+  "settlement_latency_ms": {
+    "n": 1102,
+    "min": 55265,
+    "median": 56220.0,
+    "p95": 58874,
+    "max": 119588
+  },
+  "unclosed_path_age_past_due_ms": {
+    "n": 1,
+    "min": 58241517,
+    "median": 58241517,
+    "p95": 58241517,
+    "max": 58241517
+  },
+  "pending_path_time_since_latest_retry_ms": {
+    "n": 1,
+    "min": 85667,
+    "median": 85667,
+    "p95": 85667,
+    "max": 85667
+  },
+  "missed_runs": {
+    "shadow": [
+      {
+        "first": 1796170800000,
+        "last": 1796170800000,
+        "origins": 1
+      },
+      {
+        "first": 1796171400000,
+        "last": 1796171700000,
+        "origins": 2
+      },
+      {
+        "first": 1796172900000,
+        "last": 1796172900000,
+        "origins": 1
+      },
+      {
+        "first": 1796178000000,
+        "last": 1796178600000,
+        "origins": 3
+      },
+      {
+        "first": 1796180400000,
+        "last": 1796180400000,
+        "origins": 1
+      },
+      {
+        "first": 1796185800000,
+        "last": 1796185800000,
+        "origins": 1
+      },
+      {
+        "first": 1796186700000,
+        "last": 1796187000000,
+        "origins": 2
+      },
+      {
+        "first": 1796188500000,
+        "last": 1796188500000,
+        "origins": 1
+      },
+      {
+        "first": 1796189400000,
+        "last": 1796189400000,
+        "origins": 1
+      },
+      {
+        "first": 1796190300000,
+        "last": 1796190300000,
+        "origins": 1
+      },
+      {
+        "first": 1796192100000,
+        "last": 1796192100000,
+        "origins": 1
+      },
+      {
+        "first": 1796193000000,
+        "last": 1796194500000,
+        "origins": 6
+      },
+      {
+        "first": 1796196000000,
+        "last": 1796196000000,
+        "origins": 1
+      },
+      {
+        "first": 1796199300000,
+        "last": 1796230200000,
+        "origins": 104
+      }
+    ],
+    "risk": [
+      {
+        "first": 1796170800000,
+        "last": 1796170800000,
+        "origins": 1
+      },
+      {
+        "first": 1796171400000,
+        "last": 1796171700000,
+        "origins": 2
+      },
+      {
+        "first": 1796172900000,
+        "last": 1796172900000,
+        "origins": 1
+      },
+      {
+        "first": 1796178000000,
+        "last": 1796178600000,
+        "origins": 3
+      },
+      {
+        "first": 1796180400000,
+        "last": 1796180400000,
+        "origins": 1
+      },
+      {
+        "first": 1796185800000,
+        "last": 1796185800000,
+        "origins": 1
+      },
+      {
+        "first": 1796186700000,
+        "last": 1796187000000,
+        "origins": 2
+      },
+      {
+        "first": 1796188500000,
+        "last": 1796188500000,
+        "origins": 1
+      },
+      {
+        "first": 1796189400000,
+        "last": 1796189400000,
+        "origins": 1
+      },
+      {
+        "first": 1796190300000,
+        "last": 1796190300000,
+        "origins": 1
+      },
+      {
+        "first": 1796192100000,
+        "last": 1796192100000,
+        "origins": 1
+      },
+      {
+        "first": 1796193000000,
+        "last": 1796194500000,
+        "origins": 6
+      },
+      {
+        "first": 1796196000000,
+        "last": 1796196000000,
+        "origins": 1
+      },
+      {
+        "first": 1796199300000,
+        "last": 1796230200000,
+        "origins": 104
+      }
+    ],
+    "parent": [
+      {
+        "first": 1796170800000,
+        "last": 1796170800000,
+        "origins": 1
+      },
+      {
+        "first": 1796171400000,
+        "last": 1796171700000,
+        "origins": 2
+      },
+      {
+        "first": 1796172900000,
+        "last": 1796172900000,
+        "origins": 1
+      },
+      {
+        "first": 1796178000000,
+        "last": 1796178600000,
+        "origins": 3
+      },
+      {
+        "first": 1796180400000,
+        "last": 1796180400000,
+        "origins": 1
+      },
+      {
+        "first": 1796185800000,
+        "last": 1796185800000,
+        "origins": 1
+      },
+      {
+        "first": 1796186700000,
+        "last": 1796186700000,
+        "origins": 1
+      },
+      {
+        "first": 1796188500000,
+        "last": 1796188500000,
+        "origins": 1
+      },
+      {
+        "first": 1796189400000,
+        "last": 1796189400000,
+        "origins": 1
+      },
+      {
+        "first": 1796190300000,
+        "last": 1796190300000,
+        "origins": 1
+      },
+      {
+        "first": 1796192100000,
+        "last": 1796192100000,
+        "origins": 1
+      },
+      {
+        "first": 1796193000000,
+        "last": 1796194200000,
+        "origins": 5
+      },
+      {
+        "first": 1796196000000,
+        "last": 1796196000000,
+        "origins": 1
+      },
+      {
+        "first": 1796202000000,
+        "last": 1796230200000,
+        "origins": 95
+      }
+    ]
+  },
+  "alarms": [
+    "missing_on_time_issue_in_last_hour",
+    "missing_risk_issue_in_last_hour",
+    "missing_parent_issue_in_last_hour",
+    "features_absent_across_all_recorded_batches",
+    "no_recent_on_time_ack",
+    "path_backlog_over_1h"
+  ]
+}

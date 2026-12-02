@@ -1,0 +1,8 @@
+{
+  "published_rows": 180,
+  "calendars_per_validation_scenario": 600000,
+  "analytic_gaussian_checks": 60,
+  "min_exact_binomial_consistency_p": 0.030011084586270755,
+  "both_null_bounds_reproduced_for_each_of_36_cells": true,
+  "no_design_qualified": true
+}

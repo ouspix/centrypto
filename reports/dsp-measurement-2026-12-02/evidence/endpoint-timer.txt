@@ -1,0 +1,5 @@
+NEXT                                   LEFT LAST PASSED UNIT                                     ACTIVATES
+Mon 2027-02-01 00:17:00 UTC 1 month 29 days -         - centrypto-dsp-measurement-endpoint.timer centrypto-dsp-measurement-endpoint.service
+
+1 timers listed.
+Pass --all to see loaded but inactive timers, too.

@@ -1,0 +1,127 @@
+[
+  {
+    "path": ".runtime/dsp-v3/continuation-20261202/execution/account-v2.duckdb",
+    "bytes": 79179776,
+    "sha256": "90ee6b80343cb527eeced2ee3577a26ecc50f1048be84373ebcc2a87034f7bf2"
+  },
+  {
+    "path": ".runtime/dsp-v3/continuation-20261202/execution/minutes.parquet",
+    "bytes": 133261915,
+    "sha256": "956ddc2a8e12217229dcf218ae060901b5d0c276bc50d2df48fd1309fdea4824"
+  },
+  {
+    "path": ".runtime/dsp-v3/continuation-20261202/frozen/calibration.npz",
+    "bytes": 3876,
+    "sha256": "cc7ec948cc3a4ebe9a21d37c9745c80742eada0a7f5b484bc41d22ed184452f7"
+  },
+  {
+    "path": ".runtime/dsp-v3/zip-extension/panel/panel.json",
+    "bytes": 27893,
+    "sha256": "0ae8ec0011abd95c70085b372700b7d001f75a88b779e5c68956437a48ba78c8"
+  },
+  {
+    "path": ".runtime/dsp-v3/zip-extension/panel/active.npy",
+    "bytes": 1525512,
+    "sha256": "f3ca90148d795581997ecdf2b6ced190df8ac74f225d135d28448e2b213e3f69"
+  },
+  {
+    "path": ".runtime/dsp-v3/zip-extension/panel/times.npy",
+    "bytes": 871776,
+    "sha256": "05113873545fccc60830fb533310fd9681b067ff0ca37930f7d827f0a1be6764"
+  },
+  {
+    "path": ".runtime/dsp-v3/five-minute-14/indices.npz",
+    "bytes": 165347,
+    "sha256": "2253663c4e7602e84c1ccbafa611968127ab67cc14f4eb3c075ad54cfde87109"
+  },
+  {
+    "path": ".runtime/dsp-v3/zip-extension/predictions/current/discovery.npz",
+    "bytes": 2732990,
+    "sha256": "8774d780741a35514a8a3dc042f7047b00c968d86a70905955c01cec1b8b60c7"
+  },
+  {
+    "path": ".runtime/dsp-v3/zip-extension/predictions/current/confirmation.npz",
+    "bytes": 5380287,
+    "sha256": "64dcbda952f1c7b9150e83106abbb9171c592ace84852d770c46c9b7b907c991"
+  },
+  {
+    "path": ".runtime/dsp-v3/zip-extension/predictions/current/reserve.npz",
+    "bytes": 10811706,
+    "sha256": "0969d40d1ee3f789898830dc7e59804b03aaee0a2bcf47dea467266d540cc219"
+  },
+  {
+    "path": ".runtime/dsp-v3/zip-extension/predictions/recent-volatility/discovery.npz",
+    "bytes": 2316376,
+    "sha256": "2bc58353213da205829a1ba49c452fba47fa2c593c4a3ad1755a1a5cf76bda77"
+  },
+  {
+    "path": ".runtime/dsp-v3/zip-extension/predictions/recent-volatility/confirmation.npz",
+    "bytes": 4505682,
+    "sha256": "41a96875479f887befbc15c4aa35249453728cb19f52ec3280245801a2391a3b"
+  },
+  {
+    "path": ".runtime/dsp-v3/zip-extension/predictions/recent-volatility/reserve.npz",
+    "bytes": 9158413,
+    "sha256": "8f9610f726875e3139c63e8e0caa689f0844d9cdd7a200c9329cd0334db3e584"
+  },
+  {
+    "path": ".runtime/dsp-v3/zip-extension/predictions/stack-filtered-gru/discovery.npz",
+    "bytes": 2734739,
+    "sha256": "36fb7ac9fd7ac57ffad02ec0415680be262164c3e352f5ef2f7681a93bcb323f"
+  },
+  {
+    "path": ".runtime/dsp-v3/zip-extension/predictions/stack-filtered-gru/confirmation.npz",
+    "bytes": 5383179,
+    "sha256": "5abcc8311daa48709dfb3582f4aad5bde2a51329cdbd98382c6510ab18e01bc9"
+  },
+  {
+    "path": ".runtime/dsp-v3/zip-extension/predictions/stack-filtered-gru/reserve.npz",
+    "bytes": 10818363,
+    "sha256": "0042265862af3f674d5a3738d63cec86216467caf399d59c0f184b57b807ffeb"
+  },
+  {
+    "path": "reports/dsp-continuation-2026-12-02/evidence/reconciled-141-trades.csv",
+    "bytes": 55610,
+    "sha256": "accb7325412b625c1d837ee172f173d61d11280a53d832c1836e98d65c272c32"
+  },
+  {
+    "path": "reports/dsp-continuation-2026-12-02/evidence/cash-bridge.json",
+    "bytes": 1890,
+    "sha256": "ffdefdaf718cefc220d49d775f64de08a2ab09d417a39c57edc98e947b466543"
+  },
+  {
+    "path": "reports/dsp-continuation-2026-12-02/evidence/execution-v2.csv",
+    "bytes": 28101,
+    "sha256": "63eb2ff70f8093cb22328827ce8242ade9b5a851f7a5ca106bacd50956830ed9"
+  },
+  {
+    "path": "reports/dsp-continuation-2026-12-02/evidence/risk-v2-calibration.json",
+    "bytes": 1387,
+    "sha256": "d02f0f55e63f80c61c0206b2611c6fa7fc3945d51710a368d346043fbf43595c"
+  },
+  {
+    "path": "reports/dsp-continuation-2026-12-02/evidence/risk-policy-historical.json",
+    "bytes": 9425,
+    "sha256": "a7924ef45d36dc24ec292720f472ad99d4be79142d05ba9297ca9784cd97bedf"
+  },
+  {
+    "path": "reports/dsp-continuation-2026-12-02/evidence/risk-v2-historical.json",
+    "bytes": 9431,
+    "sha256": "7ec850468171a0b57585b108bd26ca365db0a7395e9ba80b3443fea98bb815e6"
+  },
+  {
+    "path": "reports/dsp-continuation-2026-12-02/evidence/commitment.json",
+    "bytes": 17529,
+    "sha256": "ea87ab14c2a20a2deb333532214f1d437c704aa2be89b07065ee9e248196cb03"
+  },
+  {
+    "path": ".runtime/dsp-v3/measurement-20261202/snapshots/20261202T165541Z/shadow.sqlite3",
+    "bytes": 4304896,
+    "sha256": "17de2795ca16fa529d00e5b150db3c3b8465d1cc184e657d84baf1f8954a1b01"
+  },
+  {
+    "path": ".runtime/dsp-v3/measurement-20261202/snapshots/20261202T165541Z/risk-v2.sqlite3",
+    "bytes": 630784,
+    "sha256": "0408ac126844ff498b32103f4e9aa996b224e6527424d7475abdf910203abe89"
+  }
+]

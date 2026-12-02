@@ -1,0 +1,23 @@
+[
+  {
+    "source": ".runtime/dsp-v3/forward-60d/ledger.sqlite3",
+    "backup": ".runtime/dsp-v3/measurement-20261202/snapshots/20261202T165541Z/ledger.sqlite3",
+    "start_ms": 1796230541517,
+    "end_ms": 1796230542076,
+    "sha256": "1675da58dbceec4c7d8d76ca320bcc217a3311ea7f43aee857fe27a4505cf31a"
+  },
+  {
+    "source": ".runtime/dsp-v3/continuation-20261202/shadow.sqlite3",
+    "backup": ".runtime/dsp-v3/measurement-20261202/snapshots/20261202T165541Z/shadow.sqlite3",
+    "start_ms": 1796230542077,
+    "end_ms": 1796230542521,
+    "sha256": "17de2795ca16fa529d00e5b150db3c3b8465d1cc184e657d84baf1f8954a1b01"
+  },
+  {
+    "source": ".runtime/dsp-v3/continuation-20261202/risk-v2.sqlite3",
+    "backup": ".runtime/dsp-v3/measurement-20261202/snapshots/20261202T165541Z/risk-v2.sqlite3",
+    "start_ms": 1796230542523,
+    "end_ms": 1796230542935,
+    "sha256": "0408ac126844ff498b32103f4e9aa996b224e6527424d7475abdf910203abe89"
+  }
+]

@@ -1,0 +1,14 @@
+[Unit]
+Description=Read the fixed Centrypto endpoint and publish its interpretation
+After=centrypto-dsp-continuation-report.service
+ConditionPathExists=!/srv/centrypto-checkpoint/.runtime/dsp-v3/measurement-20261202/endpoint/final.json
+
+[Service]
+Type=oneshot
+WorkingDirectory=/srv/centrypto-checkpoint
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/srv/centrypto-checkpoint/.runtime/dsp-v3/full-history/cuda-venv/bin/python -B reports/dsp-measurement-2026-12-02/economics/prospective_report.py --require-final --output .runtime/dsp-v3/measurement-20261202/endpoint/economics-final
+ExecStart=/usr/bin/python3 -B reports/dsp-measurement-2026-12-02/endpoint/report.py --output .runtime/dsp-v3/measurement-20261202/endpoint/final.json
+Restart=on-failure
+RestartSec=10min
+NoNewPrivileges=true

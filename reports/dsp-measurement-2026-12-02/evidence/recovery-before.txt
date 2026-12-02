@@ -1,0 +1,42 @@
+2026-12-02T16:57:57+00:00
+14e4d1af7c870079e6a66d3b4c75abc592a57088
+41ab32f1c30ae68cfcd3c58add6ec9597d0768effe60264f9474c205510aa2e7  .runtime/dsp-v3/full-history/research-ledger.jsonl
+MainPID=484812
+NRestarts=0
+Id=centrypto-dsp-continuation.service
+ActiveState=active
+DropInPaths=
+ActiveEnterTimestamp=Wed 2026-12-02 00:50:34 CET
+MainPID=0
+NRestarts=4
+Id=centrypto-dsp-forward-issue.service
+ActiveState=inactive
+DropInPaths=
+ActiveEnterTimestamp=
+MainPID=319265
+NRestarts=4
+Id=centrypto-dsp-forward-feed.service
+ActiveState=active
+DropInPaths=
+ActiveEnterTimestamp=Tue 2026-12-01 17:03:47 CET
+MainPID=484810
+NRestarts=0
+Id=centrypto-dsp-risk-v2.service
+ActiveState=active
+DropInPaths=
+ActiveEnterTimestamp=Wed 2026-12-02 00:50:34 CET
+2026-12-02T16:55:24+00:00 Mellitop systemd[564]: centrypto-dsp-forward-issue.service: Scheduled restart job, restart counter is at 3.
+2026-12-02T16:55:24+00:00 Mellitop systemd[564]: Starting centrypto-dsp-forward-issue.service - Centrypto frozen 60-day forward study (issue)...
+2026-12-02T16:56:22+00:00 Mellitop systemd[564]: centrypto-dsp-forward-issue.service: start operation timed out. Terminating.
+2026-12-02T16:56:22+00:00 Mellitop systemd[564]: centrypto-dsp-forward-issue.service: Main process exited, code=killed, status=15/TERM
+2026-12-02T16:56:22+00:00 Mellitop systemd[564]: centrypto-dsp-forward-issue.service: Failed with result 'timeout'.
+2026-12-02T16:56:22+00:00 Mellitop systemd[564]: Failed to start centrypto-dsp-forward-issue.service - Centrypto frozen 60-day forward study (issue).
+2026-12-02T16:56:22+00:00 Mellitop systemd[564]: centrypto-dsp-forward-issue.service: Consumed 1.441s CPU time.
+2026-12-02T16:56:26+00:00 Mellitop systemd[564]: centrypto-dsp-forward-issue.service: Scheduled restart job, restart counter is at 4.
+2026-12-02T16:56:26+00:00 Mellitop systemd[564]: Starting centrypto-dsp-forward-issue.service - Centrypto frozen 60-day forward study (issue)...
+2026-12-02T16:56:26+00:00 Mellitop systemd[564]: Finished centrypto-dsp-forward-issue.service - Centrypto frozen 60-day forward study (issue).
+DriverVer   = 11/28/2026, 32.0.16.2147
+9a6a71fbb0b8b46ef8249e369c0ffa9f07aaca693abe08f9040258223f6d5f76  /usr/lib/wsl/lib/libcuda.so.1
+94f7f49b535504225f030cfe992cfaed43b0abfef78ed4f0241386bd5d6fdec2  /srv/centrypto-checkpoint/.runtime/dsp-v3/measurement-20261202/driver-probe/libcuda.so.1
+4b3a0d86d7ab75990584b3e124bff15bd1e4f37876dab6d2519c7935b9eff9cc  /usr/lib/wsl/drivers/nv_dispi.inf_amd64_da51e5796702c926/libnvidia-ml.so.1
+Windows nvidia-smi NVIDIA GeForce RTX 4080, 621.47; isolated Torch GPU matmul sum=3920.0, torch 2.7.1+cu128

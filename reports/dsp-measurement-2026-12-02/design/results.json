@@ -1,0 +1,169 @@
+{
+  "path": ".runtime/dsp-v3/zip-extension/results/daily.csv",
+  "sha256": "61361310401d20df1f2649103b022c95540bddd7a64ee333f8e8e3b5a323f10f",
+  "observations": 183,
+  "cutoff_exclusive": "2026-12-01T00:00:00Z",
+  "min_date": "2026-06-01",
+  "max_date": "2026-11-30",
+  "missing_dates": [],
+  "score_units": "basis points of quantile loss",
+  "daily_sd": 0.010039123046973198,
+  "development_mean": 0.012005849003537877,
+  "stage_sd": {
+    "confirmation": 0.009455705405760143,
+    "reserve": 0.01035333009284981
+  },
+  "protocol_sha256": "8c7e88e9c5d667d2d96887fc3852cd9e8d42759d8d0024144f05744f6eea4309",
+  "calib_seed": 16281000,
+  "validation_seed": 26492000,
+  "batch": 1000,
+  "alpha": 2.2644927536231884e-05,
+  "python": "3.12.3",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "calibration": [
+    {
+      "model": "iid",
+      "eligible": [
+        300000,
+        300000,
+        300000
+      ],
+      "max_abs": [
+        0.6123482554557387,
+        0.364652537654386,
+        0.24151785082479346
+      ]
+    },
+    {
+      "model": "ar85",
+      "eligible": [
+        300000,
+        300000,
+        300000
+      ],
+      "max_abs": [
+        2.1075659135035973,
+        1.1597859354253968,
+        0.911277463812725
+      ]
+    },
+    {
+      "model": "ar95_double",
+      "eligible": [
+        300000,
+        300000,
+        300000
+      ],
+      "max_abs": [
+        6.501561901340467,
+        3.8548700054076437,
+        3.0328634654532025
+      ]
+    },
+    {
+      "model": "heavy_week",
+      "eligible": [
+        300000,
+        300000,
+        300000
+      ],
+      "max_abs": [
+        2.5516684543740458,
+        1.0662301298099595,
+        1.7950278757286995
+      ]
+    },
+    {
+      "model": "regime",
+      "eligible": [
+        300000,
+        300000,
+        300000
+      ],
+      "max_abs": [
+        1.1702736751664986,
+        0.9243997063500694,
+        0.8337136266572714
+      ]
+    },
+    {
+      "model": "informative_outage",
+      "eligible": [
+        252387,
+        174064,
+        99735
+      ],
+      "max_abs": [
+        1.936615931508139,
+        1.198021587668116,
+        0.9814407566408606
+      ]
+    }
+  ],
+  "duration_order": [
+    57,
+    180,
+    365
+  ],
+  "halfwidth_scales": [
+    7.476796186541536,
+    4.43310050621879,
+    3.4877929852711826
+  ],
+  "validation_worlds_per_model": 600000,
+  "calibration_worlds_per_model": 300000,
+  "null_family_cells": 72,
+  "null_mc_zero_failures_minimum": 321146,
+  "decisions": [
+    {
+      "days": 57,
+      "method": "fixed_envelope",
+      "worst_null_upper": 1.4406904378662747e-05,
+      "worst_eligibility_lower": 0.8403762978053793,
+      "worst_precision_lower": 0.0,
+      "passes": false
+    },
+    {
+      "days": 57,
+      "method": "frozen_reference",
+      "worst_null_upper": 3.361595449655529e-05,
+      "worst_eligibility_lower": 0.8403762978053793,
+      "worst_precision_lower": 0.0,
+      "passes": false
+    },
+    {
+      "days": 180,
+      "method": "fixed_envelope",
+      "worst_null_upper": 2.0874025133234127e-05,
+      "worst_eligibility_lower": 0.5794018624266154,
+      "worst_precision_lower": 0.0,
+      "passes": false
+    },
+    {
+      "days": 180,
+      "method": "frozen_reference",
+      "worst_null_upper": 2.0874025133234127e-05,
+      "worst_eligibility_lower": 0.5794018624266154,
+      "worst_precision_lower": 0.0,
+      "passes": false
+    },
+    {
+      "days": 365,
+      "method": "fixed_envelope",
+      "worst_null_upper": 3.635824047937974e-05,
+      "worst_eligibility_lower": 0.33216881872239923,
+      "worst_precision_lower": 0.0,
+      "passes": false
+    },
+    {
+      "days": 365,
+      "method": "frozen_reference",
+      "worst_null_upper": 3.635824047937974e-05,
+      "worst_eligibility_lower": 0.33216881872239923,
+      "worst_precision_lower": 0.0,
+      "passes": false
+    }
+  ],
+  "wall_seconds": 25.65971945799538
+}

@@ -1,0 +1,97 @@
+{
+  "snapshot_cutoff_utc": "2026-12-02T17:07:56.573000+00:00",
+  "system_probe_started_utc": "2026-12-02T17:07:57.676000+00:00",
+  "units": {
+    "centrypto-dsp-continuation.service": {
+      "code": 0,
+      "output": "MainPID=0\nResult=exit-code\nNRestarts=43\nExecMainStartTimestamp=Wed 2026-12-02 18:07:54 CET\nActiveState=activating\nSubState=auto-restart\nFragmentPath=/home/centrypto/.config/systemd/user/centrypto-dsp-continuation.service\nDropInPaths=",
+      "installed_sha256": "878ff3d6941a165dbceb1fd4306f14ec1c37b4b6f5078b8a6c4ca7d38ad60bfb",
+      "matches_registered_file": true
+    },
+    "centrypto-dsp-risk-v2.service": {
+      "code": 0,
+      "output": "MainPID=484810\nResult=success\nNRestarts=0\nExecMainStartTimestamp=Wed 2026-12-02 00:50:34 CET\nActiveState=active\nSubState=running\nFragmentPath=/home/centrypto/.config/systemd/user/centrypto-dsp-risk-v2.service\nDropInPaths=",
+      "installed_sha256": "6525c982e2ed879d1c535f3939e98335f711145cc5983a0b073d41ef74d790ca",
+      "matches_registered_file": true
+    },
+    "centrypto-dsp-forward-feed.service": {
+      "code": 0,
+      "output": "MainPID=319265\nResult=success\nNRestarts=4\nExecMainStartTimestamp=Tue 2026-12-01 17:03:47 CET\nActiveState=active\nSubState=running\nFragmentPath=/home/centrypto/.config/systemd/user/centrypto-dsp-forward-feed.service\nDropInPaths=",
+      "installed_sha256": "b497c8500d559a39316115b8565093a2057caf706d8db558489d6d17fd4ca550",
+      "matches_registered_file": true
+    },
+    "centrypto-dsp-forward-issue.service": {
+      "code": 0,
+      "output": "MainPID=0\nResult=success\nNRestarts=4\nExecMainStartTimestamp=Wed 2026-12-02 18:06:27 CET\nActiveState=inactive\nSubState=dead\nFragmentPath=/home/centrypto/.config/systemd/user/centrypto-dsp-forward-issue.service\nDropInPaths=",
+      "installed_sha256": "9325c178a55b0db37808bde6df03ced5961f9cf761b101be98341f0656902bd1",
+      "matches_registered_file": true
+    },
+    "centrypto-dsp-continuation-report.timer": {
+      "code": 0,
+      "output": "NextElapseUSecRealtime=Thu 2026-12-03 01:07:45 CET\nResult=success\nActiveState=active\nSubState=waiting\nFragmentPath=/home/centrypto/.config/systemd/user/centrypto-dsp-continuation-report.timer\nDropInPaths=",
+      "installed_sha256": "512941d4dbb3e634800852363edc6870d5a3b9aa5d844eeb032fb79b365821ef",
+      "matches_registered_file": true
+    },
+    "centrypto-dsp-forward-issue.timer": {
+      "code": 0,
+      "output": "NextElapseUSecRealtime=Wed 2026-12-02 18:10:03 CET\nResult=success\nActiveState=active\nSubState=waiting\nFragmentPath=/home/centrypto/.config/systemd/user/centrypto-dsp-forward-issue.timer\nDropInPaths=",
+      "installed_sha256": "8cdd45a527e3dd61950eb629a26db18ccd0dc6d35401d387fbab4d95a5011b88",
+      "matches_registered_file": true
+    },
+    "centrypto-dsp-forward-daily.timer": {
+      "code": 0,
+      "output": "NextElapseUSecRealtime=Wed 2026-12-02 18:08:00 CET\nResult=success\nActiveState=active\nSubState=waiting\nFragmentPath=/home/centrypto/.config/systemd/user/centrypto-dsp-forward-daily.timer\nDropInPaths=",
+      "installed_sha256": "5456f7a247986a476d6ff1fd4dfc52b80bc591c32ef74b737a88086ba0684f47",
+      "matches_registered_file": true
+    },
+    "centrypto-dsp-forward-settle.timer": {
+      "code": 0,
+      "output": "NextElapseUSecRealtime=Wed 2026-12-02 18:10:35 CET\nResult=success\nActiveState=active\nSubState=waiting\nFragmentPath=/home/centrypto/.config/systemd/user/centrypto-dsp-forward-settle.timer\nDropInPaths=",
+      "installed_sha256": "d25f6ed91f5da6eed4acfc052aade1fd86882a4980d78b4b01510ed1a34e37c3",
+      "matches_registered_file": true
+    }
+  },
+  "windows_gpu_projection": {
+    "code": 127,
+    "output": "Inconsistency detected by ld.so: dl-setup_hash.c: 36: _dl_setup_hash: Assertion `(bitmask_nwords & (bitmask_nwords - 1)) == 0' failed!"
+  },
+  "venue_public_info": {
+    "status": 200,
+    "contracts": 235
+  },
+  "free_storage_bytes": 880198643712,
+  "registered_python_runtime": {
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.7.1+cu128",
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "duckdb": "2.0.1",
+      "pyarrow": "26.0.1",
+      "psycopg": "3.3.9"
+    }
+  },
+  "feed_summary_latest": {
+    "end": 1796231100000,
+    "published": 1796231101386
+  },
+  "retained_schema_frequencies": {
+    "bars": {
+      "instrument_id: string\ntimestamp: int64\navailable_at: int64\nopen: double\nhigh: double\nlow: double\nclose: double\nvolume: double\ninterval_ms: int32\ntaker_buy_volume: double\ntrade_count: double\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 1379": 79
+    },
+    "observations": {
+      "instrument_id: string\nevent_at: int64\navailable_at: int64\nfeature: string\nvalue: double\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 678": 79
+    }
+  },
+  "input_clock_exceptions": {},
+  "observed_files": 158,
+  "producer_summary_publication_ms_after_origin": {
+    "n": 79,
+    "min": 1301,
+    "median": 1409,
+    "p95": 1545,
+    "max": 1570
+  },
+  "interpretation": "Publication of the aggregate feed file can follow the decision input cutoff. Frozen code filters individual receipts before building it. Native archived bar availability at close is an assumption. Different WSL/venue probes are timestamped separately from database snapshot."
+}

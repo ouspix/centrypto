@@ -1,0 +1,16 @@
+{
+  "size_blend": {
+    "archived_evaluation_days_including_partial_Dec_1": 123,
+    "daily_mean_gain_bp": 0.012173508314747391,
+    "incumbent_daily_loss_bp": 4.9361721096407996,
+    "relative_percent": 0.24661839264014732,
+    "historical_criterion_bp": 0.5
+  },
+  "hour_tree": {
+    "symmetric_brier": -0.0018517648974033126,
+    "coin-base-rate_brier": -0.001843779766794876,
+    "symmetric_side_brier": -0.0029164587512310477,
+    "coin-base-rate_side_brier": -0.002924481034190091
+  },
+  "original_forward_end_exclusive_utc": "2027-01-31T00:00:00+00:00"
+}

@@ -1,0 +1,50 @@
+{
+  "source": "Synthetic full calendar with one artificial instrument, independent of live performance.",
+  "critical": 6.799057970164869,
+  "regression": {
+    "scheduled": 16416,
+    "first_minute_hits": 8208,
+    "raw_mean": 0.00500000000000007,
+    "clipped_mean": -0.005000000000000004,
+    "clipped_daily_sd": 3.4722222222222446e-05,
+    "frozen_statistic": -143.99999999999906,
+    "original_status": "loss of predictive accuracy",
+    "overlay": {
+      "corrected_status": "failed conservative delivery-timing criterion",
+      "raw_descriptive_direction": "lower candidate Brier loss",
+      "raw_deterioration_inference": "No registered test of raw deterioration.",
+      "explanation": "First-minute clipping removes positive credit and retains negative credit. The resulting paired daily mean lower-bounds the raw paired daily mean."
+    },
+    "candidate_width_95_50": {
+      "equal_day": 2.279999999999999,
+      "pooled": 2.279999999999999
+    },
+    "incumbent_width_95_50": {
+      "equal_day": 4.0,
+      "pooled": 4.0
+    }
+  },
+  "positive_gate": {
+    "scheduled": 16416,
+    "first_minute_hits": 8208,
+    "raw_mean": 0.0149999999999999,
+    "clipped_mean": 0.005000000000000004,
+    "clipped_daily_sd": 3.4722222222222446e-05,
+    "frozen_statistic": 143.99999999999906,
+    "original_status": "predictive replication within simulated class",
+    "overlay": {
+      "corrected_status": "predictive replication within simulated class",
+      "raw_descriptive_direction": "lower candidate Brier loss",
+      "raw_deterioration_inference": "No registered test of raw deterioration.",
+      "explanation": "First-minute clipping removes positive credit and retains negative credit. The resulting paired daily mean lower-bounds the raw paired daily mean."
+    },
+    "candidate_width_95_50": {
+      "equal_day": 2.279999999999999,
+      "pooled": 2.279999999999999
+    },
+    "incumbent_width_95_50": {
+      "equal_day": 4.0,
+      "pooled": 4.0
+    }
+  }
+}

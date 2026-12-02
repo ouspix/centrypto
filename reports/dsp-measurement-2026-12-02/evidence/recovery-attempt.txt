@@ -1,0 +1,18 @@
+2026-12-02T17:02:30+00:00
+NRestarts=35
+ExecMainStartTimestamp=Wed 2026-12-02 18:02:30 CET
+ActiveState=active
+SubState=running
+2026-12-02T17:02:23+00:00 Mellitop python[896929]: RuntimeError: No CUDA GPUs are available
+2026-12-02T17:02:24+00:00 Mellitop systemd[564]: centrypto-dsp-continuation.service: Main process exited, code=exited, status=1/FAILURE
+2026-12-02T17:02:30+00:00 Mellitop systemd[564]: Started centrypto-dsp-continuation.service - Centrypto isolated forecast and risk-policy shadow recorder.
+2026-12-02T18:00:35,171313+01:00 misc dxg: dxgk: dxgvmb_send_create_process: create_process failed -75
+2026-12-02T18:00:42,704036+01:00 misc dxg: dxgk: dxgvmb_send_create_process: create_process failed -75
+2026-12-02T18:00:50,215701+01:00 misc dxg: dxgk: dxgvmb_send_create_process: create_process failed -75
+2026-12-02T18:00:57,642514+01:00 misc dxg: dxgk: dxgvmb_send_create_process: create_process failed -75
+2026-12-02T17:02:30+00:00
+Id=centrypto-dsp-continuation.service
+DropInPaths=
+
+Id=centrypto-dsp-forward-issue.service
+DropInPaths=

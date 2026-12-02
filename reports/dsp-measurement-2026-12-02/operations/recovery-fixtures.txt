@@ -1,0 +1,14 @@
+test_backup_command_receipts_open_three_fixture_snapshots (__main__.Fixture.test_backup_command_receipts_open_three_fixture_snapshots) ... ok
+test_backup_copies_committed_wal_and_pins_a_stable_view (__main__.Fixture.test_backup_copies_committed_wal_and_pins_a_stable_view) ... ok
+test_crash_between_commits_restart_never_reissues (__main__.Fixture.test_crash_between_commits_restart_never_reissues) ... ok
+test_deadline_boundary_late_acks_and_duplicate_on_restart (__main__.Fixture.test_deadline_boundary_late_acks_and_duplicate_on_restart) ... ok
+test_expired_size_and_path_remain_unknown_and_count_late_receipt_as_clock_error (__main__.Fixture.test_expired_size_and_path_remain_unknown_and_count_late_receipt_as_clock_error) ... ok
+test_grace_inclusive_partial_endpoint_can_expire_without_expiring_size (__main__.Fixture.test_grace_inclusive_partial_endpoint_can_expire_without_expiring_size) ... ok
+test_input_hash_detects_changed_fixture_file_without_writes (__main__.Fixture.test_input_hash_detects_changed_fixture_file_without_writes) ... ok
+test_missed_upstream_and_risk_have_separate_current_health_alarms (__main__.Fixture.test_missed_upstream_and_risk_have_separate_current_health_alarms) ... ok
+test_rollback_and_registry_distinguish_overdue_from_recorded_misses (__main__.Fixture.test_rollback_and_registry_distinguish_overdue_from_recorded_misses) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 11.228s
+
+OK
