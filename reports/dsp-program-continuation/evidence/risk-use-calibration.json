@@ -1,0 +1,15 @@
+{
+  "development_submissions": 165,
+  "thresholds": {
+    "tree": 16.49105497301616,
+    "rolling": 18.91264028116514
+  },
+  "scales": {
+    "tree": 0.9314516129032258,
+    "rolling_vol": 0.9314516129032258,
+    "incumbent": 0.8020833333333334
+  },
+  "development_average_notional": 70.0,
+  "months": "June\u2013November 2026",
+  "funding": "legacy fixed holds exclude settlement crossings"
+}

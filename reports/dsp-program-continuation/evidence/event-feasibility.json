@@ -1,0 +1,18 @@
+{
+  "news": {
+    "records": 149,
+    "identities": 149,
+    "distinct_release_times": 149,
+    "release_days": 118,
+    "before_2026_04_01_release_times": 58,
+    "model_availability_delay_ms": [
+      300000
+    ],
+    "measured_original_receipts": 0,
+    "local_crypto_fit_support": 0
+  },
+  "press_conference_candidates": 8,
+  "initial_fit_press_conferences": 3,
+  "eligibility": "No verified historical incremental audio delivery clocks. No eligible latency study.",
+  "public_media_only": "Recording and transcript existence does not identify viewer delivery or first-seen PDF time."
+}

@@ -1,0 +1,73 @@
+{
+  "executed": [
+    {
+      "experiment": "LADDER",
+      "seconds": 185.699,
+      "cpu_seconds": 320.479,
+      "peak_rss_gib": 3.4641647338867188
+    },
+    {
+      "experiment": "MODALITIES",
+      "seconds": 274.902,
+      "cpu_seconds": 465.109,
+      "peak_rss_gib": 3.5327911376953125
+    },
+    {
+      "experiment": "REPRESENTATION",
+      "seconds": 337.903,
+      "cpu_seconds": 669.244,
+      "peak_rss_gib": 1.7711563110351562
+    },
+    {
+      "experiment": "RV_PSEUDOMARKET",
+      "seconds": 97.007,
+      "cpu_seconds": 188.417,
+      "peak_rss_gib": 1.33447265625
+    },
+    {
+      "experiment": "RV_HELDOUT_GROUPS",
+      "seconds": 33.095,
+      "cpu_seconds": 59.379,
+      "peak_rss_gib": 1.822998046875
+    },
+    {
+      "experiment": "POOLING_LINEAR_CONTROL",
+      "seconds": 5.052,
+      "cpu_seconds": 7.808,
+      "peak_rss_gib": 1.3361015319824219
+    },
+    {
+      "experiment": "RV_FIXED_RISK_USE",
+      "seconds": 2.975,
+      "cpu_seconds": 4.114,
+      "peak_rss_gib": 1.0523262023925781
+    },
+    {
+      "experiment": "RV_HAR_STYLE_BENCHMARK",
+      "seconds": 2.106,
+      "cpu_seconds": 2.768,
+      "peak_rss_gib": 1.099151611328125
+    }
+  ],
+  "ladder": {
+    "stage_target_cells": 49,
+    "trees": 147,
+    "ridge": 49
+  },
+  "modality_trees": 119,
+  "representation_outer": 70,
+  "representation_development": 2,
+  "transport_trees": 84,
+  "har_ridge": 7,
+  "pseudo_world_rv_trees": 168,
+  "additional_local_or_pooled_ridge": 105,
+  "total_attempt_events": 1075,
+  "by_state": {
+    "started": 538,
+    "completed": 527,
+    "invalidated_units": 5,
+    "failed": 3,
+    "interrupted": 2
+  },
+  "note": "Training durations in the attempt ledger are wall and summed process CPU. Independent stages overlapped on the CPU. Cancelled or incorrect preliminary stages remain recorded."
+}

@@ -1,0 +1,16 @@
+{
+  "target": "size5_p80",
+  "seeds": [17,71],
+  "window_origins": 12,
+  "candidate_gru_widths": [16,32],
+  "capacity_development_seed": 17,
+  "epochs": 4,
+  "max_training_origins_per_epoch": 6144,
+  "batch_origins": 64,
+  "inference_batch_origins": 256,
+  "learning_rate": 0.003,
+  "weight_decay": 0.002,
+  "frontend": ["raw","fixed","learned"],
+  "peer": ["raw","summary","attention"],
+  "outer_fit_ceiling": 70
+}

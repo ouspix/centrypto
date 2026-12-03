@@ -1,0 +1,43 @@
+{
+  "evidence_reference": "182181c53e99b27bf0f6daa377fe8f553fce4027",
+  "head": "182181c53e99b27bf0f6daa377fe8f553fce4027",
+  "branch": "codex/checkpoint-2026-11-15",
+  "dependencies": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "joblib": "1.5.3",
+    "pyarrow": "26.0.1",
+    "duckdb": "2.0.1",
+    "torch": "2.7.1+cu128"
+  },
+  "source_archive_sha256": "9e4c583d302135a7f370b7268f749aa8928e4d84d961d5537e8779bd865ecb5f",
+  "verified_archive_members": 89,
+  "zip_sha256": "b91bebc38dcacc7dd2df59f28e1151920fe3f26f400da4101156523c83f4b50c",
+  "reference_reports": {
+    "dsp-five-minute-2026-12-01": {
+      "count": 6,
+      "changed": []
+    },
+    "dsp-continuation-2026-12-02": {
+      "count": 64,
+      "changed": []
+    },
+    "dsp-conclusions-2026-12-02": {
+      "count": 2,
+      "changed": []
+    },
+    "dsp-measurement-2026-12-02": {
+      "count": 57,
+      "changed": []
+    },
+    "dsp-offline-2026-12-02": {
+      "count": 94,
+      "changed": []
+    }
+  },
+  "search_ledger_sha256": "41ab32f1c30ae68cfcd3c58add6ec9597d0768effe60264f9474c205510aa2e7",
+  "preexisting_ledger_events": 45,
+  "new_research_alpha": 0
+}
