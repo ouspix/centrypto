@@ -1,0 +1,8 @@
+{
+  "aggregate_buckets_checked": 4183,
+  "aggregate_buckets_conflicting": 4183,
+  "forecastable_mature": 703198,
+  "inferred_minutes": 113375,
+  "source_assumptions": "same percentage OHLC path, observed last synchronized close as price anchor",
+  "original_forecasts_sha256": "308a2312e71b45d01574ecb7ffe9c0e1e515fed558f6449033f0fb719732af41"
+}

@@ -1,0 +1,4 @@
+scenario,scheduled_mature,observed_original,new_inferred,unknown
+original,703198,619283,0,83915
+requested_parity,703198,619283,83915,0
+only_aggregate_consistent,703198,619283,67860,16055

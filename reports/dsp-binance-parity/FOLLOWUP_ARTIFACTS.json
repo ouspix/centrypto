@@ -1,0 +1,150 @@
+{
+  "archive": "/mnt/g/Backup/Centrypto-DSP-binance-parity-followup-20261204/runtime.tar",
+  "archive_sha256": "026f42740d69f34ed7e4f3ef45f972180a8195c374121d360539f59e554b344c",
+  "members": {
+    ".runtime/dsp-v3/binance-parity-followup/april-gate-forecasts.parquet": {
+      "sha256": "d68c4cf1ed3176e3cb55defd2516f65f98382038d2188ad71869d91c59bf9c7d",
+      "bytes": 2809701
+    },
+    ".runtime/dsp-v3/binance-parity-followup/april-gate.csv": {
+      "sha256": "94e01f84d13c96625a9ae8dee4afac2e822510ddd6a0ea1de271d081d2c50552",
+      "bytes": 369
+    },
+    ".runtime/dsp-v3/binance-parity-followup/april-labels.npz": {
+      "sha256": "1c869e83ac3ef18c7600ab73c46479f3c8d424116d510c70af407a6848dfc893",
+      "bytes": 1316650
+    },
+    ".runtime/dsp-v3/binance-parity-followup/economics-calendar.csv": {
+      "sha256": "f9a36b1efd16979f010509acb9450c9f3047ba2ea3c8dc696075859a1d87dd7c",
+      "bytes": 983294
+    },
+    ".runtime/dsp-v3/binance-parity-followup/economics-curves.parquet": {
+      "sha256": "ba3880f8a947722bdee04c8ca33cd146179cb93b604a20d6dfc72fa91c7f0a3e",
+      "bytes": 15887558
+    },
+    ".runtime/dsp-v3/binance-parity-followup/economics.csv": {
+      "sha256": "734b22893700735d44a7c0637cc778c6ca900adb6376acbdaac7c55ed176b23b",
+      "bytes": 14003
+    },
+    ".runtime/dsp-v3/binance-parity-followup/five-blocks.csv": {
+      "sha256": "5f3deb31db7dba3803668bd7618230ad24d535eb0586133343f49dd9be4e124f",
+      "bytes": 34820
+    },
+    ".runtime/dsp-v3/binance-parity-followup/five-daily.csv": {
+      "sha256": "b3879c2d24bdca7137616286211b02c2796214a51e15f0b65518fd3787fa94ff",
+      "bytes": 3164561
+    },
+    ".runtime/dsp-v3/binance-parity-followup/five-folds.csv": {
+      "sha256": "d011e53d050e0831342ae826553e7090dd7065fb1da3f03e62139a283ab6a83f",
+      "bytes": 35660
+    },
+    ".runtime/dsp-v3/binance-parity-followup/five-intrabar-predictions.parquet": {
+      "sha256": "c2c3f08bf26ae85ae3cf0e24a1f295df6614e95453fb990db5c1cade5b1b0cb3",
+      "bytes": 220602558
+    },
+    ".runtime/dsp-v3/binance-parity-followup/five-scores.csv": {
+      "sha256": "741c3113ee7d2bb1205d51e19b69d99a8e442f3529912a4602e915176f1c58f1",
+      "bytes": 16625
+    },
+    ".runtime/dsp-v3/binance-parity-followup/five.log": {
+      "sha256": "9b7317d131a090ef3f5fbce92f428f7517ed15ea97a88360616aa0c6973ee2d8",
+      "bytes": 230
+    },
+    ".runtime/dsp-v3/binance-parity-followup/frozen-blocks.csv": {
+      "sha256": "9337d2aa477f8d95540a7bfa72b5375f7207074bb321d39a8358d33d36c0366f",
+      "bytes": 154809
+    },
+    ".runtime/dsp-v3/binance-parity-followup/frozen-daily.csv": {
+      "sha256": "c66c61b19d909c9554d9bf82ff963fe86cde48564695155f1271de8f124df126",
+      "bytes": 16093731
+    },
+    ".runtime/dsp-v3/binance-parity-followup/frozen-folds.csv": {
+      "sha256": "4fade26679448597ca91f0f336517b2456753ec659e6e5ca7ec937e69f82aaf5",
+      "bytes": 537659
+    },
+    ".runtime/dsp-v3/binance-parity-followup/frozen-scores.csv": {
+      "sha256": "23d3270e74f3e2b1f0e23987dc389aa359339e6ebbfcbe9e1a72cb0dd16ed165",
+      "bytes": 73157
+    },
+    ".runtime/dsp-v3/binance-parity-followup/frozen.log": {
+      "sha256": "8c7c704ae7732d0f48245e7c411937017172c6a7c5d994b7cbdb55e6c311b11a",
+      "bytes": 266
+    },
+    ".runtime/dsp-v3/binance-parity-followup/gate.log": {
+      "sha256": "b716228040d6d03965c0bedfed87f11e5b7030a7d522355aecacffb00efd975f",
+      "bytes": 490
+    },
+    ".runtime/dsp-v3/binance-parity-followup/label-receipt.json": {
+      "sha256": "b70528ad8714d6558527b149e81fc02dc17b6eb9aedf21eea280eb3c5b6ec29e",
+      "bytes": 627
+    },
+    ".runtime/dsp-v3/binance-parity-followup/labels.log": {
+      "sha256": "d0624ce645695e931b9e417a838b35618745b8245c0c5460500b501723f85f89",
+      "bytes": 62
+    },
+    ".runtime/dsp-v3/binance-parity-followup/labels.npz": {
+      "sha256": "fe3814aacaeb1436189b21e0bcfbd6192a016b06a5d79a88ae1b8cbafaf173de",
+      "bytes": 108037907
+    },
+    ".runtime/dsp-v3/binance-parity-followup/null.log": {
+      "sha256": "83ac1167ab092a989bc7e49c3aad30b140f0135753743fcb167aacfe23879290",
+      "bytes": 891
+    },
+    ".runtime/dsp-v3/binance-parity-followup/risk.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    ".runtime/dsp-v3/binance-parity-followup/synthetic-attempts.jsonl": {
+      "sha256": "430ff09e01d17c72b4e7a3deac391be13eff5dd8e75d0e238230cf9ac801e8ea",
+      "bytes": 14584
+    },
+    ".runtime/dsp-v3/binance-parity-followup/synthetic-rv-daily.csv": {
+      "sha256": "5927e902c8ee4f8b29a1f7bca5b55c941cb6ad9bb0f7c15e490c084d0206b348",
+      "bytes": 73419
+    },
+    ".runtime/dsp-v3/binance-parity-followup/synthetic-rv-folds.csv": {
+      "sha256": "5dd36ac416415d4d4ac376b9ec0896ea25946e33a6e8c55503f353271f77375f",
+      "bytes": 3094
+    },
+    ".runtime/dsp-v3/binance-parity-followup/synthetic-rv-summary.csv": {
+      "sha256": "e83ea68ee3eceb6a8ebe960a3b2dee048482f08110b167ee85b69714ef9f2d41",
+      "bytes": 348
+    },
+    ".runtime/dsp-v3/binance-parity-followup/venue-core-matched/venue-opportunities.parquet": {
+      "sha256": "c7cb9591ed8d544af3ec4038967e328b2e567be19ef0f3940bf0399ad9859399",
+      "bytes": 46584196
+    },
+    ".runtime/dsp-v3/binance-parity-followup/venue-core-matched/venue-results.csv": {
+      "sha256": "1b201eb50aaa05b25121443190afa382167f4019bd5f0e21fe06f472553c69f2",
+      "bytes": 20241
+    },
+    ".runtime/dsp-v3/binance-parity-followup/venue-expanded-comparison.csv": {
+      "sha256": "1c55d1102d899978d1074e8b7bacdeaef8a322fc153619a73e1bc06964c4423d",
+      "bytes": 11477
+    },
+    ".runtime/dsp-v3/binance-parity-followup/venue-expanded-coverage.csv": {
+      "sha256": "8b5f21a8a5f4d2aa6ec18aca501dc08925289187ce8fc8d28c09c7eb25cbb201",
+      "bytes": 3201
+    },
+    ".runtime/dsp-v3/binance-parity-followup/venue-opportunities.parquet": {
+      "sha256": "6d887fc76514797b0d5dfb6dad51c6ba52227214063ce6853783060a01884df4",
+      "bytes": 145699454
+    },
+    ".runtime/dsp-v3/binance-parity-followup/venue-results.csv": {
+      "sha256": "3eeb9c70008eb4d4e79fca312a842a27698b6b1b4c46110145acb42aafedc056",
+      "bytes": 35640
+    },
+    ".runtime/dsp-v3/binance-parity-followup/venue.log": {
+      "sha256": "7a7a0c930a7f16b4b15705e5b59068d4c6a6001b897f790af55584c57c772b90",
+      "bytes": 174
+    },
+    ".runtime/dsp-v3/binance-parity-followup/verification.txt": {
+      "sha256": "f93ba6982215db850ec4e2f122c00053c0f0af9bd98f0fa55021f9b443d9e987",
+      "bytes": 355
+    },
+    ".runtime/dsp-v3/zip-extension/tabular.npy": {
+      "sha256": "4c627646534c449164e19b6ff013a8a89642aa2a8f90b0e926ca9987e38b3840",
+      "bytes": 283721552
+    }
+  }
+}

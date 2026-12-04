@@ -1,0 +1,3 @@
+Verified the protocol seals, 1,196,831 added per-target labels, 680 equal-day summaries and 80 cash rows.
+Independently recomputed 3,789,504 native Binance transport losses. Original intrabar losses, April gate and native cash were reproduced by the runners.
+Checked 8 separate synthetic refits and preserved the original pretraining gate for both seeds.

@@ -1,0 +1,15 @@
+coin,donor_symbol,inferred_minutes,minutes_rejected_against_aggregate,max_anchor_age_minutes
+hyperliquid:mainnet:perp:BTC,BTCUSDT,5517,4625,105
+hyperliquid:mainnet:perp:ETH,ETHUSDT,2831,1775,50
+hyperliquid:mainnet:perp:HYPE,HYPEUSDT,3778,2695,55
+hyperliquid:mainnet:perp:ZEC,ZECUSDT,2494,1425,50
+hyperliquid:mainnet:perp:SOL,SOLUSDT,1759,655,51
+hyperliquid:mainnet:perp:XMR,XMRUSDT,7681,545,30
+hyperliquid:mainnet:perp:NEAR,NEARUSDT,3482,505,59
+hyperliquid:mainnet:perp:LIT,LITUSDT,3162,415,99
+hyperliquid:mainnet:perp:XRP,XRPUSDT,3839,345,71
+hyperliquid:mainnet:perp:WLFI,WLFIUSDT,31841,3835,300
+hyperliquid:mainnet:perp:VVV,VVVUSDT,7016,570,72
+hyperliquid:mainnet:perp:TRUMP,TRUMPUSDT,21290,1390,116
+hyperliquid:mainnet:perp:PUMP,PUMPUSDT,4927,460,113
+hyperliquid:mainnet:perp:kPEPE,1000PEPEUSDT,13758,1675,129

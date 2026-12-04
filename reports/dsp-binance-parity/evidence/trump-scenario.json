@@ -1,0 +1,12 @@
+{
+  "origin_utc": "2026-08-23T08:15:00Z",
+  "planned_exit_utc": "2026-08-23T08:20:00Z",
+  "actual_entry": 2.5339,
+  "proxy_exit": 2.5092863111818544,
+  "anchor_minute": 1787473020000,
+  "net_cash_usdc": 0.4160278306231172,
+  "earlier_v2_candidate_priced_net": -67.01825563344525,
+  "v2_candidate_including_scenario_net": -66.60222780282213,
+  "coin": "TRUMP",
+  "assumption": "unobserved exit valued from cross-venue price proxy, no recorded fill"
+}

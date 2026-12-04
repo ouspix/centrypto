@@ -1,0 +1,7 @@
+scenario,seed,n,gain_vs_frozen_tree,required,passed
+original,17,71799,-0.011474227892088455,0.05,False
+parity,17,106598,-0.05471382764353832,0.05,False
+aggregate_checked,17,106598,-0.05471382764353832,0.05,False
+original,71,71799,-0.12459342548638022,0.05,False
+parity,71,106598,-0.2628611573501261,0.05,False
+aggregate_checked,71,106598,-0.2628611573501261,0.05,False

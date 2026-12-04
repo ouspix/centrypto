@@ -1,0 +1,28 @@
+{
+  "sha256": "fe3814aacaeb1436189b21e0bcfbd6192a016b06a5d79a88ae1b8cbafaf173de",
+  "price_proxy_sha256": "4f22eb64cf62ff77c637a32c8cc307281ccbe0b4fe2ab6c4f5a5c40ee25a776f",
+  "original_paths_verified": true,
+  "first_ms": 1775001600000,
+  "last_ms": 1796082900000,
+  "targets": [
+    "signed5",
+    "size5",
+    "endpoint15",
+    "endpoint60",
+    "endpoint240",
+    "rv60",
+    "adverse60"
+  ],
+  "intrabar_targets": [
+    "high-low-range",
+    "maximum-up",
+    "maximum-down",
+    "minute-realized-volatility",
+    "time-to-one-vol-barrier"
+  ],
+  "scenarios": [
+    "original",
+    "parity",
+    "aggregate_checked"
+  ]
+}

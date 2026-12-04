@@ -1,0 +1,8 @@
+test_fill_uses_earlier_pair_and_never_uses_an_inferred_anchor (__main__.PriceFixture.test_fill_uses_earlier_pair_and_never_uses_an_inferred_anchor) ... ok
+test_receipt_delayed_past_proxy_close_uses_previous_anchor (__main__.PriceFixture.test_receipt_delayed_past_proxy_close_uses_previous_anchor) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+Verified the protocol seal, 703,198 frozen predictions, 113,375 distinct causal proxy minutes, and 16 independent daily-weighted score rows.

@@ -1,0 +1,3 @@
+# Parity-aware pseudo-market sensitivity
+
+Repeat the four paired RV diagnostic worlds in the original [null design](../dsp-program-continuation/NULL_DESIGN.md). The only substitution is the inferred parity label and assumed outcome release for the registered RV target in May–November. Preserve the earlier training labels, feature arrays, date rotations, seeds, plant, maturity handling, entire fit procedure and 180-second first-pair stop rule. Keep the results separate from observed or Binance-inferred market performance. The exercise tests sensitivity to supported case composition and refits the full original tree comparator in each pseudo-world. It has insufficient Monte Carlo resolution for tail inference.
