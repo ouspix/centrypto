@@ -9,7 +9,6 @@ sys.path.insert(0,str(HERE.parent/"dsp-program-continuation"))
 from common import RT,months,DAY,MIN,sha,dump
 from atlas import temporal,onset,K
 from overlap import gated,witness
-from venue import ASSET,SYMBOLS
 BASE=RT/"program-closeout"
 
 def verify_venue():
