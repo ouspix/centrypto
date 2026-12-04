@@ -1,0 +1,48 @@
+{
+  "seal_sha256": "88683d06dbad1305a662028ab398d80b558118ed828a9c688bff844ead56d970",
+  "phases": [
+    {
+      "utc": "2026-12-04T17:12:40.060000+00:00",
+      "state": "started",
+      "detail": {}
+    },
+    {
+      "utc": "2026-12-04T17:12:40.552000+00:00",
+      "state": "connected",
+      "detail": {
+        "requested": 42
+      }
+    },
+    {
+      "utc": "2026-12-04T17:12:41.554000+00:00",
+      "state": "subscriptions_verified",
+      "detail": {
+        "count": 42
+      }
+    },
+    {
+      "utc": "2026-12-04T17:15:02.635000+00:00",
+      "state": "started",
+      "detail": {}
+    },
+    {
+      "utc": "2026-12-04T17:15:03.156000+00:00",
+      "state": "connected",
+      "detail": {
+        "requested": 42
+      }
+    },
+    {
+      "utc": "2026-12-04T17:15:05.830000+00:00",
+      "state": "subscriptions_verified",
+      "detail": {
+        "count": 42
+      }
+    }
+  ],
+  "prewindow_market_rows": {
+    "bucket": 0,
+    "quotes": 0,
+    "slots": 0
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "archive": "/mnt/g/Backup/Centrypto-conditional-intelligence-20261204/historical-and-registration.tar",
+  "bytes": 2447360,
+  "inherited": {
+    ".runtime/dsp-v3/continuation-20261202/execution/minutes.parquet": {
+      "bytes": 133261915,
+      "sha256": "956ddc2a8e12217229dcf218ae060901b5d0c276bc50d2df48fd1309fdea4824"
+    },
+    ".runtime/dsp-v3/dsp-native-audit/endpoint-opportunities.parquet": {
+      "bytes": 218786473,
+      "sha256": "c188d841f803f0b9dd5be8522733286e94a0c1d6c2d2c29771b26832143212d0"
+    },
+    ".runtime/dsp-v3/november-gap/boundary/dataset/bars.parquet": {
+      "bytes": 46857243,
+      "sha256": "466f637662072146f1fce0bf7cfd1ad28d665053dfe217b35bf5386a427e2d1c"
+    },
+    ".runtime/dsp-v3/offline-20261202/economics/minute-corrections.parquet": {
+      "bytes": 13602,
+      "sha256": "9c055ba22904be680cd8e7f7da2da469291ef8a58ac205120cfcc27c9b8fa9d5"
+    },
+    ".runtime/dsp-v3/program-20261203/ages.npy": {
+      "bytes": 213553888,
+      "sha256": "2285224c388a525a39f3edb22d7aabb55f74887ca31179d02622fdea6a467252"
+    },
+    ".runtime/dsp-v3/program-20261203/observed.npy": {
+      "bytes": 53388568,
+      "sha256": "4fa0f40299f9e5f88d498d68a9e0eea93f2de820b18609037ecd14cf27a74da5"
+    },
+    ".runtime/dsp-v3/program-20261203/values.npy": {
+      "bytes": 213553888,
+      "sha256": "8802f901362392931fa155ac232c98522d5d2428d4528065993819be7a3fe648"
+    },
+    ".runtime/dsp-v3/zip-extension/panel/active.npy": {
+      "bytes": 1525512,
+      "sha256": "f3ca90148d795581997ecdf2b6ced190df8ac74f225d135d28448e2b213e3f69"
+    },
+    ".runtime/dsp-v3/zip-extension/panel/ages.npy": {
+      "bytes": 164741600,
+      "sha256": "1b38ecf5bb56ad435e6989c0687c3e284f52c727f33d2a5ef1403c7b341d1aee"
+    },
+    ".runtime/dsp-v3/zip-extension/panel/label_end.npy": {
+      "bytes": 12203200,
+      "sha256": "bb0ebb1a9c7bbdb000edf6b9d39acf24e6ed39bbbb381d9357ae4e3090f34302"
+    },
+    ".runtime/dsp-v3/zip-extension/panel/observed.npy": {
+      "bytes": 41185496,
+      "sha256": "994246edbe640f0e826bf7e4d971a20c59fdde52379493cd9b1e02bfe85f587f"
+    },
+    ".runtime/dsp-v3/zip-extension/panel/target_mask.npy": {
+      "bytes": 1525512,
+      "sha256": "82d29fc1e7993eb99cb3d0bbd8e237a691d083014e41f7e5e1390526e2fca050"
+    },
+    ".runtime/dsp-v3/zip-extension/panel/targets.npy": {
+      "bytes": 6101664,
+      "sha256": "d1ede038104c2c6b1cc0b5ccf0b82e147a387f5719268c14789e4ce3c7493757"
+    },
+    ".runtime/dsp-v3/zip-extension/panel/times.npy": {
+      "bytes": 871776,
+      "sha256": "05113873545fccc60830fb533310fd9681b067ff0ca37930f7d827f0a1be6764"
+    },
+    ".runtime/dsp-v3/zip-extension/panel/values.npy": {
+      "bytes": 164741600,
+      "sha256": "f77f4fcb1cd2b0472bf6ec3c92db80ec39b4cf645c1920d3ffe8ba0667db3ca9"
+    }
+  },
+  "members": {
+    ".runtime/dsp-v3/conditional-intelligence/historical-opportunities.parquet": {
+      "bytes": 2233805,
+      "sha256": "910f84293b44a589edc56bdb190b7997a9e090d9b64921238694cfb826033eef"
+    },
+    ".runtime/dsp-v3/conditional-intelligence/transition-order-opportunities.parquet": {
+      "bytes": 67494,
+      "sha256": "2b076591e82c18400fa399d6a84f3e698d2027692dae481ec0b32993a7b60967"
+    },
+    "reports/dsp-conditional-intelligence/DIRECTION_REGISTER.md": {
+      "bytes": 8003,
+      "sha256": "982f086dd2a663710ee072c1848966e548f3dd789b4d1ed684761ef6d0675c99"
+    },
+    "reports/dsp-conditional-intelligence/FROZEN.json": {
+      "bytes": 609,
+      "sha256": "88683d06dbad1305a662028ab398d80b558118ed828a9c688bff844ead56d970"
+    },
+    "reports/dsp-conditional-intelligence/OPERATIONS.md": {
+      "bytes": 2448,
+      "sha256": "295d33af23944d353663329282b2d3e94b46bcb8b046470d7fccf1376faa4fac"
+    },
+    "reports/dsp-conditional-intelligence/PROTOCOL.md": {
+      "bytes": 6623,
+      "sha256": "c88586845246f6ff0bd5f9e2015cc15ebb891672fda7c11a6706e0bc24b3d0cd"
+    },
+    "reports/dsp-conditional-intelligence/README.md": {
+      "bytes": 4444,
+      "sha256": "84dedfce487368b637f88e8593779085e914f82e82f5519aabd7fdbe060e91d6"
+    },
+    "reports/dsp-conditional-intelligence/REGISTRATION.json": {
+      "bytes": 1777,
+      "sha256": "dd923a584b51b05809d066ce53b842bbdbeeb1296d18b4e5c600a2e47a8c557d"
+    },
+    "reports/dsp-conditional-intelligence/TRANSITION.md": {
+      "bytes": 1580,
+      "sha256": "8478aaf8c21804b60d69a798dc172c7d79f9a54ee9059f4e4db85c837914b20f"
+    },
+    "reports/dsp-conditional-intelligence/TRANSITION.seal": {
+      "bytes": 153,
+      "sha256": "72b57a790ad7dede8a16a9769f7805a706ced217e7c64d7d45a95168d4119962"
+    },
+    "reports/dsp-conditional-intelligence/archive_kickoff.py": {
+      "bytes": 3471,
+      "sha256": "cecaee80c1e2c34114948c8661a552e83268eb4cc99f00a0f12a6e1617fd578b"
+    },
+    "reports/dsp-conditional-intelligence/centrypto-conditional-shadow.service": {
+      "bytes": 703,
+      "sha256": "c9bad70e706b634de18a0d4267de51eb0dce67907e627e86d66e8ed88934a4b4"
+    },
+    "reports/dsp-conditional-intelligence/evaluate.py": {
+      "bytes": 12574,
+      "sha256": "379b7cebab2b6630427e1fc0c99a55570802e04375db1be686a5f70aec90fe0f"
+    },
+    "reports/dsp-conditional-intelligence/evidence/historical-condition-cells.csv": {
+      "bytes": 1481,
+      "sha256": "1a786e3d7360ab6225cfd4a98f60c7a555ab4e1ffd7c7ae6628b13f07ef3c92d"
+    },
+    "reports/dsp-conditional-intelligence/evidence/historical-field-clock-census.csv": {
+      "bytes": 937,
+      "sha256": "0ab7e4b9b0b5ebabf5a3a684a3167e868655d7dede58a0a049bcb824c317a011"
+    },
+    "reports/dsp-conditional-intelligence/evidence/historical-path-interactions.csv": {
+      "bytes": 3716,
+      "sha256": "be3fd1b77e4be749db976c23649b63949fd26fe0c6efdeaa83d45f997361ee0a"
+    },
+    "reports/dsp-conditional-intelligence/evidence/historical-policy-differences.csv": {
+      "bytes": 917,
+      "sha256": "af9c96364ab8c60eac80109e4bec16cefa1b5d87936c974b5d4a2e26a302b7a8"
+    },
+    "reports/dsp-conditional-intelligence/evidence/retired-units.txt": {
+      "bytes": 584,
+      "sha256": "8341d5864846bb8b28fad9c70e555e2bab88ce7098ec7ffafd7c3aefafbe92a3"
+    },
+    "reports/dsp-conditional-intelligence/evidence/shadow-readiness.json": {
+      "bytes": 981,
+      "sha256": "15da6e430499db4d459b2cd3518dd1120010689a5d351d40bc89b281c7bf6424"
+    },
+    "reports/dsp-conditional-intelligence/evidence/tests.txt": {
+      "bytes": 585,
+      "sha256": "3a8ad424bcf1fd7eff6df96e4d5dee6132d1ef21b17cfabe9d9af3365dc427df"
+    },
+    "reports/dsp-conditional-intelligence/evidence/transition-order-blocks.csv": {
+      "bytes": 514,
+      "sha256": "051da639ed5f27affba5225fc6f66478691480cdf6a96af743b69f2d623d5349"
+    },
+    "reports/dsp-conditional-intelligence/evidence/transition-order.csv": {
+      "bytes": 338,
+      "sha256": "f073c55070a31a317f2f30056eba2b0441903a535ff4e04fabb07ade0ba4bf45"
+    },
+    "reports/dsp-conditional-intelligence/history_checks.py": {
+      "bytes": 9974,
+      "sha256": "f437f4ff2925aebace0fee2977d1939697501eb7bfc5dc4c080f573e711d8a4a"
+    },
+    "reports/dsp-conditional-intelligence/rules.py": {
+      "bytes": 4637,
+      "sha256": "c8c321e7fafb6af942f5c89c6470d3158c58bee8008b970018a796698ec22e95"
+    },
+    "reports/dsp-conditional-intelligence/seal.py": {
+      "bytes": 656,
+      "sha256": "4b893df0442fc06d03a000edb3a07693092f27f7d9da55b0a5b0e34f5311c3bf"
+    },
+    "reports/dsp-conditional-intelligence/shadow.py": {
+      "bytes": 14177,
+      "sha256": "fff2c21198c58d911b0d0075e6251a9745fba7cfe54cab15324868c34e80ac7b"
+    },
+    "reports/dsp-conditional-intelligence/test_shadow.py": {
+      "bytes": 3187,
+      "sha256": "85f095967111799c10c0c8263ccc51bac70515402b3558950cb9c4d2a516c1da"
+    },
+    "reports/dsp-conditional-intelligence/transition.py": {
+      "bytes": 2703,
+      "sha256": "60faba958c3d6fc7473960b1d9943bc19f0370a4aee027e357119b6e2f59be9f"
+    }
+  },
+  "sha256": "57fe619334e74dbb0c5b05febd90eaebac6dba9b244e9953f8835f8bfd6035df"
+}

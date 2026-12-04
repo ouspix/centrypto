@@ -1,0 +1,7 @@
+# Historical order-of-events gate for state-space research
+
+Test one new mechanism, whether the order of three completed older 15-minute energy blocks helps identify directional expansion during the next 15 minutes. This differs from the earlier test of coarse order for one-hour RV. Use native observed future price paths only, among the fixed leadership and flow diagnostic candidates whose simple energy gate passed. Label both aligned and opposed expansion as a positive transition, and chop and other as negative. Record unknown paths and common support.
+
+Use May–August 2026 for fitting and September–November for evaluation. Both arms use the same flow/leader identity, current return, direction-aligned trailing drift, fast/slow and medium/slow ratios, and sorted energy magnitudes from the older blocks. The ordered arm adds one fixed older-block change, log1p(nearest energy) minus log1p(oldest energy). Apply the same standardized regularized logistic regression to both, with no width search or tuning. The score is a descriptive gate for this architecture, separate from the prospective economic family.
+
+Report Brier loss and measured expansion precision at each arm’s May–August upper-quartile cutoff, including realized review workload. Advance to independent transition evidence only if Brier improvement reaches 0.001, expansion precision increases at least three percentage points, and the synchronized seven-day Brier lower limit is positive. Earlier dates are exposed. A positive diagnostic alone does not establish a case for Mamba or for execution.

@@ -1,0 +1,20 @@
+[Unit]
+Description=Centrypto isolated conditional intelligence research recorder
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/srv/centrypto-checkpoint
+Environment=PYTHONPATH=/srv/centrypto-checkpoint/.runtime/dsp-v3/conditional-intelligence/env
+Environment=OPENBLAS_NUM_THREADS=1
+ExecStart=/srv/centrypto-checkpoint/.runtime/dsp-v3/full-history/cuda-venv/bin/python -B /srv/centrypto-checkpoint/reports/dsp-conditional-intelligence/shadow.py --db /srv/centrypto-checkpoint/.runtime/dsp-v3/conditional-intelligence/shadow.sqlite3
+Restart=on-failure
+RestartSec=30s
+Nice=8
+MemoryMax=512M
+NoNewPrivileges=yes
+UMask=0077
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,12 @@
+{
+  "seal_ms": 1796404359650,
+  "sha256": {
+    "PROTOCOL.md": "c88586845246f6ff0bd5f9e2015cc15ebb891672fda7c11a6706e0bc24b3d0cd",
+    "REGISTRATION.json": "dd923a584b51b05809d066ce53b842bbdbeeb1296d18b4e5c600a2e47a8c557d",
+    "evaluate.py": "379b7cebab2b6630427e1fc0c99a55570802e04375db1be686a5f70aec90fe0f",
+    "rules.py": "c8c321e7fafb6af942f5c89c6470d3158c58bee8008b970018a796698ec22e95",
+    "shadow.py": "fff2c21198c58d911b0d0075e6251a9745fba7cfe54cab15324868c34e80ac7b",
+    "test_shadow.py": "85f095967111799c10c0c8263ccc51bac70515402b3558950cb9c4d2a516c1da"
+  },
+  "websockets_version": "15.0.1"
+}

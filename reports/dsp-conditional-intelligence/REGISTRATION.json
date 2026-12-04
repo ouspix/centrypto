@@ -1,0 +1,82 @@
+{
+  "study": "centrypto-conditional-intelligence-v1",
+  "reference": "ab4f63cbd33db40c444ead6d339654a654ca6f30",
+  "venue": "hyperliquid:mainnet:perp",
+  "roster": [
+    "BTC",
+    "ETH",
+    "HYPE",
+    "ZEC",
+    "SOL",
+    "XMR",
+    "NEAR",
+    "LIT",
+    "XRP",
+    "WLFI",
+    "VVV",
+    "TRUMP",
+    "PUMP",
+    "kPEPE"
+  ],
+  "leaders": [
+    "BTC",
+    "ETH"
+  ],
+  "stream": "wss://api.hyperliquid.xyz/ws",
+  "warmup_utc": "2026-12-05T00:00:00Z",
+  "start_utc": "2026-12-06T00:00:00Z",
+  "end_utc": "2027-01-31T00:00:00Z",
+  "bar_seconds": 300,
+  "slot_seconds": 1200,
+  "decision_offset_seconds": 5,
+  "quote_max_age_seconds": 10,
+  "scheduler_nudge_seconds": 2,
+  "trade_health_seconds": 45,
+  "context_max_age_seconds": 180,
+  "minimum_quote_depth_usdc": 250,
+  "decision_max_spread_bps": 12,
+  "depth_thin_usdc": 2000,
+  "leader_abs_bps": 10,
+  "follower_already_moved_fraction": 0.5,
+  "flow_abs_ratio": 0.25,
+  "flow_min_trades": 20,
+  "flow_min_notional_usdc": 5000,
+  "windows": [
+    3,
+    12,
+    72
+  ],
+  "minimum_history_fraction": 0.9,
+  "state_fast_slow": 1.5,
+  "state_fast_medium": 1.25,
+  "state_medium_slow": 1.15,
+  "volatility_rms_floor_bps": 1,
+  "fee_bps_per_leg": 4.5,
+  "extra_slippage_bps_per_leg": [
+    2.5,
+    5
+  ],
+  "entry_seconds": [
+    60,
+    120
+  ],
+  "hold_seconds": 900,
+  "fixed_notional_usdc": 50,
+  "directional_min_bps": 18,
+  "expansion_efficiency": 0.6,
+  "chop_efficiency": 0.35,
+  "min_capture_fraction": 0.9,
+  "min_opportunity_days": 35,
+  "min_disagreements": 120,
+  "min_disagreement_priced_fraction": 0.995,
+  "minimum_gain_bps_per_signal": 0.5,
+  "pessimistic_missing_delta_bps": 100,
+  "block_days": [
+    3,
+    7,
+    14
+  ],
+  "resample_draws": 4999,
+  "resample_seed": 812056,
+  "alpha_familywise": 0.05
+}

@@ -1,0 +1,10 @@
+test_cutoff_duplicate_and_clocked_quotes (__main__.StudyTests.test_cutoff_duplicate_and_clocked_quotes) ... ok
+test_exact_fee_notional_and_chop (__main__.StudyTests.test_exact_fee_notional_and_chop) ... ok
+test_numeric_gates_and_lagged_leader (__main__.StudyTests.test_numeric_gates_and_lagged_leader) ... ok
+test_resampling_and_holm (__main__.StudyTests.test_resampling_and_holm) ... ok
+test_same_winner_and_missing_quote (__main__.StudyTests.test_same_winner_and_missing_quote) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.177s
+
+OK
