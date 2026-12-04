@@ -244,11 +244,25 @@ def summary(z,trans):
             rec=dict(target=target,ref=ref,scenario=scenario,group=dim,value=k,rows=len(s),pairs=len(g),episodes=len(ep),**d)
             if dim=="all" and len(ep):
                 dates=g.groupby(["replicate","episode"]).hidden_minute.first()//DAY
-                day=ep.change.groupby(dates).mean()
-                filled=day.reindex(np.arange(day.index.min(),day.index.max()+1)).to_numpy()
-                for r in replay.blocks(filled):
-                    if r["block"]==7:
-                        rec["change_7d_low"],rec["change_7d_high"]=r["low"],r["high"]
+                day=ep.change.groupby(dates).agg(["sum","size"])
+                day=day.reindex(np.arange(day.index.min(),day.index.max()+1),fill_value=0)
+                total=day["sum"].to_numpy()
+                count=day["size"].to_numpy()
+                # Resample synchronized calendar blocks, carrying each day's
+                # total signed change and episode count together.
+                rng=np.random.default_rng(20261203)
+                for size in (3,7,14):
+                    begin=rng.integers(len(count),size=(1999,(len(count)+size-1)//size))
+                    ix=((begin[:,:,None]+np.arange(size))%len(count)).reshape(1999,-1)[:,:len(count)]
+                    den=count[ix].sum(axis=1)
+                    episode=total[ix].sum(axis=1)[den>0]/den[den>0]
+                    rec[f"change_{size}d_low"],rec[f"change_{size}d_high"]=np.quantile(episode,[.025,.975])
+                    good=count>0
+                    equal_day=np.divide(total,count.clip(1))
+                    n_days=good[ix].sum(axis=1)
+                    draws=equal_day[ix].sum(axis=1)[n_days>0]/n_days[n_days>0]
+                    rec["equal_day_change"]=equal_day[good].mean()
+                    rec[f"equal_day_{size}d_low"],rec[f"equal_day_{size}d_high"]=np.quantile(draws,[.025,.975])
                 rec["episode_ranking_reversal"]=(np.sign(ep.native_gain)!=np.sign(ep.proxy_gain)).mean()
             compact.append(rec)
     write_csv("masked-summary",pd.DataFrame(compact))

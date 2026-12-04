@@ -1,0 +1,9 @@
+origin,asset,coin,events,admissible,source_sha256,first_block_ms,last_block_ms,checked_with
+1787472900000,11,TRUMP,212,False,016de5263b0751e54789aa0b6406708ad52bc3dd0c4129fc8ad06891fe2c823b,1787472839861,1787473259917,"cross-archive corroboration, official total unavailable"
+1795188000000,12,PUMP,867,True,e395ac8f6f68429c78d1909e5f15352b2ef6e3f3954930ae25391a61fe51f884,1795187989751,1795188310107,"archived official 5m OHLC, volume and trade count"
+1795443600000,10,VVV,516,True,d02a7e1ebba1c75d1355cee8ee47b8fcc0397421c34bf8711e049b43c9246a5f,1795443590248,1795443908038,"archived official 5m OHLC, volume and trade count"
+1795444500000,3,ZEC,4418,True,4b4dcf86b32ddf63d0766449d4510aeab79156ce4d77b3f4ab91b6cf23cac3bd,1795444447985,1795444823964,"archived official 5m OHLC, volume and trade count"
+1795444500000,12,PUMP,947,True,4b4dcf86b32ddf63d0766449d4510aeab79156ce4d77b3f4ab91b6cf23cac3bd,1795444447985,1795444823964,"archived official 5m OHLC, volume and trade count"
+1795444800000,7,LIT,894,True,cc1c87d9637ef503386e2b6fa20f35c2b8a51ed43ed26fdeb6c12fe1441676ab,1795444777885,1795445125396,"archived official 5m OHLC, volume and trade count"
+1795446300000,7,LIT,848,True,cf4d54455365020278db57d8cadcf3ae7b0f25c25394bb0999e9a0f908a74af9,1795446277610,1795446652428,"archived official 5m OHLC, volume and trade count"
+1795723800000,5,XMR,6844,True,05c23e6f5124821d76f3be9d0e5e9bd234ce9468fe0a57a46a27a53c66421c6a,1795723774306,1795724163861,"archived official 5m OHLC, volume and trade count"

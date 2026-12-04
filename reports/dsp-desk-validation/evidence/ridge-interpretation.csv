@@ -1,0 +1,9 @@
+scenario,delay,decisions,ridge_rows,persistent,dates,instruments,persistence,stable_fraction,native_gate,total_seconds,estimand,reference_window_end_delay_bars,comparison_window_end_delay_bars
+native,0,120960,17826,1333,30,13,0.0747784135532368,0.1288601909039865,False,29.54684375799843,frequency agreement across windows with different physical end times,24,0
+native,4,120960,17824,1020,29,13,0.0572262118491921,0.1596407521751333,False,29.54684375799843,frequency agreement across windows with different physical end times,24,4
+native,12,120960,17818,638,30,14,0.0358064878213043,0.2855779486891596,False,29.54684375799843,frequency agreement across windows with different physical end times,24,12
+native,24,120960,17779,281,28,13,0.0158051633950165,1.0,False,29.54684375799843,frequency agreement across windows with different physical end times,24,24
+volatility_matched_sign_surrogate,0,120960,18495,1429,30,14,0.0772641254393079,0.1354544961786546,False,29.54684375799843,frequency agreement across windows with different physical end times,24,0
+volatility_matched_sign_surrogate,4,120960,18481,1119,30,14,0.0605486716086791,0.1689079275566641,False,29.54684375799843,frequency agreement across windows with different physical end times,24,4
+volatility_matched_sign_surrogate,12,120960,18463,710,30,13,0.0384552889562909,0.2924686873068373,False,29.54684375799843,frequency agreement across windows with different physical end times,24,12
+volatility_matched_sign_surrogate,24,120960,18449,350,28,12,0.0189712179521925,1.0,False,29.54684375799843,frequency agreement across windows with different physical end times,24,24

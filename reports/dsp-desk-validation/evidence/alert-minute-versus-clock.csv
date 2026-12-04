@@ -1,0 +1,13 @@
+mode,arm,delay,alerts,original_minute_catches,refined_minute_catches,minute_difference_lower,minute_difference_upper,newly_resolved_legacy_unknown,first_second_ambiguous
+capacity,paired,0,15762,2374,2347,2272.0,2401.0,93,3545
+capacity,incumbent,0,6201,3256,3293,,,65,1325
+capacity,timing,0,9794,5630,5640,,,30,2350
+capacity,paired,1,15762,1349,1341,1265.0,1395.0,92,2316
+capacity,incumbent,1,6201,1931,1946,,,64,882
+capacity,timing,1,9794,3280,3287,,,30,1492
+matched,paired,0,127534,1369,1008,-38.0,1528.0,1297,24357
+matched,incumbent,0,71334,38037,38607,,,1014,15536
+matched,timing,0,71334,39406,39615,,,433,15969
+matched,paired,1,127534,936,795,-209.0,1313.0,1341,16529
+matched,incumbent,1,71334,22501,22736,,,1053,10444
+matched,timing,1,71334,23437,23531,,,432,10789

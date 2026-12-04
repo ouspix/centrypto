@@ -1,0 +1,8 @@
+test_actual_lead_uses_decision_second_and_preserves_ambiguity (__main__.ContractChecks.test_actual_lead_uses_decision_second_and_preserves_ambiguity) ... ok
+test_partial_aggregate_keeps_all_feasible_first_minutes (__main__.ContractChecks.test_partial_aggregate_keeps_all_feasible_first_minutes) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.002s
+
+OK
+Verified 790,781 mature risk forecasts, 130,542 adjudicated alert keys and 766,696 native endpoints.

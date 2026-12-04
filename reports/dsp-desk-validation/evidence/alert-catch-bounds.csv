@@ -1,0 +1,13 @@
+mode,scope,delay,days,episodes,cancelled,verified_catch_difference,lower,upper
+capacity,all,0,184,4377,233,1341,-16,3683
+capacity,confirmation,0,61,1397,68,394,-26,1091
+capacity,reserve,0,123,2980,165,947,10,2592
+capacity,all,1,184,4377,233,735,-205,2259
+capacity,confirmation,1,61,1397,68,211,-57,648
+capacity,reserve,1,123,2980,165,524,-148,1611
+matched,all,0,184,4592,15134,795,-12526,13803
+matched,confirmation,0,61,1534,4214,164,-3782,4123
+matched,reserve,0,123,3058,10920,631,-8744,9680
+matched,all,1,184,4592,15134,554,-8704,9567
+matched,confirmation,1,61,1534,4214,173,-2634,2748
+matched,reserve,1,123,3058,10920,381,-6070,6819

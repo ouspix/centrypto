@@ -1,0 +1,13 @@
+scope,delay,arm,original_disputed_unknown,resolved_catch,resolved_no,still_unresolved,native_aggregate_rows,verified_trade_windows
+all,0,incumbent,1985,223,403,1359,428,1
+all,0,timing,878,82,183,613,359,0
+confirmation,0,incumbent,737,112,135,490,0,0
+confirmation,0,timing,218,39,47,132,0,0
+reserve,0,incumbent,1248,111,268,869,428,1
+reserve,0,timing,660,43,136,481,359,0
+all,1,incumbent,1985,61,758,1166,428,1
+all,1,timing,878,24,278,576,359,0
+confirmation,1,incumbent,737,31,313,393,0,0
+confirmation,1,timing,218,12,90,116,0,0
+reserve,1,incumbent,1248,30,445,773,428,1
+reserve,1,timing,660,12,188,460,359,0

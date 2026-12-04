@@ -1,0 +1,135 @@
+{
+  "archive": "/mnt/g/Backup/Centrypto-DSP-desk-validation-20261204/runtime.tar",
+  "archive_bytes": 185845760,
+  "archive_sha256": "6533136dc703e37ada5a1275632bc3bd73b64f7267d9c3a65f0955fc3fed398f",
+  "members": {
+    ".runtime/dsp-v3/dsp-desk-validation/alert-april-scores.parquet": {
+      "bytes": 1091105,
+      "sha256": "6fc97fe7bf641c3300c617ccf5308ec7d8a9cb62425924195f154ba0bf464c40"
+    },
+    ".runtime/dsp-v3/dsp-desk-validation/alert-capacity-results.csv": {
+      "bytes": 57403,
+      "sha256": "959e8dcec336327ba1b0f21a56a289d12cc912aeba1f0d4fe8fa07a45ee9fef6"
+    },
+    ".runtime/dsp-v3/dsp-desk-validation/alert-catch-bounds.csv": {
+      "bytes": 636,
+      "sha256": "92581fcf2551c25d52fe54284b14d854be57b79dc9146c30808e65b7f502ec89"
+    },
+    ".runtime/dsp-v3/dsp-desk-validation/alert-episode-summary.csv": {
+      "bytes": 4037,
+      "sha256": "6227630a3ecaa96339b6d4fa28113dc6a336397699b75caa5b398af17e906d6b"
+    },
+    ".runtime/dsp-v3/dsp-desk-validation/alert-episodes.parquet": {
+      "bytes": 137009,
+      "sha256": "60c56e5cb4ea78852e5041bc8a40f54ac6b695f4a4357d86338b2c18a63380e4"
+    },
+    ".runtime/dsp-v3/dsp-desk-validation/alert-fixed-decisions.parquet": {
+      "bytes": 12222214,
+      "sha256": "8cde8a359061e238e112e2955428202149c065cc382addafadf8e767dd13e24b"
+    },
+    ".runtime/dsp-v3/dsp-desk-validation/alert-minute-versus-clock.csv": {
+      "bytes": 770,
+      "sha256": "937fe73b50431c7c8da4c42dfe1babdd893b92aa208f1e7477847a97beccdd07"
+    },
+    ".runtime/dsp-v3/dsp-desk-validation/alert-native-adjudication.parquet": {
+      "bytes": 3670975,
+      "sha256": "a4006f5bd23c7330bab43a0ad656aa9fbbde5440498e262eecb5a6c3d230037f"
+    },
+    ".runtime/dsp-v3/dsp-desk-validation/alert-trade-sources.csv": {
+      "bytes": 1501,
+      "sha256": "1aa674418fd961d1784ea433938a88e8cf4c02ccfda8d808ad343d98d2c32d11"
+    },
+    ".runtime/dsp-v3/dsp-desk-validation/capacity-calibration.csv": {
+      "bytes": 255,
+      "sha256": "4092cdc500ebb8d9d0417757699e2640c257df39797fd33db1f1f08512e9d927"
+    },
+    ".runtime/dsp-v3/dsp-desk-validation/capacity.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".runtime/dsp-v3/dsp-desk-validation/estimands.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".runtime/dsp-v3/dsp-desk-validation/legacy-disputed-resolution.csv": {
+      "bytes": 608,
+      "sha256": "3c7b25a2ac07e3bc3507c38233f7d9583fedb0a088c14e1dcf9061dd390b0b53"
+    },
+    ".runtime/dsp-v3/dsp-desk-validation/masked-estimands.csv": {
+      "bytes": 7004,
+      "sha256": "25618525b52682f4ecf7f4837a979283bf83b78de012bad22ab73e2d875b4e55"
+    },
+    ".runtime/dsp-v3/dsp-desk-validation/multiscale-blocks.csv": {
+      "bytes": 2090,
+      "sha256": "3d2fb81f25050b73968493fe4d2d60b4338cd95738428cd12efc3ca2a54ebe98"
+    },
+    ".runtime/dsp-v3/dsp-desk-validation/multiscale-calibration.csv": {
+      "bytes": 12216,
+      "sha256": "6266475d10c1831c6b85538693dd44e09ea87dda6b5be667b589aed67889f011"
+    },
+    ".runtime/dsp-v3/dsp-desk-validation/multiscale-comparisons.csv": {
+      "bytes": 4320,
+      "sha256": "1d5ae110c06b7998e067ebb62a5d617407fd4d501be6a3e2ad570fc93a7d56fa"
+    },
+    ".runtime/dsp-v3/dsp-desk-validation/multiscale-coverage-bounds.csv": {
+      "bytes": 1328,
+      "sha256": "4233a39f3d088d80f59f943f19e4d12cba0281f673ac551e7eeae16bb38c4aea"
+    },
+    ".runtime/dsp-v3/dsp-desk-validation/multiscale-fit.csv": {
+      "bytes": 2491,
+      "sha256": "8f58634cfe1974cf0bca3274019d2695a23586188714bae0818baab4b5b130f1"
+    },
+    ".runtime/dsp-v3/dsp-desk-validation/multiscale-opportunities.parquet": {
+      "bytes": 139074718,
+      "sha256": "baa55fa00716e8d66ba17c7b3a7e95b6b7b0d28b4a01b973ed26dc4ff5e12934"
+    },
+    ".runtime/dsp-v3/dsp-desk-validation/multiscale.log": {
+      "bytes": 394,
+      "sha256": "4c5408db6d9c200601da712598e4f545ce18adad0554a529f953f913aaed1074"
+    },
+    ".runtime/dsp-v3/dsp-desk-validation/operations-readonly.txt": {
+      "bytes": 584,
+      "sha256": "8341d5864846bb8b28fad9c70e555e2bab88ce7098ec7ffafd7c3aefafbe92a3"
+    },
+    ".runtime/dsp-v3/dsp-desk-validation/ridge-interpretation.csv": {
+      "bytes": 1627,
+      "sha256": "7e898b4f2714510ac63d50b24fda9d330462b38dd3617621350fe58dfbc2d82c"
+    },
+    ".runtime/dsp-v3/dsp-desk-validation/sign.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".runtime/dsp-v3/dsp-desk-validation/sign15-accuracy-blocks.csv": {
+      "bytes": 1424,
+      "sha256": "6e790441132b39efa4e1ef5b10d1fc4050afc3733cd4e23d176505b5cf682268"
+    },
+    ".runtime/dsp-v3/dsp-desk-validation/sign15-april-out-of-fit.parquet": {
+      "bytes": 2034617,
+      "sha256": "2f4830e0ba8ceb27e7b24681f03c1d7aacd0114f92e5e08325e893c3e9b4b18a"
+    },
+    ".runtime/dsp-v3/dsp-desk-validation/sign15-blocks.csv": {
+      "bytes": 1308,
+      "sha256": "5f174568a9356ca1a9330ff5cbb097e5347c2c16a21289ace7f009547ba5906b"
+    },
+    ".runtime/dsp-v3/dsp-desk-validation/sign15-calibration.csv": {
+      "bytes": 14297,
+      "sha256": "4440c3f52459b7e109d339944547d4a64063d6ee3a75de11b9a9e778e0604222"
+    },
+    ".runtime/dsp-v3/dsp-desk-validation/sign15-fit.csv": {
+      "bytes": 17915,
+      "sha256": "e9b6d054fac1fbd8b71893d00d2a76f028170b4e9aaaecd5c3de0e93b66c7be3"
+    },
+    ".runtime/dsp-v3/dsp-desk-validation/sign15-opportunities.parquet": {
+      "bytes": 27407586,
+      "sha256": "764adb9753f6285a388809d68f5bb655db4a91405195e669efaae9a0fc1531d3"
+    },
+    ".runtime/dsp-v3/dsp-desk-validation/sign15-results.csv": {
+      "bytes": 10907,
+      "sha256": "c8365cc631f2c2be79b63e2ccdfcd007974ab810f5fa0e7a4e000d66ea4f9a99"
+    },
+    ".runtime/dsp-v3/dsp-desk-validation/verification.txt": {
+      "bytes": 501,
+      "sha256": "41d7c2d761e48822a2e05281ed8058ee1df3f9fd591eb7a333bc9c69847ce1bc"
+    }
+  }
+}

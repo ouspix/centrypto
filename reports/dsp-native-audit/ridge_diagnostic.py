@@ -89,8 +89,9 @@ def main():
             control.append(dict(scenario=kind,delay=delay,decisions=int(have.sum()),
                 persistence=persistent.sum()/max(1,have.sum()),later_same_band=stable.sum()/max(1,have.sum())))
         ridge={i:estimates(prices,m,idx+i) for i in OFFSETS}
-        # Prefix vintages with endpoints after the sealed development cutoff
-        # are censored instead of borrowing the first outer block.
+        # The comparison uses windows with different physical end times.
+        # It measures frequency persistence across those windows.
+        # Endpoints after the sealed development cutoff are censored.
         reference=ridge[24][0].copy()
         reference[(idx+24>=np.searchsorted(origin,b))]=np.nan
         for delay,(f,conf,en) in ridge.items():
@@ -119,6 +120,8 @@ def main():
     surrogate=f.query("scenario!='native' and delay==4").iloc[0]
     f["native_gate"]=bool(ref.dates>=30 and ref.instruments>=8 and ref.stable_fraction>=.70 and
                           (ref.persistence-surrogate.persistence)>=.10)
+    f["estimand"]="frequency agreement across windows with different physical end times"
+    f["reference_window_end_delay_bars"]=24
     f["total_seconds"]=time.monotonic()-begin
     write_csv("ridge-diagnostic",f)
     write_csv("ridge-wavelet-control",pd.DataFrame(control))
