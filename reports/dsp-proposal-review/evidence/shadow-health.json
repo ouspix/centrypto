@@ -1,0 +1,16 @@
+{
+  "check_paris": "2026-12-04T21:36:28+01:00",
+  "unit_state": {
+    "NRestarts": "0",
+    "ActiveState": "active",
+    "SubState": "running",
+    "UnitFileState": "enabled"
+  },
+  "verified_acknowledgements": 42,
+  "verified_ack_paris": "2026-12-04T21:18:25.642+01:00",
+  "recorded_stream_resets": 1,
+  "sealed_files_verified": 6,
+  "seal_sha256": "88683d06dbad1305a662028ab398d80b558118ed828a9c688bff844ead56d970",
+  "start_utc": "2026-12-06T00:00:00Z",
+  "end_utc": "2027-01-31T00:00:00Z"
+}

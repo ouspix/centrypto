@@ -1,0 +1,24 @@
+{
+  "device": "cuda",
+  "torch": "2.7.1+cu128",
+  "accelerator": "NVIDIA GeForce RTX 4080",
+  "cuda_peak_bytes": 664878080,
+  "seconds": 74.33401404798497,
+  "rows": 335834,
+  "assets": [
+    "hyperliquid:mainnet:perp:BTC",
+    "hyperliquid:mainnet:perp:ETH",
+    "hyperliquid:mainnet:perp:HYPE",
+    "hyperliquid:mainnet:perp:ZEC",
+    "hyperliquid:mainnet:perp:SOL",
+    "hyperliquid:mainnet:perp:XMR",
+    "hyperliquid:mainnet:perp:NEAR",
+    "hyperliquid:mainnet:perp:LIT",
+    "hyperliquid:mainnet:perp:XRP",
+    "hyperliquid:mainnet:perp:WLFI",
+    "hyperliquid:mainnet:perp:VVV",
+    "hyperliquid:mainnet:perp:TRUMP",
+    "hyperliquid:mainnet:perp:PUMP",
+    "hyperliquid:mainnet:perp:kPEPE"
+  ]
+}

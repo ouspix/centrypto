@@ -1,0 +1,21 @@
+{
+  "target": "absolute next five-minute close-to-close return in bp, original Hyperliquid outcome tape",
+  "historical_status": "retrospective, all dates previously exposed",
+  "outer_months_utc": ["2026-06", "2026-09", "2026-11"],
+  "development_days": 7,
+  "purge_hours": 4,
+  "train_days": [28, 56, 112],
+  "window_definition": "Trailing calendar days through the shared fit cutoff. Actual contributing days and sampled origins are logged.",
+  "seeds": [7, 19],
+  "epochs": 4,
+  "origins_per_epoch": 6144,
+  "batch_origins": 192,
+  "selection": "Minimum row-weighted joint-head pinball in basis points on the same seven development days, earliest epoch breaks ties. No outer tuning.",
+  "model": "Archived 32-wide gru-antialias with pooled market context, joint signed-return and absolute-return quantile heads, same frozen causal normalized features and volatility scale, same AdamW 0.001 and clipping 2",
+  "primary": "Equal-UTC-day mean p50/p80/p95 pinball of a fixed 75% current plus 25% refit GRU, versus the frozen 75/25 filtered-GRU incumbent",
+  "learning_increment": "112-day versus 28-day blend, also report 56 days and the standalone neural arms",
+  "calibration": "P(y <= q), equal UTC days, each quantile",
+  "high_volatility": "Per asset 75th percentile of the archived recent-volatility scale in the original fitting partition, identical across arms",
+  "interval": "Synchronized 7-day circular blocks within each evaluation month, 1999 fixed-seed draws. Exploratory, not adjusted for prior research.",
+  "continuation": "Require positive 112-minus-28 gain in each month, positive lower block endpoint versus the frozen incumbent pooled across months, and the previously registered 0.50 bp pooled usefulness hurdle before increasing capacity. Report all fits and no economic interpretation."
+}

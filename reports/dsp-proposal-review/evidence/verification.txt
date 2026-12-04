@@ -1,0 +1,12 @@
+test_clock_and_fixed_training_budget (__main__.Regression.test_clock_and_fixed_training_budget) ... ok
+test_future_feature_rows_not_consumed (__main__.Regression.test_future_feature_rows_not_consumed) ... ok
+test_journal_requires_exact_venue_terms (__main__.Regression.test_journal_requires_exact_venue_terms) ... ok
+test_proposal_common_unknown_and_delay (__main__.Regression.test_proposal_common_unknown_and_delay) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.202s
+
+OK
+Archived confirmation 75/25 gain reproduced: +0.01171202 bp
+Archived reserve 75/25 gain reproduced: +0.01217351 bp
+Verified 335,834 common native rows, 18 fits, prediction losses and paired aggregation.

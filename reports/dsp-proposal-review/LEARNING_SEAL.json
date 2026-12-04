@@ -1,0 +1,25 @@
+{
+  "repo": {
+    "LEARNING_PROTOCOL.json": "cadef8fc056e7d0608edad07d0150a7534c91835d1cc91f5148f777f5b0f8d89",
+    "learning_curve.py": "6e0bb9cd7a61c8618a1524b7673228af08584206f54410d256fcf00e33a5e8a0"
+  },
+  "inputs": {
+    "program-20261203/reference/source/research/dsp/examples/zip_extension/recurrent.py": "f88a335f0bb44dd907eb8b6e5ba30df87c57b091fe0b4c5eeff09a55ad315682",
+    "five-minute-14/indices.npz": "2253663c4e7602e84c1ccbafa611968127ab67cc14f4eb3c075ad54cfde87109",
+    "five-minute-factorial/preprocessing.npz": "711c4187d8a72556cc28f655437af56ddd8bfe306190a762313c206890d8bd6a",
+    "zip-extension/features.npy": "a8a86e80ba66578cd14dca6c382364c008336cd258203fa8a35b87371d9153ff",
+    "zip-extension/lowpass-3.npy": "cd984b23939d7183599481b0107cf2bc77df5b2295abd54ed392d98157de8851",
+    "zip-extension/lowpass-12.npy": "79bc3b6e3e7f4aee17bc9009647b7b312ef19fc6f4caa888690ea9cd987b5648",
+    "zip-extension/vol.npy": "7cf53ac0da22a7ce977c4b331ca1f554265c7b0da3ec965564ed9a8eb8d9c0d0",
+    "zip-extension/panel/panel.json": "0ae8ec0011abd95c70085b372700b7d001f75a88b779e5c68956437a48ba78c8",
+    "zip-extension/panel/times.npy": "05113873545fccc60830fb533310fd9681b067ff0ca37930f7d827f0a1be6764",
+    "zip-extension/panel/active.npy": "f3ca90148d795581997ecdf2b6ced190df8ac74f225d135d28448e2b213e3f69",
+    "zip-extension/panel/target_mask.npy": "82d29fc1e7993eb99cb3d0bbd8e237a691d083014e41f7e5e1390526e2fca050",
+    "zip-extension/panel/targets.npy": "d1ede038104c2c6b1cc0b5ccf0b82e147a387f5719268c14789e4ce3c7493757",
+    "zip-extension/panel/label_end.npy": "bb0ebb1a9c7bbdb000edf6b9d39acf24e6ed39bbbb381d9357ae4e3090f34302",
+    "zip-extension/predictions/current/confirmation.npz": "64dcbda952f1c7b9150e83106abbb9171c592ace84852d770c46c9b7b907c991",
+    "zip-extension/predictions/current/reserve.npz": "0969d40d1ee3f789898830dc7e59804b03aaee0a2bcf47dea467266d540cc219",
+    "zip-extension/predictions/stack-filtered-gru/confirmation.npz": "5abcc8311daa48709dfb3582f4aad5bde2a51329cdbd98382c6510ab18e01bc9",
+    "zip-extension/predictions/stack-filtered-gru/reserve.npz": "0042265862af3f674d5a3738d63cec86216467caf399d59c0f184b57b807ffeb"
+  }
+}

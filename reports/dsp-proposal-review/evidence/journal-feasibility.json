@@ -1,0 +1,24 @@
+{
+  "start_utc": "2026-11-05",
+  "end_utc_exclusive": "2026-12-04",
+  "source": "centrypto_app_checkpoint DeskRecord, read-only snapshot, counts only",
+  "lead_live_revisions": 4535,
+  "distinct_idea_keys": 2450,
+  "revisions_by_first_exclusion": {
+    "no_explicit_open_take_or_pass": 3025,
+    "missing_original_entry_or_quantity": 328,
+    "priceable_intention": 24,
+    "outside_single_contract_risk_roster": 1036,
+    "missing_original_stop_or_target": 39,
+    "invalid_live_revision_identity": 83
+  },
+  "distinct_priceable_ideas": 13,
+  "comparison_linkage": {
+    "live_lead_comparison_records": 2189,
+    "explicit_cash_preferred": 2107,
+    "no_matching_comparison": 11,
+    "single_comparison_disagrees": 1,
+    "single_comparison_agrees": 1
+  },
+  "return_outcomes_accessed": false
+}
