@@ -12,6 +12,8 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import psycopg
 
+from entry_conditions import text_digest
+
 HERE = Path(__file__).resolve().parent
 PANEL = HERE.parents[1] / ".runtime/dsp-v3/zip-extension/panel/panel.json"
 START = "2026-11-05"
@@ -61,7 +63,10 @@ def classify(p, decision, roster):
         return "inconsistent_original_levels", None
     if action == "enter" and plan.get("confirmation"):
         return "additional_confirmation_recorded", None
-    return "priceable_intention", (setup["strategyVersion"], horizon, action)
+    condition = setup.get("entryCondition")
+    if not isinstance(condition, str) or not condition.strip():
+        return "missing_original_entry_condition", None
+    return "candidate_pending_condition", (setup["strategyVersion"], horizon, action)
 
 
 def connect(env):
@@ -105,13 +110,13 @@ def count_revisions(revisions, comparisons, roster):
         asof = max(stored, decision)
         issue, disposition = classify(p, asof, roster)
         issues[issue] += 1
-        if issue != "priceable_intention" or urn in selected:
+        if issue != "candidate_pending_condition" or urn in selected:
             continue
         strategy, hours, action = disposition
         rates[strategy, hours, action] += 1
         days.setdefault((strategy, hours, action), set()).add(asof.date().isoformat())
         selected[urn] = (rid, book, shift, p["legs"][0]["instrumentId"], p["legs"][0]["side"],
-                         strategy, hours, action, asof.date().isoformat())
+                         strategy, hours, action, asof.date().isoformat(), p["setup"]["entryCondition"])
     by_shift = {}
     for book, shift, body in comparisons:
         row = json.loads(body)
@@ -123,7 +128,7 @@ def count_revisions(revisions, comparisons, roster):
             if item.get("stage") == "investigated":
                 sig = (book, shift, item.get("instrumentId"), item.get("entrySide"))
                 by_shift.setdefault(sig, []).append(item.get("disposition"))
-    for _, book, shift, inst, side, _, _, action, _ in selected.values():
+    for _, book, shift, inst, side, _, _, action, _, _ in selected.values():
         hits = by_shift.get((book, shift, inst, side), [])
         status = ("no_matching_comparison" if not hits else "multiple_matching_comparisons" if len(hits) != 1
                   else "single_comparison_agrees" if hits[0] == action else "single_comparison_disagrees")
@@ -163,15 +168,18 @@ def run(env, out):
     result.sort(key=lambda r: (-r["distinct_ideas"], r["hold_hours"], r["strategy"]))
     if result:
         write_csv(out / "journal-cohorts.csv", result)
-    with (out / "journal-opportunity-keys.csv").open("w") as file:
-        w = csv.writer(file)
-        w.writerow(("idea_sha256", "revision_record_id", "strategy", "hold_hours", "desk_action", "utc_date"))
-        for key, (rid, _, _, _, _, strategy, hours, action, day) in sorted(selected.items()):
-            w.writerow((hashlib.sha256(json.dumps(key).encode()).hexdigest(),rid,strategy,hours,action,day))
+    with (out / "journal-opportunity-keys.csv").open("w", newline="") as file:
+        w = csv.writer(file, lineterminator="\n")
+        w.writerow(("idea_sha256", "revision_record_id", "strategy", "hold_hours", "desk_action", "utc_date",
+                    "entry_condition", "condition_sha256", "condition_status"))
+        for key, (rid, _, _, _, _, strategy, hours, action, day, condition) in sorted(selected.items()):
+            w.writerow((hashlib.sha256(json.dumps(key).encode()).hexdigest(),rid,strategy,hours,action,day,
+                        condition,text_digest(condition),"unresolved"))
     (out / "journal-feasibility.json").write_text(json.dumps(dict(start_utc=START, end_utc_exclusive=END,
         source="centrypto_app_checkpoint DeskRecord, read-only snapshot, counts only",
         lead_live_revisions=len(revisions), distinct_idea_keys=len(ideas),
-        revisions_by_first_exclusion=dict(issues), distinct_priceable_ideas=len(selected),
+        revisions_by_first_exclusion=dict(issues), distinct_candidate_ideas=len(selected),
+        verified_entry_conditions=0, unresolved_entry_conditions=len(selected),
         comparison_linkage=dict(funnel), return_outcomes_accessed=False), indent=2)+"\n")
 
 

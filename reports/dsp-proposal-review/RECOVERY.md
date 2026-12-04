@@ -24,3 +24,12 @@ PY
 ```
 
 The run used Python 3.12 and PyTorch 2.7.1 with CUDA 12.8. The learner also needs NumPy, pandas and a Parquet engine. The audit needs Psycopg 3 and the checkpoint application database configuration. The recorded program options and commands are in the [research report](README.md).
+
+## Revised entry-condition census
+
+The original runtime archive preserves the first census. The audited candidate ledger, with verbatim entry conditions and unresolved statuses, is in the sibling `review-fixes/journal-opportunity-keys.csv`. The updated aggregate is in the repository. Verify the supplemental ledger from the repository root with:
+
+```bash
+DIGEST=$(realpath reports/dsp-proposal-review/evidence/review-census.sha256)
+(cd /mnt/g/Backup/Centrypto-DSP-proposal-review-20261204/review-fixes && sha256sum -c "$DIGEST")
+```

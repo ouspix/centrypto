@@ -5,7 +5,9 @@ import json
 import math
 from pathlib import Path
 
-ARMS = ("original", "assisted", "blind", "cash")
+from entry_conditions import condition_at_entry
+
+ARMS = ("original", "assisted", "no_dsp", "blind", "cash")
 UNKNOWN = {"missing_entry", "missing_exit", "ambiguous_path", "missing_funding"}
 
 
@@ -39,12 +41,16 @@ def value(replay, side, qty, limit):
 
 def decisions(idea, config):
     original = idea["original"]
-    if not isinstance(original, bool) or not isinstance(idea["assisted"], bool):
-        raise ValueError("Choices must be committed take/pass booleans")
-    assisted = idea["assisted"] if idea["packet_ok"] else original
+    if type(original) is not bool or type(idea.get("packet_ok")) is not bool:
+        raise ValueError("Original choice and packet_ok must be booleans")
+    assisted = no_dsp = original
+    if idea["packet_ok"]:
+        assisted, no_dsp = idea.get("assisted"), idea.get("no_dsp")
+        if type(assisted) is not bool or type(no_dsp) is not bool:
+            raise ValueError("A usable pair requires two committed boolean decisions")
     token = hashlib.sha256(json.dumps([config["blind_salt"],idea["id"]]).encode()).digest()
     uniform = int.from_bytes(token[:8], "big") / 2**64
-    return original, assisted, original and uniform < config["blind_take_probability"], False
+    return original, assisted, no_dsp, original and uniform < config["blind_take_probability"], False
 
 
 def blank():
@@ -71,22 +77,32 @@ def score(rows, config):
         raise ValueError("Duplicate proposal identity")
     result = {}
     detail = []
-    for scenario in ("base", "delay"):
+    for scenario, delay_seconds in (("base", 60), ("delay", 120)):
         arms = {name: dict(**blank(), takes=0, verified_fills=0) for name in ARMS}
         pairs = {name:dict(**blank(), disagreements=0, losses_avoided=0., profits_forgone=0.,
-                           added_profit=0., added_loss=0.) for name in ("original","blind")}
+                           added_profit=0., added_loss=0.) for name in ("no_dsp", "original", "blind")}
         for idea in rows:
             qty, limit = idea["quantity"], idea["entry_limit"]
             if not positive(qty) or not positive(limit) or idea["side"] not in ("buy", "sell"):
                 raise ValueError("Invalid commitment")
             replay = idea[scenario]
-            cash, bp = value(replay, idea["side"], qty, limit)
+            condition = condition_at_entry(idea, replay, delay_seconds)
+            state = replay["state"]
+            if state not in UNKNOWN | {"filled", "unfilled"}:
+                raise ValueError(f"Unknown valuation state {state}")
+            if state == "unfilled" or condition == "failed":
+                state, cash, bp = "unfilled", 0., 0.
+            elif condition == "unresolved":
+                state, cash, bp = "unresolved_entry_condition", None, None
+            else:
+                cash, bp = value(replay, idea["side"], qty, limit)
             choice = dict(zip(ARMS, decisions(idea, config)))
-            row = dict(id=idea["id"], utc_date=idea["utc_date"], scenario=scenario, state=replay["state"],
+            row = dict(id=idea["id"], utc_date=idea["utc_date"], scenario=scenario, state=state,
+                       source_state=replay["state"], condition=condition,
                        packet_ok=idea["packet_ok"], shared_cash=cash, shared_bp=bp, choices=choice, paired_bp={})
             for arm, take in choice.items():
                 arms[arm]["takes"] += take
-                arms[arm]["verified_fills"] += bool(take and replay["state"] == "filled")
+                arms[arm]["verified_fills"] += bool(take and state == "filled")
                 accumulate(arms[arm], cash if take else 0., bp if take else 0.)
             for reference, tally in pairs.items():
                 d = int(choice["assisted"]) - int(choice[reference])
@@ -107,7 +123,8 @@ def score(rows, config):
             tally.update(opportunities=n, known_contribution_bp_per_opportunity=tally["known_bp"]/n,
                          net_bp_per_opportunity=tally["known_bp"]/n if full else None,
                          net_cash_per_opportunity=tally["known_cash"]/n if full else None)
-        result[scenario] = dict(policies=arms, assisted_minus=pairs)
+        result[scenario] = dict(policies=arms, assisted_minus=pairs,
+                                paired_fallbacks=sum(not r["packet_ok"] for r in rows))
     return result, detail
 
 

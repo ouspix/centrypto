@@ -7,12 +7,14 @@
   "revisions_by_first_exclusion": {
     "no_explicit_open_take_or_pass": 3025,
     "missing_original_entry_or_quantity": 328,
-    "priceable_intention": 24,
+    "candidate_pending_condition": 24,
     "outside_single_contract_risk_roster": 1036,
     "missing_original_stop_or_target": 39,
     "invalid_live_revision_identity": 83
   },
-  "distinct_priceable_ideas": 13,
+  "distinct_candidate_ideas": 13,
+  "verified_entry_conditions": 0,
+  "unresolved_entry_conditions": 13,
   "comparison_linkage": {
     "live_lead_comparison_records": 2189,
     "explicit_cash_preferred": 2107,
