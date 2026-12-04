@@ -1,0 +1,5 @@
+mode,delay_minutes,verified_catch_gain,lower,upper
+alert,0,18812,16674,20037
+alert,1,11370,9232,12595
+matched,0,1369,-616,2247
+matched,1,936,-1049,1814

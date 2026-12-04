@@ -1,0 +1,10 @@
+test_constant_upper_tail_and_joint_knots (native.BoundTests.test_constant_upper_tail_and_joint_knots) ... ok
+test_native_bridge_and_cutoff (native.BoundTests.test_native_bridge_and_cutoff) ... ok
+test_reassignment_tracks_a_known_sinusoid_causally (__main__.IndependentChecks.test_reassignment_tracks_a_known_sinusoid_causally) ... ok
+test_scattering_signed_bypass_invariance_in_magnitudes (__main__.IndependentChecks.test_scattering_signed_bypass_invariance_in_magnitudes) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.276s
+
+OK
+Verified 2,372,343 bound rows, 328,905 masked comparison rows, 555,636 scattering rows and 110,849 Chronos rows.
