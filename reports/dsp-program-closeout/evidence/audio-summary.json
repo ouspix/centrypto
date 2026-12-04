@@ -1,0 +1,10 @@
+{
+  "candidate_events": 8,
+  "events_before_april": 3,
+  "http_200": 8,
+  "archived_media_indicators": 8,
+  "transcript_indicators": 8,
+  "accepted_measured_receiver_prefix_clocks": 0,
+  "accepted_exact_publication_clocks": 0,
+  "local_media_or_asr_candidates": []
+}

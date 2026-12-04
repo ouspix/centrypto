@@ -1,0 +1,470 @@
+[
+  {
+    "symbol": "BTCUSDT",
+    "archive": "monthly",
+    "period": "2025-11",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2025-11.zip",
+    "status": "verified",
+    "sha256": "981da0b054f99b959fe6245fb363336b46908d358f37251d59bad308f375bc54",
+    "bytes": 1856815
+  },
+  {
+    "symbol": "BTCUSDT",
+    "archive": "monthly",
+    "period": "2025-12",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2025-12.zip",
+    "status": "verified",
+    "sha256": "2d5b2e1887dac1dfe450010877de7203a72e19df7a771067b980bbb07ad3069c",
+    "bytes": 1868657
+  },
+  {
+    "symbol": "BTCUSDT",
+    "archive": "monthly",
+    "period": "2026-01",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2026-01.zip",
+    "status": "verified",
+    "sha256": "58e9c620a6acda209d25766b3cf4262f3104649f5c26f247d933e0da8bb7946f",
+    "bytes": 1852279
+  },
+  {
+    "symbol": "BTCUSDT",
+    "archive": "monthly",
+    "period": "2026-02",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2026-02.zip",
+    "status": "verified",
+    "sha256": "805626ad2dc5b704d52c211996d12e9e4b1be234998f3dba4b3d34ff79be0337",
+    "bytes": 1743792
+  },
+  {
+    "symbol": "BTCUSDT",
+    "archive": "monthly",
+    "period": "2026-03",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2026-03.zip",
+    "status": "verified",
+    "sha256": "c472a865f230bf1b5b17e124770a83c083144e3e11a115733288fb8f3e3b8baa",
+    "bytes": 1911731
+  },
+  {
+    "symbol": "BTCUSDT",
+    "archive": "monthly",
+    "period": "2026-04",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2026-04.zip",
+    "status": "verified",
+    "sha256": "515b86570f0c6924f6dc2cf90589d3db90f3de9c6bfd9a22dde0429995dc5405",
+    "bytes": 1810071
+  },
+  {
+    "symbol": "BTCUSDT",
+    "archive": "monthly",
+    "period": "2026-05",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2026-05.zip",
+    "status": "verified",
+    "sha256": "d91548e94220d5211bb32447cc4b604ee266d145f2092edc5ec613328cbbc20a",
+    "bytes": 1845894
+  },
+  {
+    "symbol": "BTCUSDT",
+    "archive": "monthly",
+    "period": "2026-06",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2026-06.zip",
+    "status": "verified",
+    "sha256": "9b214199eb5063585c7ed0f59ba19323326d68ac024b85106713989399204490",
+    "bytes": 1838455
+  },
+  {
+    "symbol": "BTCUSDT",
+    "archive": "monthly",
+    "period": "2026-07",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2026-07.zip",
+    "status": "verified",
+    "sha256": "f18440bb58f0c7e1ff63cbb906132002877c4914540c8aebab920da6937cff73",
+    "bytes": 1844583
+  },
+  {
+    "symbol": "BTCUSDT",
+    "archive": "monthly",
+    "period": "2026-08",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2026-08.zip",
+    "status": "verified",
+    "sha256": "adfd0846ea580681aeb18a6bdf06660dcfcc1a7b6819ea2eecfc3c53240ec67a",
+    "bytes": 1817920
+  },
+  {
+    "symbol": "BTCUSDT",
+    "archive": "monthly",
+    "period": "2026-09",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2026-09.zip",
+    "status": "verified",
+    "sha256": "e1a821b5bf6b48d57da01c3e390b8a467a698155def5c18c2c63c0eb044a3247",
+    "bytes": 1796984
+  },
+  {
+    "symbol": "BTCUSDT",
+    "archive": "monthly",
+    "period": "2026-10",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2026-10.zip",
+    "status": "verified",
+    "sha256": "da3ed73cd4316854f48567321752ddc53f976cc37c9ef1fa57c1230eb0e17fec",
+    "bytes": 1842526
+  },
+  {
+    "symbol": "BTCUSDT",
+    "archive": "monthly",
+    "period": "2026-11",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2026-11.zip",
+    "status": "verified",
+    "sha256": "601a5e0db52ffa41f6738fce8e43c55bf9f2f7dc27b23f2ecc30f49a106c2aba",
+    "bytes": 1828910
+  },
+  {
+    "symbol": "ETHUSDT",
+    "archive": "monthly",
+    "period": "2025-11",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1m/ETHUSDT-1m-2025-11.zip",
+    "status": "verified",
+    "sha256": "2dd6ded997100a92d11394eddccc54f1070b0fcf029c5e126859b5af80f6329e",
+    "bytes": 1931576
+  },
+  {
+    "symbol": "ETHUSDT",
+    "archive": "monthly",
+    "period": "2025-12",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1m/ETHUSDT-1m-2025-12.zip",
+    "status": "verified",
+    "sha256": "8fc3e01faeb240ed9f77e4ba8bbcdf42bb7b0c7004d35fe8010bd0fd9090e4a9",
+    "bytes": 1941385
+  },
+  {
+    "symbol": "ETHUSDT",
+    "archive": "monthly",
+    "period": "2026-01",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1m/ETHUSDT-1m-2026-01.zip",
+    "status": "verified",
+    "sha256": "0dc9c455c6d0735fe7e177d98a5088ab473c7fc1fa723710e783ff5dd49df4bb",
+    "bytes": 1928094
+  },
+  {
+    "symbol": "ETHUSDT",
+    "archive": "monthly",
+    "period": "2026-02",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1m/ETHUSDT-1m-2026-02.zip",
+    "status": "verified",
+    "sha256": "2109cab7fa27eee904a7d6d6dd982633579fc4091765dc8fa16c001f2da8a1c2",
+    "bytes": 1790010
+  },
+  {
+    "symbol": "ETHUSDT",
+    "archive": "monthly",
+    "period": "2026-03",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1m/ETHUSDT-1m-2026-03.zip",
+    "status": "verified",
+    "sha256": "d61eeba7aed3067525c6503bfbfd4f8d55585b846b67115eb85eeb1d2f857bf1",
+    "bytes": 1958005
+  },
+  {
+    "symbol": "ETHUSDT",
+    "archive": "monthly",
+    "period": "2026-04",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1m/ETHUSDT-1m-2026-04.zip",
+    "status": "verified",
+    "sha256": "fd01f08f331a0dcb5d89c718afb199f7cda63f43228b72ddda0bdd08bfd527c7",
+    "bytes": 1860146
+  },
+  {
+    "symbol": "ETHUSDT",
+    "archive": "monthly",
+    "period": "2026-05",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1m/ETHUSDT-1m-2026-05.zip",
+    "status": "verified",
+    "sha256": "9710b3d1e350bef5bf31b8d1531c5801d35f963d223d0a42e73ae86ddd376e92",
+    "bytes": 1893623
+  },
+  {
+    "symbol": "ETHUSDT",
+    "archive": "monthly",
+    "period": "2026-06",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1m/ETHUSDT-1m-2026-06.zip",
+    "status": "verified",
+    "sha256": "3b771e114b494805ac4cc677b34befb7e5f332bf5bd3a8a368cd21d65cd99cba",
+    "bytes": 1875936
+  },
+  {
+    "symbol": "ETHUSDT",
+    "archive": "monthly",
+    "period": "2026-07",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1m/ETHUSDT-1m-2026-07.zip",
+    "status": "verified",
+    "sha256": "5c98ad0cfa152fbe08df59838ead7c8bbfa433af943bbfb4d082626ebee2d83e",
+    "bytes": 1905641
+  },
+  {
+    "symbol": "ETHUSDT",
+    "archive": "monthly",
+    "period": "2026-08",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1m/ETHUSDT-1m-2026-08.zip",
+    "status": "verified",
+    "sha256": "038b412935c3349e95b4abe3e9cec8a7fd521d16ce73fff3c2f92d605b252b9e",
+    "bytes": 1881488
+  },
+  {
+    "symbol": "ETHUSDT",
+    "archive": "monthly",
+    "period": "2026-09",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1m/ETHUSDT-1m-2026-09.zip",
+    "status": "verified",
+    "sha256": "c85c7ec631fa7fe3a90c30e4ef6a76aeac0b88be895872388d87a6a8fd3d2892",
+    "bytes": 1858695
+  },
+  {
+    "symbol": "ETHUSDT",
+    "archive": "monthly",
+    "period": "2026-10",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1m/ETHUSDT-1m-2026-10.zip",
+    "status": "verified",
+    "sha256": "41cd347fd1ed1875a3ba78e245e377626dcd68528f742ba7a72694158967e26f",
+    "bytes": 1900529
+  },
+  {
+    "symbol": "ETHUSDT",
+    "archive": "monthly",
+    "period": "2026-11",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1m/ETHUSDT-1m-2026-11.zip",
+    "status": "verified",
+    "sha256": "5eb887fc976aefa7bdffbe2696e31529287ec06e0cf73ea15472c10cac4ea075",
+    "bytes": 1864877
+  },
+  {
+    "symbol": "SOLUSDT",
+    "archive": "monthly",
+    "period": "2025-11",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/SOLUSDT/1m/SOLUSDT-1m-2025-11.zip",
+    "status": "verified",
+    "sha256": "dbadf06d740261c21299abc82f3adeae1b41e4dbbcee8a5adca3e761f1896ce7",
+    "bytes": 1769429
+  },
+  {
+    "symbol": "SOLUSDT",
+    "archive": "monthly",
+    "period": "2025-12",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/SOLUSDT/1m/SOLUSDT-1m-2025-12.zip",
+    "status": "verified",
+    "sha256": "c9375b066069aaa4dbf33fbf7c79ca9db4a534b99d4ebd9f558ba2381e610636",
+    "bytes": 1775230
+  },
+  {
+    "symbol": "SOLUSDT",
+    "archive": "monthly",
+    "period": "2026-01",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/SOLUSDT/1m/SOLUSDT-1m-2026-01.zip",
+    "status": "verified",
+    "sha256": "ac9cc536ec056e7c4fc4f391da5edbe778f59fb2a059670875d05285ebca3fcf",
+    "bytes": 1763272
+  },
+  {
+    "symbol": "SOLUSDT",
+    "archive": "monthly",
+    "period": "2026-02",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/SOLUSDT/1m/SOLUSDT-1m-2026-02.zip",
+    "status": "verified",
+    "sha256": "ad93c921265eb4a473ba91d21f8d02346d77330475740977cc7541a0ac1ec05a",
+    "bytes": 1608609
+  },
+  {
+    "symbol": "SOLUSDT",
+    "archive": "monthly",
+    "period": "2026-03",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/SOLUSDT/1m/SOLUSDT-1m-2026-03.zip",
+    "status": "verified",
+    "sha256": "d705ca5ec2de775733be12c6e3f29bcf3204be15d7b0b273ec87a013fcaa612f",
+    "bytes": 1748963
+  },
+  {
+    "symbol": "SOLUSDT",
+    "archive": "monthly",
+    "period": "2026-04",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/SOLUSDT/1m/SOLUSDT-1m-2026-04.zip",
+    "status": "verified",
+    "sha256": "8ce6bb0ea598eecdfa2078cc1429c7fc4fc39a32d306d74184f137fa6ae8d3cb",
+    "bytes": 1651560
+  },
+  {
+    "symbol": "SOLUSDT",
+    "archive": "monthly",
+    "period": "2026-05",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/SOLUSDT/1m/SOLUSDT-1m-2026-05.zip",
+    "status": "verified",
+    "sha256": "588bdc611885c6de2bd55df7f8fbc597147ca0eef33f6824e340d2bff1a04066",
+    "bytes": 1701050
+  },
+  {
+    "symbol": "SOLUSDT",
+    "archive": "monthly",
+    "period": "2026-06",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/SOLUSDT/1m/SOLUSDT-1m-2026-06.zip",
+    "status": "verified",
+    "sha256": "dcd12574ab820047a10c3e6977b69251b7285fe7998fa7aff6d73470c6637ecd",
+    "bytes": 1686229
+  },
+  {
+    "symbol": "SOLUSDT",
+    "archive": "monthly",
+    "period": "2026-07",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/SOLUSDT/1m/SOLUSDT-1m-2026-07.zip",
+    "status": "verified",
+    "sha256": "10b4d10f286b8cc658af3e441dbd0369b7b5e727626049cab59545f0c00062c0",
+    "bytes": 1685996
+  },
+  {
+    "symbol": "SOLUSDT",
+    "archive": "monthly",
+    "period": "2026-08",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/SOLUSDT/1m/SOLUSDT-1m-2026-08.zip",
+    "status": "verified",
+    "sha256": "0d895f66c4c07969845decf7d8e8752b0d8cb5409ca737b7b48c8751d4fd6f1f",
+    "bytes": 1695675
+  },
+  {
+    "symbol": "SOLUSDT",
+    "archive": "monthly",
+    "period": "2026-09",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/SOLUSDT/1m/SOLUSDT-1m-2026-09.zip",
+    "status": "verified",
+    "sha256": "58bcf27df2447043d9e955674de7c73bc42b848a7b8beb08d7800c9dd04813d1",
+    "bytes": 1698379
+  },
+  {
+    "symbol": "SOLUSDT",
+    "archive": "monthly",
+    "period": "2026-10",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/SOLUSDT/1m/SOLUSDT-1m-2026-10.zip",
+    "status": "verified",
+    "sha256": "76ac841e8d854299b8329eca08b530ac10d1135a25206e38deffcb2a2180cd08",
+    "bytes": 1728905
+  },
+  {
+    "symbol": "SOLUSDT",
+    "archive": "monthly",
+    "period": "2026-11",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/SOLUSDT/1m/SOLUSDT-1m-2026-11.zip",
+    "status": "verified",
+    "sha256": "6b1ab2eb66dc6a549371e61efcb5c4fa32bbb5ea4d2e05da5b17b3c6fbcb2240",
+    "bytes": 1670345
+  },
+  {
+    "symbol": "XRPUSDT",
+    "archive": "monthly",
+    "period": "2025-11",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/XRPUSDT/1m/XRPUSDT-1m-2025-11.zip",
+    "status": "verified",
+    "sha256": "dd62352ab1fc3b2e8f5f235c7c775044432a493c8a5ab732f709acfe1c8f62bc",
+    "bytes": 1761064
+  },
+  {
+    "symbol": "XRPUSDT",
+    "archive": "monthly",
+    "period": "2025-12",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/XRPUSDT/1m/XRPUSDT-1m-2025-12.zip",
+    "status": "verified",
+    "sha256": "821efe300f5a66a68fe468e45fe9094431fac70b62a909c4aa7cc97239c4ce4c",
+    "bytes": 1748758
+  },
+  {
+    "symbol": "XRPUSDT",
+    "archive": "monthly",
+    "period": "2026-01",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/XRPUSDT/1m/XRPUSDT-1m-2026-01.zip",
+    "status": "verified",
+    "sha256": "8612f9c3796982d55feb1696d4a08407e4910d40cfce25e71b0172dea32b9847",
+    "bytes": 1764391
+  },
+  {
+    "symbol": "XRPUSDT",
+    "archive": "monthly",
+    "period": "2026-02",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/XRPUSDT/1m/XRPUSDT-1m-2026-02.zip",
+    "status": "verified",
+    "sha256": "58bff9b0136a1584414b6d24133279c02a56030da7625942c286e9d11f3d37a3",
+    "bytes": 1624991
+  },
+  {
+    "symbol": "XRPUSDT",
+    "archive": "monthly",
+    "period": "2026-03",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/XRPUSDT/1m/XRPUSDT-1m-2026-03.zip",
+    "status": "verified",
+    "sha256": "38b4f4f23cd92c23b37c2fea4e827540af06c8a0e2330bff8491acaf3d14e794",
+    "bytes": 1738272
+  },
+  {
+    "symbol": "XRPUSDT",
+    "archive": "monthly",
+    "period": "2026-04",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/XRPUSDT/1m/XRPUSDT-1m-2026-04.zip",
+    "status": "verified",
+    "sha256": "e887d411a37786bfd83d3fcbe7561801529d3c9e012d90b420c628226253d63a",
+    "bytes": 1642251
+  },
+  {
+    "symbol": "XRPUSDT",
+    "archive": "monthly",
+    "period": "2026-05",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/XRPUSDT/1m/XRPUSDT-1m-2026-05.zip",
+    "status": "verified",
+    "sha256": "6733b41f25b4a278a67ae6002e5f20c089a61ae864d99c9d1b002e375c932f9b",
+    "bytes": 1700366
+  },
+  {
+    "symbol": "XRPUSDT",
+    "archive": "monthly",
+    "period": "2026-06",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/XRPUSDT/1m/XRPUSDT-1m-2026-06.zip",
+    "status": "verified",
+    "sha256": "b49faed75492e1136f2dc3f8cad1328e55c3179368ba80b85e1f961d536a8a47",
+    "bytes": 1670216
+  },
+  {
+    "symbol": "XRPUSDT",
+    "archive": "monthly",
+    "period": "2026-07",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/XRPUSDT/1m/XRPUSDT-1m-2026-07.zip",
+    "status": "verified",
+    "sha256": "0cb5c416531326d23013fb5f38dc8fd9b83f60768d349ae4dacae69da0e4403a",
+    "bytes": 1675029
+  },
+  {
+    "symbol": "XRPUSDT",
+    "archive": "monthly",
+    "period": "2026-08",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/XRPUSDT/1m/XRPUSDT-1m-2026-08.zip",
+    "status": "verified",
+    "sha256": "e4108def774c3daf34c1639d0a0a0ad5a4addc35df4cf927b493fc887c242854",
+    "bytes": 1711388
+  },
+  {
+    "symbol": "XRPUSDT",
+    "archive": "monthly",
+    "period": "2026-09",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/XRPUSDT/1m/XRPUSDT-1m-2026-09.zip",
+    "status": "verified",
+    "sha256": "a28a4de41559ead96b00db22ab4fa6aecbffd48331b7e876386b99da04861e48",
+    "bytes": 1721703
+  },
+  {
+    "symbol": "XRPUSDT",
+    "archive": "monthly",
+    "period": "2026-10",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/XRPUSDT/1m/XRPUSDT-1m-2026-10.zip",
+    "status": "verified",
+    "sha256": "568d485c03f3a5367e60b828af890a4be5018764926d0651a26291b93e718f65",
+    "bytes": 1721887
+  },
+  {
+    "symbol": "XRPUSDT",
+    "archive": "monthly",
+    "period": "2026-11",
+    "source": "https://data.binance.vision/data/futures/um/monthly/klines/XRPUSDT/1m/XRPUSDT-1m-2026-11.zip",
+    "status": "verified",
+    "sha256": "deeaabd1fe5195eb587778062a669472a16c15cc30faf621d9ffedbcedb0f12b",
+    "bytes": 1680370
+  }
+]

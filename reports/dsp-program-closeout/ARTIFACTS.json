@@ -1,0 +1,612 @@
+{
+  "archive": "/mnt/g/Backup/Centrypto-DSP-closeout-20261204/runtime.tar",
+  "archive_sha256": "b3cf12c9735009089472e01a61390b9eec8e307b918a10b4c24c118f1dc2ec88",
+  "members": {
+    ".runtime/dsp-v3/program-closeout/atlas-examples.csv": {
+      "sha256": "d3bca2774cc2ff929a140ef67cca3de3aa230e0812a5be7f663973f75d67f6c4",
+      "bytes": 1953
+    },
+    ".runtime/dsp-v3/program-closeout/atlas-opportunities.parquet": {
+      "sha256": "11d7627cd403a5df38dce113675f42be24aedc1bfe68f7a8b3cc3dc44663430e",
+      "bytes": 74293631
+    },
+    ".runtime/dsp-v3/program-closeout/atlas-results.csv": {
+      "sha256": "1c5aee377f4c95ebbc26950528218de2b11dd6d98facc8e2a63d5f74e99b3286",
+      "bytes": 4359
+    },
+    ".runtime/dsp-v3/program-closeout/atlas-states.csv": {
+      "sha256": "2de88d2c935458522081d2a9c58a0261de3ea1deeaa42a32abb7ba4cc7bc94a9",
+      "bytes": 4747
+    },
+    ".runtime/dsp-v3/program-closeout/atlas-transitions.csv": {
+      "sha256": "3db5f6e321976c611511ee6ff63e879ab8d14f81d74a6e9f5628a6af596b6bf4",
+      "bytes": 9507
+    },
+    ".runtime/dsp-v3/program-closeout/atlas.log": {
+      "sha256": "efbc93e3fd96c61969508b45c7fffe3ab908ef2ef8ef416edf6c74d3338fa1a5",
+      "bytes": 98
+    },
+    ".runtime/dsp-v3/program-closeout/audio-feasibility.csv": {
+      "sha256": "79dd0e327bd3490e7c48b5c056c23ed37f046bddaccdc326306136ee13ffbab7",
+      "bytes": 1758
+    },
+    ".runtime/dsp-v3/program-closeout/audio-source-html/fomc-press-20251210.html": {
+      "sha256": "560d295580e4682eb66eb8f737114cb33291f80d62f76c97139ecfd1d7aeed0c",
+      "bytes": 83124
+    },
+    ".runtime/dsp-v3/program-closeout/audio-source-html/fomc-press-20260128.html": {
+      "sha256": "cac8d3758ff0701c0abfdae9a645f9f1f48f66a24a30057349ef0c6f97b54d6d",
+      "bytes": 83040
+    },
+    ".runtime/dsp-v3/program-closeout/audio-source-html/fomc-press-20260318.html": {
+      "sha256": "ddf3c78f62d92a5dcf7d1396f3d81bb92375e6148b159806c8aaafbeae69a6f3",
+      "bytes": 83101
+    },
+    ".runtime/dsp-v3/program-closeout/audio-source-html/fomc-press-20260429.html": {
+      "sha256": "aa6d10c59aab4178dfda1872360592dd33e92a09bf80cac226d1de81fb15a70c",
+      "bytes": 82822
+    },
+    ".runtime/dsp-v3/program-closeout/audio-source-html/fomc-press-20260617.html": {
+      "sha256": "53ad4d367aaac9b1c647ecbbf6ffde173a823dd80eea2e19af1b429f97635563",
+      "bytes": 83135
+    },
+    ".runtime/dsp-v3/program-closeout/audio-source-html/fomc-press-20260729.html": {
+      "sha256": "d5405f6ad2e564e6ec0da537c0b4a39c8dd25b8e8903146f81820d1dcf67aa58",
+      "bytes": 82818
+    },
+    ".runtime/dsp-v3/program-closeout/audio-source-html/fomc-press-20260916.html": {
+      "sha256": "c8962224c604733971035a56bfdadb88cb661a81347ed76f752561fdc5a66779",
+      "bytes": 83079
+    },
+    ".runtime/dsp-v3/program-closeout/audio-source-html/fomc-press-20261028.html": {
+      "sha256": "70fe4e4dca26eb6dc2944f1e35698762c0db21933b3c73c5abb159ed7690e3f2",
+      "bytes": 82785
+    },
+    ".runtime/dsp-v3/program-closeout/audio-summary.json": {
+      "sha256": "f73ce7670c17c99ea185bea5db3a75edd1dc51564fd49f4d133ab306e9f3b917",
+      "bytes": 267
+    },
+    ".runtime/dsp-v3/program-closeout/audio-urls-first-pass.csv": {
+      "sha256": "dbb797883a9730cc5c812f7bbbf44368ede6584f65680c013ac36dfe3819280a",
+      "bytes": 1702
+    },
+    ".runtime/dsp-v3/program-closeout/audio.log": {
+      "sha256": "4fde436cf870cb54989fb886ced2cca0431ea533be327dbebc3097916a8f558e",
+      "bytes": 249
+    },
+    ".runtime/dsp-v3/program-closeout/binance/BTCUSDT-1m-2025-11.zip": {
+      "sha256": "981da0b054f99b959fe6245fb363336b46908d358f37251d59bad308f375bc54",
+      "bytes": 1856815
+    },
+    ".runtime/dsp-v3/program-closeout/binance/BTCUSDT-1m-2025-11.zip.CHECKSUM": {
+      "sha256": "d372f7ac44a4f4b1275ee2b81de45d2e9db99a0f61232269d018605582884c69",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/BTCUSDT-1m-2025-12.zip": {
+      "sha256": "2d5b2e1887dac1dfe450010877de7203a72e19df7a771067b980bbb07ad3069c",
+      "bytes": 1868657
+    },
+    ".runtime/dsp-v3/program-closeout/binance/BTCUSDT-1m-2025-12.zip.CHECKSUM": {
+      "sha256": "ebf278ea325d7a8d695d073eb004a1e2791e16c743dfd7cb3154fcfb0abb942c",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/BTCUSDT-1m-2026-01.zip": {
+      "sha256": "58e9c620a6acda209d25766b3cf4262f3104649f5c26f247d933e0da8bb7946f",
+      "bytes": 1852279
+    },
+    ".runtime/dsp-v3/program-closeout/binance/BTCUSDT-1m-2026-01.zip.CHECKSUM": {
+      "sha256": "63b325a0a205c6302d50c22cb28961c7d95a7f3ef776603ce21ca9e2392279da",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/BTCUSDT-1m-2026-02.zip": {
+      "sha256": "805626ad2dc5b704d52c211996d12e9e4b1be234998f3dba4b3d34ff79be0337",
+      "bytes": 1743792
+    },
+    ".runtime/dsp-v3/program-closeout/binance/BTCUSDT-1m-2026-02.zip.CHECKSUM": {
+      "sha256": "8ed6e3ed7aad0efc2d4dbc731aa640b688f24d829510d0dcc52679a08063a712",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/BTCUSDT-1m-2026-03.zip": {
+      "sha256": "c472a865f230bf1b5b17e124770a83c083144e3e11a115733288fb8f3e3b8baa",
+      "bytes": 1911731
+    },
+    ".runtime/dsp-v3/program-closeout/binance/BTCUSDT-1m-2026-03.zip.CHECKSUM": {
+      "sha256": "35df21b198248687ff36ef7beb698065f6d739e93924296b82ee15b723d84585",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/BTCUSDT-1m-2026-04.zip": {
+      "sha256": "515b86570f0c6924f6dc2cf90589d3db90f3de9c6bfd9a22dde0429995dc5405",
+      "bytes": 1810071
+    },
+    ".runtime/dsp-v3/program-closeout/binance/BTCUSDT-1m-2026-04.zip.CHECKSUM": {
+      "sha256": "a33df02f3870bafb37ecd535cc81b299f062835f84cf7cee95392aab0c13c9db",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/BTCUSDT-1m-2026-05.zip": {
+      "sha256": "d91548e94220d5211bb32447cc4b604ee266d145f2092edc5ec613328cbbc20a",
+      "bytes": 1845894
+    },
+    ".runtime/dsp-v3/program-closeout/binance/BTCUSDT-1m-2026-05.zip.CHECKSUM": {
+      "sha256": "f802729319385a1884072b14b5a2c1e46371648dab9d0ac7f4e96fff5bd1eb33",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/BTCUSDT-1m-2026-06.zip": {
+      "sha256": "9b214199eb5063585c7ed0f59ba19323326d68ac024b85106713989399204490",
+      "bytes": 1838455
+    },
+    ".runtime/dsp-v3/program-closeout/binance/BTCUSDT-1m-2026-06.zip.CHECKSUM": {
+      "sha256": "4ad3629c9f07704f2de61bf7e1a5508964eed95346b6a32b880089a3ea4b3596",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/BTCUSDT-1m-2026-07.zip": {
+      "sha256": "f18440bb58f0c7e1ff63cbb906132002877c4914540c8aebab920da6937cff73",
+      "bytes": 1844583
+    },
+    ".runtime/dsp-v3/program-closeout/binance/BTCUSDT-1m-2026-07.zip.CHECKSUM": {
+      "sha256": "1cd084ee3d85aa4e26070a31a691718f8d6428182a23113c54bd9f0662bcc824",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/BTCUSDT-1m-2026-08.zip": {
+      "sha256": "adfd0846ea580681aeb18a6bdf06660dcfcc1a7b6819ea2eecfc3c53240ec67a",
+      "bytes": 1817920
+    },
+    ".runtime/dsp-v3/program-closeout/binance/BTCUSDT-1m-2026-08.zip.CHECKSUM": {
+      "sha256": "285e684f9ecfbdab2d3f6bc5ef3b968459fb6f47fa017ad3b6feda1a14cdb91e",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/BTCUSDT-1m-2026-09.zip": {
+      "sha256": "e1a821b5bf6b48d57da01c3e390b8a467a698155def5c18c2c63c0eb044a3247",
+      "bytes": 1796984
+    },
+    ".runtime/dsp-v3/program-closeout/binance/BTCUSDT-1m-2026-09.zip.CHECKSUM": {
+      "sha256": "43d42342358eeacb311d77a14bc9e1b2ee612af1ea5a85a064bf750540cfac35",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/BTCUSDT-1m-2026-10.zip": {
+      "sha256": "da3ed73cd4316854f48567321752ddc53f976cc37c9ef1fa57c1230eb0e17fec",
+      "bytes": 1842526
+    },
+    ".runtime/dsp-v3/program-closeout/binance/BTCUSDT-1m-2026-10.zip.CHECKSUM": {
+      "sha256": "ad0a91b877ef70e71c58bb1c23f74c589d4bb8a13bd3243c270491b1c74f07f0",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/BTCUSDT-1m-2026-11.zip": {
+      "sha256": "601a5e0db52ffa41f6738fce8e43c55bf9f2f7dc27b23f2ecc30f49a106c2aba",
+      "bytes": 1828910
+    },
+    ".runtime/dsp-v3/program-closeout/binance/BTCUSDT-1m-2026-11.zip.CHECKSUM": {
+      "sha256": "fa3fbfc07c4f6fbdb77b60b64742a5df8bcc6db408347bd8a33cd52e53ff94bf",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/ETHUSDT-1m-2025-11.zip": {
+      "sha256": "2dd6ded997100a92d11394eddccc54f1070b0fcf029c5e126859b5af80f6329e",
+      "bytes": 1931576
+    },
+    ".runtime/dsp-v3/program-closeout/binance/ETHUSDT-1m-2025-11.zip.CHECKSUM": {
+      "sha256": "d750b329863e0f8f19b3a6028272ac2a35e0f6654b3f4d8729e2f67306bbe1e8",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/ETHUSDT-1m-2025-12.zip": {
+      "sha256": "8fc3e01faeb240ed9f77e4ba8bbcdf42bb7b0c7004d35fe8010bd0fd9090e4a9",
+      "bytes": 1941385
+    },
+    ".runtime/dsp-v3/program-closeout/binance/ETHUSDT-1m-2025-12.zip.CHECKSUM": {
+      "sha256": "b3898a59415613d42009693787d8513d44ce10cc8c5e6317543ae2a5ebaaec67",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/ETHUSDT-1m-2026-01.zip": {
+      "sha256": "0dc9c455c6d0735fe7e177d98a5088ab473c7fc1fa723710e783ff5dd49df4bb",
+      "bytes": 1928094
+    },
+    ".runtime/dsp-v3/program-closeout/binance/ETHUSDT-1m-2026-01.zip.CHECKSUM": {
+      "sha256": "6837216dbfbb0d49699e29c2e5dbcaac23ca792269d3fe3b80f63daed5bddc6e",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/ETHUSDT-1m-2026-02.zip": {
+      "sha256": "2109cab7fa27eee904a7d6d6dd982633579fc4091765dc8fa16c001f2da8a1c2",
+      "bytes": 1790010
+    },
+    ".runtime/dsp-v3/program-closeout/binance/ETHUSDT-1m-2026-02.zip.CHECKSUM": {
+      "sha256": "646eca27a0ea5cf4a761433e025fd3c553305092ff5c3f49d5144342cc4564de",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/ETHUSDT-1m-2026-03.zip": {
+      "sha256": "d61eeba7aed3067525c6503bfbfd4f8d55585b846b67115eb85eeb1d2f857bf1",
+      "bytes": 1958005
+    },
+    ".runtime/dsp-v3/program-closeout/binance/ETHUSDT-1m-2026-03.zip.CHECKSUM": {
+      "sha256": "2904953a887b73caadfb9f93ab04a59f2e34e62cdb82cc2baaaac908cbad11e3",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/ETHUSDT-1m-2026-04.zip": {
+      "sha256": "fd01f08f331a0dcb5d89c718afb199f7cda63f43228b72ddda0bdd08bfd527c7",
+      "bytes": 1860146
+    },
+    ".runtime/dsp-v3/program-closeout/binance/ETHUSDT-1m-2026-04.zip.CHECKSUM": {
+      "sha256": "09d4e730da29c7960f08172bce70bee36c0579694704056af5738ac31ff13b1c",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/ETHUSDT-1m-2026-05.zip": {
+      "sha256": "9710b3d1e350bef5bf31b8d1531c5801d35f963d223d0a42e73ae86ddd376e92",
+      "bytes": 1893623
+    },
+    ".runtime/dsp-v3/program-closeout/binance/ETHUSDT-1m-2026-05.zip.CHECKSUM": {
+      "sha256": "6689a76a92acb51fcb0c1d438b0857d1c307a60318aace433917d017509dcd25",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/ETHUSDT-1m-2026-06.zip": {
+      "sha256": "3b771e114b494805ac4cc677b34befb7e5f332bf5bd3a8a368cd21d65cd99cba",
+      "bytes": 1875936
+    },
+    ".runtime/dsp-v3/program-closeout/binance/ETHUSDT-1m-2026-06.zip.CHECKSUM": {
+      "sha256": "8dc35a179f160719bf2c94d51914eee701663e61aecb960f59c29389b45b0382",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/ETHUSDT-1m-2026-07.zip": {
+      "sha256": "5c98ad0cfa152fbe08df59838ead7c8bbfa433af943bbfb4d082626ebee2d83e",
+      "bytes": 1905641
+    },
+    ".runtime/dsp-v3/program-closeout/binance/ETHUSDT-1m-2026-07.zip.CHECKSUM": {
+      "sha256": "6c90402d993c1e477b4e1a75c4f65c74728d349a6e9a024d9f52e67f332acaf9",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/ETHUSDT-1m-2026-08.zip": {
+      "sha256": "038b412935c3349e95b4abe3e9cec8a7fd521d16ce73fff3c2f92d605b252b9e",
+      "bytes": 1881488
+    },
+    ".runtime/dsp-v3/program-closeout/binance/ETHUSDT-1m-2026-08.zip.CHECKSUM": {
+      "sha256": "bcf8e1c52fd17b2a5db29d1511b4be93ac05b28507356263973e56e2dc97316c",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/ETHUSDT-1m-2026-09.zip": {
+      "sha256": "c85c7ec631fa7fe3a90c30e4ef6a76aeac0b88be895872388d87a6a8fd3d2892",
+      "bytes": 1858695
+    },
+    ".runtime/dsp-v3/program-closeout/binance/ETHUSDT-1m-2026-09.zip.CHECKSUM": {
+      "sha256": "b916b1b59eda493ddca76bc25402cc3e957a820eb9c31aa101197239ac498b27",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/ETHUSDT-1m-2026-10.zip": {
+      "sha256": "41cd347fd1ed1875a3ba78e245e377626dcd68528f742ba7a72694158967e26f",
+      "bytes": 1900529
+    },
+    ".runtime/dsp-v3/program-closeout/binance/ETHUSDT-1m-2026-10.zip.CHECKSUM": {
+      "sha256": "018efb07ea430f0b25d79572737d7c7c7da52ea8290f06d0ee7cdb740e099a14",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/ETHUSDT-1m-2026-11.zip": {
+      "sha256": "5eb887fc976aefa7bdffbe2696e31529287ec06e0cf73ea15472c10cac4ea075",
+      "bytes": 1864877
+    },
+    ".runtime/dsp-v3/program-closeout/binance/ETHUSDT-1m-2026-11.zip.CHECKSUM": {
+      "sha256": "12cf65641a25751777afa01b033e110e93b5e36b96f16fd1b60e304bc71872d1",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/SOLUSDT-1m-2025-11.zip": {
+      "sha256": "dbadf06d740261c21299abc82f3adeae1b41e4dbbcee8a5adca3e761f1896ce7",
+      "bytes": 1769429
+    },
+    ".runtime/dsp-v3/program-closeout/binance/SOLUSDT-1m-2025-11.zip.CHECKSUM": {
+      "sha256": "6b3193f54e6b1a12076b8c2bd737a64ae2c390bbdb027743d8ff34f5eec88bc6",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/SOLUSDT-1m-2025-12.zip": {
+      "sha256": "c9375b066069aaa4dbf33fbf7c79ca9db4a534b99d4ebd9f558ba2381e610636",
+      "bytes": 1775230
+    },
+    ".runtime/dsp-v3/program-closeout/binance/SOLUSDT-1m-2025-12.zip.CHECKSUM": {
+      "sha256": "098223f72af4bdf322ee262b58dd09c25d7cee64fabf4f9e4c170278968c70b6",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/SOLUSDT-1m-2026-01.zip": {
+      "sha256": "ac9cc536ec056e7c4fc4f391da5edbe778f59fb2a059670875d05285ebca3fcf",
+      "bytes": 1763272
+    },
+    ".runtime/dsp-v3/program-closeout/binance/SOLUSDT-1m-2026-01.zip.CHECKSUM": {
+      "sha256": "9cb28322b6f6aa307c1417cd3f0fe4995702f41ddbac389f99060687183c151b",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/SOLUSDT-1m-2026-02.zip": {
+      "sha256": "ad93c921265eb4a473ba91d21f8d02346d77330475740977cc7541a0ac1ec05a",
+      "bytes": 1608609
+    },
+    ".runtime/dsp-v3/program-closeout/binance/SOLUSDT-1m-2026-02.zip.CHECKSUM": {
+      "sha256": "910b1e0b5931828eb21506d4d015d1225245208598c2d79bfe38dd2b6ea5e13a",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/SOLUSDT-1m-2026-03.zip": {
+      "sha256": "d705ca5ec2de775733be12c6e3f29bcf3204be15d7b0b273ec87a013fcaa612f",
+      "bytes": 1748963
+    },
+    ".runtime/dsp-v3/program-closeout/binance/SOLUSDT-1m-2026-03.zip.CHECKSUM": {
+      "sha256": "a5a5c342c997977d3c488b3440421a849be4f42e83cc95ba9773b6809dca146d",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/SOLUSDT-1m-2026-04.zip": {
+      "sha256": "8ce6bb0ea598eecdfa2078cc1429c7fc4fc39a32d306d74184f137fa6ae8d3cb",
+      "bytes": 1651560
+    },
+    ".runtime/dsp-v3/program-closeout/binance/SOLUSDT-1m-2026-04.zip.CHECKSUM": {
+      "sha256": "5ad7b84ba7fb415dac8c92ccfd0975b2be4811a1d28ead6c699a23e0cc28fba5",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/SOLUSDT-1m-2026-05.zip": {
+      "sha256": "588bdc611885c6de2bd55df7f8fbc597147ca0eef33f6824e340d2bff1a04066",
+      "bytes": 1701050
+    },
+    ".runtime/dsp-v3/program-closeout/binance/SOLUSDT-1m-2026-05.zip.CHECKSUM": {
+      "sha256": "3dd44f5744b003c9e16479f9d21bbeaf751dfdf8c4e2a260d7d698d8a4835aab",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/SOLUSDT-1m-2026-06.zip": {
+      "sha256": "dcd12574ab820047a10c3e6977b69251b7285fe7998fa7aff6d73470c6637ecd",
+      "bytes": 1686229
+    },
+    ".runtime/dsp-v3/program-closeout/binance/SOLUSDT-1m-2026-06.zip.CHECKSUM": {
+      "sha256": "b17c20bff396968d00d16b50989caf564b05f67d75f114d79ff4d4089ab2232b",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/SOLUSDT-1m-2026-07.zip": {
+      "sha256": "10b4d10f286b8cc658af3e441dbd0369b7b5e727626049cab59545f0c00062c0",
+      "bytes": 1685996
+    },
+    ".runtime/dsp-v3/program-closeout/binance/SOLUSDT-1m-2026-07.zip.CHECKSUM": {
+      "sha256": "353bc2a3420b7ac67dd3591111c377ba7b67c7c886b490c2fede7e1457aa595e",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/SOLUSDT-1m-2026-08.zip": {
+      "sha256": "0d895f66c4c07969845decf7d8e8752b0d8cb5409ca737b7b48c8751d4fd6f1f",
+      "bytes": 1695675
+    },
+    ".runtime/dsp-v3/program-closeout/binance/SOLUSDT-1m-2026-08.zip.CHECKSUM": {
+      "sha256": "9325d1050e75ca7114d5f931d89e90c060885635bf4a7ffdb92770bab1a4dcd4",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/SOLUSDT-1m-2026-09.zip": {
+      "sha256": "58bcf27df2447043d9e955674de7c73bc42b848a7b8beb08d7800c9dd04813d1",
+      "bytes": 1698379
+    },
+    ".runtime/dsp-v3/program-closeout/binance/SOLUSDT-1m-2026-09.zip.CHECKSUM": {
+      "sha256": "a8e9d7835cf0f4fb7aca748d188d3e50135080069a341774770c4ebaccba3b7b",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/SOLUSDT-1m-2026-10.zip": {
+      "sha256": "76ac841e8d854299b8329eca08b530ac10d1135a25206e38deffcb2a2180cd08",
+      "bytes": 1728905
+    },
+    ".runtime/dsp-v3/program-closeout/binance/SOLUSDT-1m-2026-10.zip.CHECKSUM": {
+      "sha256": "c5e13cbaa3d617d49293b9051e876e84f6030ef78de5ec26a4b527f7e0d59530",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/SOLUSDT-1m-2026-11.zip": {
+      "sha256": "6b1ab2eb66dc6a549371e61efcb5c4fa32bbb5ea4d2e05da5b17b3c6fbcb2240",
+      "bytes": 1670345
+    },
+    ".runtime/dsp-v3/program-closeout/binance/SOLUSDT-1m-2026-11.zip.CHECKSUM": {
+      "sha256": "3d9fdd44f4c579e6a7577d034d563042d20478a7ca6a1285fc8db10a06bc72b3",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/XRPUSDT-1m-2025-11.zip": {
+      "sha256": "dd62352ab1fc3b2e8f5f235c7c775044432a493c8a5ab732f709acfe1c8f62bc",
+      "bytes": 1761064
+    },
+    ".runtime/dsp-v3/program-closeout/binance/XRPUSDT-1m-2025-11.zip.CHECKSUM": {
+      "sha256": "5276564ee269a8c1d7521333bee7c39835dfc78791377bd7b26e2c3a98fa9b55",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/XRPUSDT-1m-2025-12.zip": {
+      "sha256": "821efe300f5a66a68fe468e45fe9094431fac70b62a909c4aa7cc97239c4ce4c",
+      "bytes": 1748758
+    },
+    ".runtime/dsp-v3/program-closeout/binance/XRPUSDT-1m-2025-12.zip.CHECKSUM": {
+      "sha256": "b897846d52ebb11660e0fde43b81f32ee9b1f591cacff2cff770822461ec14d5",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/XRPUSDT-1m-2026-01.zip": {
+      "sha256": "8612f9c3796982d55feb1696d4a08407e4910d40cfce25e71b0172dea32b9847",
+      "bytes": 1764391
+    },
+    ".runtime/dsp-v3/program-closeout/binance/XRPUSDT-1m-2026-01.zip.CHECKSUM": {
+      "sha256": "d5104aaa05adc83c3984f401260c9f79d3d18616c6a4c2983acaf0b0924aba15",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/XRPUSDT-1m-2026-02.zip": {
+      "sha256": "58bff9b0136a1584414b6d24133279c02a56030da7625942c286e9d11f3d37a3",
+      "bytes": 1624991
+    },
+    ".runtime/dsp-v3/program-closeout/binance/XRPUSDT-1m-2026-02.zip.CHECKSUM": {
+      "sha256": "f944d80a90d1ec7c6614cc0e75c560cb581b841337e6ff9794a9467d5f8a2858",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/XRPUSDT-1m-2026-03.zip": {
+      "sha256": "38b4f4f23cd92c23b37c2fea4e827540af06c8a0e2330bff8491acaf3d14e794",
+      "bytes": 1738272
+    },
+    ".runtime/dsp-v3/program-closeout/binance/XRPUSDT-1m-2026-03.zip.CHECKSUM": {
+      "sha256": "730091e36b33e449e49d0bac3ee075dc218eba37f01d5d29123fe98c5167877c",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/XRPUSDT-1m-2026-04.zip": {
+      "sha256": "e887d411a37786bfd83d3fcbe7561801529d3c9e012d90b420c628226253d63a",
+      "bytes": 1642251
+    },
+    ".runtime/dsp-v3/program-closeout/binance/XRPUSDT-1m-2026-04.zip.CHECKSUM": {
+      "sha256": "a4f68afd3f1e6594e3d5f8545a51b53b292f00a001a52ffa3c23e114de3f7a68",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/XRPUSDT-1m-2026-05.zip": {
+      "sha256": "6733b41f25b4a278a67ae6002e5f20c089a61ae864d99c9d1b002e375c932f9b",
+      "bytes": 1700366
+    },
+    ".runtime/dsp-v3/program-closeout/binance/XRPUSDT-1m-2026-05.zip.CHECKSUM": {
+      "sha256": "70cae71e7aa5060e84be415a082a02f6d1fb3e378c6986571e0a3a8749a82158",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/XRPUSDT-1m-2026-06.zip": {
+      "sha256": "b49faed75492e1136f2dc3f8cad1328e55c3179368ba80b85e1f961d536a8a47",
+      "bytes": 1670216
+    },
+    ".runtime/dsp-v3/program-closeout/binance/XRPUSDT-1m-2026-06.zip.CHECKSUM": {
+      "sha256": "1bd2198fc98378343729378b3f597c70172c528c11c3b33a23d473fbbeff8a87",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/XRPUSDT-1m-2026-07.zip": {
+      "sha256": "0cb5c416531326d23013fb5f38dc8fd9b83f60768d349ae4dacae69da0e4403a",
+      "bytes": 1675029
+    },
+    ".runtime/dsp-v3/program-closeout/binance/XRPUSDT-1m-2026-07.zip.CHECKSUM": {
+      "sha256": "86923adb31c65d3d21e03399b62a80f8b7f6878d1caea31dbbd2af10a02df1b6",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/XRPUSDT-1m-2026-08.zip": {
+      "sha256": "e4108def774c3daf34c1639d0a0a0ad5a4addc35df4cf927b493fc887c242854",
+      "bytes": 1711388
+    },
+    ".runtime/dsp-v3/program-closeout/binance/XRPUSDT-1m-2026-08.zip.CHECKSUM": {
+      "sha256": "19ff102f2503404933cfce5bc3715b61ff51972261e758a07533112f38852182",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/XRPUSDT-1m-2026-09.zip": {
+      "sha256": "a28a4de41559ead96b00db22ab4fa6aecbffd48331b7e876386b99da04861e48",
+      "bytes": 1721703
+    },
+    ".runtime/dsp-v3/program-closeout/binance/XRPUSDT-1m-2026-09.zip.CHECKSUM": {
+      "sha256": "5d376ffc02f6e8debf68ce5536960d891502c186733d34b294a0239f48d5eaa7",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/XRPUSDT-1m-2026-10.zip": {
+      "sha256": "568d485c03f3a5367e60b828af890a4be5018764926d0651a26291b93e718f65",
+      "bytes": 1721887
+    },
+    ".runtime/dsp-v3/program-closeout/binance/XRPUSDT-1m-2026-10.zip.CHECKSUM": {
+      "sha256": "d26cf45f7b2686ff560b7e627b02e9acd01fbf14302c52989e1fc7443de85641",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/binance/XRPUSDT-1m-2026-11.zip": {
+      "sha256": "deeaabd1fe5195eb587778062a669472a16c15cc30faf621d9ffedbcedb0f12b",
+      "bytes": 1680370
+    },
+    ".runtime/dsp-v3/program-closeout/binance/XRPUSDT-1m-2026-11.zip.CHECKSUM": {
+      "sha256": "73eecd1a31d96dd2e07a00a09fe10a5204896cefc92e2c71b60a68a42b220b2d",
+      "bytes": 89
+    },
+    ".runtime/dsp-v3/program-closeout/candles.parquet": {
+      "sha256": "6f2ceb300c61a11dbebcf937bd0593565a6b46c0bca429728e1ad14410477b4c",
+      "bytes": 42114442
+    },
+    ".runtime/dsp-v3/program-closeout/download.log": {
+      "sha256": "28852650d956742994694b762370be40e6c385a2feeda27feb5bd7cbee864d96",
+      "bytes": 42
+    },
+    ".runtime/dsp-v3/program-closeout/file-inventory.csv": {
+      "sha256": "fd27a76c9b24d01262d38863ab167ffae3cca892b98ef75f549c6c05cd1c92bd",
+      "bytes": 3524
+    },
+    ".runtime/dsp-v3/program-closeout/hypothetical-ohlc-witnesses.parquet": {
+      "sha256": "4b321a3c14673d8b1c74b45523f806cbb11648af9ed1668f7c4376942fbf18fb",
+      "bytes": 590579
+    },
+    ".runtime/dsp-v3/program-closeout/overlap-aggregate_necessary-daily.csv": {
+      "sha256": "6b727c62734f8daa70866a706627ec77c2e4aaeb69438fba47f7499f54c87fa2",
+      "bytes": 17717
+    },
+    ".runtime/dsp-v3/program-closeout/overlap-path-diagnostics.parquet": {
+      "sha256": "c2ddf5f211498c714e6df40b899f2271a73d505779cbc4df48fa0ef5d1db2f66",
+      "bytes": 14817787
+    },
+    ".runtime/dsp-v3/program-closeout/overlap-summary.json": {
+      "sha256": "8cd51410d174ea8e8a20b53146b313bea79edae0ccbc80f196a728d3f0272c75",
+      "bytes": 1124
+    },
+    ".runtime/dsp-v3/program-closeout/overlap-unconstrained-daily.csv": {
+      "sha256": "cd6118bc25f61c4c2be9dafcbbdf3461d01bc8cc098be527fb660b354141663a",
+      "bytes": 16406
+    },
+    ".runtime/dsp-v3/program-closeout/overlap.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    ".runtime/dsp-v3/program-closeout/partial-only-overlap-aggregate_necessary-daily.csv": {
+      "sha256": "088921e36e2f7d0eb51f1ac4f9b26818618738cf51a984d85db8fb21783d4be0",
+      "bytes": 17690
+    },
+    ".runtime/dsp-v3/program-closeout/partial-only-overlap-path-diagnostics.parquet": {
+      "sha256": "812189fd477a9d26af123a09a069e72727f5909a0e531795471169c7f2f480fd",
+      "bytes": 14815159
+    },
+    ".runtime/dsp-v3/program-closeout/partial-only-overlap-summary.json": {
+      "sha256": "5a415eb74947f5569dbb19c6ff1e3d9c2d829411518bd2e0ec6bb760edaa959a",
+      "bytes": 1062
+    },
+    ".runtime/dsp-v3/program-closeout/partial-only-overlap-unconstrained-daily.csv": {
+      "sha256": "cd6118bc25f61c4c2be9dafcbbdf3461d01bc8cc098be527fb660b354141663a",
+      "bytes": 16406
+    },
+    ".runtime/dsp-v3/program-closeout/sources.json": {
+      "sha256": "1c814e4fdf343c36a047371b0b2fbe4da0469eb5f57dd787d3eefc18014dccb6",
+      "bytes": 16851
+    },
+    ".runtime/dsp-v3/program-closeout/ssl-gate-learning.csv": {
+      "sha256": "2cfd5918728864d57023a62863b7ec7aed112a754843bbdd0a522dfc38d2fbbd",
+      "bytes": 625
+    },
+    ".runtime/dsp-v3/program-closeout/ssl-gate.csv": {
+      "sha256": "228d1b961df323b32df77a3a7005561e79f9c34e3d50e7c82a8d5595e1b5ff4f",
+      "bytes": 118
+    },
+    ".runtime/dsp-v3/program-closeout/ssl.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    ".runtime/dsp-v3/program-closeout/venue-coverage.csv": {
+      "sha256": "a97f90d791abe17cf889eede6d59e50e5f1f8bc9ff1182c5948754d56be6ce0f",
+      "bytes": 1555
+    },
+    ".runtime/dsp-v3/program-closeout/venue-opportunities.parquet": {
+      "sha256": "e1f89da38aa9b0d3b851cc1ed2706b9dfbf46ca386f6dea8ee40fd1128035c36",
+      "bytes": 53378222
+    },
+    ".runtime/dsp-v3/program-closeout/venue-results.csv": {
+      "sha256": "da00431b76b1c7108bf2728109c61d3d80cac4e1c26f2cb75857ca9eeb4aa467",
+      "bytes": 21708
+    },
+    ".runtime/dsp-v3/program-closeout/venue.log": {
+      "sha256": "4c788746fdd4a1b310bf7d8d518b194ae6e98489ddcff3eb7e0e3017f11ba938",
+      "bytes": 134
+    },
+    ".runtime/dsp-v3/program-closeout/verification.json": {
+      "sha256": "2bc4f6fee82f33b12174162177cc04ffef6ada887230056b80c077bac7f5a37c",
+      "bytes": 449
+    },
+    ".runtime/dsp-v3/program-closeout/verify.log": {
+      "sha256": "2bb841d59fb839c944481a2e14061b26ed54150284b7191c823b2e50365b74e5",
+      "bytes": 429
+    }
+  },
+  "source_dependencies": {
+    ".runtime/dsp-v3/offline-20261202/direction/predictions.parquet": "308a2312e71b45d01574ecb7ffe9c0e1e515fed558f6449033f0fb719732af41",
+    ".runtime/dsp-v3/program-20261203/targets.npy": "44b147ee2bc55a465be2c9631665b5b0364afa234279f18460c9398f96684dd9",
+    ".runtime/dsp-v3/program-20261203/ready.npy": "9e8db468a0702c6fe0b531e52235cd106631a9fd1baee833de4baa4644903873",
+    ".runtime/dsp-v3/program-20261203/ladder/2026-05-rv60.joblib": "aaca5dde0e012daf7219ef68dc36d624a44758b2d35fc62352dfcfc4ad98efe2",
+    ".runtime/dsp-v3/program-20261203/ladder/2026-06-rv60.joblib": "98f9443b4746c77263fbc421837a5c25c05908783bbb6f096334712018aa30dd",
+    ".runtime/dsp-v3/program-20261203/ladder/2026-07-rv60.joblib": "84c805da238b1fee6f406b716d5e437d92a00aa72d722a6b3867fec467875970",
+    ".runtime/dsp-v3/program-20261203/ladder/2026-08-rv60.joblib": "ef27b015b772aa6f2b944bf6f127fae539d88b6046b219c7ba16801f1de0aea9",
+    ".runtime/dsp-v3/program-20261203/ladder/2026-09-rv60.joblib": "59c00f258d76e61a1c5b230e1532ef1eacbe4efef956b8cd5a04c2824824883a",
+    ".runtime/dsp-v3/program-20261203/ladder/2026-10-rv60.joblib": "93f37b758db3b9d4d72307b5e008fceb443e8319d6accba55e9dfd89df2e865f",
+    ".runtime/dsp-v3/program-20261203/ladder/2026-11-rv60.joblib": "1e1f2106155f7d69e5437880355c8c9594e88d94f1288de5cdd06b17c9820d8d",
+    ".runtime/dsp-v3/november-gap/raw/5m-BTC.json": "c024e1cb2980d1e0d06c0c5a7387bfb6fd1d0181f9bd22d1714ea281fdff199b",
+    ".runtime/dsp-v3/november-gap/raw/5m-ETH.json": "146bafcf816e8523b23f9395dc6d4b4da2be29a9940561cc4fe4fece727be364",
+    ".runtime/dsp-v3/november-gap/raw/5m-HYPE.json": "79ebc3f4671a50c4816526db5590e02704ff2521458ca888b87322da264f5ee6",
+    ".runtime/dsp-v3/november-gap/raw/5m-LIT.json": "6ae4dbb5291e7044b622c7ba911bea5c3fe96ced670e6de574263756075d95d5",
+    ".runtime/dsp-v3/november-gap/raw/5m-NEAR.json": "5b5aa666f720afe6e2cb9485673672b7e8e2e10a9c56ef71ba18707a66b44a8d",
+    ".runtime/dsp-v3/november-gap/raw/5m-PUMP.json": "ef852aab4c4d21e9f1671c66fd8018f4b39fbd6c625f914ebeb79243f32b02d6",
+    ".runtime/dsp-v3/november-gap/raw/5m-SOL.json": "7d2828a271356baa923918b29d22148f0a88e3190e597739aa781758af3f163c",
+    ".runtime/dsp-v3/november-gap/raw/5m-TRUMP.json": "354af1c66ba59c2b872b42ef9530a13e1347c1c8c45e28d7ff69a32d2e50e41e",
+    ".runtime/dsp-v3/november-gap/raw/5m-VVV.json": "4b2035dde2e4a2646499efc3597c210133d977325182f62f0ac8fca2e91324f6",
+    ".runtime/dsp-v3/november-gap/raw/5m-WLFI.json": "b8a11cee1fab50f82cab0a7b787d1d15c4115a2968d84b751fa5ff98fa0d3c41",
+    ".runtime/dsp-v3/november-gap/raw/5m-XMR.json": "b3fa9818fffcebd7d0167c97860bf38fa9db34d32628c9832ff462313ac2c61a",
+    ".runtime/dsp-v3/november-gap/raw/5m-XRP.json": "04e9328ee6ffd974dfe4f6acd0485e59e18efd64c29edd41cef2e506bfa3d2df",
+    ".runtime/dsp-v3/november-gap/raw/5m-ZEC.json": "d64b16349e5ba162ba082b0f136d2528d3cabe4be4d81f843fe1542519a6b49d",
+    ".runtime/dsp-v3/november-gap/raw/5m-kPEPE.json": "5efbc782858fc0f16f27a2a018b443616645118913090431df271ee6fae977e1"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "inventory": {
+    "compatible_partial": 1,
+    "conflicting_partial": 0,
+    "fully_observed": 1341607,
+    "fully_observed_agree": 1341601,
+    "empty_aggregate_buckets": 4193
+  },
+  "unknown": 83915,
+  "void_relaxations": 0,
+  "excluded_upper": 0,
+  "excluded_lower": 0,
+  "bounds": [
+    {
+      "kind": "unconstrained",
+      "low": -0.0003870483122688503,
+      "high": 0.00045304958419737403,
+      "forced_resolved": 0
+    },
+    {
+      "kind": "aggregate_necessary",
+      "low": -0.0003870483122688503,
+      "high": 0.00045304958419737403,
+      "forced_resolved": 0
+    }
+  ],
+  "witnesses": [
+    {
+      "scenario": "high_earliest",
+      "shared_imputed_minutes": 1,
+      "new_labels": 0,
+      "remaining_unknown": 83915,
+      "new_resolved_sides": 0,
+      "conditional_side_gain": 4.037830141818016e-05
+    },
+    {
+      "scenario": "high_latest",
+      "shared_imputed_minutes": 1,
+      "new_labels": 0,
+      "remaining_unknown": 83915,
+      "new_resolved_sides": 0,
+      "conditional_side_gain": 4.037830141818016e-05
+    }
+  ]
+}

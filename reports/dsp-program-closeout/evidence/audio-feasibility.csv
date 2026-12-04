@@ -1,0 +1,9 @@
+event_id,date,source,status,media_player_or_reference,final_transcript_link,page_update,sha256,measured_market_receiver_prefix_clock,verified_full_publication_clock
+fomc-press-20251210,2025-12-10,https://www.federalreserve.gov/monetarypolicy/fomcpresconf20251210.htm,HTTP 200,True,True,,560d295580e4682eb66eb8f737114cb33291f80d62f76c97139ecfd1d7aeed0c,False,False
+fomc-press-20260128,2026-01-28,https://www.federalreserve.gov/monetarypolicy/fomcpressconf20260128.htm,HTTP 200,True,True,,cac8d3758ff0701c0abfdae9a645f9f1f48f66a24a30057349ef0c6f97b54d6d,False,False
+fomc-press-20260318,2026-03-18,https://www.federalreserve.gov/monetarypolicy/fomcpresconf20260318.htm,HTTP 200,True,True,,ddf3c78f62d92a5dcf7d1396f3d81bb92375e6148b159806c8aaafbeae69a6f3,False,False
+fomc-press-20260429,2026-04-29,https://www.federalreserve.gov/monetarypolicy/fomcpresconf20260429.htm,HTTP 200,True,True,,aa6d10c59aab4178dfda1872360592dd33e92a09bf80cac226d1de81fb15a70c,False,False
+fomc-press-20260617,2026-06-17,https://www.federalreserve.gov/monetarypolicy/fomcpresconf20260617.htm,HTTP 200,True,True,,53ad4d367aaac9b1c647ecbbf6ffde173a823dd80eea2e19af1b429f97635563,False,False
+fomc-press-20260729,2026-07-29,https://www.federalreserve.gov/monetarypolicy/fomcpresconf20260729.htm,HTTP 200,True,True,,d5405f6ad2e564e6ec0da537c0b4a39c8dd25b8e8903146f81820d1dcf67aa58,False,False
+fomc-press-20260916,2026-09-16,https://www.federalreserve.gov/monetarypolicy/fomcpresconf20260916.htm,HTTP 200,True,True,,c8962224c604733971035a56bfdadb88cb661a81347ed76f752561fdc5a66779,False,False
+fomc-press-20261028,2026-10-28,https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261028.htm,HTTP 200,True,True,,70fe4e4dca26eb6dc2944f1e35698762c0db21933b3c73c5abb159ed7690e3f2,False,False

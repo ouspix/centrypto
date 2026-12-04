@@ -1,0 +1,11 @@
+{
+  "venue_keys": 246528,
+  "venue_scored": 246192,
+  "venue_losses_verified": 1477152,
+  "venue_max_absolute_loss_error": 0.0,
+  "overlap_original_outcomes_retained": 619283,
+  "overlap_key_count": 703198,
+  "atlas_keys": 862848,
+  "atlas_losses_verified": 3102840,
+  "code_gates": "native candle consistency; no duplicate forecast times; independent scores; chronology; coherent OHLC fixtures; onset suppression and geometric example selection"
+}
