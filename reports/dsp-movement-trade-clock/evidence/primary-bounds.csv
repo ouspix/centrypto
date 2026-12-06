@@ -1,0 +1,7 @@
+run,scope,paired_lower,paired_upper,arm,comparator,shared_alerts,observed,lower,upper
+original,all,-203,257,price_all_large,patterns,3364,31,-737,791
+original,confirmation,-72,97,price_all_large,patterns,1129,14,-260,285
+original,reserve,-131,160,price_all_large,patterns,2235,17,-477,506
+trade_replay,all,-19,74,price_all_large,patterns,3364,31,-140,195
+trade_replay,confirmation,-3,28,price_all_large,patterns,1129,14,-45,70
+trade_replay,reserve,-16,46,price_all_large,patterns,2235,17,-95,125

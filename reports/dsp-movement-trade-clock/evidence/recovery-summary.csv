@@ -1,0 +1,9 @@
+method,accepted,windows,exact_crosses
+date_absent,False,117,0
+five_native_ohlcv_minutes,True,2675,2675
+insufficient_native_completeness,False,773,0
+native_minute_ohlcv_mismatch,False,45,0
+native_ohlcv_for_frozen_first_hit_minute,True,66,66
+native_ohlcv_prefix_through_touch,True,59,59
+official_ohlcv_and_count,True,47,47
+singleton_minute_not_verified,False,1,0

@@ -1,0 +1,3440 @@
+{
+  "archive_bytes": 58736640,
+  "archive_sha256": "82047a593268a0bc5d71464208e267070bfacb91ce27a8f79a3d04789b433b9f",
+  "archive_windows": "G:\\Backup\\Centrypto-DSP-movement-trade-clock-20261206\\runtime.tar",
+  "archive_wsl": "/mnt/g/Backup/Centrypto-DSP-movement-trade-clock-20261206/runtime.tar",
+  "members": {
+    ".runtime/dsp-v3/movement-trade-clock/bucket-bounds-original-all.csv": {
+      "bytes": 60234,
+      "sha256": "744202cd62ea8628e6e238a1ec97df9988f4633ffd7e50df6894e9bef9fc3707"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/bucket-bounds-original-confirmation.csv": {
+      "bytes": 20873,
+      "sha256": "7de3d2b0d71c3413cf1d8ce6e6a0581e02731230e4f298c8447f30d5015d6435"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/bucket-bounds-original-reserve.csv": {
+      "bytes": 39408,
+      "sha256": "9f9f2370d5066f659bba935d21a2ad6be1c3c39d16720053f4d6ee0b81d7dfaf"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/bucket-bounds-trade_replay-all.csv": {
+      "bytes": 60296,
+      "sha256": "7f83815d72dc9e56f830793d78761027461fcdc6aa2d1a2da7340dc5a8cdafe7"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/bucket-bounds-trade_replay-confirmation.csv": {
+      "bytes": 20882,
+      "sha256": "9b2f1b39d1994334f85dba07a2886cd824e8dad4a32bc87e2a021f9a827ee759"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/bucket-bounds-trade_replay-reserve.csv": {
+      "bytes": 39461,
+      "sha256": "016e38cfc4e2ca5b7bc80c2b85a0f2f4074f0e7518856de46cb5c2c56241f0f5"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/catalog-changes.parquet": {
+      "bytes": 218903,
+      "sha256": "be9530b0943f1529c8e0529f9afa5bc665340f8498aaf15bdd274b3ee77f5b8c"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/date-coverage.csv": {
+      "bytes": 64380,
+      "sha256": "9961eedd22a55d72205689e0d0c1f24ff5d1e8619a6721cc74ff56ed0443f670"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow-fallback.log": {
+      "bytes": 801,
+      "sha256": "e4f4d3c7cb37894a3cbaeb2c41490a42180b1b0d6d5be4d8984f99f59805dbe4"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-01.json": {
+      "bytes": 448,
+      "sha256": "19e5026c8d261e193bb8abff0186f9e1c99cb52cf3c3fcf0bfe6b9566ccea2b4"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-01.parquet": {
+      "bytes": 92812,
+      "sha256": "42ce0f92f3e769a59c03f682f4281204779260cf4e6534eed387c12d450bcfe1"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-02.json": {
+      "bytes": 448,
+      "sha256": "80367f3a983a5653e35ecb507752cf4a2f670b5aab84f3538560865539c3980b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-02.parquet": {
+      "bytes": 79121,
+      "sha256": "aee08cfa5d04f10391e4980cdcba0cf15929f7449cc00d393d5b71a32d56f1e4"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-03.json": {
+      "bytes": 448,
+      "sha256": "9f35439f1083efb253e0ed251a1ede21919fccb5dccf39675a4b29b6a0270c51"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-03.parquet": {
+      "bytes": 157492,
+      "sha256": "22ca934afdb4d08bfa01f07e41c95c72ee65a6c8a109888ee907d19ec3af79ab"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-04.json": {
+      "bytes": 448,
+      "sha256": "ba6d42c59559ce2d4fb611d3be99a4c6f65b967cd53de0a397759a52b81cc41a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-04.parquet": {
+      "bytes": 60604,
+      "sha256": "d0235bd87564e24a58c74e572275ef21997da5657b98de4f2c8f7f20009f2e75"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-05.json": {
+      "bytes": 448,
+      "sha256": "f84750c56ef85dadd2f80a041739a9d7f23ecdd025e1cca97053f1f8ae013fdb"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-05.parquet": {
+      "bytes": 49269,
+      "sha256": "86800294cbd567b86ac37f41c7f1b8f4f7c52279e09777dcf8dce1173d186090"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-06.json": {
+      "bytes": 448,
+      "sha256": "950037521a02d71410207cb80b2acb08728145a2caa7205595739f036dd7323c"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-06.parquet": {
+      "bytes": 34648,
+      "sha256": "eb6332b7d0bd7c683e375705a261f327571f2651e773c67485b5b23233c64be0"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-07.json": {
+      "bytes": 448,
+      "sha256": "aeecfd6c40bbdfcb93946da3bdba53d1bbf94b068368191a90bf3c27271c838e"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-07.parquet": {
+      "bytes": 112608,
+      "sha256": "b2a7c74cadf687862bf69dddca394a7f12694ef48c0d7329068712820f54490a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-08.json": {
+      "bytes": 448,
+      "sha256": "6ff808d1417fcde0be3cb56066303e885f54e14ccf19d0de3c79161259621130"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-08.parquet": {
+      "bytes": 76701,
+      "sha256": "d74bbb7a3bd3d64efe187e919b5eee18306c3b91b10097b6a21f5ff84c676e85"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-09.json": {
+      "bytes": 448,
+      "sha256": "1c11416b49a1127ff639f710951454c64220c87fbc3aef126d3440a61d27b635"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-09.parquet": {
+      "bytes": 92280,
+      "sha256": "78406a12cb5ff84eb23035c2e640a72a90957549c1fde772fc7a5ff69013ffc4"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-10.json": {
+      "bytes": 448,
+      "sha256": "5f58d018e4f4ec303834d893092be23b689d8cc5b62f0b7d21a77a2d077d55cc"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-10.parquet": {
+      "bytes": 74128,
+      "sha256": "01e563564c95abcdfea045b1f6e58e1ebfe018efcb3d10dc47b32f34d6dfbe6f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-11.json": {
+      "bytes": 448,
+      "sha256": "6c8c6cf0e832dc046d5c33b61ece544d89ad24443137b899cb35c126ba171d7d"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-11.parquet": {
+      "bytes": 60066,
+      "sha256": "cba97a9eea124633e5807c0795ed36b5d6469ee1091dbe24de8a9effeab538ea"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-12.json": {
+      "bytes": 448,
+      "sha256": "34d4596a76050a13fee8a135053b7817de916b3b8bd541a42bb36ef71e4a210c"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-12.parquet": {
+      "bytes": 89233,
+      "sha256": "8e9714d3623fd9662383510d708f675ae3cc281008bbb92b87f7cc7609dc7e3f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-13.json": {
+      "bytes": 448,
+      "sha256": "1aa0bb220b8a9cc8578daad735a78ba08dcf76c595f3ea482f11a771bdea5540"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-13.parquet": {
+      "bytes": 49150,
+      "sha256": "95f4ce12e2655c0bde77a1cb7855dfca16cf30980ce064734fbdea1dc6eea59c"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-14.json": {
+      "bytes": 448,
+      "sha256": "1a69d32fb97582303920b1b499acef1d30c508f5eff6faceff66bf08b6dfaff5"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-14.parquet": {
+      "bytes": 108677,
+      "sha256": "272bf0d83ba5aac496ef52114680c273b5695435c9468d6501d4c9f69207d19a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-15.json": {
+      "bytes": 448,
+      "sha256": "64450559f04ccd437a1509a4b6b2326daf733d6200eae22ac939a048563255aa"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-15.parquet": {
+      "bytes": 29903,
+      "sha256": "ab2d558b3509e15d0795619f573d19decdf628ff854d934a3122c620b36636c8"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-16.json": {
+      "bytes": 448,
+      "sha256": "e3f692507d8db60281460c43ff600c36fa84ad055bc91e8e425656440148df3b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-16.parquet": {
+      "bytes": 53477,
+      "sha256": "0d8a711b459b0c5eb13f29a003b3eb94a8f966c4daba4273b6522c55f21423c6"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-17.json": {
+      "bytes": 448,
+      "sha256": "4ca5babda2c9f1889ca4d4e68bee065a1606fe79e313df99554cf163b85bb558"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-17.parquet": {
+      "bytes": 70616,
+      "sha256": "2979c58498588ca619aff6139bc02f5789fb1d2b480dc50a15fc91c551107561"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-18.json": {
+      "bytes": 448,
+      "sha256": "076a7ab8bfe50be25467610cfecbd5b9e322c9a167982fea752bbd9012e015a7"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-18.parquet": {
+      "bytes": 122785,
+      "sha256": "a49b970f102266348a8a98d6fb96537dbef53d162ecd5e1d525cd1d00c8dcdaa"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-19.json": {
+      "bytes": 448,
+      "sha256": "2ed2da59c91b4462b5d2119516caaea2ea7c4e4ae59d477ea09bbf4c269e8857"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-19.parquet": {
+      "bytes": 49911,
+      "sha256": "e3ce39b208dee7002ad564def8bdc2f8c336c3853991ffff08b4c458e4353207"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-20.json": {
+      "bytes": 449,
+      "sha256": "632274b061f01f3b10f8898068199cdc71f2128dbd300a51ee101bfdf9358c89"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-20.parquet": {
+      "bytes": 278496,
+      "sha256": "c0a98859917cd03044f02bca769cb6899674aa3c68990757707a0a3911cad1d3"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-21.json": {
+      "bytes": 449,
+      "sha256": "99b18ea931f94639b4ee2ee0ca2888fdb7d798f40ec1ea5c8bb40d134fa86b8e"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-21.parquet": {
+      "bytes": 216261,
+      "sha256": "283c453560cf4db2e8c98cd3e362e291779e0992c10e1d85deab290e819bb35b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-22.json": {
+      "bytes": 449,
+      "sha256": "965b2067ca8a07de5a1ff9e7c72b47d465e4daa81b40aa743e65b7c04694ac37"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-22.parquet": {
+      "bytes": 1538943,
+      "sha256": "81d04b99c22ac7a7face511c69c7d4973be423ed7bb3b0d14094d0a5ceba59e0"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-23.json": {
+      "bytes": 449,
+      "sha256": "2f58b1ee11cf4f83b9d1558f554afb6d77e8a1d4fc16d4ab5e8bb533ee9fa34e"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-23.parquet": {
+      "bytes": 233778,
+      "sha256": "92082b8f2f0137b1300a7e1c24397ebd8f86cb6908e58aad5ef76019dca2cd77"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-24.json": {
+      "bytes": 449,
+      "sha256": "fb09a252cd85c12ff5704efba8a15c2c13a9b133d010b4937d1f32d1073ca3ae"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-24.parquet": {
+      "bytes": 449283,
+      "sha256": "8f43fe3b82b0f521d874c2e628926eedd0c0a970ed0efddeb51d9b300c82c9f1"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-25.json": {
+      "bytes": 448,
+      "sha256": "529e4b7c218916a5f42cba9dcfc0bc1e0169ab02a3a4e8819b150a9d59d60438"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-25.parquet": {
+      "bytes": 62964,
+      "sha256": "dc8c48fc254b61dab3162d0a389875b07f01726d41bd8082805e3dcad1ba4f87"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-26.json": {
+      "bytes": 449,
+      "sha256": "017a6ef3b858cc753aeb71c72a80311ef62e6642a2cc0e4506ae17062afe00de"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-26.parquet": {
+      "bytes": 255653,
+      "sha256": "367b3cdb89dc0cf6ab681c7517cdff7301115c7f5bffb71f0e5cde9b1d56d660"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-27.json": {
+      "bytes": 449,
+      "sha256": "04c5aa06048977a984b0d62d0803333f72e50fcf0e42cd8c5ce2747147779797"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-27.parquet": {
+      "bytes": 331865,
+      "sha256": "3533bcea7bfac87c302aac42704969462b841ff33c01cc62ef75daab84aa86ba"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-28.json": {
+      "bytes": 448,
+      "sha256": "b275c1a97644d5a86b836e086b98530b2e2955518d21ad622c3980cdad4ce659"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-28.parquet": {
+      "bytes": 86009,
+      "sha256": "8c1c796b567b499ae7e62008945a1f7dc6bba65ee6df3174cbd58f7f6158f8c5"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-29.json": {
+      "bytes": 448,
+      "sha256": "e07d456ce028eb57a9e5ddc4c834c4a35d26e8b84e80928c3a58ee5e5e2ca7aa"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-29.parquet": {
+      "bytes": 81850,
+      "sha256": "00d45b64772c8beedaf72597b73a871c616874d6216b1f2331f1cc2f8f6cb262"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-30.json": {
+      "bytes": 449,
+      "sha256": "7c3bd6de33c9606c1a00911522ce45eba0d54c78f3dfbe38ccf781958b323b6e"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-30.parquet": {
+      "bytes": 203826,
+      "sha256": "0df906923ab30407feed75a070f93a2093afa48f5cbb0886de47a414d9ac5487"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-31.json": {
+      "bytes": 449,
+      "sha256": "76819c848d13761cbe099a653e26a05fd404d00fb6f1b1d78bdd7b7a84b5913e"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-08-31.parquet": {
+      "bytes": 213614,
+      "sha256": "d131dce24234b871d44ac9e11fcedd6d826639e2101827980c18c991f57d6c89"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-09-01.json": {
+      "bytes": 448,
+      "sha256": "d270b4929c14fcd933a5cc0b84a6b166f891c9b371a6bbfa75a42c2085a06919"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-09-01.parquet": {
+      "bytes": 181225,
+      "sha256": "0e35310c9842d9d8831a5add63e9a74e2b00422abe1cb059bb234c77ef9be53b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-09-02.json": {
+      "bytes": 448,
+      "sha256": "74a2c5b0f44cb1274b03a2cc4ccdd4d3fde9c993103364c1ae19f62771fed776"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/2026-09-02.parquet": {
+      "bytes": 84493,
+      "sha256": "640c5aa84ca73a8bcc22bae670364e630ebe9e8a016c15af53062bf7a55a1451"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/ironflow/catalog.json": {
+      "bytes": 10139,
+      "sha256": "04965f368f1aac5bbfc918b68a06c2f3658b49a13235f3bfe2efd53cda279b0c"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/minute-fallback.log": {
+      "bytes": 3430,
+      "sha256": "0e6fa0019c58c62e7a3383cd40bfca7d91329552c951c1d8c4ac3d4310b44098"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-fallback.log": {
+      "bytes": 27707,
+      "sha256": "a0f0081b58f9a7e30a5d5e19f4c3a9c35c3526e1673cd5dce821dce5c6c17c5a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1794960960000.json": {
+      "bytes": 434,
+      "sha256": "40c7c9e2732fc291ec588571e93da6caafd231cecde5bb5c7f9b2dfa1f819fc6"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1794979020000.json": {
+      "bytes": 499,
+      "sha256": "4d8866b6479944a1f9c382d9823b3afc9a4fd45a7cbd2c7d0e435059904c4967"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1794979020000.parquet": {
+      "bytes": 6135,
+      "sha256": "e59748920fd9de8c7c965e18afab5bf544064fb3b5d45e5bd8ab0da5869ef02c"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1794984600000.json": {
+      "bytes": 446,
+      "sha256": "cc8d435a55ae17277f4c9b5fae1dcbf0280e7873bd7e9aecc64bd89d1fc8cff8"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1794988380000.json": {
+      "bytes": 435,
+      "sha256": "fd612e37a38bc17c0e823146ee8588a39facebb5d23a6f0a35e3a14e3bbf1fb0"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1794994020000.json": {
+      "bytes": 498,
+      "sha256": "4749b68c8e6b7b134e36ce80844b357eb0921075f752945bb3556f7c95303b7e"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1794994020000.parquet": {
+      "bytes": 5836,
+      "sha256": "627023b477cb16a91f34b02b8327893e953f652e1288aa4193deefbfc35bf9d0"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1794999960000.json": {
+      "bytes": 558,
+      "sha256": "ff42a49b8c37b12cf950745e2ace6b4592344d435d6777399ee4f17d448ac6da"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1794999960000.parquet": {
+      "bytes": 19771,
+      "sha256": "37c4d11fc2ca3b0f1ed3c8e2cdd455a4c14c86a0ba69bab45d3727467d21ba98"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795000260000.json": {
+      "bytes": 525,
+      "sha256": "56f825be629d04e4bede78a6cc6383a15072cef47040acb4d9a208d101f96867"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795000260000.parquet": {
+      "bytes": 8025,
+      "sha256": "445ce6a7bb690a60f38fe4b004354e28d03a4a5b03324306a5b81f08d957fa24"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795003500000.json": {
+      "bytes": 500,
+      "sha256": "dd7d59698d85ba27fb93214720d62035e6425c03dab167b9bae2954bbeb09f38"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795003500000.parquet": {
+      "bytes": 8863,
+      "sha256": "95bda72ae351de14a719d160fc9332a7bc9ac63e6d17672789cb1e21a0634e41"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795006260000.json": {
+      "bytes": 499,
+      "sha256": "3870732057e6841675cd9690a5f68f2eb75bab49f8648980c5799a36cb892bff"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795006260000.parquet": {
+      "bytes": 5867,
+      "sha256": "3494605da3d29b779b394c81364828328f4308f0f1a5f2b34d83dfc05b7f5b92"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795008660000.json": {
+      "bytes": 436,
+      "sha256": "d184edec969a4c8e1fdef91bb4356cf30caa313027ed471792838ba6923c870a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795016400000.json": {
+      "bytes": 449,
+      "sha256": "cd3837660bc84156cfe1f175d347f5e47810669bad8aa9af0331d19ccfb51690"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795021140000.json": {
+      "bytes": 501,
+      "sha256": "40eecec78a497cb7713b2618199cd4e1eb2cd25aa016590c6e29a705b16087ec"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795021140000.parquet": {
+      "bytes": 15434,
+      "sha256": "8cb54551e71d78c90316ba4609237f32eaeb3de9261080b301d7984e4d3a6fec"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795029180000.json": {
+      "bytes": 434,
+      "sha256": "52b360910a0d6d65f0eb8cf6e343e16bd1d219b026aff40790745566f051afb4"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795033020000.json": {
+      "bytes": 434,
+      "sha256": "85802d3fb9382cf3733340b22bcafe2909cece4fc597c7a3bf19e75e3a468fcc"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795035060000.json": {
+      "bytes": 434,
+      "sha256": "3814711d9024e5e81740a4733bb49ca79d86d7b89ae5932f2690524dee4203b6"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795037640000.json": {
+      "bytes": 499,
+      "sha256": "2d48794f3787f727c8a41a1279e8d0bc12c955b64d1ca598f80980daccb3c696"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795037640000.parquet": {
+      "bytes": 6331,
+      "sha256": "3db86a50064ae4cf2e3d78a84683c90d41941fc4c6d32721a389d5ae1ccb9ab0"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795050120000.json": {
+      "bytes": 499,
+      "sha256": "06bc89aa2a35050758c26dfc88215fe1b27dbc3c39ec1409a9b432e1b95e756d"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795050120000.parquet": {
+      "bytes": 6682,
+      "sha256": "411e6007bbbfe4df9320921f3229c3e81fea7d700e6b7c28fd53c1993cfe2167"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795050240000.json": {
+      "bytes": 499,
+      "sha256": "340b31d48254014dfa8f2cbd4ac77a1b3377ffb4a8c311e58ec6d84e02d74f3f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795050240000.parquet": {
+      "bytes": 6863,
+      "sha256": "5ef0056e827dd487170519610395d67afb4c878e25fe7a07d02f7de50f6b80e9"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795050360000.json": {
+      "bytes": 434,
+      "sha256": "76be6be7d6802965c123236ad66844a6f4d5bf6b2ab2ed925d924d28b70c0e64"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795060860000.json": {
+      "bytes": 445,
+      "sha256": "a4d3e1265b0974e44bad2ec16926c50915216b0fe9d6e24b94ff36aa7731ab40"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795061340000.json": {
+      "bytes": 445,
+      "sha256": "738c2cf49bad0662f46042bd7206d8cb2710ece15bf41ed772d2e12cf94ddf5c"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795077960000.json": {
+      "bytes": 457,
+      "sha256": "562eb432adb9dfc63f76dde91a650093bcb3a20c53a100d7b50adf2ee1b31ffd"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795100100000.json": {
+      "bytes": 503,
+      "sha256": "43a6e10725a1e48d7f5a15971e11778def89f1f7fbb411f6e6bf08a831492515"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795131900000.json": {
+      "bytes": 499,
+      "sha256": "f777b1ac2b33b7d83488f02bbc9422691f21d44070ed2cfbb253dea478259f21"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795131900000.parquet": {
+      "bytes": 6591,
+      "sha256": "cb45c5a7a5cf1a7a084043c50710ebc59bde8e53d7bd2f7c36ae697b2384b7b6"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795131960000.json": {
+      "bytes": 511,
+      "sha256": "3dddcb8a04991dfab515c2794f2bd7230ef750e71ba6f5b152a46de7a5d92a86"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795131960000.parquet": {
+      "bytes": 6189,
+      "sha256": "5a9c8170ed534ce9a8c2634029567db592f85b4691d2f9a940860b3de5899ec3"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795133580000.json": {
+      "bytes": 500,
+      "sha256": "c36182646ae88c59bf9c34c4b4bc951df1a980699dfedd195f8cdf3817ff1ba7"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795133580000.parquet": {
+      "bytes": 6602,
+      "sha256": "cfd3e322da671b2be1bba43438e2a18dfe673a6ce00c01d2b8cdfdf5cfc534dc"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795141920000.json": {
+      "bytes": 434,
+      "sha256": "3017c663e81a22b9bbc163aeddee00492906c68fc3d7c135b0b88d8ba671c3ff"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795168740000.json": {
+      "bytes": 434,
+      "sha256": "abc5356471ca62d5d53690383dc647ed6ced24fc943dd943c4191f1eced8ad17"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795171140000.json": {
+      "bytes": 499,
+      "sha256": "804989f08da948ae7373f6f3d2637fcefeb10b223460b150ab5ffd7477f52e54"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795171140000.parquet": {
+      "bytes": 5581,
+      "sha256": "a0931954bcfdce8f12209551330136935bcec102769b2460678f4d8f02656b2a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795179060000.json": {
+      "bytes": 499,
+      "sha256": "a2eb1c9cdfd2e971f54a428b23c1d0913cc7625f192b3582192d870f17cb98d5"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795179060000.parquet": {
+      "bytes": 6803,
+      "sha256": "a185a962888cf8d68b628c3ffcfc223148bc871b4d34596d46002b9ff5f23936"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795179660000.json": {
+      "bytes": 434,
+      "sha256": "e4cb7ba14773ba41d14f68150e4a3b27e4351add1ddb90bce12d9b109002038e"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795189080000.json": {
+      "bytes": 436,
+      "sha256": "c0e0df49ea102272d31203ff7fad02e00f7c336bb07572e67733db1007221413"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795189380000.json": {
+      "bytes": 502,
+      "sha256": "113d595041f2306c9609f8e30fbd6740f30a0982a0aae8682390e6dbea6d2d44"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795189380000.parquet": {
+      "bytes": 7806,
+      "sha256": "8df073f236ff9c9cff3953efff840bb3cc7fa88d3ccb8b6924ef98f53de9e343"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795212300000.json": {
+      "bytes": 434,
+      "sha256": "942a3c146a1a09ba6e36425dd27b33b3a2eb1b390e954ceeaf205adf9b64323a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795248960000.json": {
+      "bytes": 499,
+      "sha256": "349d0a008f9a4335e4cd1d4928504fdc7b642303cfab921eefa56fa23147566a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795248960000.parquet": {
+      "bytes": 6299,
+      "sha256": "6eb39d32fc5dd8a8d0080aa9e3cec9ed657ca9a00aa4d93623f3902d797c4c08"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795249980000.json": {
+      "bytes": 499,
+      "sha256": "70db0e0e65a8c32629dda7618d0b8fa6cbe971b8b0c46607d84678e8bebb1e86"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795249980000.parquet": {
+      "bytes": 6835,
+      "sha256": "5c78028c832e1ea40b9914e22c5ea2bf3ed4abe15699c29ccc7f9f2d40449ff1"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795256940000.json": {
+      "bytes": 435,
+      "sha256": "d9c541142e679d1112908e88982f7d35c412cf4b655f8256378ceae9142b0c09"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795268760000.json": {
+      "bytes": 512,
+      "sha256": "e1fb99fc653a9e61f84368aea43b86c3f59701f7cb9c7f37a9def5b746340c8e"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795268760000.parquet": {
+      "bytes": 13137,
+      "sha256": "0ce497889d1996fc6e21b6aa21550b45de006f571a4bb5741636bb6931adb2dd"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795269720000.json": {
+      "bytes": 470,
+      "sha256": "fbee4045b1c9e46499eba4604f5176c4a61a9a0eb06320cce05cc696251e5d7c"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795269960000.json": {
+      "bytes": 499,
+      "sha256": "a9b4e9d5eaded843d0f7ca5a37bdd9ef1561a0fea872325cc224cff81a1d6c14"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795269960000.parquet": {
+      "bytes": 7763,
+      "sha256": "0efb53e912491a187eef8280c062df10962a97583f36f547ef3dea8da940b6c2"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795270020000.json": {
+      "bytes": 446,
+      "sha256": "82753bbdf839b502204c1b1c6207f2d2baa5aeba6c87e6172f44b49989d85352"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795281660000.json": {
+      "bytes": 434,
+      "sha256": "0ca38b7fabb236e8f4c74a0e98b5f219a36124e61e28f762572ccb9206c92131"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795295520000.json": {
+      "bytes": 434,
+      "sha256": "b7ea24b56ba358ebfc42a00f8a74072f1d25a7c2a7ec2f7a13c50431d3bedeeb"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795295940000.json": {
+      "bytes": 499,
+      "sha256": "68749cd906bbaeb29d88a3d057261772f3648246999705ddf1efe63aa756e89d"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795295940000.parquet": {
+      "bytes": 6111,
+      "sha256": "bbfc64b703a4730f27e99f8c4e226bad107a214344d540e0dad58749022f186e"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795300080000.json": {
+      "bytes": 500,
+      "sha256": "cf382d0f8462ef7b9cc33206a370b1677a9c3c4f1a7ceec316b32976fdd9485f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795300080000.parquet": {
+      "bytes": 8655,
+      "sha256": "58aa4c066f5b47ce70038cf6c9a13df0525d1628aa6c88c4f97a083cc1975c05"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795300440000.json": {
+      "bytes": 499,
+      "sha256": "05611ea107f77ad96f503b8bdb059545f65a85e9a4562dc19e09b03053a0bcae"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795300440000.parquet": {
+      "bytes": 6861,
+      "sha256": "7f49790246e06c2cef2d6b85cdb9a64bc31ea8584519ab9e198bd16249c9bf27"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795335660000.json": {
+      "bytes": 513,
+      "sha256": "cbafe57db65042c9de293058f24643c3b418b17265b9bafccc25056620acd64b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795335660000.parquet": {
+      "bytes": 8240,
+      "sha256": "64e151eaf37ba6399e522e6712ac72579b411de32ac49fadd731f73cc3a0a3ad"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795351980000.json": {
+      "bytes": 434,
+      "sha256": "7bfa9703a14f6408d95e425b288652e69003e1d4b384b69c46a498ad5017f72d"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795353000000.json": {
+      "bytes": 500,
+      "sha256": "c8b4ae08f6ea7d1ff6bcc9338b021d8ecdb8de73f34f651b30f645e1f40be3f8"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795353000000.parquet": {
+      "bytes": 8039,
+      "sha256": "e989cd3dcc3e5ff92794c94bad7eb4ca5a67503da53855eefce2b457bd3978ff"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795369020000.json": {
+      "bytes": 434,
+      "sha256": "947f5721064e11472ae262601fdf6c4c9a4108b602bca6d6f52c7b000e2cf7e4"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795379640000.json": {
+      "bytes": 436,
+      "sha256": "e36b05487a10e78f90442b3bc454ea4d93dd0a2b6a310108855575255ac38a71"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795379820000.json": {
+      "bytes": 436,
+      "sha256": "c428dafe83ea1584992cc3a232582e9b4f21faf148df0d3a8e69c43204b0bb05"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795385760000.json": {
+      "bytes": 435,
+      "sha256": "7bc58ce6b5763211ad1de5fb9e8809829b265b3e9338ce914eaf34c0c2f7d74d"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795395660000.json": {
+      "bytes": 434,
+      "sha256": "028e783a24e4816b3b16b4736d273db79a872e5196b50d816514809a73476b9d"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795402380000.json": {
+      "bytes": 436,
+      "sha256": "8fc981040a0a2c8ed53d3eb15260a2782170b8ca8b814ccad701b1200797f0ce"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795410360000.json": {
+      "bytes": 500,
+      "sha256": "5b18965c79fc6297c07d4b2ffa1ac6fbd0b70b3d5e0e1c6d06486de1f45ef9c3"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795410360000.parquet": {
+      "bytes": 6782,
+      "sha256": "1ca95c260a3589fc152c5c6a6e64b78c7280685955feca59ef146c0d893ff557"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795417680000.json": {
+      "bytes": 446,
+      "sha256": "3109c008034c9662cc68eed2a68635898c761a2d9eda7bfb84068580f9876963"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795417860000.json": {
+      "bytes": 435,
+      "sha256": "1b7b16d32753de7aaac00ab23897a49ddca051315a77cf3a7335c1c54d6f0794"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795417920000.json": {
+      "bytes": 434,
+      "sha256": "b77b2538d2dad077750ba1d3891d6a00731cd40eb6a91b21e376ebd12d09afc0"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795434900000.json": {
+      "bytes": 434,
+      "sha256": "cecbff175399506ae53dae37128807224785aa18aef54cbb4b9ab6991592c12c"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795437720000.json": {
+      "bytes": 499,
+      "sha256": "17bac34b0035882e5c11583ff1140b95607b98f551a8a17d28be6e0761005979"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795437720000.parquet": {
+      "bytes": 5998,
+      "sha256": "c13c10c5b8a25dccc91a3668d43e64402759b65695b1f2c796f3211d8b49097f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795437900000.json": {
+      "bytes": 499,
+      "sha256": "3d226927d0df0789c11f84bc76dabeec5595610f115f4da169e1f869f1ffd72e"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795437900000.parquet": {
+      "bytes": 6057,
+      "sha256": "324d658e725c80d68975694b8023a7957553c8969fdd84bf91d62fe053b194ec"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795491060000.json": {
+      "bytes": 512,
+      "sha256": "0f5585bdc3311fa0c1b131c8ffefcca2f100141faa17e2d1677177f93e63d7a2"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795491060000.parquet": {
+      "bytes": 10116,
+      "sha256": "b1770f7dd27355b307c60f983f7b86153a32281734fae09d266025fa064cc0f1"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795491480000.json": {
+      "bytes": 500,
+      "sha256": "7cb4b003c78006ffd978c33049591ef187487348bfbad6c1a904eedb75b71595"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795491480000.parquet": {
+      "bytes": 6294,
+      "sha256": "3d558634f3ec00bc80b67494eeb8056bba4ada223c7a5f21927bef7c2bfbadd8"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795491540000.json": {
+      "bytes": 499,
+      "sha256": "f88a1012c0208638ac19f05f300acc036403daf27a88793ac8b88cd1b4b7305d"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795491540000.parquet": {
+      "bytes": 6884,
+      "sha256": "865bbbde82d92f2a7d41e97dea806dcffe4ebd052297b3da0451ee43ecdc6177"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795503180000.json": {
+      "bytes": 499,
+      "sha256": "29e6e656ed0664e3466027de4f72b70f5594848fd180a8675c40f7bccc9667fe"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795503180000.parquet": {
+      "bytes": 6395,
+      "sha256": "2f542cb8b471c0991632d97e7daa333188fc29d9d6b848ec50c0385b2ffcf584"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795511100000.json": {
+      "bytes": 500,
+      "sha256": "27b01aa5208633a7a33c4d8941105150ad96b5ffe472ad66c8356951d1a8043b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795511100000.parquet": {
+      "bytes": 8501,
+      "sha256": "192078370b87b24e533ffbeaa4ac547911aca4ab52bb1a4346a3427931c903c7"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795521360000.json": {
+      "bytes": 500,
+      "sha256": "88ad08cee811692d17de6822fafedc6f020023c8d3f89eb5fa7d66e8bfd1b601"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795521360000.parquet": {
+      "bytes": 5714,
+      "sha256": "eb63492833dc08a828eb39806016870303a01a501207a0e31116c3fb0855da6b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795528260000.json": {
+      "bytes": 445,
+      "sha256": "342f61c2132bc722c04663e431bf3395108bcfa7dfa2b3f1ab81c856fbc2e1c1"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795534260000.json": {
+      "bytes": 500,
+      "sha256": "a17a20c9ba101af696f297b2aea8864a81526b4f615c85e6675006d6d601e9fe"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795534260000.parquet": {
+      "bytes": 16322,
+      "sha256": "39ea1597996239415770d9eeb90fde6f53553dcb2ee45182d38f390af294e210"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795542900000.json": {
+      "bytes": 436,
+      "sha256": "b3deeeaa8085382841d503cbaf3dc1ef06084c91e385938b62400abd8755916b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795542960000.json": {
+      "bytes": 499,
+      "sha256": "89d2fd7e330a70741996b1a9541564416bd193bda1d8cfd8364211cab6117651"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795542960000.parquet": {
+      "bytes": 6218,
+      "sha256": "856af8ddde80cd4b64413f577805be7c2430f143e75755eae887cf3e5c5f7eab"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795550100000.json": {
+      "bytes": 435,
+      "sha256": "991a9933e9d87addb6592d6d9882070d8f1755979ece3b02f579b8f7d5ca8303"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795578420000.json": {
+      "bytes": 434,
+      "sha256": "95f23ad89ee914fb840cc775445527e2442ad3b78afe7b4d7f2c928d8351f4b7"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795578780000.json": {
+      "bytes": 499,
+      "sha256": "f2f01eb53d32bacf848310b6ff19310b1508db5ba655f0cfd302e2b970a559e6"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795578780000.parquet": {
+      "bytes": 5999,
+      "sha256": "24f71df5bcdc1793c9213ce9a6a761c1b1c6caafbc2512f5d5dcf96c8f488dd0"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795581960000.json": {
+      "bytes": 434,
+      "sha256": "e017c3a6063b9d8e562871c83d8163c22f3ba9736081d0b240551be0b46c3b24"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795582440000.json": {
+      "bytes": 434,
+      "sha256": "4368bd131d33099616a5e849bb5969844d91eaae1dd0a49b2c6bd29f01348570"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795583220000.json": {
+      "bytes": 448,
+      "sha256": "7c44e35143d62addd97bdf85fb8d459fdb00e362c357b847e390e2f28674470a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795587420000.json": {
+      "bytes": 501,
+      "sha256": "14b7e9cc590a40b6dfd25b30c4ee612cb8a1d8725f0939601ef81f3bd5d0ff3e"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795587420000.parquet": {
+      "bytes": 6273,
+      "sha256": "2886a9ab4c39d3e3d94eafbc774c7eae7fa3c952037a2aa408b39e396179fef5"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795587780000.json": {
+      "bytes": 436,
+      "sha256": "b219f4ebcac676b5f078093076864610e4a90a30c4aaeac5f34645c865f30b83"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795591140000.json": {
+      "bytes": 435,
+      "sha256": "2f3e0b364df14d6e134708575c8bcf4983dc29e2747b0b97b18bca6e93eed410"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795591440000.json": {
+      "bytes": 435,
+      "sha256": "fd30682fb052a9818505789b7f0bdf4153b9877cd8ebe1a5dc1fb5fbdba11ce4"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795608120000.json": {
+      "bytes": 500,
+      "sha256": "b8157fa5114c64ad41d393d6e712fd4f93be30bfe93afadfac7a4121377ef53b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795608120000.parquet": {
+      "bytes": 5750,
+      "sha256": "df61c788748f9741be5effc259e5c8efda26e2bd8af04c615dff8581a5e2cf2e"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795608480000.json": {
+      "bytes": 501,
+      "sha256": "5a54212bbd66bfc18d2d649a6d1acb0d0003abc94edf0b29124730c6413cf96a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795608480000.parquet": {
+      "bytes": 5872,
+      "sha256": "1c73de61e89bd57f386d1948b53d2f78ae29daf7903f3748524e57339475a248"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795619400000.json": {
+      "bytes": 436,
+      "sha256": "2da38576aa2c7cd806d513c9873195ab7687df05da4f9a7afcbaf111372c33b7"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795624320000.json": {
+      "bytes": 500,
+      "sha256": "edbf7bea36e0e680ce5d5594ef89b68fd0cfca4d6d7fed46a91340155218a71d"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795624320000.parquet": {
+      "bytes": 5914,
+      "sha256": "c52717937da1eb45e180c32975f843fbaf3e2a1c0898125e18a9046ee4655dd1"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795624680000.json": {
+      "bytes": 435,
+      "sha256": "03b28957d613855826bf38db9f57081972a74ecb18eed1f057204d5ba14b387b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795639500000.json": {
+      "bytes": 499,
+      "sha256": "038bc0bb7ab60a68f2e364d9305f8001f346afbf90becb47f9153c7fcb7d2341"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795639500000.parquet": {
+      "bytes": 7045,
+      "sha256": "5cfb37489a1e74355a4a3c2f6bc26109f30ab202945f68b1d67e7a1cedd751ac"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795641660000.json": {
+      "bytes": 435,
+      "sha256": "a517f4ab6eb9aa707a94bfaf4fba6528fd1941b1bf7e4d702e0ab6f77167a1aa"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795665480000.json": {
+      "bytes": 436,
+      "sha256": "0567748bd02d7e0507e4a81c647f4772fc26bb9995a6a04f5ce299f16c2397c2"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795667940000.json": {
+      "bytes": 499,
+      "sha256": "dc535e9522517626006b78ac5c8db235bec9b0974edef46f03790af438c1d450"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795667940000.parquet": {
+      "bytes": 5900,
+      "sha256": "46aa90a924602db361acd80447daa4af7d104589f51fd74efd43a755fa1f0fe8"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795681800000.json": {
+      "bytes": 445,
+      "sha256": "4d03d1e644cff419c658a730b265a010f04f886ac5c90671ee92addd55214df2"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795717500000.json": {
+      "bytes": 434,
+      "sha256": "7c42c3f1dadcebeacef003a938bd937822988c5293e52544df9c5db8bb10d4b0"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795816080000.json": {
+      "bytes": 500,
+      "sha256": "75c3e5bcb371f116c2ed30ece4949360f0c4c19d07372c27a5a10006aa28f094"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795816080000.parquet": {
+      "bytes": 6045,
+      "sha256": "8ba81cb061d1e8b03e237ed30d67b0820e34f47a0ba301abf649d491ddbd383e"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795824960000.json": {
+      "bytes": 499,
+      "sha256": "664b238243095f605f36c554730d6cfb9f8183d97cdf16f4231a49eae0d068d2"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795824960000.parquet": {
+      "bytes": 7407,
+      "sha256": "621fa1b97a0d798959f8e6618f472739040a3cdc9f1915e9dca9baece09773e0"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795854840000.json": {
+      "bytes": 500,
+      "sha256": "c73a0187a3aa2bba2fde7e6838e86d6aeafba4d10bf523ea6e3e40a6cb34dff8"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795854840000.parquet": {
+      "bytes": 5787,
+      "sha256": "0cbbd72eeb7a5d91117536bcafb87e471d67105225b49a00e3f410ecb974264f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795866180000.json": {
+      "bytes": 436,
+      "sha256": "cbad2dc79829f5504468eb85fa98fd4078d013669a5a21d9380af9d7b439fdc1"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795879980000.json": {
+      "bytes": 445,
+      "sha256": "3e93cc750b109d4c76b41f67dc061ad57878241f9e5ef484bcc925e00d41eec8"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795897740000.json": {
+      "bytes": 448,
+      "sha256": "c9a14547eaf5a80ec176e190575a8508ac67d4f5185b46fdc492ee8c2eed9647"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795897800000.json": {
+      "bytes": 501,
+      "sha256": "325084c117dfb4413bda1926c24168d1d4c88a4960a7321780585427ea7dd493"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795897800000.parquet": {
+      "bytes": 8691,
+      "sha256": "c7f598913b9f92c4f06f58fe9fc27c367b4ecc0e3c3b4cabc42bf6bfc9e73205"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795897860000.json": {
+      "bytes": 436,
+      "sha256": "033fd8ba02c5dc557dd1588d8a1a80737b84eae1711db76881b07ad70c320154"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795911780000.json": {
+      "bytes": 436,
+      "sha256": "41b62e5f5ad06d57d583e10d987fa00b24b5da08326d4f8988e9074a427ad791"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795920960000.json": {
+      "bytes": 499,
+      "sha256": "e2d90c3e64219934ca5e4c0dc3647ee1ae09b50f99075562b43a1e87a8158c9e"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795920960000.parquet": {
+      "bytes": 5875,
+      "sha256": "79cebf19df766f1c0e3817be732660259da0d74a6d114393ca768edddd41090f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795951140000.json": {
+      "bytes": 500,
+      "sha256": "42d820bddeba55d6af18e29b3e8b7907d5a41cac9bde8c59cdfe4da17ad2eb56"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795951140000.parquet": {
+      "bytes": 8195,
+      "sha256": "7dc7ca781e350e2495b53762ca25c9701ff762c1f4f659266514559173313ffa"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795968660000.json": {
+      "bytes": 501,
+      "sha256": "3d1e740f9f512d29c3b3a1f52d91e5097621ed974e5d9c17591e65e2bda5821c"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795968660000.parquet": {
+      "bytes": 10431,
+      "sha256": "dddaf1f045f06fd8ccb8538d05ce8fe2ca5620bbd85422683232e3c36f9ce159"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795977000000.json": {
+      "bytes": 524,
+      "sha256": "8ad4f9612df6c6d314866e1aae583e8fbfa05d22faa328e28a89c3900206a4e9"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795977000000.parquet": {
+      "bytes": 38801,
+      "sha256": "bb72067dc0c42ad78b96ecf838f31ef5b5e4f2cd3682971289b8c2fce9407783"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795987260000.json": {
+      "bytes": 499,
+      "sha256": "61420b1f8f3914e018eeb1e765b22bbece734868a85a1a89fac0670905817130"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795987260000.parquet": {
+      "bytes": 6165,
+      "sha256": "818b523395701e13fb2bbb85f644f6d0070d3271357b45e57695114014b57d61"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795993500000.json": {
+      "bytes": 499,
+      "sha256": "3c33bc15c82f4e6773a3d30931a0fde4567f73500ecf7a61e35c0ebd1bea5096"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1795993500000.parquet": {
+      "bytes": 7416,
+      "sha256": "03de5207ba3ffc4248f8963e58a135e0858d44e8239892568fb28d65759b3150"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1796013600000.json": {
+      "bytes": 435,
+      "sha256": "58cff8344fcb2b2facaf2bfb446308aa9b8f884bd09dacabc3b8951f20c87e17"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1796017560000.json": {
+      "bytes": 434,
+      "sha256": "f47cbc4006435c65b7f09a97814cb845949b65928d39b5ebb858ff7062a9ca56"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1796023260000.json": {
+      "bytes": 435,
+      "sha256": "206d29936dd215d194c3d194f5177925ebaa7e8a249e2c2a83b6bd9b1287a808"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1796032200000.json": {
+      "bytes": 500,
+      "sha256": "6c1c6571ca7afba92a5bcf4e6054e5d6b56b52c8898efaf65c283b0ecf15aad2"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1796032200000.parquet": {
+      "bytes": 9638,
+      "sha256": "abe0348fe3a6b076f1b7408f7b9ae92a4c5a5f42cefca3714a9d68376eeb0c4b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1796071200000.json": {
+      "bytes": 435,
+      "sha256": "c602698572fb1f5c15d847c61cfcc4e4bc0bf9dfd3428b28150274fedb310556"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1796076780000.json": {
+      "bytes": 500,
+      "sha256": "cb323b4072eb3cf7e45b434133201ceaa7641bc45f9a68603fe81c5f1f540403"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal-minutes/1796076780000.parquet": {
+      "bytes": 10864,
+      "sha256": "70236fc2e44cd1d9666b317c30cd7c5c4648567a4ddd8b6b1d18206fae867d5b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1794960900000.json": {
+      "bytes": 434,
+      "sha256": "835a411125c033128019221dbc04a4216fa8b3b85e77f5cea2de16d1569406cd"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1794973200000.json": {
+      "bytes": 435,
+      "sha256": "6b706d9b573b5ae48dfbec134f0fb0e151587f6887ec5cd8dc852c4c794294cd"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1794978900000.json": {
+      "bytes": 434,
+      "sha256": "0b5034366c04ec72c3722f22196efb1dd9867f4dbb1c96d1ffd5a4d756dddaee"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1794979200000.json": {
+      "bytes": 596,
+      "sha256": "b89764c51ea595eaadf7e06c832c3ef4f27462966341adbf854a2a0db9c991df"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1794979200000.parquet": {
+      "bytes": 8882,
+      "sha256": "dec207380d44e68c85cc06e18f9ccf58f29796782284e6eac9877ac80226b972"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1794984600000.json": {
+      "bytes": 457,
+      "sha256": "fe9289abb0ec56c2f96d654afbeef72ba87f2a99e3575e691f1c60433b55bb0b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1794988200000.json": {
+      "bytes": 435,
+      "sha256": "a2478e4a40439b7d64565eb717017c4e7c2d9977a37f398276a4a5c4d65999cf"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1794993900000.json": {
+      "bytes": 434,
+      "sha256": "98e1eb90a84a94ada6b2abe2d433a1af328ddd0291f9e80d5e96f92bb74cd06b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1794999900000.json": {
+      "bytes": 492,
+      "sha256": "07e346a1b6d6660edf518a5e5c9a2ffa528f9f52fb466f112e2a14baef449153"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795000200000.json": {
+      "bytes": 470,
+      "sha256": "77574b4fc7d5a8d96f71975e173cdaa127252748c3040bc81c799cfb7a827168"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795003500000.json": {
+      "bytes": 434,
+      "sha256": "75dc953ffae2c476dae295f0cda942d43544ec9ac036060ff4c6466097e8a579"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795003800000.json": {
+      "bytes": 434,
+      "sha256": "a4a31d9caf3858ca267759f66ec673d4934f61eba5b327084e8bf38ad5dcaa0e"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795006200000.json": {
+      "bytes": 434,
+      "sha256": "7216456810482c5d3dddfeff92c3dedd61583a82c40e53d77289b68b4cbffd23"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795008600000.json": {
+      "bytes": 436,
+      "sha256": "8f9033f19f3c5a0347e80025e6262b2e00d56b08ecd0ac98212e4deca3228fea"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795008900000.json": {
+      "bytes": 436,
+      "sha256": "d14f7391b48b27ae5e5cc906ead08bc1473135200971435cb9ad54bb2ba92d52"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795016400000.json": {
+      "bytes": 495,
+      "sha256": "20f652275d8c79b621ab70256598588e235f8dbe80655cb533c3106a51e18ac0"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795020900000.json": {
+      "bytes": 435,
+      "sha256": "9a73f5889fa5ef1ba140cbb88c8da156a06c2a296bd953aecd53e4f39ccc2e99"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795021200000.json": {
+      "bytes": 598,
+      "sha256": "f07e318a6aeaf1c77ebbcc8c752498177ddf0427ec50df4420177f8430b2c1dc"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795021200000.parquet": {
+      "bytes": 60567,
+      "sha256": "3a9f2296c6dd3685a3559a8bd716587f1f85fc409a486c2e8b267003cd00b8cd"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795028700000.json": {
+      "bytes": 609,
+      "sha256": "aa838933945f47efed51f6991a39a02c549be515613eba5b0388034b5b416be1"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795028700000.parquet": {
+      "bytes": 9245,
+      "sha256": "d7510f7824d12a587fd9a2bb34584f72835fa3b0a54bcbf371aba5bd913b49b4"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795029000000.json": {
+      "bytes": 447,
+      "sha256": "0d19048ff40429f732bba748c8dd90b3853d2f355d467c9fcf37a62243eabcb5"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795031100000.json": {
+      "bytes": 434,
+      "sha256": "f129c4615254b179a2a845de8e5a19f652ac552500eef82d511abd996bf2ae4b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795032900000.json": {
+      "bytes": 434,
+      "sha256": "73043503da36940e9dd269139581533f2d61dc14cc752aaa2ca15e52f8c159ce"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795035000000.json": {
+      "bytes": 434,
+      "sha256": "8973c7d589ef27b0c52e8278b5f7a898e80726240c53ad586f9e362973e7c815"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795037400000.json": {
+      "bytes": 434,
+      "sha256": "a9c9e3b3ea6abf7cb841441014d8d409a21d1121685b76d7ae14af86931bc6e9"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795050000000.json": {
+      "bytes": 445,
+      "sha256": "5f42535c7858bc3ebb218ce1b64fe1035ffd4bde31457ce0d35157b0f3c8e6d9"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795050300000.json": {
+      "bytes": 445,
+      "sha256": "4092c993e634a7b03381bdafade69411900ef6763a1cdac8ee5b06e4a6a45523"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795060500000.json": {
+      "bytes": 607,
+      "sha256": "6dbad2d82901cf63ad41d25f82710b44bd884b18e329191bd7473d79910de02d"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795060500000.parquet": {
+      "bytes": 13567,
+      "sha256": "d4624a5470fee7061c870fdd0c1571bab829da5245932061a6cd07af50a19ed4"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795060800000.json": {
+      "bytes": 457,
+      "sha256": "711e6cc6456d06064a41e093ef92271cf0264e37a07dcead92bcc8a80a4be6c1"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795061100000.json": {
+      "bytes": 445,
+      "sha256": "f24c2930f9b10bd864692365899ab9981ede31b896467e111b50e701f56b280c"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795063800000.json": {
+      "bytes": 596,
+      "sha256": "279265e6007ebaea2e5b052a409955eb046927a3958f3279467c771f6d264573"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795063800000.parquet": {
+      "bytes": 10572,
+      "sha256": "b6d846eb338411476ffec4372fd3c3f1029803487404d987fb030319a7d3d44d"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795067700000.json": {
+      "bytes": 446,
+      "sha256": "c0934c7ed4bf0f817a09acb3b41d5b4b5afcf841bb47135f58c0abec2d821e0b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795077900000.json": {
+      "bytes": 457,
+      "sha256": "0268413cd1b7714a8aece9e6e3c64a3b41c38cc747def9fae328b5d64ba10d69"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795095900000.json": {
+      "bytes": 596,
+      "sha256": "5e3d6b77e6b021e486c0a5dada5760540b370d584c25afd0e52492ac05635cc0"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795095900000.parquet": {
+      "bytes": 6092,
+      "sha256": "61b38db4a847deab685d167862c135c1d777af77f79517dd14b19e1ac9c05053"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795096200000.json": {
+      "bytes": 595,
+      "sha256": "e726cb065bbae8b1a88721f9e08de0eb907525eaf7e0bdeedfad33c4c4086f27"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795096200000.parquet": {
+      "bytes": 5792,
+      "sha256": "29e047f0b16696f47f0cbd29fff3a16b83e95a9d760dbb4a13edf9fc1e0c1e39"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795100100000.json": {
+      "bytes": 503,
+      "sha256": "81d6f1080f2429ba8d6dd24d8761b4770c6bfe3f859adcf881b039a2d0677400"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795104300000.json": {
+      "bytes": 597,
+      "sha256": "7b867120044ed5b7f31abbcc13ff9e9160b6742266f945cad4fea0fbd233ffdd"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795104300000.parquet": {
+      "bytes": 13191,
+      "sha256": "7568897f73ec7eb6849d7ae7f99b631f687523f53db8aaf454ec8ee785144eef"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795117800000.json": {
+      "bytes": 595,
+      "sha256": "6445c68e76b3b735fd762ad99cd1f3d88582805b1b92281b194489780a942088"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795117800000.parquet": {
+      "bytes": 7197,
+      "sha256": "11b2c8fb4d8bc6cfcae0ef4771e2d3dcff0f12e5a4ba548313d6e596dca8a6ee"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795131600000.json": {
+      "bytes": 619,
+      "sha256": "0da42c10a2dbbd01339b84f360e0c6e3a840085ce125809e46227b746ae97c9f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795131600000.parquet": {
+      "bytes": 12923,
+      "sha256": "af7c68f012b5de2f3628826244d1d3368d655f1f598568993006dc110f30c60a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795131900000.json": {
+      "bytes": 457,
+      "sha256": "e59de5e0765de188306ecdc5ea422e4859a02fd937a5a637947e2ae446ed30a4"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795133400000.json": {
+      "bytes": 435,
+      "sha256": "4fc0623a1826ceeca92fd70e9fa1ddec4f5e62e8f324a05e6dd1df163d93c533"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795141800000.json": {
+      "bytes": 434,
+      "sha256": "43caf5bcfb34afdfacba5490b03104607d559e327d3918ba046b76168a602b30"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795142100000.json": {
+      "bytes": 596,
+      "sha256": "934e1fd2948c28e4c01be7326616884005cbb5ae3d3061d8b72c0beab588f5fc"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795142100000.parquet": {
+      "bytes": 9713,
+      "sha256": "656e6a01b8af348d74f7ac9a54288e6251f988bea8b9ee1400522cd155e6d0e8"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795156800000.json": {
+      "bytes": 609,
+      "sha256": "68add317ad6941b355aad04a2b112d1930093926120796f9d265c7f6c9cf82af"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795156800000.parquet": {
+      "bytes": 55834,
+      "sha256": "b3de3b00f43930f9e6ea5a4787294acb605cb1d18d92e96b8753ad8ee825425f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795168500000.json": {
+      "bytes": 434,
+      "sha256": "ff59d37a77980398e5963a8173a5a2082720e5776ed24074f4394f4d78bc8b94"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795168800000.json": {
+      "bytes": 596,
+      "sha256": "b8ad0586d8d1e76facbca337f1e83d24505eca88a1a3ef158e3983d9fa634198"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795168800000.parquet": {
+      "bytes": 22282,
+      "sha256": "b4b14a400abdfaacc777396442d1a70f306b9bfb227df790bb3df03670ddb86a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795170900000.json": {
+      "bytes": 435,
+      "sha256": "55bd1187271a1811e401274e3058017e816d884b3634727e3aacc98619bab27e"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795179000000.json": {
+      "bytes": 456,
+      "sha256": "d37a8ce06fdaab9e9bf6c882e03f5acd704474e0d4883871fae65eba47a37693"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795179600000.json": {
+      "bytes": 434,
+      "sha256": "40a6fe9d340af0caace1df57847c91f8838f6f5524f3036fa58a3a4350ce582a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795184700000.json": {
+      "bytes": 596,
+      "sha256": "a025ebb82cf4edf6fb38c36164d33199d136f626e75cec7ecdedf192c0568a14"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795184700000.parquet": {
+      "bytes": 15967,
+      "sha256": "1e2fe9009c2476407b87d98b1fc27f9c50cb2e303a8b1dfa4d4a1b65a5d501a8"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795185000000.json": {
+      "bytes": 434,
+      "sha256": "6fb79079f149e7196fb746de52d46a3df91bc18a6138b37274a9dbe6424364b2"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795188900000.json": {
+      "bytes": 436,
+      "sha256": "2f64f262d3875a50817ca5e68439d88b5c94766a5c3d08e254cec03d100c7cf2"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795189200000.json": {
+      "bytes": 436,
+      "sha256": "84432886241b57e6e447c7ee36b1dee968ff84250f96505d1d64d4222ec171d5"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795205400000.json": {
+      "bytes": 435,
+      "sha256": "0c9affa7cab1d1972e1ca14e140b67b20b7ff4b57fc8b6d03df82d74b247f774"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795210200000.json": {
+      "bytes": 596,
+      "sha256": "e0a9a53af2667807c54b5408cfff617f60be3ca1e291d4c85c2a075db09eb513"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795210200000.parquet": {
+      "bytes": 6058,
+      "sha256": "9fdfa9cf892a2ab6ce4bc54651199813cd11f3d8a93c0e7d81fbcbde1510aa62"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795212300000.json": {
+      "bytes": 434,
+      "sha256": "b935fe211f66ce417b21de6d78742d252918e641cb254c375c58c4e223a282d8"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795248900000.json": {
+      "bytes": 446,
+      "sha256": "fa7877031a155aa842922a6a893f9ed7a74b2f0d68549c00d1f94aff3b0a8fc6"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795249800000.json": {
+      "bytes": 434,
+      "sha256": "6616adf30a9c686442a43111411e1700c6d9e351f7f0173f08f4c205d15f0e3e"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795256700000.json": {
+      "bytes": 435,
+      "sha256": "48fdfc76c3aa5c5835fb5a39c3293d47978d1fa5af881982585cf8c89a710f6a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795268700000.json": {
+      "bytes": 446,
+      "sha256": "3f341f6c20abe4e22f68fcdb647d8d3c38f983ad3fd07869212ee789596832cb"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795269600000.json": {
+      "bytes": 470,
+      "sha256": "4f7d83238df2b03c84d5239467b01032473253e4df40504f33acf009734e29c3"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795269900000.json": {
+      "bytes": 470,
+      "sha256": "ac66b1e8071bb8c69e856b3fa80ad48b5e867c727f0578c51c853af818e9f603"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795281600000.json": {
+      "bytes": 434,
+      "sha256": "cfe025cb3a1f6db59588a82a732f737103b27b568cccd64d2ea4ef230d7237e2"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795289400000.json": {
+      "bytes": 434,
+      "sha256": "28d113d2c717eb081d8dbc5b57c80af8a1f9e75864a65d9ccbbb2bd334f82de0"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795290900000.json": {
+      "bytes": 434,
+      "sha256": "45e78fc329762a82c627319f254bbc7b6a6756a4e6b2b5c71c53729ebc300efd"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795295400000.json": {
+      "bytes": 434,
+      "sha256": "9407c9a34d857fe021febe9023007df8e483c10054d3691d39fa2e90456fc442"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795295700000.json": {
+      "bytes": 434,
+      "sha256": "910dd935b9eb1cb8f9fe2c51ac642e006a2f57cd9bddbae016e05feb873ec289"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795299900000.json": {
+      "bytes": 434,
+      "sha256": "45b2ebec310489cfc02b28c482032e2f1468e3d9af73140dfe4eb886e0a80498"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795300200000.json": {
+      "bytes": 447,
+      "sha256": "267633059b3c75a113ad7182e73df1eb03c798570c7343ba78dfd99494cdba4b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795310400000.json": {
+      "bytes": 435,
+      "sha256": "387cc3dc036e7706a510c295aba49d01696fc6a0101dfcb2ad588db4af8eb811"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795319400000.json": {
+      "bytes": 608,
+      "sha256": "ca929d70ea74388630768d9c71e6550170325745a2980b29fab1b16a23e7e956"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795319400000.parquet": {
+      "bytes": 8916,
+      "sha256": "176c5efb1dc5afffe466315ae64abd8793f409b4142a10694c55d77b4e503d74"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795327800000.json": {
+      "bytes": 596,
+      "sha256": "79cf20f9144060da61adfc5444f350df08bf9f3037976fdaecd04f9f7291f5f3"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795327800000.parquet": {
+      "bytes": 10929,
+      "sha256": "42b041cb38abf142e4d14dfe686b47d850112906f1cb202b0f59dca2a45602a5"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795335600000.json": {
+      "bytes": 447,
+      "sha256": "398d30fd858d8178f17ad7564b05a05a785d84b6bb235220d0875b43a9d7469f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795341000000.json": {
+      "bytes": 434,
+      "sha256": "0a30f303ed3f45546aa550ccde6ac65de8b91da60f9f10e94828dde86e5771fb"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795351500000.json": {
+      "bytes": 596,
+      "sha256": "81f7a15f967868837983600be8c80be7679b4cbefab3ba46faf169a38de2e4ca"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795351500000.parquet": {
+      "bytes": 10176,
+      "sha256": "af15601d70d16058b082c3e89f0285c8033183381a12736cbd5f1beedd010067"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795351800000.json": {
+      "bytes": 434,
+      "sha256": "c2795df90ba00c41ac5d1a84d6fa048f026352e4d9fde082339ee8617eae8a7f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795352700000.json": {
+      "bytes": 596,
+      "sha256": "24d498c796fbab1553afc683fcd97915c6eba391e41dcd9b091f7be79359f037"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795352700000.parquet": {
+      "bytes": 8189,
+      "sha256": "3d50ef97c0542deb9f06b8300734f0bfe2aabad266575d9ec1d3756b43c58907"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795353000000.json": {
+      "bytes": 434,
+      "sha256": "92ca577bdb09c9411a0333e544b37a393b9d21afdfed2ffda726f7c3c9edf0e7"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795368900000.json": {
+      "bytes": 434,
+      "sha256": "a1c8dfae2dbf22ba8eb0022f392dbd255b86902b2cc83d04956f9249b5d34bba"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795379400000.json": {
+      "bytes": 436,
+      "sha256": "91048e9c1c883d96d8531bfa86c8d55e98cd2ee20965208ce3fb53dd2e09fbeb"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795379700000.json": {
+      "bytes": 436,
+      "sha256": "6ed62dc29acc4eedea45ea16452fd9ab621454e1498a99404d35e3a0ef82c73a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795381800000.json": {
+      "bytes": 434,
+      "sha256": "60680a82a7cfa3fb0948afa76b943b83d178a096b8cb39bad03ee66c9a14589d"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795385700000.json": {
+      "bytes": 448,
+      "sha256": "9b76ec57b68592061b7521d345293ba7d816be3c123ba63807812835159b57fc"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795395600000.json": {
+      "bytes": 434,
+      "sha256": "430c403cdb189f5fd63037a990f9729b40335d030b2c160bef97ce19204bf2de"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795395900000.json": {
+      "bytes": 596,
+      "sha256": "3ae7b681299e46fcf017640d8b33f782bb36efd4d283de7b965452cbaeb20bac"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795395900000.parquet": {
+      "bytes": 8703,
+      "sha256": "aed09c8eda32b7bf4626a3cf530acbe398a4d7f8c9bd54f8190a09be9ab369b9"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795402200000.json": {
+      "bytes": 436,
+      "sha256": "23e9bc0654c073d26d31968674cebe5041511e77956b15a9a3cb62186ec394e0"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795402500000.json": {
+      "bytes": 597,
+      "sha256": "54eb718532756b07068c765ac8bd6e235f9aec65d3d18ab875a7a5962772efe1"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795402500000.parquet": {
+      "bytes": 6041,
+      "sha256": "2d629d46f8c4f7862159a3e4750d9b6ef122b978aec46bc6d2ef487a1426a74c"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795404900000.json": {
+      "bytes": 596,
+      "sha256": "f5ff3a8a0bc7b40696aae6009f475fa1cfa2089d9780a8dc3d51c95fb9815458"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795404900000.parquet": {
+      "bytes": 13618,
+      "sha256": "d05e81f1d41e828777b356ca33a78a93432d19e6d6aaab0e179558d1a14baaca"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795410300000.json": {
+      "bytes": 435,
+      "sha256": "2bd2703c5dcfdfcf0a83f2e1b9822cc76a3614ac958ea203502c09fcc96ae8ba"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795414800000.json": {
+      "bytes": 435,
+      "sha256": "cae909cd766b90777b1fe3dde3f1e6d72f8eda50272af6dd13f0476e9f083b03"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795417500000.json": {
+      "bytes": 446,
+      "sha256": "178ad91d5eb55b8a3b8aae83dcc270cee81a03babd736b7e39df431a70266ecb"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795417800000.json": {
+      "bytes": 446,
+      "sha256": "fd822e1300f5b8e1a91e83c82006f5dad2f3721abef30e77ad10e8b1ceba2788"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795423500000.json": {
+      "bytes": 596,
+      "sha256": "73bc0008adea85ad70da43e6b632c2d0e5d482e4408e595eec10ff09658fd257"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795423500000.parquet": {
+      "bytes": 7321,
+      "sha256": "a07ccfdd1c537f93d1dab99f07f0b09fcec30b42adffdcc46f3f9b4462d853da"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795434900000.json": {
+      "bytes": 434,
+      "sha256": "8cf59e5a435761e1fc4fb7b0a69022a26ad408574c9741598c337ff06ea94d83"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795437600000.json": {
+      "bytes": 434,
+      "sha256": "69b34404306bc3d646696223f38fe0d59d982f8d559a4342cda7a1ff4c77be48"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795437900000.json": {
+      "bytes": 434,
+      "sha256": "dbc5fa15d2492c69535413b8a995b97ffce5abc9ae8bd7b97da222eb6ad47dc8"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795443600000.json": {
+      "bytes": 596,
+      "sha256": "b0e56fe504d86273348cd889e9b2e49feb3e8cc65a77a7898a44bbfd8d4b2012"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795443600000.parquet": {
+      "bytes": 6313,
+      "sha256": "4eabb3eb05f53efcf6241a26397e0c2d17d74ae20c8814792ac3659ed93f6bc3"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795443900000.json": {
+      "bytes": 596,
+      "sha256": "d19fb5ab5cbc65f9bd8b1b493562254800132eb57ed259f7e03f225820c81e83"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795443900000.parquet": {
+      "bytes": 6852,
+      "sha256": "ce5b612c5712354a22063c41913ed9da22c7019f505a38d62a3f50992491c218"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795455000000.json": {
+      "bytes": 596,
+      "sha256": "a19db5fc4ad77b698553d985b0303a3defdf4653bd8b8af764675a4f79262af4"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795455000000.parquet": {
+      "bytes": 6111,
+      "sha256": "6c79228c8771c382fec613c9da89bbacce52357ce5194d84ec7b965a956b51dc"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795473300000.json": {
+      "bytes": 607,
+      "sha256": "8d5d437cc1174f2ada2e7b6d3538f28c62f3145c70e304bb953774ac74b02607"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795473300000.parquet": {
+      "bytes": 11368,
+      "sha256": "a572d0ea5d3f08a2193b9ffe39aa3781bfe6af929feda125f9e228d830523112"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795475400000.json": {
+      "bytes": 434,
+      "sha256": "07328802aace37c0921b074b99c95a3bc321ef3b900a2558fcc22917a57fa55e"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795491000000.json": {
+      "bytes": 446,
+      "sha256": "5b85a713f5c5761ffb3a006ccb4e259fafa6cb268cd208f69aaa803ac76fe7e2"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795491300000.json": {
+      "bytes": 446,
+      "sha256": "5ca594b2c9ecfe8bce80083975bb76353add6dcf1caaf4910b32917c95fd14ee"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795496700000.json": {
+      "bytes": 598,
+      "sha256": "7387f257ec51211f08eec2b3f3f4f5c30d555775015aba5de6ec3cc8b47635ea"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795496700000.parquet": {
+      "bytes": 8024,
+      "sha256": "58c2c259ab7bf1ae392601d7dbdb39ec3f6c7a730f0eaaf9a0351a0db200ca85"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795503000000.json": {
+      "bytes": 434,
+      "sha256": "369da2b0b848a5b71f310b5c4bd01c0955dcc498040e6f412a93f6a1a4344edb"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795511100000.json": {
+      "bytes": 434,
+      "sha256": "390248714dfac9c8876d20aa5e26c3d380f93eb54f2103246ce6712e473ac55e"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795517700000.json": {
+      "bytes": 596,
+      "sha256": "1471910a86a2dad1bf67fdec0a5ac76c8d9b69d3b0a0b5b3cec4e28d9f3914c6"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795517700000.parquet": {
+      "bytes": 6708,
+      "sha256": "5813d7b6f603ed434cd4eb301c2451f7906dbc8a112d301653aca4d577f6d122"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795521000000.json": {
+      "bytes": 620,
+      "sha256": "48c7ac2455ade21acaa7d03357333218392ddb17fd62845e2c6dba90977fb3e9"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795521000000.parquet": {
+      "bytes": 12666,
+      "sha256": "80e3256e7f1fd55d4c6ff7dbbe59190072080311d3a3ee20e5f7fc75a5bf8df9"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795521300000.json": {
+      "bytes": 448,
+      "sha256": "3141eb30b476b2cbc766663dde61b55d2347176e3ffd7df99199cfdf8da67339"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795528200000.json": {
+      "bytes": 445,
+      "sha256": "b8b72abccd47d94629b417700a762b3b2326edb2529331b9dbc6e52ed95e0294"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795533900000.json": {
+      "bytes": 597,
+      "sha256": "f720dd977d4021f4cb5efdcb010e4023e814ee155404ddd27325bd1c1d622e61"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795533900000.parquet": {
+      "bytes": 44603,
+      "sha256": "c3f874a245a0510146f7ffe06d5682c8031a3c86bd130466cf66e40450a64356"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795534200000.json": {
+      "bytes": 434,
+      "sha256": "ac571c650aa7b11cd258fb353a865a06b76b397044eb05860c22d421eaa6bfe7"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795542900000.json": {
+      "bytes": 447,
+      "sha256": "a5437e5c979bd89d3e0af4f586372545eab5c5297db5ec10b5ffc25327764a5d"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795550100000.json": {
+      "bytes": 435,
+      "sha256": "0f00866826aa24d9cbaee3a3f51f40b84cb552bf47a314ae7df567f2f5492a7d"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795554000000.json": {
+      "bytes": 435,
+      "sha256": "9727c88c39bd6784ac55f8c3a2d008867a34dc35d38d9e97f2773a8073c27776"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795578300000.json": {
+      "bytes": 434,
+      "sha256": "630bdcbb2f2c2e7607bdffa5229150e0da77748fe289b36806ee7867bd4fc636"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795578600000.json": {
+      "bytes": 434,
+      "sha256": "19d765a2f52e6b217e1b11ceaffe65e09dbe5431edf099a3f989912775b5ba27"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795581900000.json": {
+      "bytes": 434,
+      "sha256": "b2c176bafcf9604095d503c001273cd484bedca69bb084fb2ad26e9a3ded8fb7"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795582200000.json": {
+      "bytes": 434,
+      "sha256": "224d69fe88e9e5e4d38e2fbcfc7906a0cd366873ef7e366ccdb1498c57bc6b5d"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795583100000.json": {
+      "bytes": 448,
+      "sha256": "37c23fd3f01bcbf253a55ea932f9bb320efd4a3771dc0f8b18813a3cb82ef806"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795583400000.json": {
+      "bytes": 436,
+      "sha256": "5e6520d4884a3e89a76cc83497e2c9d70d37be2c90b464d1080103359146a7bf"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795587300000.json": {
+      "bytes": 436,
+      "sha256": "03809eb0b3ae804b396c7860a07560a85c8ac7e885f9d669e5d3745e7231e80c"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795587600000.json": {
+      "bytes": 436,
+      "sha256": "6e83ce65b95878856689267f8c88d495b2e4689fc2500cc61f5c1d6c21e1fa87"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795590900000.json": {
+      "bytes": 435,
+      "sha256": "aa44585eabf2f3b661a5fd04c7b1f9e0ca0e71a757c4a3b6275d0d1137752db7"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795591200000.json": {
+      "bytes": 435,
+      "sha256": "60f4e04a3295e07cefa2f904d056d1582ac00eac5325b4062001ad17893b231b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795592400000.json": {
+      "bytes": 631,
+      "sha256": "7bef62e9a5a0bc9de8ba7829f11466d6800a7397ca8272849eeb576adc000b18"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795592400000.parquet": {
+      "bytes": 44151,
+      "sha256": "2dd3d4010a7f9b6208f98c794ede8b23bedf879ea9b6133664b6f65ce76fc6c4"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795608000000.json": {
+      "bytes": 436,
+      "sha256": "199f2649cf18ecae6444304f17e1b00950eb37dd8ec9121c75c66904c13a305c"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795608300000.json": {
+      "bytes": 436,
+      "sha256": "1aba6da714e9059014dc4ede3b87654e62c51d3b03841c98e0d7545dcf2bb3db"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795619400000.json": {
+      "bytes": 436,
+      "sha256": "1fdf105cf6d837e52354ccef08f425032279813acd38e4084e48ac9be7b48cdb"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795624200000.json": {
+      "bytes": 435,
+      "sha256": "098ce53ace4c04ef52161f07b0ad45ebf6ae43fb41e0c7b8714c91b6433a64f9"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795624500000.json": {
+      "bytes": 435,
+      "sha256": "890acdd4d1475f634cb3b71ddea6d32d4089e3f1d0e291c0517bca9b64b0bc66"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795639500000.json": {
+      "bytes": 434,
+      "sha256": "53656083d0187640fc11eaa2ab441decaa52a10c893e4e5353922b0bd72923bc"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795641600000.json": {
+      "bytes": 435,
+      "sha256": "90667fbfe51ef5b774b5b942d7a2065390661e14f2a9ebfb733084c8e4e4415d"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795656000000.json": {
+      "bytes": 609,
+      "sha256": "42cf30e4f7c1464ea25217ee88f4f82bcf9906e2d7a4b0718d052c50f116be65"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795656000000.parquet": {
+      "bytes": 21038,
+      "sha256": "7db38d8dbf21dafe8a7644ee96f0bff31bc9c7f1978e98f75294f26ddfc4bd7d"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795663200000.json": {
+      "bytes": 595,
+      "sha256": "d425e061ad94540a0127b0f8f5d7b2355ec134d617d953c75b670c5d80fdd655"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795663200000.parquet": {
+      "bytes": 7236,
+      "sha256": "1377829edb514d980dd36cceb4e394905a2feac39b73cb48797a5476814da448"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795665300000.json": {
+      "bytes": 436,
+      "sha256": "ec576e905a4431f7ee4e40643aa12b614d4e7924f3ef3d460db48898c97d8de9"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795667700000.json": {
+      "bytes": 434,
+      "sha256": "bc58b0ea61122455c9197620b35fb59c4a29a81452d38047ad2e4bc27e161ffb"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795668000000.json": {
+      "bytes": 595,
+      "sha256": "d5d1532593fa43074f9e46f7040e49912bd62f32b480a0d8c05fe508642fe5e8"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795668000000.parquet": {
+      "bytes": 7444,
+      "sha256": "ef3c869193760d4eb044f6350472881853b6192f6a0feefdc78cccfd7ab07363"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795672200000.json": {
+      "bytes": 435,
+      "sha256": "c862b238545ad29a33677b5807a6eab358f2a3b1c056a68cd442a89ad66520b6"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795681800000.json": {
+      "bytes": 445,
+      "sha256": "6acd84836e90d78b2b9378882fed4bfceab2e86c2e3df811aedad8f5c2b2c86f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795695600000.json": {
+      "bytes": 597,
+      "sha256": "b86084dbc0e03e276c00852511d41f5c2b00f043a55bda032ed77c252c0e668f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795695600000.parquet": {
+      "bytes": 6051,
+      "sha256": "38a7c24260a591d27a7ea882b5af297ad0eb8b431ef6eb044bc5da6a26445dc5"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795698300000.json": {
+      "bytes": 435,
+      "sha256": "bc9c972cadab2cfd01ca8e1c7e3b5ef26e3c3c0bdde749c191883e6392cafd5a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795717500000.json": {
+      "bytes": 434,
+      "sha256": "74a48bfe137d665ab88c03bc6ab098d4c7a5c98512fb92e7e367fd471200a7a0"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795733400000.json": {
+      "bytes": 445,
+      "sha256": "8bec3171917f43403d125507f208f55ea0680786f0a6c7d3ef1bdb7ce595a2b8"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795812900000.json": {
+      "bytes": 607,
+      "sha256": "a15b5a8ef872efabf5aa0d0656d23a06d8d638d8a8a918bb77b0024a163fb80e"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795812900000.parquet": {
+      "bytes": 10292,
+      "sha256": "bf3b893e82388ab5d017a6732de95fd09445fd760cd1bf7096f15052177d4148"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795815900000.json": {
+      "bytes": 435,
+      "sha256": "d6650f5477990de59a11dd62bae1b5eaee94879d8b686898ff9ac87012e5628e"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795824900000.json": {
+      "bytes": 434,
+      "sha256": "b035681d5df084d8690d853d2e6d271bd571dfa25c61722a4d70e2bdb44c809c"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795825200000.json": {
+      "bytes": 596,
+      "sha256": "d50898819cbd5ca7a70f9e831830b3a938ef20932ab8fda8583eae472c823410"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795825200000.parquet": {
+      "bytes": 11895,
+      "sha256": "2c551f532cc3a21aaaf6cc743e132804c57ccc52fa4794810ffaa701e7929df9"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795833000000.json": {
+      "bytes": 608,
+      "sha256": "dcae60d74eb6f55ad5cd03038dcaef55e080860f47ef0ef39305c863a6e30471"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795833000000.parquet": {
+      "bytes": 21724,
+      "sha256": "c12cb1c70b0a687270c0c132140ddb60484f04259e91a8ca07e20b24ce7ba453"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795849200000.json": {
+      "bytes": 598,
+      "sha256": "5561dad56abeabe15fcb3e6c55d5db42dd4a1093fc23052042e18ca395b5d5b0"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795849200000.parquet": {
+      "bytes": 36260,
+      "sha256": "54808787a82a4b3c2d9997c9d1af9510a78b397b6eb520c2c4d6b18acd9e68e9"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795854600000.json": {
+      "bytes": 436,
+      "sha256": "cfbfb25f7b84dc83a836eefb1286d31382664b3c3a6958128f70639ca2f4108b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795866000000.json": {
+      "bytes": 436,
+      "sha256": "aba3fb2ebf0ca3d6f200f0159732e947e08637199892e39198e7d52090678dda"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795879800000.json": {
+      "bytes": 445,
+      "sha256": "0858839991c7f05f407076f301fe75cad48875d4737444cc8d4d39a3bd9df6c0"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795880100000.json": {
+      "bytes": 596,
+      "sha256": "c6bdc597964406af072c4b933ee918f75bd0c6cbb34d734541a08f5dc3045ae7"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795880100000.parquet": {
+      "bytes": 15147,
+      "sha256": "2bb89177077026e0fc48710133d0b185965aadafde027f90856d6698461ae4b5"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795897500000.json": {
+      "bytes": 448,
+      "sha256": "d07dd0cecdbfe834972329a6ee1d093bddb47229680d14f9aaee74be2d1cd8dd"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795897800000.json": {
+      "bytes": 448,
+      "sha256": "bc5ef1d3a5748bf05c7c2ef035eca824d815fef530815d051c26efa8b8ec23bb"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795911600000.json": {
+      "bytes": 436,
+      "sha256": "adacc76e9898b7c9117db8e20201e72e855e3352c88893f431481c7d5acf888d"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795920900000.json": {
+      "bytes": 434,
+      "sha256": "a14e73618c7c8ef8d7a2c8578c60d9e91e853ad4c3fd0a62c715aa6c450b7251"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795950900000.json": {
+      "bytes": 434,
+      "sha256": "8bc5cdadaf505921805cd69aae4f404221f704d9c3df006ef9bac8b3e663344a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795968600000.json": {
+      "bytes": 598,
+      "sha256": "00db735dae567388b593010b800f9667fd09b321732c6853a7619adce56f9782"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795968600000.parquet": {
+      "bytes": 25386,
+      "sha256": "5684e99d268d707a62d6ebde0b7dc885616a9c94914d62cd84a2c532da6bce85"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795970100000.json": {
+      "bytes": 596,
+      "sha256": "73332888d910c45d0ca7b903a7e47550f94d198e97ca5c39b4c073de98200163"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795970100000.parquet": {
+      "bytes": 8572,
+      "sha256": "922984c1cbd1bc3cfe1dfb408e3dedfdc405cb63d7fe30ca2fc870236f8a42d7"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795977000000.json": {
+      "bytes": 457,
+      "sha256": "6ca74c7f4f4c42323c43160596ebb754745d73cee025eb5456d7338de699818b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795987200000.json": {
+      "bytes": 434,
+      "sha256": "4e35428eb6578ebe081746bf40caa07b17f91b5563198ff010757c2a5ba4cdaa"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1795993500000.json": {
+      "bytes": 434,
+      "sha256": "2f4f70d7adf51fb0707e5f3c72c966fdb55c4678cad3e03e02060846451671ad"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1796013600000.json": {
+      "bytes": 597,
+      "sha256": "35f8ab6d61d6b067485eae2b78b4aa6bf395618ff67cb0ee5382bc84b6c712ce"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1796013600000.parquet": {
+      "bytes": 9034,
+      "sha256": "0d832bba243636132bd1dfa5de718995b22dfb764a2254d5e3cbb3167367a22e"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1796017500000.json": {
+      "bytes": 434,
+      "sha256": "02db79efcda1d61bfa6f95fc841bc55d3341b1ec372b7ad344b9aebb63b0b56e"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1796023200000.json": {
+      "bytes": 435,
+      "sha256": "7e2c327826da7b61490b471d33d9dec54503c44d31914294c4fa2153200bb4cb"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1796031900000.json": {
+      "bytes": 596,
+      "sha256": "75b0d8ae471d7a34db76ca09017e7dd69921d3f4b4d899b57472cf337095cb03"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1796031900000.parquet": {
+      "bytes": 19491,
+      "sha256": "495f1d4457258f7419e8718a0b1b45a399e4bee95b1d16f0af030be11c968528"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1796032200000.json": {
+      "bytes": 434,
+      "sha256": "e6ea99db9fa7f34d91d368754a98bae60d8c11b04ab78b40a490d8b7210a795e"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1796056500000.json": {
+      "bytes": 610,
+      "sha256": "f09a3f85c0e9857cf134514e685f2c535be91f2ab7913d81fb17ab26785204ff"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1796056500000.parquet": {
+      "bytes": 16742,
+      "sha256": "d0721795b222f764385ae1c62bdaff3ba579e36578bdc6f5b1ff6f1bb0013cce"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1796056800000.json": {
+      "bytes": 598,
+      "sha256": "85a14950fe1147b5fc7a29c9a9ca10ae8b43f2eb5e89fa04931535fe58a36a8b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1796056800000.parquet": {
+      "bytes": 14074,
+      "sha256": "83e259104e253f57b5bca6e56ee065479360187601c14a9d536887c065b4dc6e"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1796071200000.json": {
+      "bytes": 435,
+      "sha256": "2659e2c2664e27f053c9d41f285c709a1405643201659de72a4cfe36039ff285"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1796076300000.json": {
+      "bytes": 596,
+      "sha256": "e48e442f9e8b93d6de4dd07ed2522c4e950be2a89285f130943780b819935910"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1796076300000.parquet": {
+      "bytes": 17663,
+      "sha256": "5bb1ff9d5a96b5fc315fefd79039d64563e1b91d53c5ff8ccc7aa1d4bac7ebb3"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1796076600000.json": {
+      "bytes": 434,
+      "sha256": "55d6f102079ed1ce5f4b4f2da8f3b355a4d09c5e67c5fae2cf07608137049056"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1796086500000.json": {
+      "bytes": 435,
+      "sha256": "e9ad92017a969bc350face50f2bbb8c0972b8c1cbc3b71d4e5fff448500109b2"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1796091000000.json": {
+      "bytes": 597,
+      "sha256": "649ab3819bdc1663717e3b9306b492360a5b66f8d9de903c2e427e4bd5afb904"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1796091000000.parquet": {
+      "bytes": 30682,
+      "sha256": "633a5e51d55c9d0441e35736a6a114d6bbd6261f584f65ff170d907e7378f922"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1796098500000.json": {
+      "bytes": 597,
+      "sha256": "6ecc120a482769b775dcaa226e12031a58e7967cc611a55a7db3c5f400ca2290"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1796098500000.parquet": {
+      "bytes": 10944,
+      "sha256": "f83a76853de6d358b8e3a3b4fdf7359b7e650f3b7e27e81628e1829e8d3d598b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1796098800000.json": {
+      "bytes": 598,
+      "sha256": "30507e414230a8c0bfd253820ec4609dc4bce70d015453ff615b3f6428b640cc"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1796098800000.parquet": {
+      "bytes": 27063,
+      "sha256": "665afa67c09c7b6db95a5afdb1658685b8dbf28e1eaa543b0db2a7578ccee83d"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/portal/1796104800000.json": {
+      "bytes": 435,
+      "sha256": "3c0e3e51099200c15341bf49355259d1a44e5a128d14456a453c135500afd5e0"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/primary-bounds.csv": {
+      "bytes": 496,
+      "sha256": "d98a039d47d4e34afc8a0e8f2e998efde86dba7cc1b44ece4ec36c64f02ebf79"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/primary-intervals.csv": {
+      "bytes": 6833,
+      "sha256": "18aab21d9fb3e698b327db992a2b1685da7466d130379d000f9a3d629376c263"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/primary-source.log": {
+      "bytes": 5715,
+      "sha256": "7ef22d663149ac9c54380e16e0972799df81de10ec1b1ed899edd9572838ad29"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/recovered-alerts.csv": {
+      "bytes": 2564,
+      "sha256": "70bdd0c120a5d25846f945469badced9ff185f64d72f6f30b4a2493479558788"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/recovery-ledger.csv": {
+      "bytes": 1354267,
+      "sha256": "ef8ebc0795cc8c825b2e1c2570fb0a965d7affe48105e5562284eddc21b95753"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/recovery-summary.csv": {
+      "bytes": 361,
+      "sha256": "e41b93515d7e46a3ce37bf6d744dacefa11beab6f61b0cee7999f7c737967596"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/recovery-totals.json": {
+      "bytes": 210,
+      "sha256": "5c6e05880eedad7f681254d2cf2e40361ad06c4e8e416089b38511b381c62790"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/replay.log": {
+      "bytes": 25,
+      "sha256": "65bbdc2b0995b3c0c2a2422f60b00f81791e2bc80c10883e7669fda86afc4f18"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/replayed-alerts.parquet": {
+      "bytes": 3131428,
+      "sha256": "75bf5d3a5873cef38812a487633d526478235f14bba1dfc888b7a6b2987090f7"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/request-windows.csv": {
+      "bytes": 304853,
+      "sha256": "cc4612ebfa3f127348c8ca0f8223fcc414427ba145c07ff48ae7882715635664"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/requested-alerts.parquet": {
+      "bytes": 210455,
+      "sha256": "8031e1445bd63ee1815096c66e2115e4b751db33efad0a8bc6a5b99dce74bf6b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/scorecard.csv": {
+      "bytes": 14603,
+      "sha256": "966f0a53cc7422c34489db8c3e8672a1afd2ff438e95e88c824c2f7523730fe6"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/source-catalog.json": {
+      "bytes": 127386,
+      "sha256": "e101ae55e73b965590a78afb502b99769b0da6786499eaf0989165e678e46596"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/source-ironflow.csv": {
+      "bytes": 10640,
+      "sha256": "91deaac6f2c77047d4843702d6627a04c7e9be112818b2aaf52bdb4b41f9c25f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/source-portal-minutes.csv": {
+      "bytes": 34986,
+      "sha256": "3c289414619995dae3e4ad0d3a76a8960709588e268d281027897677e162bdbb"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/source-portal.csv": {
+      "bytes": 58875,
+      "sha256": "e42fbe9b0f9dcae062d6a9e9815430784af6895639d840ad7d50f635e0914bdc"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/source-tardis.csv": {
+      "bytes": 1079,
+      "sha256": "3272e2b1b11f1277eea849ecb2151f0aaaf6dd39e6b15a761c50e88a232db0da"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/status-transitions.csv": {
+      "bytes": 51879,
+      "sha256": "26337dc16e2e5d04aa523b713db927961b1c396ab0150226ae3fcbabc335e332"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/summary.log": {
+      "bytes": 489,
+      "sha256": "acd7a02c1063284720c74cc82b30122e9732d5f8543d02fd9128d3c924dbcddf"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/tardis/BTC.csv.gz": {
+      "bytes": 7395859,
+      "sha256": "a26bfd6d730012cb70bad3a8b446e3739ef8111c2dff8d3e7472e10f8bec1e86"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/tardis/BTC.parquet": {
+      "bytes": 29868,
+      "sha256": "1909fd3a2893921fa91049a55eca8d397e91453f30ee6e8091863642f94400d8"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/tardis/HYPE.csv.gz": {
+      "bytes": 6258378,
+      "sha256": "ac1d4614b461119153b7f62a69d4453aee5058d43585dbb196378e5424c032c9"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/tardis/HYPE.parquet": {
+      "bytes": 17213,
+      "sha256": "485ec6bc360278fc9ec0a31b2ec4f8ca1a473c30107c81f91cdabe8b14b71622"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/tardis/NEAR.csv.gz": {
+      "bytes": 1671907,
+      "sha256": "fb7a700c7ff136cf97a25141c75a8575095890931d83af5e0ae4f878e32211ca"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/tardis/NEAR.parquet": {
+      "bytes": 10612,
+      "sha256": "49c9f7a5e3654c76dee2603b5e1eedbbc8cd418a0ab5d404d0d5e4833098d12d"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/tardis/WLFI.csv.gz": {
+      "bytes": 1928584,
+      "sha256": "28778921c0d42dcbe2c7fd084223a257efc2609ad95b02ce9f29e4ac70855f0e"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/tardis/WLFI.parquet": {
+      "bytes": 31419,
+      "sha256": "c79f0780df73e5e54a26f048c3a77ff75286c9b8ba13e9dfb058a4f761e8cc9c"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/tardis/receipts.json": {
+      "bytes": 1587,
+      "sha256": "0d3f3037269ba7a54b717fdbbee51756f06e5ead33bec7d20519f11b4d888128"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-01.json": {
+      "bytes": 1874,
+      "sha256": "440d1b8d13a816efbf7cb99b33a2c9a41d76d48269f9cab7bade98ce38fdfa36"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-01.parquet": {
+      "bytes": 122921,
+      "sha256": "f3680f1afab68f6ecd1fe33e3f6845b7dc7505bcecf02c731ab2d692ad2848ac"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-02.json": {
+      "bytes": 1132,
+      "sha256": "8e1e259a36fe28f5d9edc81b410b548c2d505aaf1d42fde7137fd16f921a1d0d"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-02.parquet": {
+      "bytes": 98201,
+      "sha256": "c12007950481c9424d61cbe883494c7343c274a88920ffbfa1da0078cd8da30b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-03.json": {
+      "bytes": 1639,
+      "sha256": "6347f88e6a5143606630a058d8af67094b240eb98f18c41420126e3429e044bc"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-03.parquet": {
+      "bytes": 535099,
+      "sha256": "64e649b1c14d6c49c0be8ac53ed6c40901d1833a389c2132e993bedccaa59406"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-04.json": {
+      "bytes": 1086,
+      "sha256": "0f266015b2f40956a8d0aef794eb8c8a6c7af11575b1ac80223c8c5c66f3acc2"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-04.parquet": {
+      "bytes": 237464,
+      "sha256": "e3a68f265727a1c757179c744235cb5c2a3b69835ac809caee7f8362e2429e31"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-05.json": {
+      "bytes": 1222,
+      "sha256": "2d3c3b0ab3fb34a6036bef54db4be4326e819bd3f6e730c7db1a8a854266b4ea"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-05.parquet": {
+      "bytes": 244093,
+      "sha256": "2fddfe927341330348b9b16c8c030b57f366bde0f29fdf4585f5498534cb0132"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-06.json": {
+      "bytes": 1411,
+      "sha256": "b7403d14899bfd0eab63a9a30280785558cc87ef5eaa34fbc9f7c1582084da6d"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-06.parquet": {
+      "bytes": 156249,
+      "sha256": "e3754f5275eaeff5b0e101f0d28cec721e667319bd6be8840f3dcb5bbd478085"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-07.json": {
+      "bytes": 1415,
+      "sha256": "080dabc3d806a087b78e9cad6370f9fb922d06ec97289ec49d5b99c580442ead"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-07.parquet": {
+      "bytes": 150244,
+      "sha256": "6ab8f9426df80a37830ef053d7d8ee4ceb505bbc3d26933f8561a135264dec2a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-08.json": {
+      "bytes": 1225,
+      "sha256": "37e463e50b911d021c291f60db4e063981b8f96c6cb97ac75073d90f74ff7586"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-08.parquet": {
+      "bytes": 96085,
+      "sha256": "f965851db471e277eeacd1f5effa2742cb02a7bc838670a3ca59ae2cb2c1ef34"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-09.json": {
+      "bytes": 1644,
+      "sha256": "b6528d0b94381ca7dd0bfc92c563573f0b5dfef463d8361c960a967049932e20"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-09.parquet": {
+      "bytes": 227787,
+      "sha256": "6a9e9324d9dff5686d574f8be9d4398e380188b1a1db58f2b9fe3b60815b4638"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-10.json": {
+      "bytes": 1367,
+      "sha256": "d60e9857521d7779ed54415183bc4f0fa03afe8b5af13079a74c2bd4c269d4b8"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-10.parquet": {
+      "bytes": 29342,
+      "sha256": "f511f32a0580f66cd3724edeb9d1f8dcfc0f405b94e6207d44ff00b9eb8417dc"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-11.json": {
+      "bytes": 1178,
+      "sha256": "448e7d65edb1048ab19dbb2f9a58a1b0cb77fbe0d2bc4609dfb7b95f064d8f5b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-11.parquet": {
+      "bytes": 87411,
+      "sha256": "460edbe16ed88e208715a2fed76e049e15b29230783d797bda6efc5c197a2685"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-12.json": {
+      "bytes": 1271,
+      "sha256": "9f3493f419c8e25101576c52dc3540e3508ffc5b75cd70cb0332ac4ecfa7101a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-12.parquet": {
+      "bytes": 288920,
+      "sha256": "593e380637c49abbd11bd4b799dede4116d3fc8cd42e0329ff4a20c420863df2"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-13.json": {
+      "bytes": 1693,
+      "sha256": "0cbc17a10977362747b49d91f4f6449b8abe3daf67f24724e530e2e3420355a8"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-13.parquet": {
+      "bytes": 146909,
+      "sha256": "0cc387d2438c4628827171d3f3e02ce8461ac2d9ad512f3f952fe35ed3e01075"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-14.json": {
+      "bytes": 1268,
+      "sha256": "cdff1716020210fbaa9878f51bb1c255ab3ce17feb5c4096f48c688b1c2bdf55"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-14.parquet": {
+      "bytes": 121149,
+      "sha256": "05400879d1d57539f27c04233cb02ae7c71fa6ee6a08c7d54da2a42a821d523f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-15.json": {
+      "bytes": 1223,
+      "sha256": "bf321f6b98623c5c8b89fd3b40b5899925695e939fbc2fc1cf42db712f6784ea"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-15.parquet": {
+      "bytes": 111653,
+      "sha256": "630794a5ec7d3594147195279dc278df84f04c1aaae457cec883840dd1c84ce1"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-16.json": {
+      "bytes": 2154,
+      "sha256": "aed63e9f6f81308bfb677f22946f0ab75a01ae41329d003ae779760f372de130"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-16.parquet": {
+      "bytes": 330975,
+      "sha256": "1bc89534ba02d560878a410af1fac00ced1f87c01f8c8a1cbc90707f7b2f71aa"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-17.json": {
+      "bytes": 1363,
+      "sha256": "0816f98b317788f01fa3786470d4099d0a541ac46fc9831601882c9abcf02b30"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-17.parquet": {
+      "bytes": 86362,
+      "sha256": "50ddc882f6688394b5fe8d18f5f0c9af0f1e05945c0a146c25fd98f4c3f5df09"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-18.json": {
+      "bytes": 2158,
+      "sha256": "a7bb0cef520115300260578451688f12299d8638dfc4c1dfaba97dfc06108964"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-18.parquet": {
+      "bytes": 142787,
+      "sha256": "8f90a4602ec9a2f079fbd56785251ebd4f6fccb52ed326139cf239e98a5a02a5"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-19.json": {
+      "bytes": 1311,
+      "sha256": "9427049fc38a60f583986284020fe32f2d6823b3e52923ff4bca91894752669e"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-19.parquet": {
+      "bytes": 85326,
+      "sha256": "b0237879d42e5288c32af8f1f265206f84a57025979265595dd6b89a63690c69"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-20.json": {
+      "bytes": 1556,
+      "sha256": "1c38d5ec9e7c5f640332e5a2928d02d07921e523c5bb835b3fce58bc839c51e5"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-20.parquet": {
+      "bytes": 52495,
+      "sha256": "eedacf60e95afd6c51f5b9d4b57a4ff512f8e1c5bafeb35e6ec3642bf5dd5c8b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-21.json": {
+      "bytes": 991,
+      "sha256": "6160e67c78088eb1a23a8c194e4b4e965e444b48ed89e50bd98fcff5e1386ebf"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-21.parquet": {
+      "bytes": 35184,
+      "sha256": "0f2e27d691c2361929116243a263043a668e247096f5d109bb2fa1eda2c613fd"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-22.json": {
+      "bytes": 1457,
+      "sha256": "98e07bf11e00352035e002bc6279551bcf5c3679001dd5954e9e82b460c1abe9"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-22.parquet": {
+      "bytes": 71086,
+      "sha256": "0d6f7e52ef8266aeb33b68aa5cefb6aeef29946f6f7d16a2315ddc88b73ea558"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-23.json": {
+      "bytes": 1407,
+      "sha256": "5a2c8664072ad0e48459882902d32cca237f3fc670449c7ff8280f28995d5035"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-23.parquet": {
+      "bytes": 73819,
+      "sha256": "87a60a1009a409d6ace97554ff1c76df01e41944f3130ed1e35343debfda60a9"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-24.json": {
+      "bytes": 2067,
+      "sha256": "5513849e1f88658a0a1ab2055a44cd96a473fe50fb5ae38b98b64a6d48596486"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-24.parquet": {
+      "bytes": 97707,
+      "sha256": "76d08df21583641c479b16fd81e4241dfd670870c101c5a7cec33d3e8f433af7"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-25.json": {
+      "bytes": 2010,
+      "sha256": "4c3070189436179f2fb4d219ce3528a04010280d4f54a095cf9c59727e71eaf9"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-25.parquet": {
+      "bytes": 246289,
+      "sha256": "6451617057b8b6fc6aff05ec63c7e75cf45b300830570032c7a925d7e279fd88"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-26.json": {
+      "bytes": 1974,
+      "sha256": "6d0fa40ea12461c32f7fe5172d94a701afce6d6f8ab8871d3c06f61be1f13960"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-26.parquet": {
+      "bytes": 203624,
+      "sha256": "a6e78a2f86f876df3e84416d2207f1e4a7fd06a4e550bf6fff8bcd18d8957b5f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-27.json": {
+      "bytes": 1450,
+      "sha256": "67c695102bdca95678a507310b39df99cdbbb8869de3e5cc1980a389ee30081f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-27.parquet": {
+      "bytes": 100993,
+      "sha256": "62cdece92bf35aa7de1cb2ca67c360d27fc036887ef843dd718663815c63816b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-28.json": {
+      "bytes": 1362,
+      "sha256": "a3b9564fd9a0a4a6810cb454439c542d6c6d59a2fd6ca6f80013e2ad3b44c85d"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-28.parquet": {
+      "bytes": 80371,
+      "sha256": "c149346441e880fb544839fcfe208f68c8c3955577cfc4f2ec4e4ed3cafe0c53"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-29.json": {
+      "bytes": 1323,
+      "sha256": "af050ec7358ff2080d946842d24b83e6797ce81e95b5aab217c11a01ce41d214"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-29.parquet": {
+      "bytes": 52729,
+      "sha256": "a7d05f4ee872842cc7bddd2e7709c24ffcc2a8b739f95c80f0436c105f0e0dd4"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-30.json": {
+      "bytes": 1225,
+      "sha256": "1dba0bbb98c4840ddc93d5d6c4a32a3c5806b8e8b42cadcb4ce7b684490f677c"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-06-30.parquet": {
+      "bytes": 47732,
+      "sha256": "4868246aa50061fa355411857348f6850356dcad3834cdea62bda2a54d673bc0"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-01.json": {
+      "bytes": 1644,
+      "sha256": "f6628e530b2cb7250e4bf4cf29ea76d34b19f2088721a71e44043d0efdbe748a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-01.parquet": {
+      "bytes": 88029,
+      "sha256": "4d465f8b3b02ffe98685633672443ff96cf49aee778664854c391013ebee2c2f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-02.json": {
+      "bytes": 1694,
+      "sha256": "27363e9a746bb300c1f29ea22d4b02629c2bb655552f4e59b230bdc76171c765"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-02.parquet": {
+      "bytes": 132232,
+      "sha256": "237de304cb613d80af721614e12be66110f8a1047688f4268dc24b96420b0137"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-03.json": {
+      "bytes": 1831,
+      "sha256": "f6ead3351dc90759b8548b3b75f3cc225d7dbad10fe9302725fc45340a8fe83a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-03.parquet": {
+      "bytes": 333568,
+      "sha256": "6dae6d7c66f42b9a00155a395e27241e8b835b9845565dcb9bb9ed920ddcd807"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-04.json": {
+      "bytes": 944,
+      "sha256": "5ebee9204061630326d3bb141ef995ba58a2268b6bb2d720a5d712d4391b62ca"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-04.parquet": {
+      "bytes": 36833,
+      "sha256": "dc094769f1c5e2d364a81fe179a59af265532041451f2459fadfc571ad6f2bb7"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-05.json": {
+      "bytes": 1783,
+      "sha256": "e5ea2376c0727b85ab5b21bbdf0f02506f91f193c9bfd42b128561fddae5f4b3"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-05.parquet": {
+      "bytes": 117412,
+      "sha256": "76dd575e972b083d5f8b8537ee857a974cd813a3d5c689279c954da08d28eb17"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-06.json": {
+      "bytes": 2060,
+      "sha256": "ffbe4c06483b3e26f90ecf5be8869f538090eb1c5c0b51e3f35b34bbbebd2f2d"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-06.parquet": {
+      "bytes": 325107,
+      "sha256": "81634f6fc49e9ea7bddebe328323e6b42859089e19610b253b3b4312434eb9ca"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-07.json": {
+      "bytes": 1220,
+      "sha256": "77c3e98458fc33a00d8871a488695282076cac86918458ce3a1c2639cbd229e6"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-07.parquet": {
+      "bytes": 65280,
+      "sha256": "63e7056a75e6e05100eae2878cdd3bdabe16638f94aa452656f83913634949af"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-08.json": {
+      "bytes": 1450,
+      "sha256": "7b350cad4aafe0d18560ac7afb1c5e32108cd0fea53ed6bb13361d4c4724531c"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-08.parquet": {
+      "bytes": 104023,
+      "sha256": "08c3aa062f4f173e562f5bbf55526fae2aee9329d21d7ea870badeb95464be58"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-09.json": {
+      "bytes": 1643,
+      "sha256": "d0933de6a0221aa962882bf3aaa61fc7817dda6d43d5cd16d945e892d2cbacf2"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-09.parquet": {
+      "bytes": 69527,
+      "sha256": "859978857218c2917b0a3888a64a77562caef2ffa8d1b3d2d2a331f0be54c133"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-10.json": {
+      "bytes": 1600,
+      "sha256": "fb43dbb65c1fa3c9f63897d8dd07bb67619ee1497d621d46d6d87fa1f51a9d73"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-10.parquet": {
+      "bytes": 64603,
+      "sha256": "10a911afdfe7c6557bce931145ed2ac976249806b6f6412ec3ceee7a41b5e5f3"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-11.json": {
+      "bytes": 1496,
+      "sha256": "5bb5d7023131def191d44fd1cd86f970c20474a304c55258774b6741c02b2590"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-11.parquet": {
+      "bytes": 54795,
+      "sha256": "e931ea581900295f09e54d242ecb18a8b2685055473fb669dc8604148b352eee"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-12.json": {
+      "bytes": 1594,
+      "sha256": "33637c61ced367df2ee6e99b9adfa145bd8fc0943a2c539fe2a4486583a0c8c6"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-12.parquet": {
+      "bytes": 118947,
+      "sha256": "6cef321cf8ca1ccb0415412876fd30b83b2a033f6714cf90c8e11682c46b4ecf"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-13.json": {
+      "bytes": 1557,
+      "sha256": "782bc3da409fdb779848c4340970f7cdec1c3b51fb5beb207dded81ee5895a93"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-13.parquet": {
+      "bytes": 58374,
+      "sha256": "a3ad1a37145002593350cd0a3eba3350db23321dc6e99996796373bdf2660616"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-14.json": {
+      "bytes": 1780,
+      "sha256": "818a45aecd48e19e9ffc74827a0e3085f8e805cdb7ce384e89fb4841884cf588"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-14.parquet": {
+      "bytes": 107629,
+      "sha256": "34613b580dcb67f66bc4391df643ca0d4b6d97263557d862e0617dd8f56ca371"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-15.json": {
+      "bytes": 1644,
+      "sha256": "c229c9de7428d891e9da1270ba32768bce275bafea513563bb7100b3f8cb0b34"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-15.parquet": {
+      "bytes": 145431,
+      "sha256": "454bafb3e55185b269fe44d3261a003a52d142c06a47bc4fc49e1687eec37dcf"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-16.json": {
+      "bytes": 1645,
+      "sha256": "57d1dd1072ab23572ba201a7ca2b627f82765d311234893651db49e5d9308348"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-16.parquet": {
+      "bytes": 92893,
+      "sha256": "d13e3ae0bf27e36a525029eb8d5fbe33a3c96b09206e91cb446fd189c5049955"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-17.json": {
+      "bytes": 1736,
+      "sha256": "3a91576ea4878c734342c635d51e83acfb43d59a3c24730f16ca0ed677873ce4"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-17.parquet": {
+      "bytes": 36475,
+      "sha256": "ad2513e5afcb804e5d40f8a7d909cd51a701d1daf286de787ad7c951d5111ede"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-18.json": {
+      "bytes": 1778,
+      "sha256": "c855e62e2329fc996e67441adf6fa5652a21fadceb6dc9aeb2055ad779d513ac"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-18.parquet": {
+      "bytes": 31770,
+      "sha256": "dc93551a2f14f01d0e387a30a57d9b8647189c69e263bfbe84a8ebcf6fbf723b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-19.json": {
+      "bytes": 1553,
+      "sha256": "77887a16c5c921cd60159b272bed3f0381b72acacc62defeda8026ad06c049ee"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-19.parquet": {
+      "bytes": 37427,
+      "sha256": "eae0102a1bf2217f438ba5ebb185e9788612639de21ea18de3cee0e720552ff5"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-20.json": {
+      "bytes": 1176,
+      "sha256": "6c6cdebf6c1c2bbe6297cc6818754b7aa7a58e19f0733c5c8be4d30dfe429e03"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-20.parquet": {
+      "bytes": 139359,
+      "sha256": "18c534553c64d2bac4f15b115db0ee0433c1dd43f695eca7392d154681bae5ca"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-21.json": {
+      "bytes": 1689,
+      "sha256": "bcbdebe126596a0e2533ab4a1d27212b573e8de1e2d16c4a942e5ae1269b3782"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-21.parquet": {
+      "bytes": 71133,
+      "sha256": "052c615ee038c5c180b9f90f5eb30b34542a7ba4ca6e7c5bafd5fa368eedd57f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-22.json": {
+      "bytes": 1459,
+      "sha256": "fd5a44a6f9d0c366f57747fc22afdc78e05aa10ade4d871cfdeee9381ff29d4b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-22.parquet": {
+      "bytes": 152953,
+      "sha256": "3f3cb893d3f23d95e1923409e2d27dc59e31d6f8a7de68e7b52690648a3dd395"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-23.json": {
+      "bytes": 1459,
+      "sha256": "eb8eec56e99ca31f6d31c4d67f974ba76d85a167c6803fc2e929b88269a01344"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-23.parquet": {
+      "bytes": 47862,
+      "sha256": "7f30a892d684509d87fc859efc132cd50274ec0fc96c3d54f04f31194ba32d8f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-24.json": {
+      "bytes": 1737,
+      "sha256": "6b05a3a597e579a2192336236659002f14575290a6e3df543070ee24fad07c59"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-24.parquet": {
+      "bytes": 73622,
+      "sha256": "9dc560cf8fb638472739810b0594f3ce1ddbb6524eb295c0c411789d492ac964"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-25.json": {
+      "bytes": 1697,
+      "sha256": "c405a4dc6ac30eb199c24a7b03d44e056bc93a448ed8c8913be7c0a84fb2684c"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-25.parquet": {
+      "bytes": 45145,
+      "sha256": "3ef411384443c182978d3dabcf20c55d4f8194aeb3eb014f77e86bf2075a3512"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-26.json": {
+      "bytes": 1552,
+      "sha256": "56f170f2fabbcf9a1c6d91751f627b9b57e227a7acfdfb0631e22ec7fd5ffd18"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-26.parquet": {
+      "bytes": 36506,
+      "sha256": "f419b254a8c8240e8bc3569957b574c4d55ef2f0b2a574edb0341b8a6569f3e0"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-27.json": {
+      "bytes": 1691,
+      "sha256": "3238da956969d2d533f774297dbc5d43464e22d56b8b5bcbc4124341fe9d5d92"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-27.parquet": {
+      "bytes": 118887,
+      "sha256": "c4789113b93be79d7aa816949279d38171da8be7840a6606843e4fa9a13e34c9"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-28.json": {
+      "bytes": 1317,
+      "sha256": "6d66aa5b0792a22a4face09b648041fed29e4af1980c70c85b8eddb22c3676d8"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-28.parquet": {
+      "bytes": 76596,
+      "sha256": "0796310b77199983932dd34f079dc07796e7c63435a5eaf860e3713538417a03"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-29.json": {
+      "bytes": 1779,
+      "sha256": "e1b6c5c8b9d06626979a0870504a9ccb1dafa2ec7d5978f10a082366d872e9c9"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-29.parquet": {
+      "bytes": 209024,
+      "sha256": "5afd1b7d7bbd8bf8e97ad7cab2e364501212f7e1f97ece056a16de32810f3567"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-30.json": {
+      "bytes": 1406,
+      "sha256": "d68f782ef10bf15495da08efcc7e869d7a8a8733a70755051dd66d6a43cc2a81"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-30.parquet": {
+      "bytes": 31267,
+      "sha256": "612bcfd4e862d34fb980e24ff54fb0fa4ef6d665c70f058f7e7fcb804e579ad2"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-31.json": {
+      "bytes": 1457,
+      "sha256": "c71d097b0fc9fd111abdd6a7be3710ef8443b4750a30fc6415548d47b8856c7c"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-07-31.parquet": {
+      "bytes": 231176,
+      "sha256": "afc86655689053dcdbf8c210eeb1bea54b8b016013759ff29b47c4b66d793073"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-01.json": {
+      "bytes": 1552,
+      "sha256": "aeec27a1758ab38fd843e213cef69fcc238a5c52f138549f28c7b8f80cb26347"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-01.parquet": {
+      "bytes": 93719,
+      "sha256": "59d7b605edc26c16a1055f9418c7dc7269b2d602331c82397948bed40d21fc5f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-02.json": {
+      "bytes": 1267,
+      "sha256": "60fe7391d658f70fd4c82cc91a23476618527000c53fe95c88693992d311d0a9"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-02.parquet": {
+      "bytes": 78596,
+      "sha256": "e6054e0cb7fb7b9183632fcc83f8f109b02777bd7fd5db529dc22f7805758067"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-03.json": {
+      "bytes": 1701,
+      "sha256": "baf3321089024db1a36c773586b3897acee7adfa69e62a7ffb491dd2e019311f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-03.parquet": {
+      "bytes": 157777,
+      "sha256": "371e03291ac654e0e65a4798a9f481c1b57ac93ba4161a885fd124f5388240f8"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-04.json": {
+      "bytes": 1551,
+      "sha256": "40352b77c54c16acb47e6ac47cf0455cfe6b6457500bd18097b020f1f868ab4e"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-04.parquet": {
+      "bytes": 60506,
+      "sha256": "8254062d9857bf731df995317f611f4f11136380fcbf5f17864dc5ecc1fd70d1"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-05.json": {
+      "bytes": 1369,
+      "sha256": "711b29a126cef18e12442bfd8cf9e39b71fc94eb8dd61c5a97231e6f6bea4a79"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-05.parquet": {
+      "bytes": 49237,
+      "sha256": "077be16552b2df26799a080f8095752002e8eb36077be8418f25cf4509dc56c9"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-06.json": {
+      "bytes": 1321,
+      "sha256": "786fd27c1fcdb0d3294d89a286f2542f4b83ddd9ade5bdb2d2dcb5ef217b882f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-06.parquet": {
+      "bytes": 34590,
+      "sha256": "31b0522c1ac2554b9167727381707bb94d08d22926b4da5e27c74dbab213f6ec"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-07.json": {
+      "bytes": 1974,
+      "sha256": "ba1064523cf278f1fd30f5f531770821a0372d7acd7defabce5765684098ad19"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-07.parquet": {
+      "bytes": 111822,
+      "sha256": "1ac142b83b7a3b8e945fc378f8a741514616907e40408a40a08801493204cffa"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-08.json": {
+      "bytes": 1975,
+      "sha256": "999f5146512c8434c0d7f0993fa41e8b7ba4a69fa261668c801c4e470da929f9"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-08.parquet": {
+      "bytes": 76842,
+      "sha256": "1c5f9f1fd5306f9f225825ab6aba92f3bb2236a60153309c4c952244b0e50e26"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-09.json": {
+      "bytes": 1683,
+      "sha256": "5ea33d4fb67030f02426c93d3621e738f17213a146ac878cb63dfd937c15718b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-09.parquet": {
+      "bytes": 92571,
+      "sha256": "10a8ced7d891310244f234d0aa910fd2153493d01de38b57101d946a694f7ea3"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-10.json": {
+      "bytes": 1508,
+      "sha256": "61c8e843d3870bdeb4dba7aca97257d07f881c2f630b6f101bdb3f80dd168bcc"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-10.parquet": {
+      "bytes": 74007,
+      "sha256": "4b651f49bc3448f636fee1fd25c28778b44766ebc87bdbf29ddc134e30dffce4"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-11.json": {
+      "bytes": 1365,
+      "sha256": "c476c2a5e94a4f201f52a1f9c00760c11c6e56885b6ce169b4cc5aa6dc495bd4"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-11.parquet": {
+      "bytes": 59720,
+      "sha256": "cef82cced439bb572679b63e267fa0e685ae823af8b194c38a561ce47683044f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-12.json": {
+      "bytes": 1222,
+      "sha256": "ca79f82c647db4a605f4a7408cd280a942de6fa9f39f9d877f84a7777e235ca0"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-12.parquet": {
+      "bytes": 89235,
+      "sha256": "89c2da4eb88024b3f314d660410389a742709feef4949f166b4e8d6e012b3667"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-13.json": {
+      "bytes": 1360,
+      "sha256": "1b97528f730f9c41d5f68c8e7aa74175f1c67cbc4f6a01a4af97d2f332ba106a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-13.parquet": {
+      "bytes": 49112,
+      "sha256": "a085b480eb31e0592e49ef005a417f1c06d850be7c9f5b6d5c0409f03dc83451"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-14.json": {
+      "bytes": 1598,
+      "sha256": "838402da9d0a679c625e7f83f531215bee69c8463186057af61d73c3bae0a319"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-14.parquet": {
+      "bytes": 108559,
+      "sha256": "3b3afa7c1fe5ad999c35be8880497a0f12da95186f2446b8942eda2502d10fbd"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-15.json": {
+      "bytes": 1452,
+      "sha256": "7a4d61732e23a128b6ef9c8114c62107e97c9dd3af4d72638850a7f06ba9fb49"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-15.parquet": {
+      "bytes": 29930,
+      "sha256": "4235e7cbe1f218b37ce36b8a05c78c09ca0a97974055b2ab27e0ca6c8f8be18d"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-16.json": {
+      "bytes": 1318,
+      "sha256": "c81441618c23d46d430ed82077c766056936932ce20da127ed6618bc85fe256a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-16.parquet": {
+      "bytes": 53565,
+      "sha256": "ffeaa2f954693c48f5ec1c68adb5f2ab5af21b193c866f3240d988c10fd8543f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-17.json": {
+      "bytes": 1131,
+      "sha256": "1b1d57dd8c472b4fb4942d091a46f204301cdc7cc82f7625f6bf5b92d0ba2479"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-17.parquet": {
+      "bytes": 70558,
+      "sha256": "5dbe838c0f7d33db9c11734458826748e02c34fa98946e8e61edf477626e3040"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-18.json": {
+      "bytes": 1548,
+      "sha256": "2c62315c8c6e57a0be03a50e85804acb7d5eed6edd682238b53c728ca84c2a41"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-18.parquet": {
+      "bytes": 123406,
+      "sha256": "38d6eabe3b0100036a5d0b143623abcbfc111ebcb886a190ea43321402712951"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-19.json": {
+      "bytes": 1412,
+      "sha256": "84281faf8bb3cfa4af3684d62970fc5e1511e999f75aca54b27f5e87d2b31f42"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-19.parquet": {
+      "bytes": 49816,
+      "sha256": "83bdd38494f2e52f83df311dfc9b97941a3d304062bfa9230e50d077bf8dfc4d"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-20.json": {
+      "bytes": 1548,
+      "sha256": "c2686a0b76268ae2eda080c0b1000253deb791923f2949fce4115b625fc643dc"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-20.parquet": {
+      "bytes": 279556,
+      "sha256": "432cc433d88c315630566e9fac28f3e16121fcb952dc10a5bd937adf572a98a7"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-21.json": {
+      "bytes": 1222,
+      "sha256": "e1719de31ad6eff18fbe3d3837b269113baf38e3e7bb809699363aa74f295e63"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-21.parquet": {
+      "bytes": 216704,
+      "sha256": "630f0214111fdd57fe000bbdf870375a8fd3d53d90c9e4775e61f1cb955e32a8"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-22.json": {
+      "bytes": 2347,
+      "sha256": "eb2769887ec78c7f88fc8d372321e721c961c3d298e05b67aaadb7fea47bb7a7"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-22.parquet": {
+      "bytes": 1539913,
+      "sha256": "fbeb717497a90d4c7b4159afc357bb22ff406c2aa1f33c47d6431447737fd1fc"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-23.json": {
+      "bytes": 1368,
+      "sha256": "f7c133d795648fb79c8bbf20de364941720d0029d75c3f7ecf44925b6ba97d07"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-23.parquet": {
+      "bytes": 235145,
+      "sha256": "a18b0727061bdea6e709914d207e3ee029a1cc5cacc5e969c67030341e37ae42"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-24.json": {
+      "bytes": 1454,
+      "sha256": "dceefe793bffd368d533cb1121673300806d837c99bc82c550b302de3830f48b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-24.parquet": {
+      "bytes": 451472,
+      "sha256": "3e6003b4b4a87018caccd714c93e28c841a9d226d8cd95d6db363027fbfcd860"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-25.json": {
+      "bytes": 1081,
+      "sha256": "6e502893e9ae64796f0cc8868b62eb7221ea5961bdd0b3f652b7c05acb5ef059"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-25.parquet": {
+      "bytes": 63004,
+      "sha256": "cd8489869b125b195d833d01385808e1155a5014b4274291dba67326f8d51f7c"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-26.json": {
+      "bytes": 1596,
+      "sha256": "40c22468085c4a8b3b6b5fa87bf52258b8d86d0c957647a0ebb14281c96c811b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-26.parquet": {
+      "bytes": 255492,
+      "sha256": "057446f7a70525c9bb217c88047604b706b2aa80538b0b591119ca1d8eb5d188"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-27.json": {
+      "bytes": 1960,
+      "sha256": "d83757c2e4b493a8bf75914af991aa131dd5953069eb53efe2fdf0c7d2b04603"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-27.parquet": {
+      "bytes": 332290,
+      "sha256": "572f9cc5e06e6c4d2cc707e6ad3c3349393a319e241f491f29b211e0afce8fe4"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-28.json": {
+      "bytes": 986,
+      "sha256": "cba9561da872d6c27d356903ba7217277ca0e382c69ea30d496fe558fccc691f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-28.parquet": {
+      "bytes": 86084,
+      "sha256": "02dd3b2a24f58c6a82260d2db00548f1e9448b981ae507d8c56e0ae08d81e953"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-29.json": {
+      "bytes": 1687,
+      "sha256": "56f67566966372cc4ad5cd55584f09b7d1a6c7910f1f199bccd55d3fe51a5f4a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-29.parquet": {
+      "bytes": 81953,
+      "sha256": "bb2b4f3cfd890144f6a47dcdf0851289919ddaf81d427e7f032f29012c6dfba8"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-30.json": {
+      "bytes": 1683,
+      "sha256": "9c641212536e3cc81031e79df805857534badc0e5ed16988fac11ff4e0f9ce7a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-30.parquet": {
+      "bytes": 203932,
+      "sha256": "22268117c7c80da9bc0b55a4f9e60c67504fc90f8ea6d123d4cda693def32810"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-31.json": {
+      "bytes": 2022,
+      "sha256": "4031ff1dbde7e93a31d5d90b6a526d8885c92b765aaf64ea8f52dd79e2ba37dd"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-08-31.parquet": {
+      "bytes": 213997,
+      "sha256": "bdd9d90d539d50d15239d1cc2ed133cbee2abeba7ac7f818f5bab87c7213dfad"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-01.json": {
+      "bytes": 1740,
+      "sha256": "9fcf49401cf51b1a9ed30ba65194c831ae650959690cf12a57d634b75f0d7f30"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-01.parquet": {
+      "bytes": 181130,
+      "sha256": "e754f2a324c50db2c7bd1cdd1b3541e2b113c84f761588e8b04c5fab869b8808"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-02.json": {
+      "bytes": 1222,
+      "sha256": "0348264a631f0726704f74003d0f595452ac303e12ab7d11d1ef1296797de14b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-02.parquet": {
+      "bytes": 84629,
+      "sha256": "1c180b14380c232453fd31a3f07b875c0f6581859597886818120b39f40f9c2a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-03.json": {
+      "bytes": 1131,
+      "sha256": "5a458344a776613c4e4b36aaa974a94661a709303607f9fb11f21a7849deb3fb"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-03.parquet": {
+      "bytes": 145826,
+      "sha256": "566361a4bf8738a29e2ba9eebc1cd329d7f05abddec6400b810cce34563e7b45"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-04.json": {
+      "bytes": 1411,
+      "sha256": "0a4185962322385ac0ff9466c1088370a0b19836bec5f490b0a6d721a5a2a290"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-04.parquet": {
+      "bytes": 204699,
+      "sha256": "d64cfecdb54226fdf32f04218acb8a6699a1b81fd53c7217160b3b7f1b01c002"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-05.json": {
+      "bytes": 1687,
+      "sha256": "bbe3b60d23923d707150c644309b63741db07b4f207ea5219c45cbc0c5c77bf2"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-05.parquet": {
+      "bytes": 86374,
+      "sha256": "b720d9992c6761c584982a0009146a125f105047ad3163c25f891902b2c254e4"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-06.json": {
+      "bytes": 1544,
+      "sha256": "c166534c31f6b34c2624ce09a1d3b96e99da1832f757fae456b3b72b40003c1c"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-06.parquet": {
+      "bytes": 150154,
+      "sha256": "546dd8782eefa0a953215ea8463979de17c58d96e084242393a26dc915aef240"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-07.json": {
+      "bytes": 1221,
+      "sha256": "db49a0721e9ef8dfa99b494bcaccb5a8779b1705e641d9af004572ba24f45b0a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-07.parquet": {
+      "bytes": 91873,
+      "sha256": "4dad55c1a6223d61289a2edaa5aa5a2c56c447a84e5ad863b33d7aea938768d5"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-08.json": {
+      "bytes": 1600,
+      "sha256": "84f91e8f7d353f57ec833f4ff52b3f48f6c35da029d509590213dd10a4e12431"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-08.parquet": {
+      "bytes": 155256,
+      "sha256": "d3925b97bbe4f1d40bcb05ba45c62ca4b42eda8d94da907579b5a7bfe8a1083e"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-09.json": {
+      "bytes": 1549,
+      "sha256": "64bff3afac6ecb639ff8eafc26e06df8d5ff25029709b191cf36b5d0d2aa8d7b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-09.parquet": {
+      "bytes": 203234,
+      "sha256": "a31b909098f3cbc04c6b29ffa5176abf9d40868ba6e661462b7532bae045b637"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-10.json": {
+      "bytes": 1685,
+      "sha256": "be2d6b516e3daa6caa60b58e2e3b764b361dfc0b601da71eebf2da0b08ca0233"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-10.parquet": {
+      "bytes": 157989,
+      "sha256": "65f33439419c9a68d8aa00a78b6e81104c197ee0280c43466b7011c3fce48028"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-11.json": {
+      "bytes": 1273,
+      "sha256": "ff8125a3ff217c962b08e1559cd84d8b4e099c402ef955032fdb2f1e60854065"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-11.parquet": {
+      "bytes": 106472,
+      "sha256": "e30a41b106309312f1e5a6a02ed9620c39f54cd50e1795079c96f2c9881c0c33"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-12.json": {
+      "bytes": 1274,
+      "sha256": "ba73562de1d6e7e3dd69ebcdae39f5b353c4117e6b6d3078e18c74b9f700eb08"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-12.parquet": {
+      "bytes": 47044,
+      "sha256": "92cd38220804e988649e24817ce0f68465b71a37d8b28163e5d4d624eea97c8a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-13.json": {
+      "bytes": 1928,
+      "sha256": "538daeeac24921ceee895cdea3a945a2296a1ca0e7f03f047ffd4b2f79a91f59"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-13.parquet": {
+      "bytes": 108664,
+      "sha256": "58a728c24656d888b9770d7726c89acf45e2c8f11252d3abc72292fc2d5be441"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-14.json": {
+      "bytes": 1642,
+      "sha256": "724fb6f174cbc352db4414851eecb8fd18988b5c5660bb30fb03054718611790"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-14.parquet": {
+      "bytes": 266883,
+      "sha256": "8c222e31dbf52e440f6f35bf5a7c353d63c3a9e1c912af71100d44ab1de0d56d"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-15.json": {
+      "bytes": 986,
+      "sha256": "282705d3aa8082c5b1645de4838610e7969aaf641c3b12c4733cf2610d17b05a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-15.parquet": {
+      "bytes": 37500,
+      "sha256": "a096c81e3a463171c0038ec8500841cf95382bd02e7d1450d9ed34b246d3def9"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-16.json": {
+      "bytes": 1926,
+      "sha256": "4e4bca76e202683edcbb41e6f0f26fcfab49491147cb2f3eed8d1af06bd604ec"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-16.parquet": {
+      "bytes": 188597,
+      "sha256": "1332f2fe229c1b94c095dbd521bd804c65960c163ccdf8dcc1400f8bbea2ff35"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-17.json": {
+      "bytes": 1178,
+      "sha256": "7c11762bb680685f7a536086c4151dbc86843380b0c5f6c05acd6777c21bbad9"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-17.parquet": {
+      "bytes": 365892,
+      "sha256": "472c9cb4f25e68bd3a33ab46154cee9d8e8ec4d90d7956c3359550a57666e18f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-18.json": {
+      "bytes": 1131,
+      "sha256": "ba7e5921d072086158e638d1f309f377e3b45fa68c4bd7f4855295d1b13d4d4f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-18.parquet": {
+      "bytes": 130971,
+      "sha256": "667094be426207c00678cce533647c5708d2d6a3b65135427ff3704c6a1d55a3"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-19.json": {
+      "bytes": 1505,
+      "sha256": "dd6f5326b24bbcf2206e5317b10eb85ef63b2e546200a332e1f76e7aa642b2c7"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-19.parquet": {
+      "bytes": 177495,
+      "sha256": "17ddc4a6f41023e79dff00af0426e67ca88d81a8e37b2df52f5c01104f9e25c9"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-20.json": {
+      "bytes": 1781,
+      "sha256": "d8638651afe25fb1471fc3332ef3ea782f33b905a4f7ad4e2a058c1b10937189"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-20.parquet": {
+      "bytes": 178398,
+      "sha256": "0444689711789bceb3717b0db249541cf11d2fa0565ff85e5adc31f78bc48ad7"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-21.json": {
+      "bytes": 1695,
+      "sha256": "2b83e2c0ca51a8409e1e7cc197269aafc8d9afe2b68348eafc94828b05406430"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-21.parquet": {
+      "bytes": 277019,
+      "sha256": "9bd47e20f414c2476f9b010876e607578d4bdd61cee27407ea1d71383c9b851c"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-22.json": {
+      "bytes": 1605,
+      "sha256": "38b73902427060f9d10cb8cf54252e39622e4ea1746b1f3f9309af334c7332fa"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-22.parquet": {
+      "bytes": 161415,
+      "sha256": "c16dd9d6300837d2aa81336be0c04b8cedadaa553397825aa0db709a1e75475f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-23.json": {
+      "bytes": 1409,
+      "sha256": "6ad7e89f97ac47c8a00b56f636edd1681feea81f715996c76f0adfd984e646b0"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-23.parquet": {
+      "bytes": 1395671,
+      "sha256": "d82e436df68594089594570f4ca88b8bcafecd971fd91add60ffcc3b45fedefb"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-24.json": {
+      "bytes": 849,
+      "sha256": "3ec6c2ee63bded59e7867b3cbbe6fc9105dca509da6776300aea2d137cdf0e24"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-24.parquet": {
+      "bytes": 97831,
+      "sha256": "9c6061e4ecf75a6369d1bb4e769c3824e996d0777399b7f0d0032ef6be7680cb"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-25.json": {
+      "bytes": 2152,
+      "sha256": "14a67ff3d1798136ce86ffabac4a62b4d2fc0356a06678dd62e668952588db27"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-25.parquet": {
+      "bytes": 469261,
+      "sha256": "da0e4b4fbc212e5814e8f7b40fbdc6852b8633e358102e78d22eb06931b69df4"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-26.json": {
+      "bytes": 1781,
+      "sha256": "830235e6d43d1deb940dbeae19d524a7c85e3a6d65bf966ac54876c07d55ff84"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-26.parquet": {
+      "bytes": 102941,
+      "sha256": "c8cf52b9d97c4ca6bac7e361469aeb0645f7f2b88f29f92d825c50217de4e711"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-27.json": {
+      "bytes": 1268,
+      "sha256": "2fc2c655e503215b1e8f4e6a9aa69beba225f734f7f27fc80fe55b4d703dac9d"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-27.parquet": {
+      "bytes": 96484,
+      "sha256": "24fa25b3af44fcdebba2a427253d3bb9487b7f6851aa09297a47175b59b4908f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-28.json": {
+      "bytes": 1410,
+      "sha256": "4e60a3a2da192db2455fcc814310c358f2b003cba1b7d934d481463355d46b7a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-28.parquet": {
+      "bytes": 245187,
+      "sha256": "50f1639186d6c261471d6db1474bbd411e30f852756edbc2ac80f28496141025"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-29.json": {
+      "bytes": 1220,
+      "sha256": "e2217c29bf0f8bf3a09bb78c22386690343e3ff2262926ab45c0d48ff40794b1"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-29.parquet": {
+      "bytes": 120987,
+      "sha256": "9c4ae5199b72b9170b3e464f08f550bc24c82963ded0ae049be9cc2e2f87cd54"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-30.json": {
+      "bytes": 1500,
+      "sha256": "3edbb29f1e138925a7e2c8921baea63020876ecacd3e1096fb4455f0bd42979f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-09-30.parquet": {
+      "bytes": 216264,
+      "sha256": "f9681183772cc91fa159a8773b72496e295a70c3c3117d9bb3b1bdc3716e4076"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-01.json": {
+      "bytes": 1405,
+      "sha256": "6323498e36821ae1291844742db196de824489bf91255812f487001b8352a0bd"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-01.parquet": {
+      "bytes": 164827,
+      "sha256": "24cf3f6b91964b501195d46f1cb09ef1de5a7da698873b256a0bec544f0425d7"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-02.json": {
+      "bytes": 1411,
+      "sha256": "c4df8ea3e574557df996f4fbbcfa02978cd3b4a8e4a29de5e90874b017277844"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-02.parquet": {
+      "bytes": 196759,
+      "sha256": "a503f28145bcccbda7862b7552112162c79008da8be77f61e79a2ea59313b252"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-03.json": {
+      "bytes": 1827,
+      "sha256": "796efca8544741608026e8adb6d101e98523ec03aff96695071314b8122bb718"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-03.parquet": {
+      "bytes": 156741,
+      "sha256": "8618ed015248f9951ad17a981c4dca5943c27ff84ce892f57439cb5d4d760e27"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-04.json": {
+      "bytes": 1547,
+      "sha256": "06b2e48be7acb994814107e6b8a3a084bfee4055bd081d516c191ef33b1304ed"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-04.parquet": {
+      "bytes": 174168,
+      "sha256": "2f70fc552169deb132d571b8e501b13d278c689135c51a843b7cd238b73aa34a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-05.json": {
+      "bytes": 1456,
+      "sha256": "6fd5ad4bc214903627e903ba403553587346b7cc7ef003a8df6d53e77343dca1"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-05.parquet": {
+      "bytes": 140559,
+      "sha256": "9d1db70229ef9960ab53a03800e1180138e63f596a78ab4c284a907346c94d15"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-06.json": {
+      "bytes": 1365,
+      "sha256": "be73c3ca27cf29751f802bebca079c04d863b84b6da64426b181cde48a3a7533"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-06.parquet": {
+      "bytes": 113939,
+      "sha256": "0db71d79b1c3def7bdf536e3feed3b3adb63015c9d841f5e31b5db6000e50e88"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-07.json": {
+      "bytes": 1268,
+      "sha256": "7e22fae7f76fc3805c9c49f0380401b7950eb103e6d4b6c60fb82cdd9f138be8"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-07.parquet": {
+      "bytes": 181182,
+      "sha256": "c2a6ddabdfbf963e37c13ff6c90c2536a5cf456c8f315e67f30c4ed34e6c884c"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-08.json": {
+      "bytes": 1409,
+      "sha256": "c0930225a3d42290b935024444554568cba054ac7cc75db5dc8a468f7071ef6b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-08.parquet": {
+      "bytes": 489110,
+      "sha256": "a62a40021c5c800b31020e8550c173f465f0ab0ab64d6a31e26d58262a18f541"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-09.json": {
+      "bytes": 1971,
+      "sha256": "9fc42efc575b0199970040909b8b3ea0d2edd73856ed8e5aa6ca829353c8cc6b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-09.parquet": {
+      "bytes": 173609,
+      "sha256": "ec5704e856a4c1791ddcc54c71da49fd240e9f30505fdbe11970f18d91e40255"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-10.json": {
+      "bytes": 1421,
+      "sha256": "4359231ccae904e5735837692df3513434d41b317c63ee5c5504ec1c5aadbdac"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-10.parquet": {
+      "bytes": 59397,
+      "sha256": "341143e89f52e5218527da3b3603ed1a5235b53c81e9e07acc68c52c731eadb3"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-11.json": {
+      "bytes": 1698,
+      "sha256": "cba0451cceb5400363320f5d9961896623bec767b383bf5e1d84c7cacf6eab8d"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-11.parquet": {
+      "bytes": 56399,
+      "sha256": "85d10c88d4047318f63054dce5705ac0daaa376e4fbc9501dc464f908bfae6ad"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-12.json": {
+      "bytes": 1410,
+      "sha256": "01fed2f6f016e9064f1f98dff6a19c47d72a12ab8c94abe1862e73700b499fa6"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-12.parquet": {
+      "bytes": 202919,
+      "sha256": "82cdc250804b0059c505c69af72e5ca9318f9d1a7dc836e05f6f309c856b9332"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-13.json": {
+      "bytes": 1178,
+      "sha256": "5400f3f04bc7a1afa4e9c276fb2d74d7a0714f34540fa95abc106e920475bffb"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-13.parquet": {
+      "bytes": 102497,
+      "sha256": "ece738a9258c6299e195c7cf993ea583c7ec40f4f33809554d98201330fdd7db"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-14.json": {
+      "bytes": 899,
+      "sha256": "63ea0707777d414d3d353559a777459239b5288d299483f8778c2f320925b382"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-14.parquet": {
+      "bytes": 58628,
+      "sha256": "9823d593905176a613d7cd546be67155018d4910726411b8ae77112703efbdfe"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-15.json": {
+      "bytes": 1174,
+      "sha256": "92ff3815bd18eee6320248f09694fab5dc9ba187abcb7eddae9cd59bacfee19f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-15.parquet": {
+      "bytes": 102922,
+      "sha256": "aecae82660ac15a053de8071cca836c4e87c38ba8615ba167abd404d05d0e7d5"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-16.json": {
+      "bytes": 1695,
+      "sha256": "20c2e7e4fa17c21622ba015c9fcbd6f0f3ed6a1991dde03ae99c94a661e788a3"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-16.parquet": {
+      "bytes": 195970,
+      "sha256": "1623a307712ea9ff255c094e6ab8f5e6071b9c8855b33829ad66cf008245290c"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-17.json": {
+      "bytes": 1551,
+      "sha256": "6e5fda2942a7aeb8dc876870fa8a22ff06d14727e91ac3bcb34757092200c1f1"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-17.parquet": {
+      "bytes": 61059,
+      "sha256": "58b49b79514ebd9d84e3e8f67003d04b7dac68ad5f2802b327923e3b9183f008"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-18.json": {
+      "bytes": 1319,
+      "sha256": "db36577c1bf438607c21e2353c17484f19ab9ca98f7268d42e7256099391d87a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-18.parquet": {
+      "bytes": 95629,
+      "sha256": "589b350ad545be43131d5b208a6590c66ee017c773d4143e56ecc58347f7f720"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-19.json": {
+      "bytes": 943,
+      "sha256": "ecb5f84dbcf68934ed4d637a37de078b011cfdb1e249ca470d7ef72dbcc363f3"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-19.parquet": {
+      "bytes": 43558,
+      "sha256": "c7cc1f7f7d5ed7c2ad1f4febac60c2592dad1b0b4e77809fef880efae7dc253e"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-20.json": {
+      "bytes": 1318,
+      "sha256": "f34247c2b1f4098f465c2df4d54675d13190bbf9de2bcf3da793a32f45819120"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-20.parquet": {
+      "bytes": 72930,
+      "sha256": "d5e6b2463dbb3af7303d8ae467eb7775a2684b2790074bfe750a45a6025f22b2"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-21.json": {
+      "bytes": 1736,
+      "sha256": "e3e738e06cd2104defa43eb8f66faeff5b29c57bafb8cdaa5510ed6d55782ae3"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-21.parquet": {
+      "bytes": 279176,
+      "sha256": "a51303ccbc82817246f0e2ffa5a7cbf3527179bf69edf2e069a8a4c4d8f4847b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-22.json": {
+      "bytes": 1699,
+      "sha256": "2eacb70e03412623d694c5f0b1b1e27b0fe9b92b9bc508cc3642c8c821f548ad"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-22.parquet": {
+      "bytes": 150110,
+      "sha256": "c53bf5f783c18fd02aea1ff9cf788023214ad25b27d70454341b5965a7e9174d"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-23.json": {
+      "bytes": 1597,
+      "sha256": "a1d7823f6d3e2c37eaa633385ae506f016002b636b7f5a25ccea0306983dc6c8"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-23.parquet": {
+      "bytes": 168575,
+      "sha256": "85f1519234a5f49264544b445003f91fe353a1454b1bc50009735498059886f5"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-24.json": {
+      "bytes": 1319,
+      "sha256": "053a35c34f437d6b4d9eff569c47ec35d8c0229a76b1bf7e9d0e376f1a13c343"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-24.parquet": {
+      "bytes": 82684,
+      "sha256": "10d97780bcc90e3b1ac0aafbed23b4942343124c5c44df8fecc71cd3cad8c29e"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-25.json": {
+      "bytes": 1313,
+      "sha256": "c17677535e4d025b88274edc5a1b8eb12080352909b43db3bb65d958089b2ba1"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-25.parquet": {
+      "bytes": 64792,
+      "sha256": "d3954b43453b842049a16a9c2a9a99e42f9ecc1082767917270ad6524d3acf44"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-26.json": {
+      "bytes": 1274,
+      "sha256": "efbfd8772b8935868d783984dd4c0aa57dfa27f696a11cbca0179a761d9f1c00"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-26.parquet": {
+      "bytes": 91498,
+      "sha256": "487a2cf1d94e7fadac5de6c25c9aa7ecfa4f55fa86c5102e4a241a99c2bfd1ea"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-27.json": {
+      "bytes": 1590,
+      "sha256": "79b9694e865a53020a77f9fa1bf94d48beadb9b2b6622d19e4b8a35614082810"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-27.parquet": {
+      "bytes": 148119,
+      "sha256": "1ef493c3c8f3fde21ad4f0261a2b09a64b2875270eb10a11b0d9ccda2b4bc57a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-28.json": {
+      "bytes": 1550,
+      "sha256": "d41894d7fb8e3ae6e30702df5cbac78e2cd923f5641c4720f0ba55dc15ff63b0"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-28.parquet": {
+      "bytes": 210922,
+      "sha256": "c873e6fd9e4653cdfc02c50af9e49783f4748a7fa8c2357fe10221877ecb61f0"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-29.json": {
+      "bytes": 1270,
+      "sha256": "dacb9cb04ad6d1f726ad8a5adbf2941df5a96848da3e789d9776b90251c93959"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-29.parquet": {
+      "bytes": 194636,
+      "sha256": "b3ea796a678df721d96fe722494a15211ef56fc7b51aaaaa1a8b84685a71773f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-30.json": {
+      "bytes": 1127,
+      "sha256": "9dd65b1895bd5f376d4285a372166c27d0d4e61653d9f36ea9dcbbdbab8d6e2a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-30.parquet": {
+      "bytes": 132908,
+      "sha256": "d9fb8d05e37f88db36cac25b36d9501435022ffd650a8720fbd3815f1a798001"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-31.json": {
+      "bytes": 1224,
+      "sha256": "4bfb75eb65abbf50aed041315a996b24f70d7c6f60b86d3499ee1ca23dc04d10"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-10-31.parquet": {
+      "bytes": 72020,
+      "sha256": "e784b31eb963a58457ce2d181c1060aa17bd330acb398f95dcda8ac6e770c6f7"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-01.json": {
+      "bytes": 1453,
+      "sha256": "5b3306b42e6cd1a996b7274f06266a2860142a951d0037b4adf8986e2d0b9d32"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-01.parquet": {
+      "bytes": 68563,
+      "sha256": "7982083e2715f62d0576d6f96973572f19ad290eee522bce027617a6638e7beb"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-02.json": {
+      "bytes": 1826,
+      "sha256": "12e8984c910914e67bc85db0144cdc04a23b6f4315a309297acefbc9d833617c"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-02.parquet": {
+      "bytes": 212260,
+      "sha256": "ea733784d1d24eb310fdb4f64ae33d4764fbfdac29be7ad985638e2fd2bcccf3"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-03.json": {
+      "bytes": 1923,
+      "sha256": "136e99717bbe06caf41910082935b3ff08317e5d3b9daed9854ea5190428daac"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-03.parquet": {
+      "bytes": 219866,
+      "sha256": "1aa1d3677c9f89d64121b192077664cd01f226825083410310cfc2fec4841c1d"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-04.json": {
+      "bytes": 990,
+      "sha256": "09e2042f28789edf444ba689e52e1512905c7dcab5c4e21ed72f128fcfdf37b1"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-04.parquet": {
+      "bytes": 100226,
+      "sha256": "9deddcfe5b54f15b9592e2259ec81ae1389223783e1eed17d937f90003b0fc44"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-05.json": {
+      "bytes": 1783,
+      "sha256": "3ed4c32995842ec0813bb44efd26c694b1c9971602dbe08ad517946662d85001"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-05.parquet": {
+      "bytes": 439632,
+      "sha256": "0c5e1011008d8822d2077de5a5940134f7270768e78038f84f81971a687e80f2"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-06.json": {
+      "bytes": 1312,
+      "sha256": "6253cc219d5f0f3d8d32760843ce43561a92b36b45db45ea68b927c7ffc69532"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-06.parquet": {
+      "bytes": 135069,
+      "sha256": "a289c3a9939a9b3cb2abef9e9c0f4ce3c3aaba812db54b6a3e7d6e70f6c32669"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-07.json": {
+      "bytes": 1180,
+      "sha256": "f3d3577cb756f1bdab1c8c631b88d28d850f92da30abc6bc1566e649e802abc4"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-07.parquet": {
+      "bytes": 47684,
+      "sha256": "9755db4f1ad8b9ca840f4132db66d293eee65e18230b670fd3293284b4ec0612"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-08.json": {
+      "bytes": 1042,
+      "sha256": "c3602cdaf39cd3bb627df5ec05169ccf6e482493a89a3080c1b01c3780b0e2c3"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-08.parquet": {
+      "bytes": 31753,
+      "sha256": "da42f34eb65175286d53a8b1a541b5e6ded43fc70d310b151bd3c6449f86e074"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-09.json": {
+      "bytes": 1176,
+      "sha256": "46644e648763edad9ffdb900a6ccb5ec21ae2e6b0529a13e129dbfb1f4d47704"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-09.parquet": {
+      "bytes": 69360,
+      "sha256": "f660f6249eb2b0b7381fc03afecc9363f36be1242c30081b839c148f6980cc20"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-10.json": {
+      "bytes": 1451,
+      "sha256": "82d5523acdf44f3070e63df8b0aaba3b3cf3857891ed3037bd57ce4e1fa420f1"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-10.parquet": {
+      "bytes": 131974,
+      "sha256": "eb4e2490964c3b02d91f7dc0268d6fc296ddc00a98abbca00bd69319d53feff3"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-11.json": {
+      "bytes": 1414,
+      "sha256": "58c675a3d55fed39b567b5e24f9431c524b801d019f7eb04d7bc01226f28a06b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-11.parquet": {
+      "bytes": 119270,
+      "sha256": "57998c1b9b5df2ea6508a419b3ecc4b44a349cabb7cae056cd2330124194da4b"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-12.json": {
+      "bytes": 1036,
+      "sha256": "9a1f5b9f86332bc0578944500f75c6fb873fcf2cf756ba7252aff40f64be629f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-12.parquet": {
+      "bytes": 65973,
+      "sha256": "f80e46865de8a0b0fe41020e7ec546500058053927066658dce516e120127779"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-13.json": {
+      "bytes": 1923,
+      "sha256": "e7143386458b0606c589d3146ae16121fde00012307d62a0e3546e73698dcce3"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-13.parquet": {
+      "bytes": 336265,
+      "sha256": "995f53feb576f287f14af7c0ded0e7571451688fbfccd89193dcdd587ccd0ea3"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-14.json": {
+      "bytes": 1315,
+      "sha256": "99a911bc4ea175c5b89c72a61415189f1c934fa786e6b773dc3ab5444dc2a631"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-14.parquet": {
+      "bytes": 187270,
+      "sha256": "16fe9842302b59f8d4ba9bd3073551a7f9dedcf707bc2845a3cde5435948ab14"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-15.json": {
+      "bytes": 1360,
+      "sha256": "cbcecb591c2b55ac265442d920824bcb7315da7c59284283c7a6e2778d3d2a27"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-15.parquet": {
+      "bytes": 228528,
+      "sha256": "0eb6ce34088f93ed15122d8dde12cd2f2a88d0b88a88bced89df115a3e3e0325"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-16.json": {
+      "bytes": 1366,
+      "sha256": "82e3c8fded4296b8559d7c9bae025422efb71e29f7168ca93a795203cebb57a2"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-16.parquet": {
+      "bytes": 181307,
+      "sha256": "9ff47f2b63816e7483d403c093744f559371004f768b10de757cab42e9934f80"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-17.json": {
+      "bytes": 2107,
+      "sha256": "076fdd6561e95630aac594d6ef049b1334f0ca8cde4027206c0758ab984d2876"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-17.parquet": {
+      "bytes": 343160,
+      "sha256": "212a8d7716560bc72360cef72933e29fabac555c9bfb2d32308bcc1ac07056e6"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-18.json": {
+      "bytes": 1950,
+      "sha256": "bef25e2cfee0c9de65b32ad97ff937820d52fb9612107be019dadf641d125b2e"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-19.json": {
+      "bytes": 1660,
+      "sha256": "93a978ea1866d81916df99d4a6f71ca4c1a23cd53b77f5d27533960b9555dc1f"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-20.json": {
+      "bytes": 968,
+      "sha256": "cbe26bc4641ccc3bcad343c81afdde37206be2bb044e26385dc849f1a0fe4c66"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-21.json": {
+      "bytes": 1108,
+      "sha256": "e5331c6434ea41a1ba5e0fea2a28c332bdd9149f33212f2c4268e926d3024afb"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-22.json": {
+      "bytes": 878,
+      "sha256": "8bccb76aaa38cf5511e0863bf77fc4c69d854e027f8ce2eaaf5881e817b5fb75"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-23.json": {
+      "bytes": 1063,
+      "sha256": "f51494966decee576a5fa6983f363bcbd8c6e4d4644077bef84fa0d15c461e24"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-24.json": {
+      "bytes": 1065,
+      "sha256": "b02c41138ae5a581c8c485b16063365bcb78815e1a4df668db0a2b602d677ed3"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-25.json": {
+      "bytes": 1118,
+      "sha256": "6485154e7329e4a44fa3660e98eacaa3309aca4813d9b6eb5ba5297eb7ce9f84"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-26.json": {
+      "bytes": 737,
+      "sha256": "78cb562be487b3be242dc2ce956ec34dcf356d5246133ba0357073e96413bfe1"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-27.json": {
+      "bytes": 224,
+      "sha256": "44b9200fd694ff9c3caa634398a164e78afc81b34d2caf160ef165495e6d8f79"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-28.json": {
+      "bytes": 741,
+      "sha256": "6a622aa16116acf89cb03ba6178f3da2b5afa8b33f4ee5f556e6218a565af93e"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-29.json": {
+      "bytes": 549,
+      "sha256": "8e242257cd5242cc28f10be6691e352574687753a967597ddfb56b6c93af8f38"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-11-30.json": {
+      "bytes": 599,
+      "sha256": "223d64bb1124f4387374c73966d845d94840cd22cc4f4772fff0b1fddd7d4394"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/trade-days/2026-12-01.json": {
+      "bytes": 319,
+      "sha256": "f1829efede3a5d45992b1e8b01ad9351aa121255f7b206471d2f06e2efd7e27a"
+    },
+    ".runtime/dsp-v3/movement-trade-clock/verification.txt": {
+      "bytes": 744,
+      "sha256": "1f9d646aa95a950495d29e6da2502a1159a6dbf14ab1b1dcdb25000f6d6f1b59"
+    }
+  }
+}

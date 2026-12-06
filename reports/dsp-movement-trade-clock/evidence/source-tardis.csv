@@ -1,0 +1,5 @@
+symbol,source,status,rows,raw_sha256,selected_sha256,retrieved_utc
+BTC,https://datasets.tardis.dev/v1/hyperliquid/trades/2026/12/01/BTC.csv.gz,fetched,1310,a26bfd6d730012cb70bad3a8b446e3739ef8111c2dff8d3e7472e10f8bec1e86,1909fd3a2893921fa91049a55eca8d397e91453f30ee6e8091863642f94400d8,2026-12-06T13:21:56.365851+00:00
+HYPE,https://datasets.tardis.dev/v1/hyperliquid/trades/2026/12/01/HYPE.csv.gz,fetched,630,ac1d4614b461119153b7f62a69d4453aee5058d43585dbb196378e5424c032c9,485ec6bc360278fc9ec0a31b2ec4f8ca1a473c30107c81f91cdabe8b14b71622,2026-12-06T13:21:57.705643+00:00
+NEAR,https://datasets.tardis.dev/v1/hyperliquid/trades/2026/12/01/NEAR.csv.gz,fetched,227,fb7a700c7ff136cf97a25141c75a8575095890931d83af5e0ae4f878e32211ca,49c9f7a5e3654c76dee2603b5e1eedbbc8cd418a0ab5d404d0d5e4833098d12d,2026-12-06T13:21:57.374400+00:00
+WLFI,https://datasets.tardis.dev/v1/hyperliquid/trades/2026/12/01/WLFI.csv.gz,fetched,1416,28778921c0d42dcbe2c7fd084223a257efc2609ad95b02ce9f29e4ac70855f0e,c79f0780df73e5e54a26f048c3a77ff75286c9b8ba13e9dfb058a4f761e8cc9c,2026-12-06T13:21:57.399428+00:00

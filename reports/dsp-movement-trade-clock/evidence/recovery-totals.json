@@ -1,0 +1,12 @@
+{
+  "requested": 3783,
+  "admitted": 2847,
+  "exact": 2847,
+  "primary_requested": 1585,
+  "primary_admitted": 1272,
+  "primary_exact": 1272,
+  "archive_days": {
+    "fetched": 170,
+    "date_absent": 14
+  }
+}
