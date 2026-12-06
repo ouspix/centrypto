@@ -1,0 +1,147 @@
+{
+  "archive": "/mnt/g/Backup/Centrypto-DSP-movement-detection-20261206/runtime.tar",
+  "archive_sha256": "6e909c5db6c252058c852b35100c270f89515501a88821cf386e19defb3e8ccb",
+  "bytes": 138588160,
+  "members": {
+    ".runtime/dsp-v3/movement-detection/benchmark-brier.csv": {
+      "bytes": 415,
+      "sha256": "029da0e944c89ef957a86ce4730963b0b777db0ccee7dd21f3c6b87d7c8209ef"
+    },
+    ".runtime/dsp-v3/movement-detection/benchmark-causal-alerts.csv": {
+      "bytes": 208,
+      "sha256": "b6457f66084d979febbef9359a8282caada0355519c9ffd7621eadcad3b62326"
+    },
+    ".runtime/dsp-v3/movement-detection/benchmark.log": {
+      "bytes": 92,
+      "sha256": "45f551fcd364547c4d199d365a0a6bdd9f57b3c4374e40d781b0e9cf2f194fe9"
+    },
+    ".runtime/dsp-v3/movement-detection/burst-counts.csv": {
+      "bytes": 221,
+      "sha256": "26399a029e9b338ba10f95667c77dd00b32ad41feb3976b6ff44878a1f5c6d57"
+    },
+    ".runtime/dsp-v3/movement-detection/catalog.log": {
+      "bytes": 788,
+      "sha256": "d9678004e6dc8832bab27a059061edd4569bd613db560554da86ccbd971b38cb"
+    },
+    ".runtime/dsp-v3/movement-detection/catch-by-asset.csv": {
+      "bytes": 570,
+      "sha256": "cb8e33909cfd8de35da68f3616def71a3c73e944c38bbb67f1d774e5b2109b0f"
+    },
+    ".runtime/dsp-v3/movement-detection/concentration.csv": {
+      "bytes": 496,
+      "sha256": "54ba46df9ca285b097341f6d11ec6a460aaa8e8c271134e5d38b9506fc5f63f9"
+    },
+    ".runtime/dsp-v3/movement-detection/confirmation-blocks.csv": {
+      "bytes": 703,
+      "sha256": "299c0b6e103ab3116ef7a060c8d358662253a6a981e3bad057e456ab458d84c9"
+    },
+    ".runtime/dsp-v3/movement-detection/confirmation-calibration.csv": {
+      "bytes": 182,
+      "sha256": "131c75c685631bad36642b501e76a9eb90c7569e7b2f817a227444871aa9ce70"
+    },
+    ".runtime/dsp-v3/movement-detection/confirmation-daily.csv": {
+      "bytes": 12071,
+      "sha256": "8296b3622648703d0737f4222b85488ca084b9b07b35af8a1c249519b3c63a82"
+    },
+    ".runtime/dsp-v3/movement-detection/confirmation-ledger.parquet": {
+      "bytes": 32264299,
+      "sha256": "33dbe4843d49f668b2c7cf08f2589814a4e3ae7311b4105cc22dabc01f0656c3"
+    },
+    ".runtime/dsp-v3/movement-detection/confirmation-scorecard.csv": {
+      "bytes": 6219,
+      "sha256": "8e61c0ac018913c967bfe8213466f6341986b86d8fe7061efc60987e01ede93d"
+    },
+    ".runtime/dsp-v3/movement-detection/coverage.csv": {
+      "bytes": 321,
+      "sha256": "a6d4734a84ee0b15e5ecae2c236687faaa7925d9ae90e390aefb146bf3ab799b"
+    },
+    ".runtime/dsp-v3/movement-detection/episode-warning-breakdown.csv": {
+      "bytes": 203,
+      "sha256": "3f591b908c47bb3ff7e39c07a728bb3605a53d4c0e44b11c39c313c6a589888e"
+    },
+    ".runtime/dsp-v3/movement-detection/episode-warnings.parquet": {
+      "bytes": 3441807,
+      "sha256": "3c5c16b4f77ceb93678a72e04c784de22ea28563a76f8e6c50741be7613db667"
+    },
+    ".runtime/dsp-v3/movement-detection/episodes.parquet": {
+      "bytes": 3836544,
+      "sha256": "38a13ddf25e3cee36e8b1237cccc0f7c60d071b5d770fb6bf0f25ac241e39808"
+    },
+    ".runtime/dsp-v3/movement-detection/event-opportunities.parquet": {
+      "bytes": 18770263,
+      "sha256": "327b44ef58f3ef96e1bfc7651aed087853308c56db2bb42920dfad409a308b21"
+    },
+    ".runtime/dsp-v3/movement-detection/examples.csv": {
+      "bytes": 927,
+      "sha256": "d426c1456f3ce33e1821fe6dad7962fa97fb9a51e4332c7599ddde587a64b760"
+    },
+    ".runtime/dsp-v3/movement-detection/features.log": {
+      "bytes": 85,
+      "sha256": "d2db6a4242cc9473a4a79c0ba57220d9e69d1500b49f852585e29f55df5117c5"
+    },
+    ".runtime/dsp-v3/movement-detection/forecasts-confirmation.parquet": {
+      "bytes": 12700521,
+      "sha256": "203b6455fe5aa66c4aab46e9784e67f0440393bcd4b373943cdb26bb7a1b2526"
+    },
+    ".runtime/dsp-v3/movement-detection/forecasts-reserve.parquet": {
+      "bytes": 24643482,
+      "sha256": "0dbf83e94b76f53a8d55666a6e0113c268ece277be02bee855cf4225b57da26f"
+    },
+    ".runtime/dsp-v3/movement-detection/forecasts-tune.parquet": {
+      "bytes": 6637749,
+      "sha256": "19f5d3c33c8767f6f0200785358ee26d1ea4768b28327b26d82b0376684faf9e"
+    },
+    ".runtime/dsp-v3/movement-detection/input-verification.json": {
+      "bytes": 9242,
+      "sha256": "227c90fb1ba7f6c4034a3764a847c1d62d44ac328d67d0625ee3eac3891c0d90"
+    },
+    ".runtime/dsp-v3/movement-detection/matched-catches.csv": {
+      "bytes": 63,
+      "sha256": "09a4033427c555892ce99c73082cb91ce76a5c801dcfed1cab8b574bb93b4beb"
+    },
+    ".runtime/dsp-v3/movement-detection/matched-features.parquet": {
+      "bytes": 9671923,
+      "sha256": "49ead1abda424f7111399395430b3c23939644cc8614061b386963a7c29d7aea"
+    },
+    ".runtime/dsp-v3/movement-detection/native-close-clock.parquet": {
+      "bytes": 20456974,
+      "sha256": "e042d470f3097c9369a003d163c062be4148dfa5f600a82618f86948b42db4f8"
+    },
+    ".runtime/dsp-v3/movement-detection/paired-missing-bounds.csv": {
+      "bytes": 157,
+      "sha256": "11adfbcbf113de441d5d1e2cd01cd0d3f4b7e8b019fd6e784dd5911f14de81df"
+    },
+    ".runtime/dsp-v3/movement-detection/recall-vs-false-alarms.png": {
+      "bytes": 129668,
+      "sha256": "f91941452bf82dd1aaae8fccd1dbf1c4efae24d861d36b1242d8d601e7402bf2"
+    },
+    ".runtime/dsp-v3/movement-detection/score_movement.log": {
+      "bytes": 53,
+      "sha256": "7135a73780a5d66bb78105be71a08a6681fc6c2787ece5d43fe2cd8ea906181d"
+    },
+    ".runtime/dsp-v3/movement-detection/verification.txt": {
+      "bytes": 704,
+      "sha256": "522ae68f8b9b7966917c02e1ba8c6ce9eaac3de543835c29f50dfd430085c2b4"
+    },
+    ".runtime/dsp-v3/movement-detection/warning-blocks.csv": {
+      "bytes": 3424,
+      "sha256": "309a6a8c8bc36ab8dd6c58c186fa6a29d82384b1ceedf120481b83eca3cd2e55"
+    },
+    ".runtime/dsp-v3/movement-detection/warning-daily.csv": {
+      "bytes": 143956,
+      "sha256": "76d5c8dd9adb5aca2e57ce8cb65d28f2df35fb6351fb441e3d983ca992e5ea45"
+    },
+    ".runtime/dsp-v3/movement-detection/warning-ledger.parquet": {
+      "bytes": 5751083,
+      "sha256": "85d1ba57693ed4c5b775e4144b83ead5dfa3e39dba4caaa77c4710662dcb24fe"
+    },
+    ".runtime/dsp-v3/movement-detection/warning-scorecard.csv": {
+      "bytes": 33871,
+      "sha256": "e1bb4f7e82599f559529e5154bfc9f03ab7b17f35967e564afd8580243a13ccb"
+    },
+    ".runtime/dsp-v3/movement-detection/warning-thresholds.csv": {
+      "bytes": 1033,
+      "sha256": "e961361e7a238b90801540d7c254605447fec22a8e34bb625f3bf7ccfdb706b8"
+    }
+  }
+}

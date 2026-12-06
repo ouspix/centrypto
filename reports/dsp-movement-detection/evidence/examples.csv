@@ -1,0 +1,5 @@
+example,origin,asset_name,decision_ms,action_ms,status,warning_status,status_confirmation,cross_lo,cross_hi,ref_lo,ref_hi,side,band_bp,timing,lead_low_s,lead_high_s,delay_low_s,delay_high_s,episode
+early_catch,1780334700000,hyperliquid:mainnet:perp:NEAR,1780334701000,1780334701000.0,hit,catch,,1780334940000,1780334999999,,,up,44.46337890625,0.5858379712074484,239.0,298.999,,,62635
+late_confirmation,1780286400000,hyperliquid:mainnet:perp:kPEPE,1780286401000,1780286520000.0,hit,,catch,1780286400000,1780286459999,1780286400000.0,1780286459999.0,up,15.031957626342773,0.4084136709684248,,,60.001,120.0,134399
+false_alarm,1793924700000,hyperliquid:mainnet:perp:XMR,1793924701000,1793924701000.0,clear,false_no_crossing,,-1,-1,,,unknown,14.459854125976562,0.6943533850937896,,,,,0
+miss,1780286400000,hyperliquid:mainnet:perp:BTC,1780286401000,,hit,,,1780286520000,1780286579999,,,up,8.251015663146973,0.48716847894649706,,,,,1

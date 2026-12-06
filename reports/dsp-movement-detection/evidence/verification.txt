@@ -1,0 +1,10 @@
+test_confirmation_observes_receipts_and_expiry (__main__.Regression.test_confirmation_observes_receipts_and_expiry) ... ok
+test_energy_is_the_inherited_causal_feature (__main__.Regression.test_energy_is_the_inherited_causal_feature) ... ok
+test_episode_rearm_and_uncertain_gap (__main__.Regression.test_episode_rearm_and_uncertain_gap) ... ok
+test_warning_uses_entire_interval_and_60_second_boundary (__main__.Regression.test_warning_uses_entire_interval_and_60_second_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.033s
+
+OK
+Verified 785,060 contract-origins, 145,186 outer episodes, 140,900 warning decisions and 723,184 confirmation attempts.

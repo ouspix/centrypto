@@ -1,0 +1,6 @@
+threshold,alerts,false,false_per_day,selected
+0.8,69286,6993,233.1,False
+0.9,62381,2740,91.33333333333333,False
+0.95,59096,1200,40.0,False
+1.0,55927,0,0.0,True
+1.1,49954,0,0.0,False

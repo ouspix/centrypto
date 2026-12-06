@@ -1,0 +1,4 @@
+arm,comparator,shared_alerts,observed_delta,low,high
+timing,incumbent,233,435,210,972
+timing,recent,9,316,-10,869
+multiscale,price_activity,4616,150,-39,385

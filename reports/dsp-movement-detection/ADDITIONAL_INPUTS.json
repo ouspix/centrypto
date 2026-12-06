@@ -1,0 +1,18 @@
+{
+  "zip-extension/path-risk/scores.csv": {
+    "bytes": 1104,
+    "sha256": "cba942fe799564040eb661b1ca405bc0e7b3ed06dc9f6f3937c96a2c8d9ad0b3"
+  },
+  "zip-extension/predictions/current/tune.npz": {
+    "bytes": 2634556,
+    "sha256": "16ed8c69dbe50c584b80ede263c3757a7c3a71f7172e45939c4dbb1ecbb6b77d"
+  },
+  "zip-extension/predictions/current/confirmation.npz": {
+    "bytes": 5380287,
+    "sha256": "64dcbda952f1c7b9150e83106abbb9171c592ace84852d770c46c9b7b907c991"
+  },
+  "zip-extension/predictions/current/reserve.npz": {
+    "bytes": 10811706,
+    "sha256": "0969d40d1ee3f789898830dc7e59804b03aaee0a2bcf47dea467266d540cc219"
+  }
+}
