@@ -19,6 +19,22 @@ A candidate has an explicit take or pass on a registered perpetual with recorded
 
 Four hours is the candidate holding horizon for one paired study if the intake becomes viable. Commit original desk terms and choice, send a single redacted snapshot to the same frozen read-only reviewer twice, and value all five policies on a common execution tape. Both reviewers see trailing volatility and spread. Only the assisted reviewer sees the one-hour DSP forecast. Their paired after-cost difference measures the forecast’s contribution. The blind control skips a frozen random fraction of original takes. The primary metric is after-cost gain per original opportunity, including zero on passes and uncertainty on differential decisions with missing valuations. Record profitable trades the reviewer passed, avoided losses, and results with one more minute of delay. Neither reviewer acceptance nor expected disagreement can be estimated from the census. The design calls for an outcome-blind feasibility gate before any registration or prospective capture. [Full design and valuation states](PROPOSAL_PROTOCOL.md) · [Scoring implementation](score_proposals.py)
 
+
+### December 6 archive coverage check
+
+**The current archive supports a partial execution replay. The desk utility study remains at the design stage.** One of the five four-hour candidates had a timely native Hyperliquid depth snapshot at all three clocks. The same candidate accounts for the single match at each clock. Zero of the five had an exact sizing receipt linked by the proposal revision time. All five were recorded as takes. [Coverage receipt](evidence/archive-coverage.json)
+
+| Evidence in the current archive | Four-hour candidates |
+|---|---:|
+| Native depth at decision time | 1 of 5 |
+| Native depth at decision plus 60 seconds | 1 of 5 |
+| Native depth at decision plus 120 seconds | 1 of 5 |
+| Exact contemporaneous linked sizing receipt | 0 of 5 |
+
+The read-only check used the hashed candidate ledger and the later of journal creation and proposal update for the decision clock. A depth match required the same contract, a native book event at most 10 seconds old, and receipt by the relevant clock. The 10-second screen measures archive coverage. A sizing match required a host receipt cited by the proposal in the same book and shift with matching instrument, side, quantity, entry limit and stop. No price levels, exit paths or returns were scored. A depth snapshot provides a source for checking executable price and visible size. Other entry conditions still need their own evidence.
+
+The next feasibility check is to collect a larger set of actual take and pass records with their committed terms, clause-specific decision-time evidence, and receipt-timestamped execution data. Measure complete proposals and priced reviewer disagreements before opening the paired desk study. The frozen size forecast and the separate registered study retain their existing research decisions. [Launch criteria](PROPOSAL_PROTOCOL.md#3-evaluation-and-launch-decision)
+
 ## Five-minute move-size learning curve
 
 We refit the archived causal antialiased GRU on trailing 28-, 56- and 112-day spans with the same four epochs and 6,144 sampled origins per epoch, the same two seeds, and the same earlier development dates within each fold. The exact original network and joint quantile heads were reused. The archived normalization and volatility scale were shared across arms. Each model saw 29, 57 or 113 distinct UTC calendar dates including two partial boundary dates. The number of optimizer updates was fixed. Each refitted GRU formed a 25% blend with the same frozen original base forecast. The strongest comparator was the earlier 75/25 frozen filtered-GRU blend. [All fits](evidence/fits.csv) · [Training and development losses](evidence/epochs.csv) · [Frozen-source and input digests](LEARNING_SEAL.json)

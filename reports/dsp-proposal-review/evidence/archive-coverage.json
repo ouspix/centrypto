@@ -1,0 +1,32 @@
+{
+  "checked_at_paris": "2026-12-06T08:49:24+01:00",
+  "cohort": {
+    "strategy": "desk-discretionary-1",
+    "hold_hours": 4,
+    "candidates": 5,
+    "desk_takes": 5,
+    "desk_passes": 0
+  },
+  "source": {
+    "journal": "centrypto_app_checkpoint.DeskRecord",
+    "depth": "ordered_shadow.public_market.observation",
+    "venue_stream": "hl_l2"
+  },
+  "depth": {
+    "max_event_age_ms": 10000,
+    "offsets_seconds": [
+      0,
+      60,
+      120
+    ],
+    "candidate_counts_by_clock": [
+      1,
+      1,
+      1
+    ],
+    "candidates_with_all_clocks": 1
+  },
+  "candidates_with_exact_linked_sizing_receipt": 0,
+  "entry_conditions_adjudicated": 0,
+  "market_outcomes_accessed": false
+}
