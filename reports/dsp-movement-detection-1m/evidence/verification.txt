@@ -1,0 +1,9 @@
+test_alert_deduplication (__main__.Regression.test_alert_deduplication) ... ok
+test_exact_lead_and_upper_bound (__main__.Regression.test_exact_lead_and_upper_bound) ... ok
+test_future_and_late_minute_bars_do_not_change_features (__main__.Regression.test_future_and_late_minute_bars_do_not_change_features) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.009s
+
+OK
+Verified the matched April alert budgets, 145,186 common episodes and 62,735 alert ledger rows.

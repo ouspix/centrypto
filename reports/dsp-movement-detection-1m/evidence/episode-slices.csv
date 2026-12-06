@@ -1,0 +1,17 @@
+arm,scope,episodes,catches
+minute,volatile,57883,1353
+minute,quiet,87303,511
+minute,burst,144298,1850
+minute,isolated,176,1
+five_minute,volatile,57883,237
+five_minute,quiet,87303,740
+five_minute,burst,144298,966
+five_minute,isolated,176,1
+recent_minute,volatile,57883,502
+recent_minute,quiet,87303,2
+recent_minute,burst,144298,495
+recent_minute,isolated,176,1
+multiscale_minute,volatile,57883,1742
+multiscale_minute,quiet,87303,497
+multiscale_minute,burst,144298,2218
+multiscale_minute,isolated,176,3

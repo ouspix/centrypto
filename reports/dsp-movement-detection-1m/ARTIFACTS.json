@@ -1,0 +1,91 @@
+{
+  "archive": "/mnt/g/Backup/Centrypto-DSP-movement-detection-1m-20261206/runtime.tar",
+  "bytes": 89989120,
+  "archive_sha256": "e225036c0125ceaef9a4056b94250747c91e71a8c4c9f6b4c4b6f4227f62bfaa",
+  "members": {
+    ".runtime/dsp-v3/movement-detection-1m/alerts.parquet": {
+      "bytes": 1342370,
+      "sha256": "d51861a1d497c59075bbeeb658a4792778cda4773a2cd5f6aaa5a2d185faa27d"
+    },
+    ".runtime/dsp-v3/movement-detection-1m/calibration.csv": {
+      "bytes": 558,
+      "sha256": "749e565a7629048e29f9e496a936008b4db611039fe1952de15df3a97a1e8dae"
+    },
+    ".runtime/dsp-v3/movement-detection-1m/confirmation-cadence.csv": {
+      "bytes": 233,
+      "sha256": "e3df0bad2b50d05b1b7f99435b3ffca84ee9ed59ba576693103210f5facbaaef"
+    },
+    ".runtime/dsp-v3/movement-detection-1m/coverage.csv": {
+      "bytes": 327,
+      "sha256": "0378e97e21b88bd0bf3405abd063ce9fdf1089d2b655879f615dfe05591fa497"
+    },
+    ".runtime/dsp-v3/movement-detection-1m/daily.csv": {
+      "bytes": 11025,
+      "sha256": "e9b65858874937534df8490c41eeacbbdfcab27c1e1a1b777a26df41ff733a79"
+    },
+    ".runtime/dsp-v3/movement-detection-1m/episode-slices.csv": {
+      "bytes": 501,
+      "sha256": "429a03c61677d7027d141f7495dac518068cbe0f3ff8e690b380aff1fb6f9917"
+    },
+    ".runtime/dsp-v3/movement-detection-1m/episode-warnings.parquet": {
+      "bytes": 2886752,
+      "sha256": "58a23ba0c4b940a8c85bbf7ea031f5a38207dde5af3cece6fa783b11354e293b"
+    },
+    ".runtime/dsp-v3/movement-detection-1m/examples.csv": {
+      "bytes": 484,
+      "sha256": "d4d9a655f76eb81cac448ec5f4967f88b5469fa034c5e719f3360dcbb8335257"
+    },
+    ".runtime/dsp-v3/movement-detection-1m/input-verification.json": {
+      "bytes": 7196,
+      "sha256": "e99dbcb443b5a12ee261370649c5a9a736eefd3fd4b818491267748c0f5e7e59"
+    },
+    ".runtime/dsp-v3/movement-detection-1m/minute-recall.png": {
+      "bytes": 102950,
+      "sha256": "4df2e99b2dabe70fdf725edde868ae27b0f481df675c4325403d2fb6dd760ca8"
+    },
+    ".runtime/dsp-v3/movement-detection-1m/paired-blocks.csv": {
+      "bytes": 1687,
+      "sha256": "d6c28b963b247c05251f7d8057ff7269f0b827b8296743e01ddccaad29e2f91b"
+    },
+    ".runtime/dsp-v3/movement-detection-1m/per-contract.csv": {
+      "bytes": 3070,
+      "sha256": "4a2b373517c7dfeb68b6105295366b6a5f3e7fc29ed231317d0c0f0f1239249e"
+    },
+    ".runtime/dsp-v3/movement-detection-1m/predictions-confirmation.parquet": {
+      "bytes": 24273336,
+      "sha256": "16bdb4e6b4e93483d6954dfbc08c4dfbb30ad4149f4b4ab0b0c4a455b138ee4f"
+    },
+    ".runtime/dsp-v3/movement-detection-1m/predictions-reserve.parquet": {
+      "bytes": 49375724,
+      "sha256": "5da0a6e85ad36cbec4c8738d0e06f368cb3dc01625786183435ff37aed441337"
+    },
+    ".runtime/dsp-v3/movement-detection-1m/predictions-tune.parquet": {
+      "bytes": 11931500,
+      "sha256": "619e31ec59e86176d163b9e329f14d5dcab7a4690166542818507486e4ef61db"
+    },
+    ".runtime/dsp-v3/movement-detection-1m/replay.log": {
+      "bytes": 55,
+      "sha256": "18c60fc4696bd1fa9052476b05fc9abd1af23844adad8e7f7849b0e3830ea698"
+    },
+    ".runtime/dsp-v3/movement-detection-1m/run.json": {
+      "bytes": 90,
+      "sha256": "213c2f83562049966cdc2d785c7cbbf34ae330f11217bbca3010c274d9125ed3"
+    },
+    ".runtime/dsp-v3/movement-detection-1m/scorecard.csv": {
+      "bytes": 5493,
+      "sha256": "15b99b831014f34f0740b49069666e0728fb3a6f55f21d769e8538905f4fe05e"
+    },
+    ".runtime/dsp-v3/movement-detection-1m/shared-episodes.csv": {
+      "bytes": 118,
+      "sha256": "cce77201cc1c946511f0faa39f851be32a680018d88c54d48064a5aacc6c8def"
+    },
+    ".runtime/dsp-v3/movement-detection-1m/training.log": {
+      "bytes": 786,
+      "sha256": "806ca57f781039c605d00a05503eedfaac067b5ae558289cb11d9362fefe76c1"
+    },
+    ".runtime/dsp-v3/movement-detection-1m/verification.txt": {
+      "bytes": 507,
+      "sha256": "74f3fbc5d2d106d521c30fa80c1ae7212b98792f6b334d569af5f15a8dc24cfc"
+    }
+  }
+}

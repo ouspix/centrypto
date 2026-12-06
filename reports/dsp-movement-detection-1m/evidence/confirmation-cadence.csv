@@ -1,0 +1,3 @@
+poll_minutes,attaining_attempts,confirmed,no_crossing,alerts_day,p50_delay_lower_s,p50_delay_upper_s,definitely_over_60s
+1,361799,133819,0,1966.2989130434783,1.001,61.0,32958
+5,361799,133819,0,1966.2989130434783,181.001,241.0,119680
