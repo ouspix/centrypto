@@ -1,0 +1,4 @@
+scope,clocks,known_winner,known_winner_and_side,exact_winner,interval_winner,verified_empty,proved_too_soon,unresolved
+all,5098,2471,2462,1661,810,823,1734,70
+confirmation,1703,855,850,598,257,250,586,12
+reserve,3395,1616,1612,1063,553,573,1148,58

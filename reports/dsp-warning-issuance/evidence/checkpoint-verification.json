@@ -1,0 +1,10 @@
+{
+  "incumbent_recovered_sha256": "c248ae1b3fa9eafa7b3efb4ef85ec40aa71e0de2d499e72a5860f812f5910f48",
+  "candidate_rows": 64273,
+  "common_clocks": 5098,
+  "network_coin_max_abs": 0.0,
+  "network_side_max_abs": 0.0,
+  "none_max_abs": 2.1195592125877738e-07,
+  "joint_and_side_trees_bitwise_equal": true,
+  "incumbent_bitwise_equal": true
+}

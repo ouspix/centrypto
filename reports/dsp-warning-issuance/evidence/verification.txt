@@ -1,0 +1,2 @@
+Passing lead fixtures cover a later rival, interval ambiguity, exact boundaries and simultaneous first prints.
+Passing archive checks cover locked predictions and thresholds, no overlapping reference windows, paired gates and complete ledgers.

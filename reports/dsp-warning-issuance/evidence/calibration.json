@@ -1,0 +1,18 @@
+{
+  "incumbent": {
+    "intercept": -2.6522186467706783,
+    "slope": 0.42339760648865976,
+    "rows": 699,
+    "correct": 25,
+    "empty": 81,
+    "too_soon": 0
+  },
+  "joint_tree": {
+    "intercept": -3.223377986925806,
+    "slope": 0.05812867194047318,
+    "rows": 673,
+    "correct": 23,
+    "empty": 81,
+    "too_soon": 0
+  }
+}

@@ -1,0 +1,13 @@
+scope,target,scheduled,issued,distinct_catches,certified,verified_no_crossing
+all,25,1472,298,163,163,100
+all,50,1472,655,353,353,222
+all,75,1472,1005,493,493,370
+all,100,1472,1472,636,636,551
+confirmation,25,488,97,55,55,31
+confirmation,50,488,225,123,123,73
+confirmation,75,488,334,160,160,129
+confirmation,100,488,488,206,206,190
+reserve,25,984,201,108,108,69
+reserve,50,984,430,230,230,149
+reserve,75,984,671,333,333,241
+reserve,100,984,984,430,430,361
