@@ -1,0 +1,11 @@
+test_exact_budget_and_distinct_catches (__main__.TestReplay.test_exact_budget_and_distinct_catches) ... ok
+test_legacy_has_delay_expiry_and_no_future_values (__main__.TestReplay.test_legacy_has_delay_expiry_and_no_future_values) ... ok
+test_nested_budgets_exclude_unknowns (__main__.TestReplay.test_nested_budgets_exclude_unknowns) ... ok
+test_peers_exclude_target_and_preserve_clock (__main__.TestReplay.test_peers_exclude_target_and_preserve_clock) ... ok
+test_ranking_drops_clocks_with_unknown_rivals (__main__.TestReplay.test_ranking_drops_clocks_with_unknown_rivals) ... ok
+test_volume_is_trailing_only (__main__.TestReplay.test_volume_is_trailing_only) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.271s
+
+OK

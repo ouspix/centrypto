@@ -1,0 +1,104 @@
+{
+  "archive_windows": "G:\\Backup\\Centrypto-DSP-movement-scaling-20261206\\runtime.tar",
+  "archive_wsl": "/mnt/g/Backup/Centrypto-DSP-movement-scaling-20261206/runtime.tar",
+  "archive_bytes": 22773760,
+  "archive_sha256": "522392fc97d41cdee6e1cff2912819fc6061477002fa627f7634a5c472a15682",
+  "members": {
+    ".runtime/dsp-v3/movement-scaling/alerts.parquet": {
+      "bytes": 3784141,
+      "sha256": "525e2f0319bea001e769857dbaa2b962f6a2f3f75ac0269801c221926e457802"
+    },
+    ".runtime/dsp-v3/movement-scaling/bounds.csv": {
+      "bytes": 9400,
+      "sha256": "7f50c5c9c8c54a47a68842b1e451b828dc4fc37a5440053d70c14c1d0d20a312"
+    },
+    ".runtime/dsp-v3/movement-scaling/daily.csv": {
+      "bytes": 200988,
+      "sha256": "c96aef3a330da993761313748310c8a22f3ebc4a8d643780f2c3e6cf4412fe77"
+    },
+    ".runtime/dsp-v3/movement-scaling/dates.csv": {
+      "bytes": 2891,
+      "sha256": "ec5c530529e1a6f59da09a956596df1017210659f7526e968f79b8f51ee57884"
+    },
+    ".runtime/dsp-v3/movement-scaling/feature-support.csv": {
+      "bytes": 102,
+      "sha256": "eaaff20c1209f25ae2956e6eef0041b33f701b253540aafab01f37bca89881bd"
+    },
+    ".runtime/dsp-v3/movement-scaling/feature_tests.log": {
+      "bytes": 851,
+      "sha256": "c69c35926d807e04d16c156e4a32c91ab17b2fe3b483de7647be3a4de135d651"
+    },
+    ".runtime/dsp-v3/movement-scaling/fit-features.csv": {
+      "bytes": 405,
+      "sha256": "e8c29cfd6ffe650488bb1e933fb99c39aa492f4bd911a09023ae0b74ada27f34"
+    },
+    ".runtime/dsp-v3/movement-scaling/fit-legacy.csv": {
+      "bytes": 541,
+      "sha256": "16673d91a1715aeb176d321ccfabe8fb47b967613f3ba1fd4b95e92326f98255"
+    },
+    ".runtime/dsp-v3/movement-scaling/fit-ranking.csv": {
+      "bytes": 250,
+      "sha256": "3824361303da683092db89f60f77fe05547461a20f805f834ab1d81f0a5f285a"
+    },
+    ".runtime/dsp-v3/movement-scaling/fit-scaling.csv": {
+      "bytes": 733,
+      "sha256": "cc58428088ef91bdad1cbb38540488b21fd9cd46267f45001784ee190f0d48ac"
+    },
+    ".runtime/dsp-v3/movement-scaling/input-verification.json": {
+      "bytes": 6833,
+      "sha256": "156656ab5c4ce25f3c6c6e2da7ee1453e9d3e2ad009584a8773c5eed5295383f"
+    },
+    ".runtime/dsp-v3/movement-scaling/intervals.csv": {
+      "bytes": 366721,
+      "sha256": "bc8cd0bfcf2c999cbecc2f045ef04ad681bdb828573b0e1bfeb2c524eeff78c8"
+    },
+    ".runtime/dsp-v3/movement-scaling/legacy-inputs.json": {
+      "bytes": 2213,
+      "sha256": "418417296e9de89a263bff36fe8f3a8d50b96ab8d2a3de6db63782c22fdd6a9e"
+    },
+    ".runtime/dsp-v3/movement-scaling/legacy-support.csv": {
+      "bytes": 277,
+      "sha256": "c335fefc04a92c5121a686bfe6d0616ff443f47bc0b4c700344a27e836368731"
+    },
+    ".runtime/dsp-v3/movement-scaling/legacy.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".runtime/dsp-v3/movement-scaling/opportunity-scores.parquet": {
+      "bytes": 13513889,
+      "sha256": "fccd83d4f0eebb667a57bf2da10210512ee6e2f23650c57486ba1c59c66560ce"
+    },
+    ".runtime/dsp-v3/movement-scaling/outer.parquet": {
+      "bytes": 3101727,
+      "sha256": "724df34c1707f71eaba9d2c8affb646bfbc603dc0768c1f521718e783f8f184a"
+    },
+    ".runtime/dsp-v3/movement-scaling/ranking.log": {
+      "bytes": 184,
+      "sha256": "852a5bec3b1a8696fef1867e7e7cc45f27b12f7705eb82288d68b502c989b8c6"
+    },
+    ".runtime/dsp-v3/movement-scaling/scaling.log": {
+      "bytes": 1734,
+      "sha256": "469741e906bd666eed691ce5b77a23d661695f2de50dcc0a8c9a93e62649fa55"
+    },
+    ".runtime/dsp-v3/movement-scaling/score.log": {
+      "bytes": 70,
+      "sha256": "f79ad3ff476a46e297837a2ca9f3baa470314c9fcdd0aace2639bc5f7ef67b41"
+    },
+    ".runtime/dsp-v3/movement-scaling/scorecard.csv": {
+      "bytes": 20163,
+      "sha256": "273a2830966a0c233b333fc804abbf3ae770277ead45222be9a9e85928510627"
+    },
+    ".runtime/dsp-v3/movement-scaling/slices.csv": {
+      "bytes": 145954,
+      "sha256": "5b4f8b33a3a8362ed1b4d46a3f91d9f489c4244aa2620908d5ebd21ca15ad76e"
+    },
+    ".runtime/dsp-v3/movement-scaling/tune-scaling.parquet": {
+      "bytes": 1564205,
+      "sha256": "2f71921fff72db937db6d65af2ca945e31d58754a55e992fa6fecf695e810fd4"
+    },
+    ".runtime/dsp-v3/movement-scaling/verify.log": {
+      "bytes": 764,
+      "sha256": "9c48e1266c22aab8b6a4a3759d170fcb671b62c2f179f6502bcd02a2be97a4f2"
+    }
+  }
+}

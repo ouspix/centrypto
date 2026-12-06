@@ -1,0 +1,47 @@
+{
+  ".runtime/dsp-v3/binance-parity-followup/april-gate-forecasts.parquet": {
+    "bytes": 2809701,
+    "sha256": "d68c4cf1ed3176e3cb55defd2516f65f98382038d2188ad71869d91c59bf9c7d",
+    "prior_manifest": "dsp-binance-parity/FOLLOWUP_ARTIFACTS.json"
+  },
+  ".runtime/dsp-v3/dsp-desk-validation/multiscale-opportunities.parquet": {
+    "bytes": 139074718,
+    "sha256": "baa55fa00716e8d66ba17c7b3a7e95b6b7b0d28b4a01b973ed26dc4ff5e12934",
+    "prior_manifest": "dsp-desk-validation/ARTIFACTS.json"
+  },
+  ".runtime/dsp-v3/five-minute-14/indices.npz": {
+    "bytes": 165347,
+    "sha256": "2253663c4e7602e84c1ccbafa611968127ab67cc14f4eb3c075ad54cfde87109",
+    "prior_manifest": "dsp-proposal-review/ARTIFACTS.json"
+  },
+  ".runtime/dsp-v3/movement-detection/forecasts-confirmation.parquet": {
+    "bytes": 12700521,
+    "sha256": "203b6455fe5aa66c4aab46e9784e67f0440393bcd4b373943cdb26bb7a1b2526",
+    "prior_manifest": "dsp-movement-detection/ARTIFACTS.json"
+  },
+  ".runtime/dsp-v3/movement-detection/forecasts-reserve.parquet": {
+    "bytes": 24643482,
+    "sha256": "0dbf83e94b76f53a8d55666a6e0113c268ece277be02bee855cf4225b57da26f",
+    "prior_manifest": "dsp-movement-detection/ARTIFACTS.json"
+  },
+  ".runtime/dsp-v3/movement-detection/forecasts-tune.parquet": {
+    "bytes": 6637749,
+    "sha256": "19f5d3c33c8767f6f0200785358ee26d1ea4768b28327b26d82b0376684faf9e",
+    "prior_manifest": "dsp-movement-detection/ARTIFACTS.json"
+  },
+  ".runtime/dsp-v3/zip-extension/predictions/stack-filtered-gru/confirmation.npz": {
+    "bytes": 5383179,
+    "sha256": "5abcc8311daa48709dfb3582f4aad5bde2a51329cdbd98382c6510ab18e01bc9",
+    "prior_manifest": ".runtime/dsp-v3/zip-extension/manifest.json"
+  },
+  ".runtime/dsp-v3/zip-extension/predictions/stack-filtered-gru/reserve.npz": {
+    "bytes": 10818363,
+    "sha256": "0042265862af3f674d5a3738d63cec86216467caf399d59c0f184b57b807ffeb",
+    "prior_manifest": ".runtime/dsp-v3/zip-extension/manifest.json"
+  },
+  ".runtime/dsp-v3/zip-extension/predictions/stack-filtered-gru/tune.npz": {
+    "bytes": 2636541,
+    "sha256": "bd5d36c2590eefd62e298c424cb087eced56158853d7700905d16a121a97e174",
+    "prior_manifest": ".runtime/dsp-v3/zip-extension/manifest.json"
+  }
+}
