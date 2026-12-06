@@ -1,0 +1,8 @@
+Boundary, tie, short-first, ambiguous side, gap and reset cases passed.
+Future-price invariance, padded-peer invariance and eligible-peer dependency passed.
+Shared slots, incumbent reproduction, unique keys, partition maturity, scores and hit bounds passed.
+.runtime/dsp-v3/movement-joint/tree-scores.parquet: OK
+.runtime/dsp-v3/movement-joint/net-scores.parquet: OK
+.runtime/dsp-v3/movement-joint/alerts.parquet: OK
+.runtime/dsp-v3/movement-joint/scorecard.csv: OK
+.runtime/dsp-v3/movement-joint/paired.csv: OK

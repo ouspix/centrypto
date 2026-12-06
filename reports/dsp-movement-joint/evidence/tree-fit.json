@@ -1,0 +1,8 @@
+{
+  "coin_rows": 621629,
+  "side_rows": 251167,
+  "coin_positives": 28520,
+  "up_rate": 0.49387061198326215,
+  "seconds": 3.2486656720284373,
+  "sklearn": "1.8.0"
+}

@@ -1,0 +1,144 @@
+{
+  "archive_wsl": "/mnt/g/Backup/Centrypto-DSP-movement-joint-20261206/runtime.tar.gz",
+  "archive_windows": "G:/Backup/Centrypto-DSP-movement-joint-20261206/runtime.tar.gz",
+  "archive_bytes": 146208186,
+  "archive_sha256": "02ea4128dff87b0cadf59d4edeaf8a4fb31a8820f8accbf78db69dd81c1e4e74",
+  "members": {
+    ".runtime/dsp-v3/movement-joint/alerts.parquet": {
+      "bytes": 1080218,
+      "sha256": "f29afe6c5f590757b7ebb8ac52e55e2b0dc138f2db64b0d6c1c96c16a6b32d51"
+    },
+    ".runtime/dsp-v3/movement-joint/daily.csv": {
+      "bytes": 97997,
+      "sha256": "2b8e2177290d9053bccf4468e6f047f7ab406b823b4544c41100375a12fef36c"
+    },
+    ".runtime/dsp-v3/movement-joint/epochs.csv": {
+      "bytes": 226,
+      "sha256": "4c6ad43ba577d490d04286b09b76ae783ac348b016435c8dac89d00fc5b2d71f"
+    },
+    ".runtime/dsp-v3/movement-joint/fixed-side.csv": {
+      "bytes": 1235,
+      "sha256": "7ce279ca1e6af3978e85a6bf7b8e74b8349d1e8dc5323d5b25f07c6980b0fe3f"
+    },
+    ".runtime/dsp-v3/movement-joint/input-hashes.json": {
+      "bytes": 6247,
+      "sha256": "69589b15d861cf3d6b35b5e777c5b999740b0f247a043b33fbf7e259e6102aff"
+    },
+    ".runtime/dsp-v3/movement-joint/minute-possible.parquet": {
+      "bytes": 71721,
+      "sha256": "58e6ef2c151355963ca618b06115425fba34b3b44f6f5908981f9c29c9bf1a52"
+    },
+    ".runtime/dsp-v3/movement-joint/minute-races.parquet": {
+      "bytes": 53620,
+      "sha256": "1f941eb26fff6eb433c006c018bfa582331caa64499ef1d1be94bf340407d085"
+    },
+    ".runtime/dsp-v3/movement-joint/net-scores.parquet": {
+      "bytes": 823027,
+      "sha256": "0da1aa27fe2d7a6a7c78ff1994d5a3fc2c954ed3bfded3a6afe7e3ea1b1b2305"
+    },
+    ".runtime/dsp-v3/movement-joint/network-fit.json": {
+      "bytes": 306,
+      "sha256": "e528c65019a01f3fadb2c6823e36ce2ab5a03a20c7cf8600d9bfe094467adc7e"
+    },
+    ".runtime/dsp-v3/movement-joint/network.pt": {
+      "bytes": 594127,
+      "sha256": "d6fe207cbd4285cbcd4821bba06af63b713ec8cb69195ca28bd518718115f39a"
+    },
+    ".runtime/dsp-v3/movement-joint/normalization.npz": {
+      "bytes": 890,
+      "sha256": "3a6e829926da1e480ea04fd113e18a70d6677657dafed04861baf03ac0faee66"
+    },
+    ".runtime/dsp-v3/movement-joint/outer-graded.parquet": {
+      "bytes": 508646,
+      "sha256": "c6ad92c111fbbe9eb3f414105c0dea0195c0126e9fdbe12653ddec1fe8d2ec90"
+    },
+    ".runtime/dsp-v3/movement-joint/outer-possible.parquet": {
+      "bytes": 71464,
+      "sha256": "81ac2e81d903d8c469be44559c2635f5a5485a49f007323de6d1589f7425a469"
+    },
+    ".runtime/dsp-v3/movement-joint/outer-races.parquet": {
+      "bytes": 57671,
+      "sha256": "701b3907f2318f2e46500e67126858c317fa19a49dd41232ee44501e26bdd795"
+    },
+    ".runtime/dsp-v3/movement-joint/paired.csv": {
+      "bytes": 4113,
+      "sha256": "7683d5c1bc594f101dd73a1929d694ed9b71c3e506183637fed75622cb285309"
+    },
+    ".runtime/dsp-v3/movement-joint/per-asset.csv": {
+      "bytes": 17423,
+      "sha256": "01bb3c5ab958119586e820c4e864eee2fbc33ad869b0bb3b9e7a2d881c67c5bb"
+    },
+    ".runtime/dsp-v3/movement-joint/repeat.sha256": {
+      "bytes": 564,
+      "sha256": "2a5426fca2cf0218ef6a8d5fddbbb3c03088023e6326a62779267f5085d657db"
+    },
+    ".runtime/dsp-v3/movement-joint/roster-possible.parquet": {
+      "bytes": 63826,
+      "sha256": "02219ab59a4f59568642acbcfad851d09656f376941ee2db8d99b4e33ed5e49f"
+    },
+    ".runtime/dsp-v3/movement-joint/roster-races.parquet": {
+      "bytes": 56990,
+      "sha256": "9e7ab065447def19e10539845622a684bd3e473a010277883d7dda84f8d7209e"
+    },
+    ".runtime/dsp-v3/movement-joint/scorecard.csv": {
+      "bytes": 6863,
+      "sha256": "61f821c186ae400f218202d42fee923977381f03d189cf0cbc2ee91975b22b81"
+    },
+    ".runtime/dsp-v3/movement-joint/train-races.parquet": {
+      "bytes": 1701430,
+      "sha256": "05ba43590fdd631bb9db6ad3406f6ef7c0754b3456e96596ec4a445c1b36f595"
+    },
+    ".runtime/dsp-v3/movement-joint/train-side.npy": {
+      "bytes": 2150604,
+      "sha256": "c058dc248332bb9fa14507920a80d9d6bcf668f039fb4f169f690a82720f897e"
+    },
+    ".runtime/dsp-v3/movement-joint/tree-fit.json": {
+      "bytes": 165,
+      "sha256": "e34f7982f4aea1fc601f94515021ca01e7d065279e67169e8ca4a8df908e4b5e"
+    },
+    ".runtime/dsp-v3/movement-joint/tree-scores.parquet": {
+      "bytes": 1633677,
+      "sha256": "27f6e7e8c193d27eb9e0207b84ac6d062c8d0d6b2660f7e29a5737534095694e"
+    },
+    ".runtime/dsp-v3/movement-joint/trees.joblib": {
+      "bytes": 343584,
+      "sha256": "dfc0cfab47e9fa504c18ab698c70affe189f1670363b9f08f8661bffddba7f07"
+    },
+    ".runtime/dsp-v3/movement-joint/tune-races.parquet": {
+      "bytes": 405474,
+      "sha256": "ba6406bd1cc40de458e482ecbffab8e39486f78d4af0f6089e2d90cf8749147a"
+    },
+    ".runtime/dsp-v3/movement-joint/tune-side.npy": {
+      "bytes": 516691,
+      "sha256": "b04ccdd2b8da17e3ece3544a079e6b7650ae53bf7f281d0af58fdda01e5680fb"
+    },
+    ".runtime/dsp-v3/movement-joint/verification.txt": {
+      "bytes": 512,
+      "sha256": "ae05381e4ac49584eaa9873e16abd2eab1c234f7ccf102a5532d16775c9a4289"
+    },
+    ".runtime/dsp-v3/movement-scaling/outer-price.npy": {
+      "bytes": 3856508,
+      "sha256": "ba7d44f9a674739c1a085bd2e8c5000160d630be3b16fd03badfc69ad2a8d5ac"
+    },
+    ".runtime/dsp-v3/movement-scaling/outer.parquet": {
+      "bytes": 3101727,
+      "sha256": "724df34c1707f71eaba9d2c8affb646bfbc603dc0768c1f521718e783f8f184a"
+    },
+    ".runtime/dsp-v3/movement-scaling/train-price.npy": {
+      "bytes": 129028688,
+      "sha256": "ca97b4dd60db9c04162dd6e05f6794acf3f4cd2fe0524f988fc003a2d9f20918"
+    },
+    ".runtime/dsp-v3/movement-scaling/train.parquet": {
+      "bytes": 12188328,
+      "sha256": "c6cf9b4c31c716b0e6e1f436814e34d056da444bbe7271c8a15e6b78676a6e80"
+    },
+    ".runtime/dsp-v3/movement-scaling/tune-price.npy": {
+      "bytes": 30993908,
+      "sha256": "d4bfc89e801dfae85b4edd445db58e79de6dd6e72ca7c256fd32c8dca9aa6ad6"
+    },
+    ".runtime/dsp-v3/movement-scaling/tune.parquet": {
+      "bytes": 18189696,
+      "sha256": "27e9559148a95f094adc3baeefdab146859ef23083e716ce74537097bccf40d8"
+    }
+  }
+}

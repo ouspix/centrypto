@@ -1,0 +1,14 @@
+{
+  "parameters": 146180,
+  "epochs": 6,
+  "chosen_epoch": 3,
+  "train_clocks": 191433,
+  "train_rows": 2150476,
+  "known_races": 56034,
+  "known_winners": 28520,
+  "side_rows": 251167,
+  "move_rows": 2006427,
+  "torch": "2.7.1+cu128",
+  "gpu": "NVIDIA GeForce RTX 4080",
+  "seconds": 26.285035475040786
+}
