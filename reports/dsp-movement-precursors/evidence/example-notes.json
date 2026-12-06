@@ -1,0 +1,51 @@
+[
+  {
+    "example": "interior_early",
+    "coin": "LIT",
+    "origin": 1780291260000,
+    "stage": "confirmation",
+    "decision": 1780291261000,
+    "reference_band_bp": 36.00701904296875,
+    "next_coin": null,
+    "cross_lo": 1780291440000,
+    "cross_hi": 1780291499999,
+    "minimum_lead_seconds": 179.0,
+    "displacement_at_decision": 0.08490480929874268
+  },
+  {
+    "example": "near_early",
+    "coin": "BTC",
+    "origin": 1784862240000,
+    "stage": "confirmation",
+    "decision": 1784862241000,
+    "reference_band_bp": 7.5100178718566895,
+    "next_coin": null,
+    "cross_lo": 1784862360000,
+    "cross_hi": 1784862419999,
+    "minimum_lead_seconds": 119.0,
+    "displacement_at_decision": 0.7975524969717882
+  },
+  {
+    "example": "false_alarm",
+    "coin": "WLFI",
+    "origin": 1780288920000,
+    "stage": "confirmation",
+    "decision": 1780288921000,
+    "reference_band_bp": 15.795012474060059,
+    "next_coin": null,
+    "displacement_at_decision": 0.031902541056662695
+  },
+  {
+    "example": "suppressed_frozen",
+    "coin": "VVV",
+    "origin": 1787380080000,
+    "stage": "reserve",
+    "decision": 1787380081000,
+    "reference_band_bp": 52.105255126953125,
+    "next_coin": "PUMP",
+    "cross_lo": 1787380260000,
+    "cross_hi": 1787380319999,
+    "minimum_lead_seconds": 179.0,
+    "displacement_at_decision": 0.03761032539709253
+  }
+]

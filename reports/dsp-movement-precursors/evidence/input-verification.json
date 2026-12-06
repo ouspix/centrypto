@@ -1,0 +1,154 @@
+{
+  ".runtime/dsp-v3/movement-detection/event-opportunities.parquet": {
+    "bytes": 18770263,
+    "sha256": "327b44ef58f3ef96e1bfc7651aed087853308c56db2bb42920dfad409a308b21"
+  },
+  ".runtime/dsp-v3/movement-detection-1m/alerts.parquet": {
+    "bytes": 1342370,
+    "sha256": "d51861a1d497c59075bbeeb658a4792778cda4773a2cd5f6aaa5a2d185faa27d"
+  },
+  ".runtime/dsp-v3/movement-detection-1m/calibration.csv": {
+    "bytes": 558,
+    "sha256": "749e565a7629048e29f9e496a936008b4db611039fe1952de15df3a97a1e8dae"
+  },
+  ".runtime/dsp-v3/movement-detection-1m/predictions-confirmation.parquet": {
+    "bytes": 24273336,
+    "sha256": "16bdb4e6b4e93483d6954dfbc08c4dfbb30ad4149f4b4ab0b0c4a455b138ee4f"
+  },
+  ".runtime/dsp-v3/movement-detection-1m/predictions-reserve.parquet": {
+    "bytes": 49375724,
+    "sha256": "5da0a6e85ad36cbec4c8738d0e06f368cb3dc01625786183435ff37aed441337"
+  },
+  ".runtime/dsp-v3/movement-detection-1m/predictions-tune.parquet": {
+    "bytes": 11931500,
+    "sha256": "619e31ec59e86176d163b9e329f14d5dcab7a4690166542818507486e4ef61db"
+  },
+  ".runtime/dsp-v3/movement-detection-1m/scorecard.csv": {
+    "bytes": 5493,
+    "sha256": "15b99b831014f34f0740b49069666e0728fb3a6f55f21d769e8538905f4fe05e"
+  },
+  ".runtime/dsp-v3/continuation-20261202/execution/minutes.parquet": {
+    "bytes": 133261915,
+    "sha256": "956ddc2a8e12217229dcf218ae060901b5d0c276bc50d2df48fd1309fdea4824"
+  },
+  ".runtime/dsp-v3/offline-20261202/economics/minute-corrections.parquet": {
+    "bytes": 13602,
+    "sha256": "9c055ba22904be680cd8e7f7da2da469291ef8a58ac205120cfcc27c9b8fa9d5"
+  },
+  ".runtime/dsp-v3/november-gap/boundary/dataset/bars.parquet": {
+    "bytes": 46857243,
+    "sha256": "466f637662072146f1fce0bf7cfd1ad28d665053dfe217b35bf5386a427e2d1c"
+  },
+  ".runtime/dsp-v3/november-gap/minute-checks.parquet": {
+    "bytes": 43310,
+    "sha256": "5fdb5c345a93ab036d12eb5f6f97cd8d45f58411b2f7fb713eb59eb025fe2202"
+  },
+  ".runtime/dsp-v3/november-gap/raw/recorder-minutes.parquet": {
+    "bytes": 5722563,
+    "sha256": "c94105b55fe3f3b53a5263ca1973daf35e927fde4bd282d3eed60b8d09ff4871"
+  },
+  ".runtime/dsp-v3/november-gap/raw/vps-minutes.parquet": {
+    "bytes": 5644328,
+    "sha256": "c18fd9be0949f066785fd5a296495bfc846740d2ac7be0271d51cfad31fe11c5"
+  },
+  ".runtime/dsp-v3/five-minute-14/indices.npz": {
+    "bytes": 165347,
+    "sha256": "2253663c4e7602e84c1ccbafa611968127ab67cc14f4eb3c075ad54cfde87109"
+  },
+  ".runtime/dsp-v3/five-minute-14/splits.json": {
+    "bytes": 1767,
+    "sha256": "904a234a8c0f0da7adfe6a0bf04dfc86e8beed3872db594fb374ed346784d52d"
+  },
+  ".runtime/dsp-v3/zip-extension/vol.npy": {
+    "bytes": 6101664,
+    "sha256": "7cf53ac0da22a7ce977c4b331ca1f554265c7b0da3ec965564ed9a8eb8d9c0d0"
+  },
+  ".runtime/dsp-v3/zip-extension/path-risk/outcomes.npz": {
+    "bytes": 19274273,
+    "sha256": "31e223abc50389e6b6c71b9a8df205b081a746a68d4ce82de49482dd395b8b00"
+  },
+  ".runtime/dsp-v3/zip-extension/panel/times.npy": {
+    "bytes": 871776,
+    "sha256": "05113873545fccc60830fb533310fd9681b067ff0ca37930f7d827f0a1be6764"
+  },
+  ".runtime/dsp-v3/zip-extension/panel/active.npy": {
+    "bytes": 1525512,
+    "sha256": "f3ca90148d795581997ecdf2b6ced190df8ac74f225d135d28448e2b213e3f69"
+  },
+  ".runtime/dsp-v3/zip-extension/panel/values.npy": {
+    "bytes": 164741600,
+    "sha256": "f77f4fcb1cd2b0472bf6ec3c92db80ec39b4cf645c1920d3ffe8ba0667db3ca9"
+  },
+  ".runtime/dsp-v3/zip-extension/panel/observed.npy": {
+    "bytes": 41185496,
+    "sha256": "994246edbe640f0e826bf7e4d971a20c59fdde52379493cd9b1e02bfe85f587f"
+  },
+  ".runtime/dsp-v3/zip-extension/panel/ages.npy": {
+    "bytes": 164741600,
+    "sha256": "1b38ecf5bb56ad435e6989c0687c3e284f52c727f33d2a5ef1403c7b341d1aee"
+  },
+  ".runtime/dsp-v3/zip-extension/panel/panel.json": {
+    "bytes": 27893,
+    "sha256": "0ae8ec0011abd95c70085b372700b7d001f75a88b779e5c68956437a48ba78c8"
+  },
+  ".runtime/dsp-v3/november-gap/raw/5m-BTC.json": {
+    "bytes": 407268,
+    "sha256": "c024e1cb2980d1e0d06c0c5a7387bfb6fd1d0181f9bd22d1714ea281fdff199b"
+  },
+  ".runtime/dsp-v3/november-gap/raw/5m-ETH.json": {
+    "bytes": 395284,
+    "sha256": "146bafcf816e8523b23f9395dc6d4b4da2be29a9940561cc4fe4fece727be364"
+  },
+  ".runtime/dsp-v3/november-gap/raw/5m-HYPE.json": {
+    "bytes": 395326,
+    "sha256": "79ebc3f4671a50c4816526db5590e02704ff2521458ca888b87322da264f5ee6"
+  },
+  ".runtime/dsp-v3/november-gap/raw/5m-LIT.json": {
+    "bytes": 387968,
+    "sha256": "6ae4dbb5291e7044b622c7ba911bea5c3fe96ced670e6de574263756075d95d5"
+  },
+  ".runtime/dsp-v3/november-gap/raw/5m-NEAR.json": {
+    "bytes": 392338,
+    "sha256": "5b5aa666f720afe6e2cb9485673672b7e8e2e10a9c56ef71ba18707a66b44a8d"
+  },
+  ".runtime/dsp-v3/november-gap/raw/5m-PUMP.json": {
+    "bytes": 419636,
+    "sha256": "ef852aab4c4d21e9f1671c66fd8018f4b39fbd6c625f914ebeb79243f32b02d6"
+  },
+  ".runtime/dsp-v3/november-gap/raw/5m-SOL.json": {
+    "bytes": 390523,
+    "sha256": "7d2828a271356baa923918b29d22148f0a88e3190e597739aa781758af3f163c"
+  },
+  ".runtime/dsp-v3/november-gap/raw/5m-TRUMP.json": {
+    "bytes": 401931,
+    "sha256": "354af1c66ba59c2b872b42ef9530a13e1347c1c8c45e28d7ff69a32d2e50e41e"
+  },
+  ".runtime/dsp-v3/november-gap/raw/5m-VVV.json": {
+    "bytes": 388597,
+    "sha256": "4b2035dde2e4a2646499efc3597c210133d977325182f62f0ac8fca2e91324f6"
+  },
+  ".runtime/dsp-v3/november-gap/raw/5m-WLFI.json": {
+    "bytes": 410107,
+    "sha256": "b8a11cee1fab50f82cab0a7b787d1d15c4115a2968d84b751fa5ff98fa0d3c41"
+  },
+  ".runtime/dsp-v3/november-gap/raw/5m-XMR.json": {
+    "bytes": 388513,
+    "sha256": "b3fa9818fffcebd7d0167c97860bf38fa9db34d32628c9832ff462313ac2c61a"
+  },
+  ".runtime/dsp-v3/november-gap/raw/5m-XRP.json": {
+    "bytes": 399948,
+    "sha256": "04e9328ee6ffd974dfe4f6acd0485e59e18efd64c29edd41cef2e506bfa3d2df"
+  },
+  ".runtime/dsp-v3/november-gap/raw/5m-ZEC.json": {
+    "bytes": 388666,
+    "sha256": "d64b16349e5ba162ba082b0f136d2528d3cabe4be4d81f843fe1542519a6b49d"
+  },
+  ".runtime/dsp-v3/november-gap/raw/5m-kPEPE.json": {
+    "bytes": 419113,
+    "sha256": "5efbc782858fc0f16f27a2a018b443616645118913090431df271ee6fae977e1"
+  },
+  ".runtime/dsp-v3/movement-detection/confirmation-ledger.parquet": {
+    "bytes": 32264299,
+    "sha256": "33dbe4843d49f668b2c7cf08f2589814a4e3ae7311b4105cc22dabc01f0656c3"
+  }
+}

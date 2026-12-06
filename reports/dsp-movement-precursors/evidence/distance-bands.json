@@ -1,0 +1,11 @@
+{
+  "development_inside": 420834,
+  "far": 0.12281417304593178,
+  "near": 0.75,
+  "apr_band_counts": {
+    "inside": 168334,
+    "middle": 208196,
+    "near": 44304,
+    "outside": 95729
+  }
+}

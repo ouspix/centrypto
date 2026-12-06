@@ -1,0 +1,5 @@
+example,origin,asset,stage,episode,band,norm_displacement,cross_lo,cross_hi,target_bucket,status,rank,minute,top_asset,alerted_asset
+interior_early,1780291260000,7,confirmation,72998,interior,0.08490480929874268,1780291440000,1780291499999,0.0,catch,,,,
+near_early,1784862240000,0,confirmation,3047,near,0.7975524969717882,1784862360000,1784862419999,1.0,catch,,,,
+false_alarm,1780288920000,9,confirmation,0,interior,0.031902541056662695,-1,-1,-1.0,no_crossing,,,,
+suppressed_frozen,1787380080000,10,reserve,108092,,,1787380260000,1787380319999,,,2.0,0.43982538306811964,12.0,12.0

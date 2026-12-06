@@ -1,0 +1,151 @@
+{
+  "archive": "/mnt/g/Backup/Centrypto-DSP-movement-precursors-20261206/runtime.tar",
+  "bytes": 133632000,
+  "archive_sha256": "2fe67757fd596bbfd8d3cb9f1109adbc627d9a963eb907b236e8235d53a73057",
+  "members": {
+    ".runtime/dsp-v3/movement-precursors/alert-ledger.parquet": {
+      "bytes": 2810861,
+      "sha256": "24c4172b4abe63172771fc9d24d35fe9cda88560c71c08a5c95697fbba028666"
+    },
+    ".runtime/dsp-v3/movement-precursors/audit_reference.log": {
+      "bytes": 106,
+      "sha256": "64c41c2f21271925260947e76452cbe2a2722260c0ecaa7218d7c4c069f366f0"
+    },
+    ".runtime/dsp-v3/movement-precursors/calibration.csv": {
+      "bytes": 1139,
+      "sha256": "a38659bfc61171156f2288f7bd5c5ab4754e8e9450eea324254ccc6ccac73eea"
+    },
+    ".runtime/dsp-v3/movement-precursors/changed-catches.parquet": {
+      "bytes": 480346,
+      "sha256": "0dc49b31a78da3ce1af68dad7fded5da0038fdaa731e5d7880296b63b3bd8e08"
+    },
+    ".runtime/dsp-v3/movement-precursors/conditional-paired.csv": {
+      "bytes": 12021,
+      "sha256": "6fedbf2c165fcafe9efa42b4ef8f9237ca4048c2a1563c2d0e8c6217808a9eba"
+    },
+    ".runtime/dsp-v3/movement-precursors/distance-bands.json": {
+      "bytes": 193,
+      "sha256": "0631a196a4e2266abcadb660194900a23cf58d7e717a6c3bbdeb8130569e7934"
+    },
+    ".runtime/dsp-v3/movement-precursors/distance-by-window.csv": {
+      "bytes": 13911,
+      "sha256": "221f3f975b3d48e9a1e7c5f4859207ed080628db6b67df9907bf17c6a018c1a1"
+    },
+    ".runtime/dsp-v3/movement-precursors/distance-support.csv": {
+      "bytes": 333,
+      "sha256": "91a9b88ad3b20c09f62f4d7e582d1d5892dd134743c16e0146fabb2e0c8216a7"
+    },
+    ".runtime/dsp-v3/movement-precursors/example-native-candles.csv": {
+      "bytes": 6458,
+      "sha256": "dbc8a09aee3a21b810b129dc4b54676dce0b04328973903a85d1366dcdf2fc11"
+    },
+    ".runtime/dsp-v3/movement-precursors/example-notes.json": {
+      "bytes": 1367,
+      "sha256": "c33568d71844a7a2dd41a03758352495d58ee91a9295b17aa9d20e3695fcb79f"
+    },
+    ".runtime/dsp-v3/movement-precursors/examples.csv": {
+      "bytes": 581,
+      "sha256": "d35c2fe145189e951219823de21ea634bd7e582fafba01548f0f6cd29e2a4395"
+    },
+    ".runtime/dsp-v3/movement-precursors/extra-catch-displacement.csv": {
+      "bytes": 3085,
+      "sha256": "06a5fde3b074a2d5a1d738b6ded477b24cf34d94da1eea3153f3a43beb27d5a1"
+    },
+    ".runtime/dsp-v3/movement-precursors/feature-coverage.csv": {
+      "bytes": 181,
+      "sha256": "d307b47d02e67e03e3d09b81bbe53fbf708f396566ed6f58cc28fd35fdab3c9b"
+    },
+    ".runtime/dsp-v3/movement-precursors/full-reproduction.log": {
+      "bytes": 1248,
+      "sha256": "cbd81860333c867e2ff8caf4c8dda729972ef25242fb023b0a48ebe00b555be0"
+    },
+    ".runtime/dsp-v3/movement-precursors/identification-bounds.csv": {
+      "bytes": 2496,
+      "sha256": "dfce42d9e16e1317c78234f47d499c9f123d14c9843ec5c2fbb428e5f391b656"
+    },
+    ".runtime/dsp-v3/movement-precursors/input-verification.json": {
+      "bytes": 6291,
+      "sha256": "7e3cf371df707c351c2c20f742565fb568ac9d86584d9ac4aa8f5890d69fba4c"
+    },
+    ".runtime/dsp-v3/movement-precursors/miss-clock-scores.parquet": {
+      "bytes": 6558574,
+      "sha256": "82d996a0b6b074837d4c71e338ecbc54857adcfb21dcb6685c031892222e4694"
+    },
+    ".runtime/dsp-v3/movement-precursors/miss-ledger.parquet": {
+      "bytes": 6847846,
+      "sha256": "51297fb89464b7bb2631041dc32b59d9ac6c1afc6ae653503b596bde28a33331"
+    },
+    ".runtime/dsp-v3/movement-precursors/miss-summary.csv": {
+      "bytes": 3192,
+      "sha256": "6aef2360be12d6d2601c9563050613f9b4a1ad0b613a004946baee7016b7d811"
+    },
+    ".runtime/dsp-v3/movement-precursors/missed_moves.log": {
+      "bytes": 98,
+      "sha256": "1214295a9ac04a9b330882bcb19caa236fe8ca615c846109955b72fe535ac8d5"
+    },
+    ".runtime/dsp-v3/movement-precursors/native-price-paths.png": {
+      "bytes": 173739,
+      "sha256": "20f307d387126220c0327267e1e808826dab74b918487332fbb3a7ad7dfba6ff"
+    },
+    ".runtime/dsp-v3/movement-precursors/native_examples.log": {
+      "bytes": 44,
+      "sha256": "4ae6b8b1ea41a0bdaf1846f4f3a093b927a8257810a9d25a83ecd8d6594ff7af"
+    },
+    ".runtime/dsp-v3/movement-precursors/opportunity-label-changes.csv": {
+      "bytes": 260,
+      "sha256": "17f7995a156c4d04ec7cb21d7ceb0eda781cbe2a3ef40e32587aed4579c1d255"
+    },
+    ".runtime/dsp-v3/movement-precursors/paired-calendar.csv": {
+      "bytes": 34354,
+      "sha256": "ee21f0325c31dd94cfa44443e0732c8487e294fe7cbb6bd9b0f92c1fc0ebdc46"
+    },
+    ".runtime/dsp-v3/movement-precursors/pattern_features.log": {
+      "bytes": 291,
+      "sha256": "9dea4873ec0ea8c513a46d08a29266e94093d38364c717a1738ee850730aec51"
+    },
+    ".runtime/dsp-v3/movement-precursors/pattern_score.log": {
+      "bytes": 68,
+      "sha256": "57b741cb5566d7c1c7cc9e6754a5ce16b1670f25a17de2c7312047bdbeeb5aad"
+    },
+    ".runtime/dsp-v3/movement-precursors/predictions-confirmation.parquet": {
+      "bytes": 32591272,
+      "sha256": "8ccac5fc0d81cf8d28dfbfaf7935759bd70a5fe3ddf0081a59b14bb465b590c9"
+    },
+    ".runtime/dsp-v3/movement-precursors/predictions-reserve.parquet": {
+      "bytes": 66849026,
+      "sha256": "5a88aa900eb704fe8c042742540b08abb6d10864e8c1c14c7b64691a713165e9"
+    },
+    ".runtime/dsp-v3/movement-precursors/predictions-tune.parquet": {
+      "bytes": 16114277,
+      "sha256": "fee5b6cf5c808a92c3d53e6ad8f6c986d8dfd05178ef34df89c7d8e1b15789ac"
+    },
+    ".runtime/dsp-v3/movement-precursors/reference-alert-audit.parquet": {
+      "bytes": 969423,
+      "sha256": "e3183dd65e625628be8ba63b02ce0a91006c761586ef9ca25fb580637915c735"
+    },
+    ".runtime/dsp-v3/movement-precursors/reference-buckets.csv": {
+      "bytes": 4836,
+      "sha256": "3b85d5373452ab8048c1797d37984cca84bd1b056163b72ac7f6ac8b4be2c88e"
+    },
+    ".runtime/dsp-v3/movement-precursors/reference-reproduction.csv": {
+      "bytes": 3055,
+      "sha256": "a8a39c42f1ff2ad4dff6461019961b60ca5c02c923a306a0154a13d7ce1d9cce"
+    },
+    ".runtime/dsp-v3/movement-precursors/reference-transitions.csv": {
+      "bytes": 3147,
+      "sha256": "d9c1e338020ea865d54f62ace1ad46ad4c1e5e069e5e0436c89fc60cfda4475a"
+    },
+    ".runtime/dsp-v3/movement-precursors/run.json": {
+      "bytes": 79,
+      "sha256": "f14af72f3f9d711b17505dd185da78a8c59a57578db174cbf881b656b7d50389"
+    },
+    ".runtime/dsp-v3/movement-precursors/scorecard.csv": {
+      "bytes": 62986,
+      "sha256": "322788a36c6e63e715a375461a64c96523ec204d9aab27acf1781cda798f4751"
+    },
+    ".runtime/dsp-v3/movement-precursors/verification.txt": {
+      "bytes": 593,
+      "sha256": "63aab5722ffbbd9567e98980f36b1e55afdd95947faa2ba503a354e643ba6f05"
+    }
+  }
+}
