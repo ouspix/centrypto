@@ -1,0 +1,6 @@
+.runtime/dsp-v3/joint-clock/frozen-alert-replay.parquet: OK
+.runtime/dsp-v3/joint-clock/scorecard.csv: OK
+.runtime/dsp-v3/joint-clock/paired.csv: OK
+.runtime/dsp-v3/joint-clock/resolution.csv: OK
+.runtime/dsp-v3/joint-clock/timestamps.parquet: OK
+.runtime/dsp-v3/joint-clock/target-alerts.csv: OK

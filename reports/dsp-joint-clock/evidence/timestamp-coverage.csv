@@ -1,0 +1,11 @@
+period,clock_proof,slots
+confirmation,exact_time_and_unique_coin,982
+confirmation,exact_time_shared_by_coins,4
+confirmation,no_new_episode,44
+confirmation,too_soon_first_time_unproved,4
+confirmation,unresolved_order_or_time,9
+reserve,exact_time_and_unique_coin,1847
+reserve,exact_time_shared_by_coins,17
+reserve,no_new_episode,74
+reserve,too_soon_first_time_unproved,8
+reserve,unresolved_order_or_time,48
