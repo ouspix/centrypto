@@ -1,0 +1,4 @@
+{
+  ".runtime/dsp-v3/warning-backtest/trades-tick.parquet": "e3fd84237b78c682334a4be80ddb990e1ba728d72f380b9f1c68b38ae57fd5e1",
+  ".runtime/dsp-v3/warning-backtest/trades-candle.parquet": "a243672d547f0db2f012919ebc6b5e97adb92e2491b29e9e38420873926613db"
+}

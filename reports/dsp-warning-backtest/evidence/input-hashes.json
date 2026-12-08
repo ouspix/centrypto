@@ -1,0 +1,9 @@
+{
+  ".runtime/dsp-v3/continuation-20261202/execution/minutes.parquet": "956ddc2a8e12217229dcf218ae060901b5d0c276bc50d2df48fd1309fdea4824",
+  ".runtime/dsp-v3/offline-20261202/economics/minute-corrections.parquet": "9c055ba22904be680cd8e7f7da2da469291ef8a58ac205120cfcc27c9b8fa9d5",
+  ".runtime/dsp-v3/crypto-roster-14/dataset/funding.parquet": "8cf3c2f3afa641b8cf34357c1c645fb64c7f3510d13ed9541a812564ca5804e4",
+  ".runtime/dsp-v3/warning-issuance/outer-calls.parquet": "9e4726f60a5f344b054ec8d3534fe77b9aa85fd7919ff3c2f56cf11fa2f882ab",
+  ".runtime/dsp-v3/warning-issuance/outer-issuance.parquet": "c1b429d2cedae6877e7c8d7a8e314e706fa08fce029c9313ff2774329bbcfa74",
+  ".runtime/dsp-v3/warning-issuance/transfer-calls.parquet": "9566a52da4dda26220d6b7a94090cf55e58aca71c9a865ce22c5990eec46e0e8",
+  ".runtime/dsp-v3/warning-issuance/transfer-issuance.parquet": "c54f7551abb28513a3405416893b968175305b6da2b2d978c06144c4d2793e4f"
+}
