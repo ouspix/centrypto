@@ -71,15 +71,22 @@ class WarningNet(nn.Module):
         self.per_coin = nn.Linear(h, 3)
         self.none = nn.Linear(h, 1)
 
-    def forward(self, x, mask):
+    @staticmethod
+    def pool(z, mask):
+        return (z * mask.unsqueeze(-1)).sum(1) / mask.sum(1,keepdim=True).clamp(min=1)
+
+    def contract_features(self, x, mask):
         v = self.local(self.input(x))
-        def pool(z):
-            return (z * mask.unsqueeze(-1)).sum(1) / mask.sum(1,keepdim=True).clamp(min=1)
-        peer = pool(v)
-        z = self.shared(self.mix(torch.cat([v, peer[:,None].expand_as(v)], -1)))
+        peer = self.pool(v, mask)
+        return self.shared(self.mix(torch.cat([v, peer[:,None].expand_as(v)], -1)))
+
+    def warning_scores(self, z, mask):
         rank, move, up = self.per_coin(z).unbind(-1)
-        logits = torch.cat([rank.masked_fill(~mask, -1e8), self.none(pool(z))], 1)
+        logits = torch.cat([rank.masked_fill(~mask, -1e8), self.none(self.pool(z, mask))], 1)
         return logits, move, up
+
+    def forward(self, x, mask):
+        return self.warning_scores(self.contract_features(x, mask), mask)
 
 
 def encode(x, mu, sigma, device):

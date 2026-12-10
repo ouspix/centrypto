@@ -1,0 +1,5 @@
+period,cutoff_pct,alerts,comparable,previous_stop_pct,new_stop_pct,widened,old_below_flat_round_trip,new_below_flat_round_trip,old_flat_print_stops_both_25_tenths_bp,old_flat_print_stops_both_50_tenths_bp,new_flat_print_stops_both_25_tenths_bp,new_flat_print_stops_both_50_tenths_bp
+early,20,490,490,0.03459085710346699,0.10987962130457164,490,475,291,186,314,16,101
+early,30,14,14,0.019734898232854903,0.07259825710207224,14,14,10,9,10,2,5
+late,20,1551,1551,0.027182225603610277,0.09286708198487759,1551,1496,1051,736,1068,154,470
+late,30,77,77,0.006480754818767309,0.04961241036653518,77,74,64,55,64,24,39

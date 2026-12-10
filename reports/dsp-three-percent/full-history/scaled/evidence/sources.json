@@ -1,0 +1,28 @@
+{
+  "protocol": "cefafaddda2cc05879f11d6422ddf2390466aed5d50f844d544c809e81f5a37f",
+  "source_code": "674b0baac6085fd09c67b39760e6333661087e0b1221e702914e03dbe66d37cc",
+  "parent": "247f234766b8f7908f5038397662ce0078fa7d2cc0c32761717ab195435e6730",
+  "start": 1763424300000,
+  "cutoff": 1796110800000,
+  "inputs": {
+    ".runtime/dsp-v3/three-percent-full-history/x.npy": "0cf531f294f2014cb9ad3dc6ea0e6c10c4663585fc7814f30072b51095694d62",
+    ".runtime/dsp-v3/three-percent-full-history/eligible.npy": "81dccbd19772298c2bce0a1e7b1eeac24dc085b92267950b67f1d93043228aae",
+    ".runtime/dsp-v3/three-percent-full-history/active.npy": "088dbf436e3c1c635bddc80c69511346aec10c5e1dd561a88456db91fa1050a1",
+    ".runtime/dsp-v3/three-percent-full-history/recent.npy": "6106d4b2794133ccaede3514c3d357b60b909df2c39e2ac5867f79a54e490a25",
+    ".runtime/dsp-v3/action-values/all-minutes/native-available_at.npy": "7d44847d7b2bbb385a051371b954cb8111b31de6ff7b3aff5260243a04cd5df9",
+    ".runtime/dsp-v3/action-values/all-minutes/native-high.npy": "afbb773edbde6401aef6bde015bac49fcee18e044b8eef11c6969928a0fbaed3",
+    ".runtime/dsp-v3/action-values/all-minutes/native-low.npy": "0de76fd20db002254ed8bfda61698f1debdbbd60bf26fbf2f8d839ecdab85d48",
+    ".runtime/dsp-v3/action-values/all-minutes/native-close.npy": "4b4623c533af06da1c3dc7d87d16ae24bc7b9684051ab85f55ba15bffe26bbef",
+    ".runtime/dsp-v3/action-values/all-minutes/origin.npy": "b1cb668b842c322e9992d90b808dbb376a1c4a4bcc1e1e7c850be98d1d6ddb11",
+    ".runtime/dsp-v3/per-coin-return/close.npy": "341c57ea59da6d98b6000f8f18bcc39472fa3007940aed9a34e6b22132f8ee0d",
+    ".runtime/dsp-v3/per-coin-return/low.npy": "f3f7e1c001770976a9a83b496d8f6e6821504c9c50eeeae145694571a1e9ce08",
+    ".runtime/dsp-v3/per-coin-return/high.npy": "d333be0f73a77f3de73662daab6ff31ff706fa549dd0549d448c2ed8f53c4311",
+    ".runtime/dsp-v3/per-coin-return/postlow.npy": "c957e72936a2a895cb51b95bc55ccc6d9e98531c0fdeef4c193054097ec399fc",
+    ".runtime/dsp-v3/per-coin-return/posthigh.npy": "36c4d4d1173e2d746f1a678a5bd3a47324dcc6558a5478f56ba97698197e01c3",
+    "reports/dsp-per-coin-warnings/evidence/per-coin.pt": "397788d1c3c5e423b94a59422c1affd3649939baf5fc19193ed35e35c5eacb38"
+  },
+  "derived": {
+    "width": "7b7e8431b1540955a7b0295226239891b811bd56f882f18532521160a401e899",
+    "outcome": "b766e5892512a836153b9fa8af149870e62a759089d3009b35d34bc6da076eac"
+  }
+}

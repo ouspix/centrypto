@@ -1,0 +1,8 @@
+{
+  "origin": 1794950940000,
+  "coin": "LIT",
+  "old_stop_pct": 0.052736103534698486,
+  "new_stop_pct": 0.2854248695075512,
+  "new_probability": 0.011914039961993694,
+  "new_alert_at_20": false
+}

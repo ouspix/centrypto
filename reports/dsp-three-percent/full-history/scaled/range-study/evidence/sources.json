@@ -1,0 +1,10 @@
+{
+  "parent": "29dcfec2ab181ccb4be74b9c7a8d66c6b559631a952d5bf15403cfdb8f99a653",
+  "method": "close_blend",
+  "code": "4389ae6f2c2cf58ba447e46d23c590763415e46e737e2d9f849d4f36bb8c1f1a",
+  "choice": "8383c0b9981dd56e0b494c9c9216454e0a290c4c65019072a53f466067c7ab9b",
+  "derived": {
+    "width": "c588d32c8c9dc5576378f902c81b89045d2f164fe4034cd1689bc8916037a739",
+    "outcome": "19017762df0771d1f5eb811379a36272edcc167bbb9fc3cbde3d71abb4a1b289"
+  }
+}

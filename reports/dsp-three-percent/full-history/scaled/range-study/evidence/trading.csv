@@ -1,0 +1,9 @@
+period,cutoff_pct,slip_bp,alerts,priced,no_entry,unknown,positive,both_stopped,any_target,median_stop_pct,gross,fees,slippage,funding,known_net,known_return_pct,blocked,full_return_pct
+early,20,2.5,0,0,0,0,0,0,0,,0,0,0,0,0.0,0.0,0,0.0
+early,20,5.0,0,0,0,0,0,0,0,,0,0,0,0,0.0,0.0,0,0.0
+early,30,2.5,0,0,0,0,0,0,0,,0,0,0,0,0.0,0.0,0,0.0
+early,30,5.0,0,0,0,0,0,0,0,,0,0,0,0,0.0,0.0,0,0.0
+late,20,2.5,0,0,0,0,0,0,0,,0,0,0,0,0.0,0.0,0,0.0
+late,20,5.0,0,0,0,0,0,0,0,,0,0,0,0,0.0,0.0,0,0.0
+late,30,2.5,0,0,0,0,0,0,0,,0,0,0,0,0.0,0.0,0,0.0
+late,30,5.0,0,0,0,0,0,0,0,,0,0,0,0,0.0,0.0,0,0.0

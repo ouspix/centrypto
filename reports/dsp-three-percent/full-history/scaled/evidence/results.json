@@ -1,0 +1,16 @@
+{
+  "code": "868544b8beed78997f5b9dac5dbb8c09456220ee2e9f514fbfe050c32e470ab0",
+  "start": 1779321600000,
+  "forecasts": "0ff39ebfdfb950d96e82dc0a6021b407324dbe18ed5dc182608c86547f1118e9",
+  "ledger": "605ce8bc8f41fe4569a44fee87518fb2509570b61213a21ad6dcfc32b4a191f9",
+  "arms": [
+    "network",
+    "volatility"
+  ],
+  "horizons": [
+    5,
+    10,
+    15,
+    30
+  ]
+}

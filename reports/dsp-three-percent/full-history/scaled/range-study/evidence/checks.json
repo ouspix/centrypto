@@ -1,0 +1,8 @@
+{
+  "fixtures": "passed",
+  "direct_width_checks": 672,
+  "checkpoint_replays": 4,
+  "matched_budgets": 112,
+  "trading_rows": 8,
+  "historical_warning_records": 154265
+}

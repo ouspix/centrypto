@@ -1,0 +1,10 @@
+{
+  "ledger": "e4bd2edcead6c45bf84c6f28eee8bdf57297a930e61d31ed20abe7fbaaf4304b",
+  "predictions": {
+    "open-expanded-advance.npy": "132dc742d967ab0cc7aef0ec3b7fdde23117a152d702afc024eed116f47255a3",
+    "open-old-advance.npy": "5e795b5c793858290379027d321d76f61f8da7e634052eced827cdbe0fd9c071",
+    "short-expanded-advance.npy": "88886407d3c5ca1f419efcc74b2f3253a30bda77fb01029d5c7ca2fb78af6f6b",
+    "short-old-advance.npy": "94a1a55275cdd8e0a608f1ce5f7e42e123ed6a46ec85393bc380854331aa00e9"
+  },
+  "benchmark_verified": true
+}

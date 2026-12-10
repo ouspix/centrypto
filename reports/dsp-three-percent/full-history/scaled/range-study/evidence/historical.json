@@ -1,0 +1,42 @@
+{
+  "epoch": 3,
+  "updates": 6210,
+  "unique_coin_minutes": 2757911,
+  "train_pairs": 9961724,
+  "epochs": [
+    {
+      "epoch": 1,
+      "updates": 2070,
+      "train_loss": 0.04036791095559767,
+      "pairs": 9961724,
+      "dev_loss": 0.03607434250443992,
+      "seconds": 56.65
+    },
+    {
+      "epoch": 2,
+      "updates": 4140,
+      "train_loss": 0.039913698991260294,
+      "pairs": 9961724,
+      "dev_loss": 0.036188149709649,
+      "seconds": 10.09
+    },
+    {
+      "epoch": 3,
+      "updates": 6210,
+      "train_loss": 0.03974328122168986,
+      "pairs": 9961724,
+      "dev_loss": 0.03591682480930307,
+      "seconds": 11.64
+    },
+    {
+      "epoch": 4,
+      "updates": 8280,
+      "train_loss": 0.039646558379683665,
+      "pairs": 9961724,
+      "dev_loss": 0.03593442190537714,
+      "seconds": 11.35
+    }
+  ],
+  "checkpoint": "887d6f81623982187bb003b29bfb4e108a290c12fff6e5d8439bb779065750da",
+  "device": "cuda"
+}

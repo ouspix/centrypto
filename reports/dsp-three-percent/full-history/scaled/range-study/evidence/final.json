@@ -1,0 +1,31 @@
+{
+  "epoch": 3,
+  "updates": 12771,
+  "unique_coin_minutes": 6008276,
+  "train_pairs": 21981485,
+  "epochs": [
+    {
+      "epoch": 1,
+      "updates": 4257,
+      "train_loss": 0.039305701475609106,
+      "pairs": 21981485,
+      "seconds": 25.03
+    },
+    {
+      "epoch": 2,
+      "updates": 8514,
+      "train_loss": 0.038915602458460805,
+      "pairs": 21981485,
+      "seconds": 21.75
+    },
+    {
+      "epoch": 3,
+      "updates": 12771,
+      "train_loss": 0.03875867559177554,
+      "pairs": 21981485,
+      "seconds": 22.38
+    }
+  ],
+  "checkpoint": "7bf2f7706f672d1634efe8892b263fbf5f8b25b05745c148e3c8851ecacb40dc",
+  "device": "cuda"
+}

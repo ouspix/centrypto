@@ -1,0 +1,10 @@
+{
+  "method": "close_blend",
+  "april_qlike": {
+    "close": -8.266594707052864,
+    "close_blend": -10.446775972020268,
+    "range": -8.533241915348912,
+    "range_blend": -10.17978134628959
+  },
+  "protocol": "bf48874e1d973329e07c2e068ebb5534a8080425b824496e111efc58e525589d"
+}

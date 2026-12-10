@@ -1,0 +1,9 @@
+{
+  "sha256": "06d71927892fbfc9883ef76e200bdb3d28ec2c10631790c23c9616eadefff5b6",
+  "checkpoint": "887d6f81623982187bb003b29bfb4e108a290c12fff6e5d8439bb779065750da",
+  "start": 1779321600000,
+  "arms": [
+    "network",
+    "volatility"
+  ]
+}
