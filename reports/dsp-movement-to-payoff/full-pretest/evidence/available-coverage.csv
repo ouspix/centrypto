@@ -1,0 +1,26 @@
+mode,period,horizon,scheduled,usable_clocks,eligible,priced,cancellations
+available,pre-May,5,0,0,0,0,0
+available,pre-May,10,0,0,0,0,0
+available,pre-May,15,0,0,0,0,0
+available,pre-May,30,0,0,0,0,0
+available,pre-May,all,0,0,0,0,0
+available,May-June,5,87840,87502,1077017,1045451,2049
+available,May-June,10,87840,87468,1034806,1008965,1586
+available,May-June,15,87840,87423,994337,973322,1229
+available,May-June,30,87840,87288,921860,907867,689
+available,May-June,all,87840,87518,4028020,3935605,5553
+available,July development,5,21600,21573,252602,244988,432
+available,July development,10,21600,21559,241898,235923,332
+available,July development,15,21600,21544,231994,227449,247
+available,July development,30,21600,21499,214760,212146,106
+available,July development,all,21600,21577,941254,920506,1117
+available,through June fit,5,87840,87502,1077017,1045451,2049
+available,through June fit,10,87840,87468,1034806,1008965,1586
+available,through June fit,15,87840,87423,994337,973322,1229
+available,through June fit,30,87840,87288,921860,907867,689
+available,through June fit,all,87840,87518,4028020,3935605,5553
+available,all pre-test refit,5,109440,109080,1329665,1290482,2481
+available,all pre-test refit,10,109440,109037,1276799,1244979,1918
+available,all pre-test refit,15,109440,108982,1226471,1200908,1476
+available,all pre-test refit,30,109440,108817,1136879,1120269,795
+available,all pre-test refit,all,109440,109100,4969814,4856638,6670

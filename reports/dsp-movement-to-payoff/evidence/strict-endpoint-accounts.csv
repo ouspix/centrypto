@@ -1,0 +1,7 @@
+model,period,reserve,lo7,hi7,scenario,orders,priced,unknown,blocked,cancelled,net,net_per_priced,unknown_mean_to_offset,roi_pct,gross,fees,slip,funding,turnover_notional,max_reserved,closed_equity_drawdown_pct
+J0-17-base,early,period_end,0.0,0.0,base,0,0,0,0,0,0,,,0.0,0,0,0,0,0,0.0,0.0
+J0-17-base,late,period_end,0.0,0.0,base,0,0,0,0,0,0,,,0.0,0,0,0,0,0,0.0,0.0
+J1-17-base,early,period_end,0.0,0.0,base,0,0,0,0,0,0,,,0.0,0,0,0,0,0,0.0,0.0
+J1-17-base,late,period_end,0.0,0.0,base,0,0,0,0,0,0,,,0.0,0,0,0,0,0,0.0,0.0
+J0-29-base,early,period_end,0.0,0.0,base,0,0,0,0,0,0,,,0.0,0,0,0,0,0,0.0,0.0
+J0-29-base,late,period_end,0.0,0.0,base,0,0,0,0,0,0,,,0.0,0,0,0,0,0,0.0,0.0

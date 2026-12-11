@@ -1,0 +1,665 @@
+{
+  "device": "cuda",
+  "torch": "2.7.1+cu128",
+  "cuda": "12.8",
+  "fits": [
+    {
+      "tag": "C2-17-base",
+      "arm": "C2",
+      "seed": 17,
+      "optional": "base",
+      "best": {
+        "epoch": 1,
+        "dev_mse": 2332.5324307033593
+      },
+      "epochs": [
+        {
+          "epoch": 1,
+          "dev_mse": 2332.5324307033593
+        },
+        {
+          "epoch": 2,
+          "dev_mse": 2332.878982464686
+        },
+        {
+          "epoch": 3,
+          "dev_mse": 2334.3126797855653
+        },
+        {
+          "epoch": 4,
+          "dev_mse": 2336.3275125419177
+        }
+      ],
+      "seconds": 26.085022373998072,
+      "peak_cuda_bytes": 329354240,
+      "panel": "da705cdde1cd3a14c42cffa54471a44dbb76d04f8f2b7dce843c7f1a240d916e",
+      "code": "9d0cd73562c950a0be76005fecea98668c4e3570f9ae15f599326947aa69cf17",
+      "checkpoint": "06906a660730a621492fe37ed5e69f0e738503dc8b4081155618280ba37eb831"
+    },
+    {
+      "tag": "F1-17-base",
+      "arm": "F1",
+      "seed": 17,
+      "optional": "base",
+      "best": {
+        "epoch": 1,
+        "dev_mse": 2332.507831268265
+      },
+      "epochs": [
+        {
+          "epoch": 1,
+          "dev_mse": 2332.507831268265
+        },
+        {
+          "epoch": 2,
+          "dev_mse": 2332.651107229335
+        },
+        {
+          "epoch": 3,
+          "dev_mse": 2332.917685314655
+        },
+        {
+          "epoch": 4,
+          "dev_mse": 2333.1927222317518
+        }
+      ],
+      "seconds": 0.5999502430204302,
+      "peak_cuda_bytes": 326364160,
+      "panel": "da705cdde1cd3a14c42cffa54471a44dbb76d04f8f2b7dce843c7f1a240d916e",
+      "code": "9d0cd73562c950a0be76005fecea98668c4e3570f9ae15f599326947aa69cf17",
+      "checkpoint": "6a270a370c6cafa9f7dd2e867823034d10a9f031a31c414fb74c1e2056c029c8"
+    },
+    {
+      "tag": "F2-17-base",
+      "arm": "F2",
+      "seed": 17,
+      "optional": "base",
+      "best": {
+        "epoch": 1,
+        "dev_mse": 2332.526499181015
+      },
+      "epochs": [
+        {
+          "epoch": 1,
+          "dev_mse": 2332.526499181015
+        },
+        {
+          "epoch": 2,
+          "dev_mse": 2332.7444453187254
+        },
+        {
+          "epoch": 3,
+          "dev_mse": 2333.2061090009474
+        },
+        {
+          "epoch": 4,
+          "dev_mse": 2333.709669367498
+        }
+      ],
+      "seconds": 0.5057382989907637,
+      "peak_cuda_bytes": 326364160,
+      "panel": "da705cdde1cd3a14c42cffa54471a44dbb76d04f8f2b7dce843c7f1a240d916e",
+      "code": "9d0cd73562c950a0be76005fecea98668c4e3570f9ae15f599326947aa69cf17",
+      "checkpoint": "c181e94c10a17e98cb3451e0996f29f6cce726f48ba61f278a86ce671567ff64"
+    },
+    {
+      "tag": "F3-17-base",
+      "arm": "F3",
+      "seed": 17,
+      "optional": "base",
+      "best": {
+        "epoch": 1,
+        "dev_mse": 2332.5269120763974
+      },
+      "epochs": [
+        {
+          "epoch": 1,
+          "dev_mse": 2332.5269120763974
+        },
+        {
+          "epoch": 2,
+          "dev_mse": 2332.748659780167
+        },
+        {
+          "epoch": 3,
+          "dev_mse": 2333.223627275657
+        },
+        {
+          "epoch": 4,
+          "dev_mse": 2333.737359314875
+        }
+      ],
+      "seconds": 0.5112244949559681,
+      "peak_cuda_bytes": 326364160,
+      "panel": "da705cdde1cd3a14c42cffa54471a44dbb76d04f8f2b7dce843c7f1a240d916e",
+      "code": "9d0cd73562c950a0be76005fecea98668c4e3570f9ae15f599326947aa69cf17",
+      "checkpoint": "0aed57060589d2e946dd3f31ce87ccb1279b834946bc4b06a01fc6ca1d332f86"
+    },
+    {
+      "tag": "J0-17-base",
+      "arm": "J0",
+      "seed": 17,
+      "optional": "base",
+      "best": {
+        "epoch": 1,
+        "dev_mse": 2332.52565919863
+      },
+      "epochs": [
+        {
+          "epoch": 1,
+          "dev_mse": 2332.52565919863
+        },
+        {
+          "epoch": 2,
+          "dev_mse": 2332.706333049245
+        },
+        {
+          "epoch": 3,
+          "dev_mse": 2333.0178669411516
+        },
+        {
+          "epoch": 4,
+          "dev_mse": 2333.2843610959007
+        }
+      ],
+      "seconds": 1.1763578040408902,
+      "peak_cuda_bytes": 328135168,
+      "panel": "da705cdde1cd3a14c42cffa54471a44dbb76d04f8f2b7dce843c7f1a240d916e",
+      "code": "9d0cd73562c950a0be76005fecea98668c4e3570f9ae15f599326947aa69cf17",
+      "checkpoint": "225f0381b5438735b1105f9496ecb8b192d6617a10f767d96b5702241810ac65"
+    },
+    {
+      "tag": "J1-17-base",
+      "arm": "J1",
+      "seed": 17,
+      "optional": "base",
+      "best": {
+        "epoch": 1,
+        "dev_mse": 2332.52601817591
+      },
+      "epochs": [
+        {
+          "epoch": 1,
+          "dev_mse": 2332.52601817591
+        },
+        {
+          "epoch": 2,
+          "dev_mse": 2332.709125812493
+        },
+        {
+          "epoch": 3,
+          "dev_mse": 2333.026181207592
+        },
+        {
+          "epoch": 4,
+          "dev_mse": 2333.2976572425596
+        }
+      ],
+      "seconds": 0.9503806180437095,
+      "peak_cuda_bytes": 328135168,
+      "panel": "da705cdde1cd3a14c42cffa54471a44dbb76d04f8f2b7dce843c7f1a240d916e",
+      "code": "9d0cd73562c950a0be76005fecea98668c4e3570f9ae15f599326947aa69cf17",
+      "checkpoint": "a5d2d08848e05495e8d31881c7785a2bf6b45dd9253e835ef696620cc57090c9"
+    },
+    {
+      "tag": "J1-det-17-base",
+      "arm": "J1-det",
+      "seed": 17,
+      "optional": "base",
+      "best": {
+        "epoch": 1,
+        "dev_mse": 2332.5260179988513
+      },
+      "epochs": [
+        {
+          "epoch": 1,
+          "dev_mse": 2332.5260179988513
+        },
+        {
+          "epoch": 2,
+          "dev_mse": 2332.7091480904924
+        },
+        {
+          "epoch": 3,
+          "dev_mse": 2333.0262413924656
+        },
+        {
+          "epoch": 4,
+          "dev_mse": 2333.2976666431773
+        }
+      ],
+      "seconds": 0.9895815519848838,
+      "peak_cuda_bytes": 328135168,
+      "panel": "da705cdde1cd3a14c42cffa54471a44dbb76d04f8f2b7dce843c7f1a240d916e",
+      "code": "9d0cd73562c950a0be76005fecea98668c4e3570f9ae15f599326947aa69cf17",
+      "checkpoint": "dc83948e508b7429101fb5a6639d64237727cc50f711344b4922873b244cbf0e"
+    },
+    {
+      "tag": "C2-29-base",
+      "arm": "C2",
+      "seed": 29,
+      "optional": "base",
+      "best": {
+        "epoch": 1,
+        "dev_mse": 2332.475272352843
+      },
+      "epochs": [
+        {
+          "epoch": 1,
+          "dev_mse": 2332.475272352843
+        },
+        {
+          "epoch": 2,
+          "dev_mse": 2332.6450255543887
+        },
+        {
+          "epoch": 3,
+          "dev_mse": 2333.453349907342
+        },
+        {
+          "epoch": 4,
+          "dev_mse": 2336.01767862386
+        }
+      ],
+      "seconds": 0.8691051100031473,
+      "peak_cuda_bytes": 329990144,
+      "panel": "da705cdde1cd3a14c42cffa54471a44dbb76d04f8f2b7dce843c7f1a240d916e",
+      "code": "9d0cd73562c950a0be76005fecea98668c4e3570f9ae15f599326947aa69cf17",
+      "checkpoint": "cca581def58377c6376890e6423aa83685eb609c3cdfa00fb9364fb66378fea2"
+    },
+    {
+      "tag": "J0-29-base",
+      "arm": "J0",
+      "seed": 29,
+      "optional": "base",
+      "best": {
+        "epoch": 1,
+        "dev_mse": 2332.485173886872
+      },
+      "epochs": [
+        {
+          "epoch": 1,
+          "dev_mse": 2332.485173886872
+        },
+        {
+          "epoch": 2,
+          "dev_mse": 2332.646332133544
+        },
+        {
+          "epoch": 3,
+          "dev_mse": 2332.9357647457596
+        },
+        {
+          "epoch": 4,
+          "dev_mse": 2333.2003303229885
+        }
+      ],
+      "seconds": 0.9702247440000065,
+      "peak_cuda_bytes": 328135168,
+      "panel": "da705cdde1cd3a14c42cffa54471a44dbb76d04f8f2b7dce843c7f1a240d916e",
+      "code": "9d0cd73562c950a0be76005fecea98668c4e3570f9ae15f599326947aa69cf17",
+      "checkpoint": "50b6bc0033ca68e8a56cf6372b15376a6dd212d3bd280808d0a1f5a1d48d473c"
+    },
+    {
+      "tag": "J1-29-base",
+      "arm": "J1",
+      "seed": 29,
+      "optional": "base",
+      "best": {
+        "epoch": 1,
+        "dev_mse": 2332.4856190201076
+      },
+      "epochs": [
+        {
+          "epoch": 1,
+          "dev_mse": 2332.4856190201076
+        },
+        {
+          "epoch": 2,
+          "dev_mse": 2332.6491650662633
+        },
+        {
+          "epoch": 3,
+          "dev_mse": 2332.943588415211
+        },
+        {
+          "epoch": 4,
+          "dev_mse": 2333.2111572670406
+        }
+      ],
+      "seconds": 0.9632222300278954,
+      "peak_cuda_bytes": 328135168,
+      "panel": "da705cdde1cd3a14c42cffa54471a44dbb76d04f8f2b7dce843c7f1a240d916e",
+      "code": "9d0cd73562c950a0be76005fecea98668c4e3570f9ae15f599326947aa69cf17",
+      "checkpoint": "0447879b22bb212923c10f74c7cb089c8f30e657e113a07a50ae80852758463d"
+    },
+    {
+      "tag": "C2-43-base",
+      "arm": "C2",
+      "seed": 43,
+      "optional": "base",
+      "best": {
+        "epoch": 1,
+        "dev_mse": 2332.569769400744
+      },
+      "epochs": [
+        {
+          "epoch": 1,
+          "dev_mse": 2332.569769400744
+        },
+        {
+          "epoch": 2,
+          "dev_mse": 2332.951996100023
+        },
+        {
+          "epoch": 3,
+          "dev_mse": 2333.915412425081
+        },
+        {
+          "epoch": 4,
+          "dev_mse": 2336.173114440588
+        }
+      ],
+      "seconds": 0.7829875770257786,
+      "peak_cuda_bytes": 329990144,
+      "panel": "da705cdde1cd3a14c42cffa54471a44dbb76d04f8f2b7dce843c7f1a240d916e",
+      "code": "9d0cd73562c950a0be76005fecea98668c4e3570f9ae15f599326947aa69cf17",
+      "checkpoint": "a73b688da441c23bc3de6406aadf399acd70aaf310af9d51622bf86aa1d8af09"
+    },
+    {
+      "tag": "J0-43-base",
+      "arm": "J0",
+      "seed": 43,
+      "optional": "base",
+      "best": {
+        "epoch": 1,
+        "dev_mse": 2332.5605896847796
+      },
+      "epochs": [
+        {
+          "epoch": 1,
+          "dev_mse": 2332.5605896847796
+        },
+        {
+          "epoch": 2,
+          "dev_mse": 2332.7851734829355
+        },
+        {
+          "epoch": 3,
+          "dev_mse": 2332.951563438628
+        },
+        {
+          "epoch": 4,
+          "dev_mse": 2333.454932626997
+        }
+      ],
+      "seconds": 0.9681275750044733,
+      "peak_cuda_bytes": 328135168,
+      "panel": "da705cdde1cd3a14c42cffa54471a44dbb76d04f8f2b7dce843c7f1a240d916e",
+      "code": "9d0cd73562c950a0be76005fecea98668c4e3570f9ae15f599326947aa69cf17",
+      "checkpoint": "f1cdac7bf43e7e5116dbba320b1a74aff75fd3521f47aabb15756f32a757f94d"
+    },
+    {
+      "tag": "J1-43-base",
+      "arm": "J1",
+      "seed": 43,
+      "optional": "base",
+      "best": {
+        "epoch": 1,
+        "dev_mse": 2332.55942952193
+      },
+      "epochs": [
+        {
+          "epoch": 1,
+          "dev_mse": 2332.55942952193
+        },
+        {
+          "epoch": 2,
+          "dev_mse": 2332.782300414283
+        },
+        {
+          "epoch": 3,
+          "dev_mse": 2332.948353828297
+        },
+        {
+          "epoch": 4,
+          "dev_mse": 2333.4502272118443
+        }
+      ],
+      "seconds": 1.0655602809856646,
+      "peak_cuda_bytes": 328135168,
+      "panel": "da705cdde1cd3a14c42cffa54471a44dbb76d04f8f2b7dce843c7f1a240d916e",
+      "code": "9d0cd73562c950a0be76005fecea98668c4e3570f9ae15f599326947aa69cf17",
+      "checkpoint": "478beea8f4deba1456edf57560bbc7974090c24e713ff23fa5b3ac68cdb749ad"
+    },
+    {
+      "tag": "J1-17-timing",
+      "arm": "J1",
+      "seed": 17,
+      "optional": "timing",
+      "best": {
+        "epoch": 1,
+        "dev_mse": 2332.52404765301
+      },
+      "epochs": [
+        {
+          "epoch": 1,
+          "dev_mse": 2332.52404765301
+        },
+        {
+          "epoch": 2,
+          "dev_mse": 2332.7044189450166
+        },
+        {
+          "epoch": 3,
+          "dev_mse": 2333.017013166708
+        },
+        {
+          "epoch": 4,
+          "dev_mse": 2333.288911742899
+        }
+      ],
+      "seconds": 0.9693030309863389,
+      "peak_cuda_bytes": 339483136,
+      "panel": "da705cdde1cd3a14c42cffa54471a44dbb76d04f8f2b7dce843c7f1a240d916e",
+      "code": "9d0cd73562c950a0be76005fecea98668c4e3570f9ae15f599326947aa69cf17",
+      "checkpoint": "b723aa7e8f83a2ad763c31be6828c8292156d49a8fcba7a0dc0ca985c2b03bd8"
+    },
+    {
+      "tag": "J1-17-size",
+      "arm": "J1",
+      "seed": 17,
+      "optional": "size",
+      "best": {
+        "epoch": 1,
+        "dev_mse": 2332.5245213067674
+      },
+      "epochs": [
+        {
+          "epoch": 1,
+          "dev_mse": 2332.5245213067674
+        },
+        {
+          "epoch": 2,
+          "dev_mse": 2332.705422973852
+        },
+        {
+          "epoch": 3,
+          "dev_mse": 2333.0139255634817
+        },
+        {
+          "epoch": 4,
+          "dev_mse": 2333.273585307118
+        }
+      ],
+      "seconds": 0.9215660310001113,
+      "peak_cuda_bytes": 340130304,
+      "panel": "da705cdde1cd3a14c42cffa54471a44dbb76d04f8f2b7dce843c7f1a240d916e",
+      "code": "9d0cd73562c950a0be76005fecea98668c4e3570f9ae15f599326947aa69cf17",
+      "checkpoint": "318977c7d76a9d1bf0509c85c5c1906cf40989c8b594dfabf09dd4cc35d38375"
+    },
+    {
+      "tag": "J1-17-rv",
+      "arm": "J1",
+      "seed": 17,
+      "optional": "rv",
+      "best": {
+        "epoch": 1,
+        "dev_mse": 2332.524916491035
+      },
+      "epochs": [
+        {
+          "epoch": 1,
+          "dev_mse": 2332.524916491035
+        },
+        {
+          "epoch": 2,
+          "dev_mse": 2332.706493572736
+        },
+        {
+          "epoch": 3,
+          "dev_mse": 2333.0183522217144
+        },
+        {
+          "epoch": 4,
+          "dev_mse": 2333.279956180873
+        }
+      ],
+      "seconds": 0.9402558169676922,
+      "peak_cuda_bytes": 339483136,
+      "panel": "da705cdde1cd3a14c42cffa54471a44dbb76d04f8f2b7dce843c7f1a240d916e",
+      "code": "9d0cd73562c950a0be76005fecea98668c4e3570f9ae15f599326947aa69cf17",
+      "checkpoint": "d60348badb59b8dae5bb368a874aac27c247dd9ed201e7766f89f78a3b7f0574"
+    },
+    {
+      "tag": "J1-17-dsp_flags",
+      "arm": "J1",
+      "seed": 17,
+      "optional": "dsp_flags",
+      "best": {
+        "epoch": 1,
+        "dev_mse": 2332.525917160948
+      },
+      "epochs": [
+        {
+          "epoch": 1,
+          "dev_mse": 2332.525917160948
+        },
+        {
+          "epoch": 2,
+          "dev_mse": 2332.708843616295
+        },
+        {
+          "epoch": 3,
+          "dev_mse": 2333.025359123905
+        },
+        {
+          "epoch": 4,
+          "dev_mse": 2333.2963861031058
+        }
+      ],
+      "seconds": 1.0090476509649307,
+      "peak_cuda_bytes": 340130304,
+      "panel": "da705cdde1cd3a14c42cffa54471a44dbb76d04f8f2b7dce843c7f1a240d916e",
+      "code": "9d0cd73562c950a0be76005fecea98668c4e3570f9ae15f599326947aa69cf17",
+      "checkpoint": "397ddc030177075e6af82eca4e66b1b424916501c127c8b4354d7e6fc75dd634"
+    },
+    {
+      "tag": "J1-17-dsp_values",
+      "arm": "J1",
+      "seed": 17,
+      "optional": "dsp_values",
+      "best": {
+        "epoch": 1,
+        "dev_mse": 2332.5247689642583
+      },
+      "epochs": [
+        {
+          "epoch": 1,
+          "dev_mse": 2332.5247689642583
+        },
+        {
+          "epoch": 2,
+          "dev_mse": 2332.715557034401
+        },
+        {
+          "epoch": 3,
+          "dev_mse": 2333.0567077208802
+        },
+        {
+          "epoch": 4,
+          "dev_mse": 2333.3498960756265
+        }
+      ],
+      "seconds": 0.9441253010299988,
+      "peak_cuda_bytes": 339483136,
+      "panel": "da705cdde1cd3a14c42cffa54471a44dbb76d04f8f2b7dce843c7f1a240d916e",
+      "code": "9d0cd73562c950a0be76005fecea98668c4e3570f9ae15f599326947aa69cf17",
+      "checkpoint": "67ff69b209ce335aabf9a824824fe15fe4fd69bb771f0a175433baac26625a94"
+    },
+    {
+      "tag": "J1-17-no_peer",
+      "arm": "J1",
+      "seed": 17,
+      "optional": "no_peer",
+      "best": {
+        "epoch": 1,
+        "dev_mse": 2332.5081466662564
+      },
+      "epochs": [
+        {
+          "epoch": 1,
+          "dev_mse": 2332.5081466662564
+        },
+        {
+          "epoch": 2,
+          "dev_mse": 2332.680005736755
+        },
+        {
+          "epoch": 3,
+          "dev_mse": 2333.1283069850583
+        },
+        {
+          "epoch": 4,
+          "dev_mse": 2333.560716443833
+        }
+      ],
+      "seconds": 0.9411229979596101,
+      "peak_cuda_bytes": 330285056,
+      "panel": "da705cdde1cd3a14c42cffa54471a44dbb76d04f8f2b7dce843c7f1a240d916e",
+      "code": "9d0cd73562c950a0be76005fecea98668c4e3570f9ae15f599326947aa69cf17",
+      "checkpoint": "a985d7280709803dd112086f3708acdc492d4c8e6c1bc4fe30300f67da1e6814"
+    }
+  ],
+  "export": "J0-29-base",
+  "inputs": {
+    "reports/dsp-three-percent/full-history/scaled/range-study/evidence/historical.pt": "887d6f81623982187bb003b29bfb4e108a290c12fff6e5d8439bb779065750da",
+    ".runtime/dsp-v3/movement-to-payoff/panel.npz": "da026ed6c42d3ec3cebaae053c290f30fbe73bac9fc5a79ae4909910297a7d6b"
+  },
+  "predictions": {
+    ".runtime/dsp-v3/movement-to-payoff/cash-predictions.npy": "34287f7b1842632f02d7ffb14af6ffcda097964c7258415560cef6947e6090a4",
+    ".runtime/dsp-v3/movement-to-payoff/linear-predictions.npy": "e92b6dc081384ac2dcf136908e928cb8a7a5c7213647a83bcff4a43e77a3bf17",
+    ".runtime/dsp-v3/movement-to-payoff/small_tree-predictions.npy": "92f06e88d0c2d4fca679ed0b1f04d2e8a4989b2c1a7398e51bc89baa603da392",
+    ".runtime/dsp-v3/movement-to-payoff/signed_gross_linear-predictions.npy": "120c4833e8135ba3eaef9daa16c3df177374f624f9114fa86995d2c29778c81b",
+    ".runtime/dsp-v3/movement-to-payoff/C2-17-base-predictions.npy": "3b5312b770eaf3843b1d74ad54faf54ce902c6aeb9d6c4104c28be0ca0b7b2fd",
+    ".runtime/dsp-v3/movement-to-payoff/F1-17-base-predictions.npy": "60bf66e60f831109237a4d123b063a05af80e53564d0525c5c4d6a851cf1f1fe",
+    ".runtime/dsp-v3/movement-to-payoff/F2-17-base-predictions.npy": "7ea4578433dfc79614df2234bbb4dab315825c7c8c45eb4e4c48879a5e406286",
+    ".runtime/dsp-v3/movement-to-payoff/F3-17-base-predictions.npy": "eddfd2acc62e4b15284dba2a7412cf1f4cca57d10b14e23c63b4f0f03d208b3b",
+    ".runtime/dsp-v3/movement-to-payoff/J0-17-base-predictions.npy": "e3f27b925e34bb4b774a7a9bc4e09081cac1c71197d3b2503d72f18e7cf56c60",
+    ".runtime/dsp-v3/movement-to-payoff/J1-17-base-predictions.npy": "657444e7578709bb7f3675c37e69a2543f5722a32909a5862d4c9946ebda6461",
+    ".runtime/dsp-v3/movement-to-payoff/J1-det-17-base-predictions.npy": "0e808406109075ba14b056389eaa4c5f76122f5f0874f96007c025cd159a4e0e",
+    ".runtime/dsp-v3/movement-to-payoff/C2-29-base-predictions.npy": "880dfa40a00572aeea0ac527bbbbfba193e60756a9f177b357b3b829d9a44558",
+    ".runtime/dsp-v3/movement-to-payoff/J0-29-base-predictions.npy": "225a06dc662a75c95e8a12ecc17df191bad941a4d00dc20fbf65590d27651388",
+    ".runtime/dsp-v3/movement-to-payoff/J1-29-base-predictions.npy": "1dde02a0ed0e323ab0e919c2e0ab94c874a76941d61d72dcc0b8cd8bcc5e99b2",
+    ".runtime/dsp-v3/movement-to-payoff/C2-43-base-predictions.npy": "bda6beef2c79161f85a50d95987c535565ac1fc28f6d60277e620d35303aeadd",
+    ".runtime/dsp-v3/movement-to-payoff/J0-43-base-predictions.npy": "7e5ae6eb73a64b179c94ace253f7dace33650f706813ae508a1e05dc0cf60720",
+    ".runtime/dsp-v3/movement-to-payoff/J1-43-base-predictions.npy": "aa6541efca7d26b0d23dbad6614d612e9bc94cbfd8e54123c08c059ad88a2567",
+    ".runtime/dsp-v3/movement-to-payoff/J1-17-timing-predictions.npy": "6fdba993d838af20d1d1d0d480add718ec57b0af1737c010ac61b12b786cf4fe",
+    ".runtime/dsp-v3/movement-to-payoff/J1-17-size-predictions.npy": "f608dd1c6d86190f90193ba6817c57a28c136f660f0490bd380688e7f0900974",
+    ".runtime/dsp-v3/movement-to-payoff/J1-17-rv-predictions.npy": "95aa444f2fd4bf4dbe915f983cfd344d781ea8363e25f3bec2f05956794bd7c9",
+    ".runtime/dsp-v3/movement-to-payoff/J1-17-dsp_flags-predictions.npy": "828e4ffa83310bd9c2982687e60e614a7230701d7f6b612b0d02b40efa5d5cfd",
+    ".runtime/dsp-v3/movement-to-payoff/J1-17-dsp_values-predictions.npy": "61613bda20ff9a637a93b8a98d2d4e8bff75f65585d44ff34b977d31f97a5ab1",
+    ".runtime/dsp-v3/movement-to-payoff/J1-17-no_peer-predictions.npy": "fb2871ec7c2de7a1d75a0c974cfe320f4cb421d2337c44de171fdb315301d9bf"
+  },
+  "model": "59f690acb3e59b4b2377c11bc76bfc749f40959833eb40def0a77b5845fe4544"
+}

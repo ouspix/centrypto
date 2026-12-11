@@ -1,0 +1,8 @@
+{
+  "may_verified_clocks": 29046,
+  "may_eligible": 552651,
+  "outer_eligible": 3311405,
+  "movement_checkpoint": "397788d1c3c5e423b94a59422c1affd3649939baf5fc19193ed35e35c5eacb38",
+  "outer_tape_sha256": "4aa9fef0c6e6297d4b45811cf0f1a2563af9bc89d97b96b30979f82470658b47",
+  "may_source_sha256": "4810b822096646a96d48fea8e972b3b07b2c13bb309b6e6739d0345ef81bd9ce"
+}

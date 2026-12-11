@@ -1,0 +1,37 @@
+{
+  "tag": "full-J0-17-refit",
+  "stamp": {
+    "panel": "5cd2325262dff64847d8e090f06ece091f83d5cfe6c3bdd564a4e99b28bd04a7",
+    "trainer": "61f9006cb7622aa51069edcf9480b82800c723c3ac15292ee4596606a6ffd3d5",
+    "arm": "J0",
+    "seed": 17,
+    "stage": "refit",
+    "epochs": 2,
+    "teacher": "887d6f81623982187bb003b29bfb4e108a290c12fff6e5d8439bb779065750da"
+  },
+  "best": {
+    "epoch": 2,
+    "updates": 5392,
+    "fit_mse": 3160.3991371023603,
+    "seconds": 20.430734658031724
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "updates": 2696,
+      "fit_mse": 3162.202737247669,
+      "seconds": 17.90286000299966
+    },
+    {
+      "epoch": 2,
+      "updates": 5392,
+      "fit_mse": 3160.3991371023603,
+      "seconds": 20.430734658031724
+    }
+  ],
+  "trained_clocks": 345032,
+  "known_coin_horizons": 14153037,
+  "first_clock": 1763427900000,
+  "last_clock": 1784159640000,
+  "checkpoint": "e954475e2164c0cb2f3485d083dc6569395f0c938fe26066c44fb41831cb021d"
+}

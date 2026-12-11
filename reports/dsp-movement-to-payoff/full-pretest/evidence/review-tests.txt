@@ -1,0 +1,12 @@
+test_all_tied_prices_inside_bounds_after_costs (__main__.ReviewTests.test_all_tied_prices_inside_bounds_after_costs) ... ok
+test_exact_time_and_ties (__main__.ReviewTests.test_exact_time_and_ties) ... ok
+test_fresh_recovery_fetch_and_idempotent_retry (__main__.ReviewTests.test_fresh_recovery_fetch_and_idempotent_retry) ... ok
+test_funding_uses_pre_hour_nonempty_native_close (__main__.ReviewTests.test_funding_uses_pre_hour_nonempty_native_close) ... ok
+test_release_timed_positions_before_next_order (__main__.ReviewTests.test_release_timed_positions_before_next_order) ... ok
+test_threshold_uses_one_maximum_per_eligible_clock (__main__.ReviewTests.test_threshold_uses_one_maximum_per_eligible_clock) ... ok
+test_verified_cancellation_has_no_trade (__main__.ReviewTests.test_verified_cancellation_has_no_trade) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.049s
+
+OK

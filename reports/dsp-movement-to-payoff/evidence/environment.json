@@ -1,0 +1,12 @@
+{
+  "source": "6b7b815390d41674aa00f03a4c662b0390eaba66",
+  "os": "Linux",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2",
+  "torch": "2.7.1+cu128",
+  "cuda": "12.8",
+  "hardware": "NVIDIA GeForce RTX 4080, 621.47, 16376 MiB",
+  "fit_configurations": 19,
+  "total_fit_seconds": 42.16,
+  "peak_torch_cuda_bytes": 340130304,
+  "interpreter": ".runtime/dsp-v3/full-history/cuda-venv/bin/python"
+}

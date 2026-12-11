@@ -1,0 +1,31 @@
+{
+  "tag": "submission-J0-43-refit",
+  "stamp": {
+    "panel": "84d8c33994aefd06b6bdc2ee411c3dab610064b520adbdf226b77a134558d5b1",
+    "trainer": "61f9006cb7622aa51069edcf9480b82800c723c3ac15292ee4596606a6ffd3d5",
+    "arm": "J0",
+    "seed": 43,
+    "stage": "refit",
+    "epochs": 1,
+    "teacher": "887d6f81623982187bb003b29bfb4e108a290c12fff6e5d8439bb779065750da"
+  },
+  "best": {
+    "epoch": 1,
+    "updates": 2696,
+    "fit_mse": 3157.791997094924,
+    "seconds": 17.84613110095961
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "updates": 2696,
+      "fit_mse": 3157.791997094924,
+      "seconds": 17.84613110095961
+    }
+  ],
+  "trained_clocks": 345033,
+  "known_coin_horizons": 14174020,
+  "first_clock": 1763427900000,
+  "last_clock": 1784159640000,
+  "checkpoint": "94da4e3e4cc5eee0f1dc202dfc91eebeb53b2fe28dc2b8fdf70a8f1b5fa6465c"
+}

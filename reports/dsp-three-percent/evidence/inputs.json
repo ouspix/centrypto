@@ -1,0 +1,11 @@
+{
+  ".runtime/dsp-v3/per-coin-return/inputs.npy": "0554c4ba22a0e80d6eb3bade4d870f111165b645c9a506cd71243ff17270cf49",
+  ".runtime/dsp-v3/per-coin-return/eligible.npy": "ad64dc1f63eeda87d43fa6670de94e0654b50c995cc9e608d1361ae759ca5cfb",
+  ".runtime/dsp-v3/per-coin-return/high.npy": "d333be0f73a77f3de73662daab6ff31ff706fa549dd0549d448c2ed8f53c4311",
+  ".runtime/dsp-v3/per-coin-return/low.npy": "f3f7e1c001770976a9a83b496d8f6e6821504c9c50eeeae145694571a1e9ce08",
+  ".runtime/dsp-v3/per-coin-return/close.npy": "341c57ea59da6d98b6000f8f18bcc39472fa3007940aed9a34e6b22132f8ee0d",
+  ".runtime/dsp-v3/per-coin-return/posthigh.npy": "36c4d4d1173e2d746f1a678a5bd3a47324dcc6558a5478f56ba97698197e01c3",
+  ".runtime/dsp-v3/per-coin-return/postlow.npy": "c957e72936a2a895cb51b95bc55ccc6d9e98531c0fdeef4c193054097ec399fc",
+  "reports/dsp-per-coin-warnings/evidence/per-coin.pt": "397788d1c3c5e423b94a59422c1affd3649939baf5fc19193ed35e35c5eacb38",
+  ".runtime/dsp-v3/joint-net-return/clocks.parquet": "f72254765f7c3dfdea7aaec3990c9b3d47c4b36ab3f329c6f729778a2d068938"
+}

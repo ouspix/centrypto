@@ -1,0 +1,64 @@
+{
+  "tag": "full-J1-29-select",
+  "stamp": {
+    "panel": "5cd2325262dff64847d8e090f06ece091f83d5cfe6c3bdd564a4e99b28bd04a7",
+    "trainer": "61f9006cb7622aa51069edcf9480b82800c723c3ac15292ee4596606a6ffd3d5",
+    "arm": "J1",
+    "seed": 29,
+    "stage": "select",
+    "epochs": 4,
+    "teacher": "887d6f81623982187bb003b29bfb4e108a290c12fff6e5d8439bb779065750da"
+  },
+  "best": {
+    "epoch": 1,
+    "updates": 2527,
+    "fit_mse": 3219.8894339965373,
+    "dev_mse": 2335.94197898968,
+    "dev_actions": 1841012,
+    "dev_threshold": -9.66000747680664,
+    "seconds": 18.44214141595876
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "updates": 2527,
+      "fit_mse": 3219.8894339965373,
+      "dev_mse": 2335.94197898968,
+      "dev_actions": 1841012,
+      "dev_threshold": -9.66000747680664,
+      "seconds": 18.44214141595876
+    },
+    {
+      "epoch": 2,
+      "updates": 5054,
+      "fit_mse": 3217.959739700438,
+      "dev_mse": 2337.276068637961,
+      "dev_actions": 1841012,
+      "dev_threshold": -6.055659294128418,
+      "seconds": 18.932189473998733
+    },
+    {
+      "epoch": 3,
+      "updates": 7581,
+      "fit_mse": 3214.481501122107,
+      "dev_mse": 2343.359025804651,
+      "dev_actions": 1841012,
+      "dev_threshold": 1.6103615760803223,
+      "seconds": 19.012883354967926
+    },
+    {
+      "epoch": 4,
+      "updates": 10108,
+      "fit_mse": 3211.227735495407,
+      "dev_mse": 2341.987901578162,
+      "dev_actions": 1841012,
+      "dev_threshold": -4.503533363342285,
+      "seconds": 18.546182368008886
+    }
+  ],
+  "trained_clocks": 323450,
+  "known_coin_horizons": 13232004,
+  "first_clock": 1763427900000,
+  "last_clock": 1782863640000,
+  "checkpoint": "cf591657959ef70ba72069a73d1c5ec6ddb25e06dbaaa630bb32a0bd0ae167cf"
+}

@@ -1,0 +1,8 @@
+{
+  "native": {},
+  "outputs": {
+    "reports/dsp-movement-to-payoff/evidence/strict-endpoint-status.csv": "74d989d46afdd308d44d5400bd5c9f8722ba6e748b2874d17c4f986e31077a5e",
+    "reports/dsp-movement-to-payoff/evidence/strict-endpoint-accounts.csv": "a1dc2c581f696df69b0ef4e93c4e5ea3ea0ff796d51578728ca51f5e00c87446",
+    ".runtime/dsp-v3/movement-to-payoff/strict-endpoint-orders.parquet": "ff9b642e9aa94945c12993171432b671a000bbe6c238089d288c8740c08d817b"
+  }
+}

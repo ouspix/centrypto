@@ -1,0 +1,9 @@
+schedule,period,arm,orders,priced,net_1000usdc,cash
+outer,confirmation,all,1703,1637,-2382.044573498296,0.0
+outer,confirmation,stronger_half,875,835,-1157.6603420414422,0.0
+outer,reserve,all,3395,3105,-4220.3082350728055,0.0
+outer,reserve,stronger_half,1609,1467,-1871.5669327401586,0.0
+transfer,confirmation,all,488,474,-689.4403226380708,0.0
+transfer,confirmation,stronger_half,235,224,-303.5791101450227,0.0
+transfer,reserve,all,984,912,-1191.4826653668165,0.0
+transfer,reserve,stronger_half,466,433,-455.79525339742446,0.0

@@ -1,0 +1,7 @@
+# Native endpoint recovery
+
+Freeze the submitted J0 and J1 orders, the two historical periods, three seeds, execution deadlines, capital, costs and funding conventions from the full-pretest comparison. Replace only previously unsupported endpoint minutes. Inspect each later order whose admission could depend on an earlier unresolved position. Replay all orders in time order.
+
+Accept native trades after validating a complete minute, five-minute bucket or enclosing hour against exchange OHLC, volume and trade count wherever available. Test instrument identity, unique trade IDs, positive finite prices and sizes, timestamps and archive coverage. Where trades at the first or last millisecond tie, the exchange open or close may be any price observed at that millisecond. Carry the entire tied price range into valuation. A contiguous native ledger cross-checked against an independent tape can also establish support. A local recorder returning zero rows alone cannot establish that no trade occurred.
+
+Price the first eligible timestamp under the original submission rules. Recompute settlement charges using the existing native funding convention. Keep unresolved fills explicit and report observed cash separately from completed account return. Any outer price bounds based on aggregate candles must establish that an eligible exit exists, or report that condition explicitly. Compare against cash on 2,500 USDC per period. Report both prescribed slippage scenarios.

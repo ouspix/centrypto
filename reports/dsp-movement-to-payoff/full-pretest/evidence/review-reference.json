@@ -1,0 +1,25 @@
+{
+  "runtime": ".runtime/dsp-v3/movement-to-payoff-full-pretest/pre-review",
+  "archive": {
+    "README.md": "8d24f25f9c11c2407fd3d6c37d139869fe1268c7a0c0cdaeae931a5c2eefebbc",
+    "full-daily.csv": "8038dc4095dbbaa89248f71f5bcd8e917b1cca860a6177c58363621d0a249de4",
+    "full-evaluation.json": "48522f5b37123c05ab895a6ea226e37fb022895762107ebec9c9ca5f604a78e1",
+    "full-intervals.csv": "b258201ba45ffac6d35fab6afddec81c419ecc7c4bd37ed774b8f986723defc6",
+    "full-manifest.json": "1eb35d29dd08b3ed3a95b5167278fb521d216905f179d38c23a39d86ee8a4daf",
+    "full-portfolio.parquet": "15d47e638bed394bdca9db5b31ec471e69df7b1e2cf7b4ca37e8b2a5a179d80e",
+    "full-scorecard.csv": "135d50e216f21edc833e0c6d18b75312de12569b5b07975c1823728df5c1d861",
+    "full-strict-accounts.csv": "cc2e8d6e7d8da5905d07f60e36a2f3106525609c8ffcbd9eb3903f10c25f5dca",
+    "full-strict-orders.parquet": "94094af7bd2c0c7579296e1745764d250ad28d61defd280659741ca6eca5902d",
+    "full-strict-status.csv": "c537eeb9828f2a47c60961b4c8c70f86afe236fa8b8a58c8b13a5437d46a4398",
+    "full-strict.json": "a982421d9e98df2618d7b6b5d775587baadc8cdb68c5016421097fd2b0e43bb8",
+    "payoff_eval.py": "412f70400ccfc482faeda9480ff61aa6a44e18875f5dc408770da849778f4369"
+  },
+  "predictions": {
+    ".runtime/dsp-v3/movement-to-payoff-full-pretest/full-J0-17-predictions.npy": "ec25d882843a4af2ade1ed0acc42722aed4413c15a360d390c08e8278bca91ed",
+    ".runtime/dsp-v3/movement-to-payoff-full-pretest/full-J1-17-predictions.npy": "2b50c7f7b45e8ee106749d1966e051c682bd8f02c549c54ef0a8a924c9db76a4",
+    ".runtime/dsp-v3/movement-to-payoff-full-pretest/full-J0-29-predictions.npy": "e4a2c979a9da08802d48e855d3fc28f6b6f0f3104504e389e7b214469cc0bef4",
+    ".runtime/dsp-v3/movement-to-payoff-full-pretest/full-J1-29-predictions.npy": "972f370828c8f4794eb622d671647cf18015ea668e5e6fd247ec0d8523f6b350",
+    ".runtime/dsp-v3/movement-to-payoff-full-pretest/full-J0-43-predictions.npy": "271025e916a62532ef02a765a8ada8618f5893b7b58cab529f05f4c3cf20666e",
+    ".runtime/dsp-v3/movement-to-payoff-full-pretest/full-J1-43-predictions.npy": "eba44e560debf3dbb714ccac6fc3d18eea6d24116673a73ec47e7ea61be0b8aa"
+  }
+}

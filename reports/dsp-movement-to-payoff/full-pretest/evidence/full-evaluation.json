@@ -1,0 +1,29 @@
+{
+  "previous_panel": "da026ed6c42d3ec3cebaae053c290f30fbe73bac9fc5a79ae4909910297a7d6b",
+  "previous_outer_n": 19918,
+  "training_cutoff": 1784160000000,
+  "evaluation_cutoff": 1796110800000,
+  "evaluation_periods": [
+    [
+      1784160000000,
+      1785542400000
+    ],
+    [
+      1785542400000,
+      1796110800000
+    ]
+  ],
+  "funding_valuation": "Archived settlement rate multiplied by the last positive-volume native candle close in the ten minutes before the hour.",
+  "predictions": {
+    ".runtime/dsp-v3/movement-to-payoff-full-pretest/full-J0-17-predictions.npy": "ec25d882843a4af2ade1ed0acc42722aed4413c15a360d390c08e8278bca91ed",
+    ".runtime/dsp-v3/movement-to-payoff-full-pretest/full-J1-17-predictions.npy": "2b50c7f7b45e8ee106749d1966e051c682bd8f02c549c54ef0a8a924c9db76a4",
+    ".runtime/dsp-v3/movement-to-payoff-full-pretest/full-J0-29-predictions.npy": "e4a2c979a9da08802d48e855d3fc28f6b6f0f3104504e389e7b214469cc0bef4",
+    ".runtime/dsp-v3/movement-to-payoff-full-pretest/full-J1-29-predictions.npy": "972f370828c8f4794eb622d671647cf18015ea668e5e6fd247ec0d8523f6b350",
+    ".runtime/dsp-v3/movement-to-payoff-full-pretest/full-J0-43-predictions.npy": "271025e916a62532ef02a765a8ada8618f5893b7b58cab529f05f4c3cf20666e",
+    ".runtime/dsp-v3/movement-to-payoff-full-pretest/full-J1-43-predictions.npy": "eba44e560debf3dbb714ccac6fc3d18eea6d24116673a73ec47e7ea61be0b8aa"
+  },
+  "outputs": {
+    ".runtime/dsp-v3/movement-to-payoff-full-pretest/full-portfolio.parquet": "c8a757eb5b6db405d98211ceb27ecbcd1f57a8ad53d508e2f15a327f9c84f7de",
+    "reports/dsp-movement-to-payoff/full-pretest/evidence/full-scorecard.csv": "e49728f4d23f4c706ac8feb0f75194675dac5502634e3c38230e477bcb9ed79b"
+  }
+}
