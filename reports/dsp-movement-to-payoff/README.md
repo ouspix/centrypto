@@ -1,5 +1,7 @@
 # From movement warnings to trading returns
 
+**Latest study.** The [payoff threshold audit and matched refits](payoff-hurdle/README.md) found that a 5 bp filter improved August–December returns on the original schedule. Both neural models averaged below cash in July. Direct movement and direction inputs showed no repeatable payoff gain.
+
 **Later runs.** The [full-history training and review](full-pretest/README.md) expanded the payoff models' training data. The [late trade recovery](full-pretest/endpoint-recovery/README.md) established positive net return in both periods for the two seed-17 per-submission fits. The other seeds stayed in cash.
 
 **The direct connection from movement predictions to the payoff head did not improve trading returns.** Both joint networks held cash on all three seeds. Wider stops changed exits without establishing a matched return improvement. The strongest active alternative's late identified net fell from **+62.18 USDC in archive order to +0.79 USDC with unambiguous exact prints and a short unresolved-reservation window**. The stricter result does not establish an account profit.

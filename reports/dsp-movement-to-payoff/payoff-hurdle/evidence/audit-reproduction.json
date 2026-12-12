@@ -1,0 +1,14 @@
+{
+  "zip_sha256": "ee0aba930f801c7b966ab3ac03eb9dd9896467b82904bdd22eaf289cbb21c5ca",
+  "script_sha256": "740f2c36148a208a75220e21d71bbcb65523e9de16e32cf6214949aa0be5e429",
+  "input_commit": "0a0cf665e02ac8adb791f737e50ed4aea0c2f025",
+  "rows_reconciled": 48,
+  "outputs": {
+    "accounts-audit.csv": "448135a13ffca1dbbd572ba8d6862d311070821012941a8c349071d78ac8f2a1",
+    "daily-influence.csv": "c2d1f408a33059a8742a95d36bf186285bf2d92e99089eba9c94cc7c84c6951b",
+    "differing-days.csv": "9565fbafd4370eaa88ee9f413944ce45570ee203a5278d6007d09c36eba80531",
+    "executions.csv": "c42343b7462a7df9ba55437dbbc48b78dd1127eeb837f62e9a7e531376b533ea",
+    "hurdle-attribution.csv": "75e87865ca9d9ae24433b5a36f5458f97088997c9a5a35ba324eecfe56b3c7e4",
+    "paired-differences.csv": "1f0151fdf8650a97c41d1a9a0912afbbfc2a4877509fe425130711f81d8819c2"
+  }
+}

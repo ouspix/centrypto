@@ -1,0 +1,54 @@
+{
+  "reference": "0a0cf665e02ac8adb791f737e50ed4aea0c2f025",
+  "protocol": "f456673b4b6ade0046157d3291d54815d4790fcb9f723bd83cd4ea07c8f09f48",
+  "clock_grid": "f7540ea630bd4b17a35ebaacbb26f306f1ef092f6818517e324a4b55ced91176",
+  "panel": "49d9e8abb40a5bf3f4ba98b2f4bc900392c4fc0815936ea327f60fe3e2c205d9",
+  "teacher": "887d6f81623982187bb003b29bfb4e108a290c12fff6e5d8439bb779065750da",
+  "folds": {
+    "june": [
+      1780272000000,
+      [
+        [
+          "june",
+          1782864000000
+        ]
+      ]
+    ],
+    "july-dev": [
+      1782864000000,
+      [
+        [
+          "july-dev",
+          1784160000000
+        ]
+      ]
+    ],
+    "original": [
+      1784160000000,
+      [
+        [
+          "early",
+          1785542400000
+        ],
+        [
+          "late",
+          1796110800000
+        ]
+      ]
+    ]
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "arms": [
+    "J0",
+    "J1",
+    "P0"
+  ],
+  "passes": [
+    1,
+    2
+  ]
+}
